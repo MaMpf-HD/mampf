@@ -113,6 +113,10 @@ stateDiagram-v2
 - Take the language whose fields are filled. If both are filled, take the one matching Lehrsprache and flag the record for manual check.
 - `name` from Modulbezeichnung in the chosen language.
 - `ects` from Leistungspunkte; non‑integer values (e.g., "6 or 8") are flagged for manual fix.
+- `lv_number` from LV‑Nr. in the chosen language (DE and EN differ only by suffix, e.g. `110022xxx0 V` / `110022xxx0 L`).
+- `language` from the filled fields; Lehrsprache is free text ("English") and only used as a tie‑breaker.
+- `responsible_user_id`: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against users; no match → empty, listed in the import report. The text itself goes to `internal_remarks`.
+- `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") start the history if they can be matched.
 
 ---
 
@@ -143,6 +147,7 @@ Two admins cloning into the same term at once: both see "missing" and both inser
 | Old | Why |
 |-----|-----|
 | Fachgebiet, Kürzel / Code on Modul | Come from `CurriculumModule` |
+| `Kürzel` (free text, below Semester) | Placeholder value ("info-kürzel"); the printed Kürzel is the code. ⚑ verify it is never used |
 | Second language of every field (DE/EN pairs) | One language per `ModuleEdition` |
 | LV-Nr. (EN), Leistungspunkte (EN) | One value is enough |
 | `prerequisites`, `sugknowledge`, `objective` (JSON) | Obsolete since WS 2015/16 |

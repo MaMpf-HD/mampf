@@ -87,7 +87,7 @@ Same data as `StudDekanin` → `ModulListe`, over all semesters.
 * Columns: Kurz, Name, Fachgebiet, Info, tst_change.
   * Info is free text: what the module is, from which semester it is in / out of the MHB, renames, sometimes the lecturer ("Ivan Titov, ab SoSe 2026 im MHB").
   * **Name is the code, not a title.** Kurz and Name are almost always equal; where they differ, Kurz is the sortable form and Name the printed code (`MB01` / `MB1`, `ME09` / `ME9`, `MG01` / `MG1`). The module title only appears in Info.
-  * Data quality seen in the list: codes without Fachgebiet (`select ...`: ITA, SCAP, SCMa, SCS, TEST), many placeholder codes without Info (MG01–MG39, MH01–MH31, MC1–4, …), a `TEST` code ("bitte nicht löschen"), codes with spaces (`MA6 IPR`, `MScTI INTROHPC`).
+  * Data quality seen in the list: codes without Fachgebiet (`select ...`: ITA, SCAP, SCASP, SCMa, SCS, TEST), codes differing only by case (`IIug_alt` / `IIuG_alt`, `IBa_100_neu` / `IBA_100_neu`), an umlaut (`ISWÖk`), many placeholder codes without Info (MG01–MG39, MH01–MH31, MC1–4, …), a `TEST` code ("bitte nicht löschen"), codes with spaces (`MA6 IPR`, `MScTI INTROHPC`).
 * `edit` opens Code_Edit. `copy` creates a new Code from this one. `delete` only for unused Codes.
 
 #### Course → Code → Edit

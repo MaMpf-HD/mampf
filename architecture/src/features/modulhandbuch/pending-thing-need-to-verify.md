@@ -11,7 +11,7 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 - [ ] **Lecturer and status:** may an assigned lecturer mark a text as done (e.g. set `checked`), or only edit? Assumed: only edit.
 - [ ] Is a **read‑only role** (e.g. Prüfungsamt, Studienberatung reading drafts) needed? Assumed: no, published content via public pages is enough.
 - [ ] Who creates `Term`s in the host system? The target term must exist before "Prepare a term". → [Base Data](02-base-data.md#term-mampf-reused)
-- [ ] Course Source "03 / 04 durch Dozent": set automatically when a Dozent saves? → [Old Handbook System](00b-old-handbook-overview.md)
+- [x] ~~Course Source "03 / 04 durch Dozent": set automatically?~~ → Yes: Course Source is not in the Modul edit form, so the system set it. New system derives it. → [Base Data](02-base-data.md#not-migrated)
 - [x] ~~Who used the Course, Modulhandbuch and Output tabs?~~ → The Dean of Studies; same job as StudDekanin (tab Info texts). Git and Abfragen are dropped.
 - [x] ~~Who is the handbook editor?~~ → No separate role; the Dean of Studies.
 - [x] ~~Who publishes a handbook?~~ → The Dean of Studies.
@@ -28,7 +28,7 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 
 - [ ] Lookup values move from the UI into code (`subject_area` enum). Has a Fachgebiet / Course Cycle / Course Source value ever been added or renamed? Is it OK that this now needs a developer? → [Base Data](02-base-data.md#not-migrated)
 - [ ] Code `Kurz` vs `Name`: equal except `MB01` / `MB1`, `ME09` / `ME9`, `MG01` / `MG1`, … Which one is the real code to keep (printed, used in URLs)? The module title only exists in the free‑text Info field, so `CurriculumModule.title` must be filled from Info (or from the newest `ModuleEdition` name). → [Old system: all screens](20-old-handbook-system-all-screens.md)
-- [ ] Codes without Fachgebiet (ITA, SCAP, SCMa, SCS), ~70 empty placeholder codes (MG*, MH*, …) and `TEST`: migrate, or clean up first? These become the flagged rows of the import report screen. → [Old system: all screens](20-old-handbook-system-all-screens.md)
+- [ ] Codes without Fachgebiet (ITA, SCAP, SCASP, SCMa, SCS), ~70 empty placeholder codes (MG*, MH*, …) and `TEST`: migrate, or clean up first? These become the flagged rows of the import report screen. → [Old system: all screens](20-old-handbook-system-all-screens.md)
 - [ ] LSF‑Sortierung and LSF fields: still needed? (LSF replaced by heiCO since SoSe 2024.) Do not implement until answered. In the old data 12 of 21 LSF categories are unused, which supports dropping it. → [Domain Model](01-domain-model.md#old-system--new), [Module Editions](03-module-editions.md)
 
 - [ ] Subject areas have DE/EN labels and a fixed order (`01 Mathematik / 01 Mathematics`, `02 Informatik / 02 Computer Science`, `03 Allgemeine Module / 03 General Modules`). Keep both labels and this order in the enum? → [Old system: all screens](20-old-handbook-system-all-screens.md)
@@ -37,6 +37,8 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 ## 4. Module editions
 
 - [ ] Is **one language per module description** enough (old: DE + EN box per field, usually only one filled)? → [Module Editions](03-module-editions.md)
+- [ ] Free‑text **`Kürzel`** in the Modul form (value "info-kürzel"): ever used for something other than the code? Assumed: no, dropped. → [Module Editions](03-module-editions.md#not-migrated)
+- [ ] Is the email in **`Dozent (intern)`** reliable enough to match lecturers to users on import? → [Module Editions](03-module-editions.md#migration-from-the-old-system)
 
 ## 5. Handbooks & LaTeX
 
