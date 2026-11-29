@@ -8,9 +8,7 @@ import TomSelect from "tom-select";
 import cytoscape from "cytoscape";
 import nerdamer from "nerdamer/nerdamer.core.js";
 import "nerdamer/Algebra.js";
-// The prebuilt browser bundle: the package's main file pulls in postcss and
-// other Node modules.
-import sanitizeHtml from "sanitize-html/dist/sanitize-html.min.js";
+import sanitizeHtml from "sanitize-html";
 
 Object.assign(window, {
   katex,
