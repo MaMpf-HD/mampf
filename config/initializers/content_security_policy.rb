@@ -11,9 +11,7 @@ Rails.application.configure do
     policy.font_src(:self,
                     :data)
     policy.frame_ancestors(:self)
-    policy.frame_src(:self,
-                     "https://www.geogebra.org",
-                     "https://*.geogebra.org")
+    policy.frame_src(:self)
     policy.img_src(:self,
                    :blob,
                    :data,
@@ -27,14 +25,10 @@ Rails.application.configure do
     policy.worker_src(:self, :blob)
     policy.script_src(:self,
                       :unsafe_inline,
-                      :wasm_unsafe_eval,
-                      "https://www.geogebra.org",
-                      "https://*.geogebra.org")
+                      :wasm_unsafe_eval)
     policy.style_src(:self,
                      :unsafe_inline)
-    policy.connect_src(:self,
-                       "https://www.geogebra.org",
-                       "https://*.geogebra.org")
+    policy.connect_src(:self)
     policy.form_action(:self)
 
     if Rails.env.development?
