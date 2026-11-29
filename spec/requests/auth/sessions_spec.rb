@@ -241,7 +241,7 @@ RSpec.describe("Auth sessions", type: :request) do
       }
 
       expect(flash[:alert]).to eq(I18n.t("devise.failure.invalid"))
-      get news_path
+      get comments_path
       expect(response).to redirect_to(new_user_session_path)
     end
 
@@ -251,7 +251,7 @@ RSpec.describe("Auth sessions", type: :request) do
       }
       user.ban(by: admin, reason: "Misuse of exam data")
 
-      get news_path
+      get comments_path
 
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to eq(I18n.t("devise.failure.banned"))
@@ -267,7 +267,7 @@ RSpec.describe("Auth sessions", type: :request) do
                 password_confirmation: new_password }
       }
       expect(user.reload.valid_password?(new_password)).to be(true)
-      get news_path
+      get comments_path
 
       expect(response).to redirect_to(new_user_session_path)
     end

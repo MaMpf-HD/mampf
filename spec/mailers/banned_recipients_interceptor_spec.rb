@@ -11,7 +11,7 @@ RSpec.describe(BannedRecipientsInterceptor, type: :mailer) do
   end
 
   it "leaves a banned account out of a mail to several and sends it to the rest" do
-    announcement = create(:announcement, announcer: admin)
+    announcement = create(:announcement, :with_lecture)
 
     NotificationMailer.with(recipients: [banned.id, other.id], announcement: announcement)
                       .announcement_email.deliver_now
