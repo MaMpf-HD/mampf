@@ -99,15 +99,9 @@ Rails.application.routes.draw do
 
   # announcements routes
 
-  post "announcements/:id/propagate",
-       to: "announcements#propagate",
-       as: "propagate_announcement"
+  resources :announcements, only: [:new, :create]
 
-  post "announcements/:id/expel",
-       to: "announcements#expel",
-       as: "expel_announcement"
-
-  resources :announcements, only: [:index, :new, :create]
+  resources :site_announcements, only: [:index, :new, :create, :update]
 
   # answers routes
   get "answers/:id/cancel_edit",
@@ -564,14 +558,6 @@ Rails.application.routes.draw do
       to: "media#inline_manuscript",
       as: "inline_manuscript_medium"
 
-  get "media/:id/geogebra",
-      to: "media#geogebra",
-      as: "geogebra_medium"
-
-  get "media/:id/geogebra/inline",
-      to: "media#inline_geogebra",
-      as: "inline_geogebra_medium"
-
   get "media/:id/download/:sort",
       to: "media#download",
       as: "download_medium"
@@ -689,10 +675,6 @@ Rails.application.routes.draw do
   post "notifications/destroy_lecture_media_notifications",
        to: "notifications#destroy_lecture_media_notifications",
        as: "destroy_lecture_media_notifications"
-
-  post "notifications/destroy_news_notifications",
-       to: "notifications#destroy_news_notifications",
-       as: "destroy_news_notifications"
 
   resources :notifications, only: [:index, :destroy]
 
@@ -1345,10 +1327,6 @@ Rails.application.routes.draw do
   get "error",
       to: "main#error"
 
-  get "main/news",
-      to: "main#news",
-      as: "news"
-
   get "main/comments",
       to: "main#comments",
       as: "comments"
@@ -1383,10 +1361,6 @@ Rails.application.routes.draw do
       :cache,
       upload: MalwareScanGate.endpoint_upload(PdfUploader, :cache)
     ) => "/pdfs/upload"
-    mount GeogebraUploader.upload_endpoint(
-      :cache,
-      upload: MalwareScanGate.endpoint_upload(GeogebraUploader, :cache)
-    ) => "/ggbs/upload"
     mount SubmissionUploader.upload_endpoint(
       :submission_cache,
       upload: MalwareScanGate.endpoint_upload(SubmissionUploader, :submission_cache)
