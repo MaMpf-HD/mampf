@@ -23,9 +23,7 @@ Rails.application.configure do
     # created from blob: URLs. Without an explicit worker-src the browser falls back
     # to script-src, which does not allow blob:. Allow it for workers only.
     policy.worker_src(:self, :blob)
-    policy.script_src(:self,
-                      :unsafe_inline,
-                      :wasm_unsafe_eval)
+    policy.script_src(:self)
     policy.style_src(:self,
                      :unsafe_inline)
     policy.connect_src(:self)
@@ -58,12 +56,33 @@ Rails.application.configure do
                          *vite_http_sources,
                          *vite_ws_sources)
     end
+
+    # The servers of the browser tests use Vite's dev server as well. A page
+    # opens its socket for live updates on the host the browser knows the app
+    # by, so the socket is allowed on Vite's port of any host.
+    if Rails.env.test?
+      policy.connect_src(*policy.connect_src,
+                         "ws://*:#{ViteRuby.config.port}")
+    end
   end
 
   # Report-only logs every violation to the browser console but blocks nothing, so
   # the policy can be validated by clicking through the app. Toggled by env so the
   # switch to enforcing (and an instant rollback under real traffic) needs no rebuild:
-  # CSP_REPORT_ONLY=false enforces. Defaults to report-only.
+  # CSP_REPORT_ONLY=false enforces. Defaults to report-only, except in tests:
+  # there a script that the policy blocks should fail the test.
   config.content_security_policy_report_only =
-    ENV.fetch("CSP_REPORT_ONLY", "true") == "true"
+    ENV.fetch("CSP_REPORT_ONLY", Rails.env.test? ? "false" : "true") == "true"
+
+  # An inline script runs only if it carries this nonce. Every document gets a
+  # fresh one. Later requests of a document send its nonce along, since the
+  # scripts in their answers run under the policy of that document: in markup
+  # that jQuery inserts or that Turbo renders into the document it keeps.
+  config.content_security_policy_nonce_generator = lambda do |request|
+    nonce = request.headers["X-CSP-Nonce"].to_s
+    nonce.match?(%r{\A[A-Za-z0-9+/]{22}==\z}) ? nonce : SecureRandom.base64(16)
+  end
+  # Only for scripts. A `style` attribute cannot carry a nonce, and a nonce in
+  # `style-src` would switch `unsafe-inline` off for the attributes too.
+  config.content_security_policy_nonce_directives = ["script-src"]
 end

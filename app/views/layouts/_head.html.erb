@@ -7,7 +7,11 @@
 <link rel="manifest" href="/manifest.json">
 
 <%= csrf_meta_tags %>
-<%= csp_meta_tag %>
+<%# Turbo gives every script it renders the `nonce` of this tag unless the
+    script brings its own. An injected script brings none, and this nonce
+    matches no policy. rails-ujs and jQuery read the page's nonce from
+    `content`. %>
+<%= csp_meta_tag(nonce: "withheld") %>
 <%= vite_stylesheet_tag "application.scss",
                         media: "all",
                         "data-turbo-track": "reload" %>
