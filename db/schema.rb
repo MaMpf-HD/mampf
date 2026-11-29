@@ -1559,7 +1559,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000006) do
   add_foreign_key "assessment_participations", "users", column: "grader_id"
   add_foreign_key "assessment_task_points", "assessment_participations"
   add_foreign_key "assessment_task_points", "assessment_tasks", column: "task_id"
-  add_foreign_key "assessment_task_points", "submissions"
+  add_foreign_key "assessment_task_points", "submissions", on_delete: :nullify
   add_foreign_key "assessment_task_points", "users", column: "grader_id"
   add_foreign_key "assessment_tasks", "assessment_assessments", column: "assessment_id"
   add_foreign_key "assignment_sightings", "assignments"
