@@ -1297,10 +1297,6 @@ en:
           used on 16:9 monitors.
         manuscript: >
           The manuscript should be in pdf format.
-        geogebra: >
-          The geogebra applet should be in ggb format. The resolution should
-          ideally be 500x700 pixels, for an explanatory text (including LaTeX)
-          you can use the content description of the medium.
         manuscript_structure: >
           This is the structure of the manuscript that was extracted from the
           pdf. You can import chapters, sections and tags to MaMpf if no
@@ -1782,8 +1778,6 @@ en:
       video_info: 'Explanation Video in THymEPlayer'
       manuscript: 'Manuscript'
       manuscript_info: 'Manuskript as pdf'
-      geogebra: 'Geogebra Applet'
-      geogebra_info: 'Geogebra Applet in new tab'
       medium_for_remark_html: >
         There is a %{medium} for this remark.
       media_for_remark_html: >
@@ -2351,17 +2345,6 @@ en:
         These are items that belong to this manuscript and are
         referenced from other places, but are not present in the current
         pdf file.
-  geogebra:
-    geogebra: Geogebra-Applet
-    download: Download Applet
-    app_name: Applet Type
-    view: View Geogebra Applet in Browser
-    size: Size
-    invalid_archive: Invalid GeoGebra archive.
-    attribution_html: >
-      This applet as been created using %{geogebra_link}, the above animation
-      uses the GeoGebra JavaScript API.
-      Copyright © International GeoGebra Institute, 2013
   quiz:
     quiz: 'Quiz'
     start: 'start quiz'
@@ -2814,7 +2797,33 @@ en:
         mark_percentage: "%{percentage} %"
         heading: Exam admission
         of_marked: "of %{max} points possible so far"
+        of_marked_sheets: "of %{max} points possible so far from the homework sheets"
+        tests_apart: "Tests: %{points} of %{max} points possible so far"
+        tests_apart_no_max: "Tests: %{points} points"
+        test_points_no_max: "%{points} points"
+        test_points: "%{points} of %{max} points possible so far"
+        tests_passed_so_far:
+          one: "%{passed} of 1 test passed so far"
+          other: "%{passed} of %{count} tests passed so far"
+        tests_with_threshold_passed_so_far:
+          one: "%{passed} of 1 test with a passing threshold passed so far"
+          other: "%{passed} of %{count} tests with a passing threshold passed so far"
+        tests_to_come:
+          one: "1 more test to come"
+          other: "%{count} more tests to come"
+        condition_tests:
+          one: "At least 1 test passed"
+          other: "At least %{count} tests passed"
+        you_have_tests: "you have %{passed} of %{settled} so far"
+        tests_out_of_reach:
+          one: >
+            Even passing every test still open would leave you at %{best}
+            passed instead of the one needed.
+          other: >
+            Even passing every test still open would leave you at %{best}
+            passed instead of the %{count} needed.
         of_needed: "of %{max} points needed"
+        of_needed_sheets: "of %{max} points needed from the homework sheets"
         no_max: "points, nothing marked yet"
         nothing_marked: Nothing has been marked yet.
         awaiting_marks:
@@ -2981,6 +2990,13 @@ en:
         awaiting_record: Not yet recorded
         correction_uploaded: Correction uploaded
         exempt: Excused
+      passing:
+        threshold:
+          one: 1 point needed to pass
+          other: "%{points} points needed to pass"
+        passed: passed
+        failed: not passed
+        excused: counts as passed
       notes:
         grace_period: the deadline has passed, you have %{time}
         tutor_decides: handed in after the deadline
@@ -3955,7 +3971,6 @@ en:
       MaMpf's homepage.
     no_video: 'There is no video for this medium.'
     no_manuscript: 'There is no manuscript for this medium.'
-    no_geogebra: 'There is no Geogebra applet for this medium.'
     invalid_download: 'The requested download is invalid.'
     no_medium: 'There is no medium with this id.'
     contradiction: 'Contradictory request.'
