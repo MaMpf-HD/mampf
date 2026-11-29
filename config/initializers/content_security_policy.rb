@@ -9,8 +9,7 @@ Rails.application.configure do
     policy.default_src(:self)
     policy.base_uri(:self)
     policy.font_src(:self,
-                    :data,
-                    "https://cdn.jsdelivr.net")
+                    :data)
     policy.frame_ancestors(:self)
     policy.frame_src(:self)
     policy.img_src(:self,
@@ -26,16 +25,10 @@ Rails.application.configure do
     policy.worker_src(:self, :blob)
     policy.script_src(:self,
                       :unsafe_inline,
-                      :wasm_unsafe_eval,
-                      "https://cdn.jsdelivr.net",
-                      "https://cdnjs.cloudflare.com")
+                      :wasm_unsafe_eval)
     policy.style_src(:self,
-                     :unsafe_inline,
-                     "https://cdn.jsdelivr.net",
-                     "https://cdnjs.cloudflare.com")
-    policy.connect_src(:self,
-                       "https://cdn.jsdelivr.net",
-                       "https://cdnjs.cloudflare.com")
+                     :unsafe_inline)
+    policy.connect_src(:self)
     policy.form_action(:self)
 
     if Rails.env.development?
