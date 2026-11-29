@@ -19,7 +19,7 @@ RSpec.describe(UploadEndpointAuthorization) do
     it "lets a speaker send talk media files past the edge" do
       speaker = create(:valid_talk_with_speaker).speakers.first
 
-      [PdfUploader, GeogebraUploader, ScreenshotUploader].each do |uploader|
+      [PdfUploader, ScreenshotUploader].each do |uploader|
         expect(described_class.authorized?(uploader_class: uploader,
                                            user: speaker)).to be(true)
       end

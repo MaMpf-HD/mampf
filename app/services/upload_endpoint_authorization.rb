@@ -1,7 +1,6 @@
 class UploadEndpointAuthorization
   UPLOADERS = {
     "correction" => CorrectionUploader,
-    "geogebra" => GeogebraUploader,
     "lecture_home_attachment" => LectureHomeAttachmentUploader,
     "pdf" => PdfUploader,
     "profile_image" => ProfileimageUploader,
@@ -29,7 +28,7 @@ class UploadEndpointAuthorization
   class << self
     def authorized?(uploader_class:, user:)
       case uploader_class.name
-      when "VideoUploader", "PdfUploader", "GeogebraUploader", "ScreenshotUploader"
+      when "VideoUploader", "PdfUploader", "ScreenshotUploader"
         # Check if the user is a medium editor (content editor or speaker).
         # This is just a quick first check to reject unauthorized users before
         # file transfer. The specific medium authorization is checked later in
