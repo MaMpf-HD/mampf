@@ -16,15 +16,15 @@ RSpec.describe(UploadEndpointAuthorization) do
                                          user: user)).to be(false)
     end
 
-    it "lets a speaker send talk media files past the edge" do
+    it "lets a speaker send a manuscript past the edge" do
       speaker = create(:valid_talk_with_speaker).speakers.first
 
-      [PdfUploader, ScreenshotUploader].each do |uploader|
+      expect(described_class.authorized?(uploader_class: PdfUploader,
+                                         user: speaker)).to be(true)
+      [ScreenshotUploader, ProfileimageUploader].each do |uploader|
         expect(described_class.authorized?(uploader_class: uploader,
-                                           user: speaker)).to be(true)
+                                           user: speaker)).to be(false)
       end
-      expect(described_class.authorized?(uploader_class: ProfileimageUploader,
-                                         user: speaker)).to be(false)
     end
 
     it "allows content editors to upload profile images" do
