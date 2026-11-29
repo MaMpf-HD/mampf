@@ -80,14 +80,13 @@ Rails.application.configure do
   config.content_security_policy_report_only =
     ENV.fetch("CSP_REPORT_ONLY", Rails.env.test? ? "false" : "true") == "true"
 
-  # An inline script runs only if it carries this nonce. A page also gets
-  # scripts from later requests, in markup that jQuery inserts or that Turbo
-  # renders into the document it keeps, so the nonce stays the same for a
-  # session. Signing in starts a new session without a new document: until the
-  # next full page load only the script answers that rails-ujs and jQuery
-  # evaluate run there, since they take the nonce from the document.
+  # An inline script runs only if it carries this nonce. Every document gets a
+  # fresh one. Later requests of a document send its nonce along, since the
+  # scripts in their answers run under the policy of that document: in markup
+  # that jQuery inserts or that Turbo renders into the document it keeps.
   config.content_security_policy_nonce_generator = lambda do |request|
-    request.session.id.to_s.presence || SecureRandom.base64(16)
+    nonce = request.headers["X-CSP-Nonce"].to_s
+    nonce.match?(%r{\A[A-Za-z0-9+/]{22}==\z}) ? nonce : SecureRandom.base64(16)
   end
   # Only for scripts. A `style` attribute cannot carry a nonce, and a nonce in
   # `style-src` would switch `unsafe-inline` off for the attributes too.
