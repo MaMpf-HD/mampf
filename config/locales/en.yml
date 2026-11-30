@@ -1364,7 +1364,6 @@ en:
         Attention! Thes two tags have different titles for this language.
         You need to decide for one of them.
       mampf_map: 'MaMpf Map'
-      render: 'Render in external tab'
       edit_related_tags: >
         Add/Remove related tags
       no_tags: >
@@ -2146,7 +2145,6 @@ en:
   next_lesson: 'next session'
   previous_lesson: 'previous session'
   mampf_map: 'MaMpf Map'
-  external_render: 'render in an external tab'
   medium:
     singular: 'Medium'
     details: 'view details'

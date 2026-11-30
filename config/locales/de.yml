@@ -1508,7 +1508,6 @@ de:
         Achtung! Die zwei Tags haben für diese Sprache unterschiedliche Titel.
         Hier musst Du Dich für einen entscheiden.
       mampf_map: 'MaMpf-Map'
-      render: 'in externem Tab rendern'
       edit_related_tags: >
         Verknüpfte Tags hinzufügen/entfernen
       no_tags: >
@@ -2331,7 +2330,6 @@ de:
   next_lesson: 'nächste Sitzung'
   previous_lesson: 'vorige Sitzung'
   mampf_map: 'MaMpf-Map'
-  external_render: 'in externem Tab rendern'
   medium:
     singular: 'Medium'
     details: 'Details ansehen'

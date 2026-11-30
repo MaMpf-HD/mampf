@@ -1031,10 +1031,6 @@ Rails.application.routes.draw do
       to: "tags#modal",
       as: "tag_modal"
 
-  get "tags/:id/display_cyto",
-      to: "tags#display_cyto",
-      as: "display_cyto_tag"
-
   patch "tags/:id/identify",
         to: "tags#identify",
         as: "identify_tags"

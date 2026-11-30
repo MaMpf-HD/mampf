@@ -1,8 +1,8 @@
 # TagsController
 class TagsController < ApplicationController
   before_action :set_tag, only: [:show, :edit, :destroy, :update,
-                                 :display_cyto, :identify, :take_random_quiz]
-  before_action :set_related_tags_for_user, only: [:show, :display_cyto]
+                                 :identify, :take_random_quiz]
+  before_action :set_related_tags_for_user, only: [:show]
   before_action :set_related_tags, only: [:edit]
   before_action :check_for_consent
   before_action :check_permissions, only: [:update]
@@ -32,11 +32,6 @@ class TagsController < ApplicationController
                                             @tag.aliases.pluck(:title))
                       .where.not(pdf_destination: [nil, ""])
     render layout: "application_no_sidebar"
-  end
-
-  def display_cyto
-    set_related_tags_for_user
-    render layout: "cytoscape"
   end
 
   def new
