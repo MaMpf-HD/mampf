@@ -28,6 +28,9 @@ window.Stimulus.register("turbo-modal", TurboModalController);
 import FlashMessagesController from "~/flash/_messages.controller.js";
 window.Stimulus.register("flash-messages", FlashMessagesController);
 
+import SiteAnnouncementFormController from "~/site_announcements/form.controller.js";
+window.Stimulus.register("site-announcement-form", SiteAnnouncementFormController);
+
 import SupportWidgetController from "~/support_requests/widget.controller.js";
 window.Stimulus.register("support-widget", SupportWidgetController);
 
@@ -96,6 +99,12 @@ window.Stimulus.register("bs-popover", BsPopoverController);
 
 import RowClickController from "~/controllers/row_click.controller.js";
 window.Stimulus.register("row-click", RowClickController);
+
+import HoverImageController from "~/controllers/hover_image.controller.js";
+window.Stimulus.register("hover-image", HoverImageController);
+
+import ImpersonateDropdownController from "~/dev/impersonate_dropdown.controller.js";
+window.Stimulus.register("impersonate-dropdown", ImpersonateDropdownController);
 
 import DatetimepickerController from "~/controllers/datetimepicker.controller.js";
 window.Stimulus.register("datetimepicker", DatetimepickerController);

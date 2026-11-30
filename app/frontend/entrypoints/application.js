@@ -1,4 +1,5 @@
 import "~/entrypoints/jQueryGlobal";
+import "~/js/vendor_globals";
 
 // Bootstrap must be imported AFTER jQuery for Bootstrap-jQuery plugins to work,
 // e.g. $(".modal").modal("show")
@@ -10,6 +11,8 @@ import "~/js/bootstrapPopovers";
 // transition phase.
 // https://github.com/hotwired/turbo-rails/blob/main/UPGRADING.md#upgrading-from-rails-ujs--turbolinks-to-turbo
 import Rails from "@rails/ujs";
+import "~/js/jquery_script_nonce";
+import "~/js/csp_nonce";
 
 import "./initHotwire";
 

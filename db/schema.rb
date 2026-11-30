@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_000006) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -89,9 +89,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
     t.text "details"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.boolean "on_main_page", default: false
+    t.boolean "banner_active", default: false, null: false
     t.index ["announcer_id"], name: "index_announcements_on_announcer_id"
     t.index ["lecture_id"], name: "index_announcements_on_lecture_id"
+    t.check_constraint "lecture_id IS NULL OR NOT banner_active", name: "banner_only_for_site_announcements"
   end
 
   create_table "answers", force: :cascade do |t|
@@ -627,8 +628,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
     t.text "solution"
     t.text "question_sort"
     t.text "content"
-    t.text "geogebra_data"
-    t.text "geogebra_app_name"
     t.integer "position"
     t.boolean "text_input", default: false
     t.datetime "released_at", precision: nil
@@ -1334,7 +1333,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
     t.boolean "email_for_medium"
     t.boolean "email_for_announcement"
     t.boolean "email_for_teachable"
-    t.boolean "email_for_news"
     t.integer "current_lecture_id"
     t.string "confirmation_token"
     t.datetime "confirmed_at", precision: nil
@@ -1371,6 +1369,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
     t.boolean "support", default: false, null: false
     t.boolean "deans_office", default: false, null: false
     t.boolean "email_for_tutorial_change", default: true, null: false
+    t.datetime "banned_at"
+    t.bigint "banned_by_id"
+    t.text "ban_reason"
+    t.index ["banned_by_id"], name: "index_users_on_banned_by_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["matriculation_number"], name: "index_users_on_matriculation_number", unique: true, where: "(matriculation_number IS NOT NULL)"
@@ -1378,6 +1380,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["uni_id"], name: "index_users_on_uni_id", unique: true, where: "(uni_id IS NOT NULL)"
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
+    t.check_constraint "(banned_at IS NULL) = (ban_reason IS NULL)", name: "users_ban_has_reason"
+    t.check_constraint "banned_by_id IS NULL OR banned_at IS NOT NULL", name: "users_banned_by_only_with_ban"
   end
 
   create_table "vignettes_answers", force: :cascade do |t|
@@ -1555,7 +1559,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
   add_foreign_key "assessment_participations", "users", column: "grader_id"
   add_foreign_key "assessment_task_points", "assessment_participations"
   add_foreign_key "assessment_task_points", "assessment_tasks", column: "task_id"
-  add_foreign_key "assessment_task_points", "submissions"
+  add_foreign_key "assessment_task_points", "submissions", on_delete: :nullify
   add_foreign_key "assessment_task_points", "users", column: "grader_id"
   add_foreign_key "assessment_tasks", "assessment_assessments", column: "assessment_id"
   add_foreign_key "assignment_sightings", "assignments"
@@ -1642,6 +1646,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_16_000000) do
   add_foreign_key "user_submission_joins", "users"
   add_foreign_key "user_submission_joins", "users", column: "added_by_id", on_delete: :nullify
   add_foreign_key "users", "programs", on_delete: :nullify
+  add_foreign_key "users", "users", column: "banned_by_id", on_delete: :nullify
   add_foreign_key "vignettes_answers", "vignettes_questions"
   add_foreign_key "vignettes_answers", "vignettes_slides"
   add_foreign_key "vignettes_answers", "vignettes_user_answers"
