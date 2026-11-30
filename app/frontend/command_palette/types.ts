@@ -115,10 +115,22 @@ export type RankedGroup = "favorites" | "recent" | "lectures" | "lecturePages"
 /** Tags are found on the server instead, see remote_search.ts. */
 export type ResultGroup = RankedGroup | "tags";
 
+/** What a result leads to. */
+export type ResultTarget
+  = { kind: "lecture"; lectureId: number }
+    | { kind: "lecturePage"; lectureId: number; destinationKey: string }
+    | { kind: "global"; key: string }
+    | { kind: "tag"; tag: TagHit }
+    | { kind: "searchPage" };
+
+/** The targets the palette remembers as recently visited. */
+export type RecentTarget = Exclude<ResultTarget, { kind: "searchPage" }>;
+
 /** One option in the palette, shown under the heading of its group. */
 export interface PaletteResult<Group extends ResultGroup = ResultGroup> {
   /** Identifies the target, e.g. "lecture:5:exercises", to remove duplicates. */
   id: string;
+  target: ResultTarget;
   group: Group;
   icon: string;
   label: string;

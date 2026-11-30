@@ -2,10 +2,8 @@ import { Controller } from "@hotwired/stimulus";
 import { forgetData, loadPaletteData } from "./data/palette_data";
 import { buildIndex } from "./data/palette_index";
 import { loadRecent, rememberRecent } from "./data/recent_results";
-import type { RecentEntry } from "./data/recent_results";
 import { rank } from "./matching/ranking";
 import { ResultList } from "./result_list";
-import { parseResultId, SEARCH_PAGE_ID } from "./results";
 import { TagSearch } from "./tag_search";
 import type {
   GlobalItem, PaletteIndex, PaletteResult, ResultGroup, SearchPageItem,
@@ -88,7 +86,8 @@ export default class extends Controller {
     document.addEventListener("turbo:before-cache", this.onBeforeCache);
     this.showPlatformShortcut();
     if (this.hasLectureIdValue) {
-      rememberRecent(this.userIdValue, `lecture:${this.lectureIdValue}`);
+      rememberRecent(this.userIdValue,
+        { kind: "lecture", lectureId: this.lectureIdValue }, this.locale);
     }
     this.preloadWhenIdle();
   }
@@ -218,7 +217,7 @@ export default class extends Controller {
     }
     try {
       const data = await loadPaletteData(this.urls);
-      this.index = buildIndex(data, this.recent, this.actions);
+      this.index = buildIndex(data, loadRecent(this.userIdValue, this.locale), this.actions);
     }
     catch (error) {
       console.error(error);
@@ -245,7 +244,7 @@ export default class extends Controller {
     const tags = this.tagSearch.results(query, local);
     this.resultList.render([...local, ...tags], query, keepActive);
     this.nothingFound = query.trim() !== "" && local.length === 0
-      && tags.every(result => result.id === SEARCH_PAGE_ID);
+      && tags.every(result => result.target.kind === "searchPage");
 
     return local;
   }
@@ -282,7 +281,9 @@ export default class extends Controller {
       return;
     }
 
-    this.remember(result);
+    if (result.target.kind !== "searchPage") {
+      rememberRecent(this.userIdValue, result.target, this.locale);
+    }
     if (inNewTab) {
       window.open(result.path, "_blank", "noopener");
       return;
@@ -294,28 +295,6 @@ export default class extends Controller {
     else {
       window.location.assign(result.path);
     }
-  }
-
-  /**
-   * Remembers a visited result as recent.
-   *
-   * Tags are not part of the index, so they are stored as they were shown.
-   */
-  private remember(result: PaletteResult): void {
-    if (result.id === SEARCH_PAGE_ID) {
-      return;
-    }
-    if (parseResultId(result.id).kind !== "tag") {
-      rememberRecent(this.userIdValue, result.id);
-      return;
-    }
-    const { label, path } = result;
-    rememberRecent(this.userIdValue, result.id, { label, path, locale: this.locale });
-  }
-
-  private get recent(): RecentEntry[] {
-    return loadRecent(this.userIdValue)
-      .filter(entry => !entry.snapshot || entry.snapshot.locale === this.locale);
   }
 
   private get locale(): string {
@@ -337,8 +316,9 @@ export default class extends Controller {
       form.append(hiddenInput("authenticity_token", token));
     }
 
-    const isPinToggle = result.id === `global:${this.pinActionValue.key}`
-      || result.id === `global:${this.unpinActionValue.key}`;
+    const { target } = result;
+    const isPinToggle = target.kind === "global"
+      && (target.key === this.pinActionValue.key || target.key === this.unpinActionValue.key);
     form.addEventListener("turbo:submit-end", (event) => {
       const detail = (event as CustomEvent<{ success: boolean }>).detail;
       if (isPinToggle && detail.success) {
