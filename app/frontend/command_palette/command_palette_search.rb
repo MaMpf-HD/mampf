@@ -1,5 +1,5 @@
 # Finds tags (or other content later) for a query typed into the command palette.
-# Mimicks the tag search on the search page (SearchController#index), but ordered by
+# Mimics the tag search on the search page (SearchController#index), but ordered by
 # relevance and limited to the best few.
 class CommandPaletteSearch
   ROUTES = Rails.application.routes.url_helpers

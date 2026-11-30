@@ -79,7 +79,7 @@ export class RemoteSearch {
     }
   }
 
-  /** Trim cache key. */
+  /** Consider queries to be the same when they only differ in case or spacing. */
   private cacheKey(query: string): string {
     return `${this.url} ${query.trim().toLowerCase().replace(/\s+/g, " ")}`;
   }
