@@ -23,7 +23,7 @@ export function rememberRecent(userId: number, target: RecentTarget, locale: str
     localStorage.setItem(storageKey(userId), JSON.stringify(updated));
   }
   catch {
-    // Nothing to do: see loadAll.
+    // Nothing to do (localStorage may be unavailable).
   }
 }
 
