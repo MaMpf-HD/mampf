@@ -1543,13 +1543,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cytoscape@npm:3.12.1":
-  version: 3.12.1
-  resolution: "cytoscape@npm:3.12.1"
-  dependencies:
-    heap: "npm:^0.2.6"
-    lodash.debounce: "npm:^4.0.8"
-  checksum: 10c0/36994295ae461441bb32ef87588eed8280234638c051f4dc2f8dc4f26b80aafb62d792beeb3fe399e6a86db351c0bfde7e58eddf6117132b3c31f647c67a86a8
+"cytoscape@npm:3.34.4":
+  version: 3.34.4
+  resolution: "cytoscape@npm:3.34.4"
+  checksum: 10c0/4dcd1f0a0ff61df5d3cfd4359426403e70fdc4c8d38c6c246506b3789514001c46c46cf54575455ab03736920dc09c497a40eaa20d61798f5a2bc31f7f038940
   languageName: node
   linkType: hard
 
@@ -2169,13 +2166,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"heap@npm:^0.2.6":
-  version: 0.2.7
-  resolution: "heap@npm:0.2.7"
-  checksum: 10c0/341c5d51ae13dc8346c371a8a69c57c972fcb9a3233090d3dd5ba29d483d6b5b4e75492443cbfeacd46608bb30e6680f646ffb7a6205900221735587d07a79b6
-  languageName: node
-  linkType: hard
-
 "hookified@npm:^1.15.0, hookified@npm:^1.15.1":
   version: 1.15.1
   resolution: "hookified@npm:1.15.1"
@@ -2368,13 +2358,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.debounce@npm:^4.0.8":
-  version: 4.0.8
-  resolution: "lodash.debounce@npm:4.0.8"
-  checksum: 10c0/762998a63e095412b6099b8290903e0a8ddcb353ac6e2e0f2d7e7d03abd4275fe3c689d88960eb90b0dde4f177554d51a690f22a343932ecbc50a5d111849987
-  languageName: node
-  linkType: hard
-
 "lodash@npm:^4.17.21, lodash@npm:^4.17.23":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
@@ -2424,7 +2407,7 @@ __metadata:
     bootstrap-icons: "npm:1.11.3"
     chart.js: "npm:3.5.1"
     chartjs-adapter-moment: "npm:1.0.1"
-    cytoscape: "npm:3.12.1"
+    cytoscape: "npm:3.34.4"
     eslint: "npm:^10.15.0"
     eslint-plugin-erb: "npm:^2.0.0"
     globals: "npm:^17.4.0"
