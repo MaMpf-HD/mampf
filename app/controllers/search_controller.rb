@@ -9,7 +9,7 @@ class SearchController < ApplicationController
   end
 
   def index
-    @search_string = params.permit(:search)[:search] if turbo_frame_request?
+    @search_string = params.permit(:search)[:search]
 
     if @search_string.present?
       if @search_string.length > 1
