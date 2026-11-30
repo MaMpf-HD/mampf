@@ -14,6 +14,11 @@
   &.is-pointing {
     cursor: pointer;
   }
+
+  // set while dragging a tag
+  &.is-grabbing {
+    cursor: grabbing;
+  }
 }
 
 // Graph inside a card, e.g. on the tag edit page

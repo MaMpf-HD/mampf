@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { Turbo } from "@hotwired/turbo-rails";
 import cytoscape, { type Core, type ElementDefinition, type Position } from "cytoscape";
 import graphStyle from "./tag_graph.cycss?raw";
+import TagGraphSprings from "./tag_graph_springs";
 
 type NodeData = { id: string; label: string; distance: 0 | 1 | 2 };
 type EdgeData = { id: string; source: string; target: string };
@@ -31,7 +32,8 @@ const UNFOCUS_DELAY_MS = 120;
  * The tag itself sits in the centre, directly related tags on an inner ring
  * and tags two steps away on an outer ring, each placed close to the tags
  * they are related to. Clicking (or tapping) a tag opens it, optionally only
- * inside the Turbo Frame given by the `frame` value.
+ * inside the Turbo Frame given by the `frame` value. Tags can be dragged
+ * around and spring back once released, see TagGraphSprings.
  *
  * The look is defined in tag_graph.cycss; this controller only sets classes.
  */
@@ -53,6 +55,7 @@ export default class TagGraphController extends Controller<HTMLElement> {
 
   private cy?: Core;
   private resizeObserver?: ResizeObserver;
+  private springs?: TagGraphSprings;
   private focusedId: string | null = null;
   private unfocusTimer?: number;
 
@@ -69,7 +72,6 @@ export default class TagGraphController extends Controller<HTMLElement> {
       minZoom: 0.25,
       maxZoom: 3,
       boxSelectionEnabled: false,
-      autoungrabify: true,
       autounselectify: true,
     });
     cy.style(graphStyle);
@@ -77,6 +79,7 @@ export default class TagGraphController extends Controller<HTMLElement> {
 
     this.fitGraph(false);
     this.bindEvents(cy);
+    this.springs = new TagGraphSprings(cy);
 
     // Cytoscape's own wheel zoom is too abrupt, see zoomWithWheel()
     this.element.addEventListener("wheel", this.zoomWithWheel, { capture: true, passive: false });
@@ -92,6 +95,8 @@ export default class TagGraphController extends Controller<HTMLElement> {
     this.resizeObserver?.disconnect();
     window.clearTimeout(this.unfocusTimer);
     this.focusedId = null;
+    this.springs?.destroy();
+    this.springs = undefined;
     this.cy?.destroy();
     this.cy = undefined;
   }
@@ -121,14 +126,26 @@ export default class TagGraphController extends Controller<HTMLElement> {
     });
     cy.on("mouseout", "node", () => {
       this.canvasTarget.classList.remove("is-pointing");
-      window.clearTimeout(this.unfocusTimer);
-      this.unfocusTimer = window.setTimeout(() => {
-        this.focus(null);
-      }, UNFOCUS_DELAY_MS);
+      this.unfocusSoon();
+    });
+    cy.on("grab", "node", () => {
+      this.canvasTarget.classList.add("is-grabbing");
+    });
+    // the tag springs back, away from the pointer
+    cy.on("free", "node", () => {
+      this.canvasTarget.classList.remove("is-grabbing", "is-pointing");
+      this.unfocusSoon();
     });
     cy.on("tap", "node", (event) => {
       this.open(event.target.id());
     });
+  }
+
+  private unfocusSoon(): void {
+    window.clearTimeout(this.unfocusTimer);
+    this.unfocusTimer = window.setTimeout(() => {
+      this.focus(null);
+    }, UNFOCUS_DELAY_MS);
   }
 
   private open(tagId: string): void {
