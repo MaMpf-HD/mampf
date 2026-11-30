@@ -1,4 +1,4 @@
-<li class="nav-item dropdown">
+<li class="nav-item dropdown" data-controller="impersonate-dropdown">
   <button
     class="nav-link bi bi-people btn btn-link p-0"
     type="button"
@@ -6,7 +6,7 @@
     data-bs-auto-close="outside"
     aria-label="Switch user (dev only)"
     title="Switch user (dev only)"
-    onclick="setTimeout(() => { this.parentElement.querySelector('.dropdown-menu input[type=text]').focus(); }, 0);"
+    data-action="impersonate-dropdown#focusSearch"
   ></button>
 
   <div class="dropdown-menu dropdown-menu-end p-0">
