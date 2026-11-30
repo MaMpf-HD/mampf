@@ -1,19 +1,20 @@
 import { itemText } from "../matching/normalize";
 import {
-  globalResult, lecturePageResult, lectureResult, parseResultId,
+  globalResult, lecturePageResult, lectureResult, parseResultId, tagResult,
 } from "../results";
 import type {
   GlobalItem, IndexedDestination, IndexedGlobal, IndexedLecture, IndexedRecent,
   LectureEntry, PaletteIndex, PaletteResult,
 } from "../types";
 import type { PaletteData } from "./palette_data";
+import type { RecentEntry } from "./recent_results";
 
 /**
  * Builds the index of what the command palette can search through:
  * first the user's lectures, then the rest of the catalog.
  */
 export function buildIndex(
-  data: PaletteData, recentIds: string[], actions: GlobalItem[],
+  data: PaletteData, recent: RecentEntry[], actions: GlobalItem[],
 ): PaletteIndex {
   const myIds = new Set(data.user.lectures.map(lecture => lecture.id));
   const catalogOnly = data.catalog.filter(lecture => !myIds.has(lecture.id));
@@ -35,7 +36,7 @@ export function buildIndex(
     actions: actions.map(indexGlobal),
     recent: [],
   };
-  index.recent = resolveRecent(recentIds, index).map(indexRecent);
+  index.recent = resolveRecent(recent, index).map(indexRecent);
   return index;
 }
 
@@ -43,12 +44,21 @@ export function buildIndex(
  * Check the stored recent ids against the current index to get rid of those
  * that are no longer reachable (e.g. a lecture the user has left in the meantime).
  */
-function resolveRecent(ids: string[], index: PaletteIndex): PaletteResult[] {
+function resolveRecent(
+  entries: RecentEntry[], index: PaletteIndex,
+): PaletteResult<"recent">[] {
   const lectures = new Map(index.lectures.map(indexed => [indexed.lecture.id, indexed]));
-  const results: PaletteResult[] = [];
+  const results: PaletteResult<"recent">[] = [];
 
-  for (const id of ids) {
+  for (const { id, snapshot } of entries) {
     const { kind, key, destinationKey } = parseResultId(id);
+    if (kind === "tag") {
+      if (snapshot) {
+        const { label, path } = snapshot;
+        results.push(tagResult({ id: Number(key), title: label, path }, "recent", 0));
+      }
+      continue;
+    }
     if (kind === "global") {
       const global = index.globals.find(indexed => indexed.item.key === key);
       if (global && global.item.method === "get") {
@@ -90,6 +100,6 @@ function indexGlobal(item: GlobalItem): IndexedGlobal {
   };
 }
 
-function indexRecent(result: PaletteResult): IndexedRecent {
+function indexRecent(result: PaletteResult<"recent">): IndexedRecent {
   return { result, texts: [itemText(result.label), itemText(result.detail)] };
 }

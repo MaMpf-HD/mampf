@@ -1,7 +1,7 @@
 import { globalResult, lecturePageResult, lectureResult } from "../results";
 import type {
   IndexedGlobal, IndexedLecture, PaletteIndex, PaletteResult,
-  Participation, ResultGroup,
+  Participation, RankedGroup,
 } from "../types";
 import { tokenize } from "./normalize";
 import { splitQuery } from "./query_split";
@@ -43,7 +43,9 @@ const MAX_LECTURES_WITH_PAGES = 5;
  */
 const LECTURES_FOR_BARE_DESTINATION = 3;
 
-const GROUP_LIMITS: Record<ResultGroup, number> = {
+type RankedResult = PaletteResult<RankedGroup>;
+
+const GROUP_LIMITS: Record<RankedGroup, number> = {
   favorites: 8,
   recent: 5,
   lectures: 6,
@@ -57,7 +59,7 @@ const GROUP_LIMITS: Record<ResultGroup, number> = {
  * actions and recent results for the query, grouped and best first; an empty
  * query gets suggestions().
  */
-export function rank(query: string, index: PaletteIndex): PaletteResult[] {
+export function rank(query: string, index: PaletteIndex): RankedResult[] {
   const tokens = tokenize(query);
   if (tokens.length === 0) {
     return suggestions(index);
@@ -74,7 +76,7 @@ export function rank(query: string, index: PaletteIndex): PaletteResult[] {
 }
 
 /** What the palette shows before anything is typed. */
-function suggestions(index: PaletteIndex): PaletteResult[] {
+function suggestions(index: PaletteIndex): RankedResult[] {
   const favorites = index.lectures
     .filter(indexed => indexed.lecture.favorite === true)
     .map(indexed => lectureResult(indexed.lecture, "favorites", ScoreTier.EXACT))
@@ -89,8 +91,8 @@ function suggestions(index: PaletteIndex): PaletteResult[] {
   return [...favorites, ...recent, ...actions];
 }
 
-function lectureResults(tokens: string[], lectures: IndexedLecture[]): PaletteResult[] {
-  const results: PaletteResult[] = [];
+function lectureResults(tokens: string[], lectures: IndexedLecture[]): RankedResult[] {
+  const results: RankedResult[] = [];
   for (const indexed of lectures) {
     const score = scoreQuery(tokens, indexed);
     if (score > ScoreTier.NONE) {
@@ -105,9 +107,9 @@ function lectureResults(tokens: string[], lectures: IndexedLecture[]): PaletteRe
  * "la2 exercises" or "exercises la2". The score weighs both parts by their
  * number of words.
  */
-function lecturePageResults(tokens: string[], index: PaletteIndex): PaletteResult[] {
+function lecturePageResults(tokens: string[], index: PaletteIndex): RankedResult[] {
   const myLectures = index.lectures.filter(indexed => indexed.mine);
-  const results: PaletteResult[] = [];
+  const results: RankedResult[] = [];
 
   for (const split of splitQuery(tokens)) {
     const lectureMatches = bestLectures(split.lectureTokens, myLectures);
@@ -138,11 +140,11 @@ function lecturePageResults(tokens: string[], index: PaletteIndex): PaletteResul
  * Constructs results for a query that names a lecture page without its lecture,
  * e.g. only "exercises" or "skript".
  */
-function bareDestinationResults(tokens: string[], index: PaletteIndex): PaletteResult[] {
+function bareDestinationResults(tokens: string[], index: PaletteIndex): RankedResult[] {
   const myLectures = index.lectures
     .filter(indexed => indexed.mine)
     .sort((a, b) => lectureWeight(b) - lectureWeight(a));
-  const results: PaletteResult[] = [];
+  const results: RankedResult[] = [];
 
   for (const destination of index.destinations.values()) {
     const destinationScore = scoreQuery(tokens, destination);
@@ -163,9 +165,9 @@ function bareDestinationResults(tokens: string[], index: PaletteIndex): PaletteR
 }
 
 function globalResults(
-  tokens: string[], items: IndexedGlobal[], group: ResultGroup,
-): PaletteResult[] {
-  const results: PaletteResult[] = [];
+  tokens: string[], items: IndexedGlobal[], group: RankedGroup,
+): RankedResult[] {
+  const results: RankedResult[] = [];
   for (const indexed of items) {
     const score = scoreQuery(tokens, indexed);
     if (score > ScoreTier.NONE) {
@@ -175,8 +177,8 @@ function globalResults(
   return results;
 }
 
-function recentResults(tokens: string[], index: PaletteIndex): PaletteResult[] {
-  const results: PaletteResult[] = [];
+function recentResults(tokens: string[], index: PaletteIndex): RankedResult[] {
+  const results: RankedResult[] = [];
   for (const indexed of index.recent) {
     const score = scoreQuery(tokens, indexed);
     if (score > ScoreTier.NONE) {
@@ -239,8 +241,8 @@ function weightedAverage(
  * Removes duplicates (keeping the best score), sorts each group by score,
  * cuts it to its limit and orders the groups by their best result.
  */
-function groupResults(results: PaletteResult[]): PaletteResult[] {
-  const bestById = new Map<string, PaletteResult>();
+function groupResults(results: RankedResult[]): RankedResult[] {
+  const bestById = new Map<string, RankedResult>();
   for (const result of results) {
     const existing = bestById.get(result.id);
     if (!existing || existing.score < result.score) {
@@ -248,14 +250,14 @@ function groupResults(results: PaletteResult[]): PaletteResult[] {
     }
   }
 
-  const groups = new Map<ResultGroup, PaletteResult[]>();
+  const groups = new Map<RankedGroup, RankedResult[]>();
   for (const result of bestById.values()) {
     const group = groups.get(result.group) ?? [];
     group.push(result);
     groups.set(result.group, group);
   }
 
-  const sortedGroups: PaletteResult[][] = [];
+  const sortedGroups: RankedResult[][] = [];
   for (const [group, members] of groups) {
     members.sort((a, b) => b.score - a.score);
     sortedGroups.push(members.slice(0, GROUP_LIMITS[group]));

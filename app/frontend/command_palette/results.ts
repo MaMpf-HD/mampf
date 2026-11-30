@@ -1,6 +1,10 @@
 import type {
   IndexedDestination, IndexedGlobal, LectureEntry, PaletteResult, ResultGroup,
+  SearchPageItem, TagHit,
 } from "./types";
+
+/** The id of searchPageResult, which is not remembered as recent. */
+export const SEARCH_PAGE_ID = "search:tags";
 
 /** The parts of a PaletteResult#id, e.g. "lecture:5:exercises". */
 export interface ResultId {
@@ -19,9 +23,9 @@ function lectureName(lecture: LectureEntry): string {
   return lecture.term ? `${lecture.short} ${lecture.term}` : lecture.short;
 }
 
-export function lectureResult(
-  lecture: LectureEntry, group: ResultGroup, score: number,
-): PaletteResult {
+export function lectureResult<Group extends ResultGroup>(
+  lecture: LectureEntry, group: Group, score: number,
+): PaletteResult<Group> {
   return {
     id: `lecture:${lecture.id}`,
     group: group,
@@ -34,10 +38,10 @@ export function lectureResult(
   };
 }
 
-export function lecturePageResult(
+export function lecturePageResult<Group extends ResultGroup>(
   lecture: LectureEntry, destination: IndexedDestination, path: string,
-  group: ResultGroup, score: number,
-): PaletteResult {
+  group: Group, score: number,
+): PaletteResult<Group> {
   return {
     id: `lecture:${lecture.id}:${destination.info.key}`,
     group: group,
@@ -50,9 +54,9 @@ export function lecturePageResult(
   };
 }
 
-export function globalResult(
-  indexed: IndexedGlobal, group: ResultGroup, score: number,
-): PaletteResult {
+export function globalResult<Group extends ResultGroup>(
+  indexed: IndexedGlobal, group: Group, score: number,
+): PaletteResult<Group> {
   return {
     id: `global:${indexed.item.key}`,
     group: group,
@@ -62,5 +66,34 @@ export function globalResult(
     path: indexed.item.path,
     method: indexed.item.method,
     score: score,
+  };
+}
+
+export function tagResult<Group extends ResultGroup>(
+  tag: TagHit, group: Group, score: number,
+): PaletteResult<Group> {
+  return {
+    id: `tag:${tag.id}`,
+    group: group,
+    icon: "bi-tag",
+    label: tag.title,
+    detail: "",
+    path: tag.path,
+    method: "get",
+    score: score,
+  };
+}
+
+/** The search page with its tag search already run for the query. */
+export function searchPageResult(item: SearchPageItem, query: string): PaletteResult<"tags"> {
+  return {
+    id: SEARCH_PAGE_ID,
+    group: "tags",
+    icon: "bi-search",
+    label: item.label.replace("{query}", () => query),
+    detail: item.detail,
+    path: `${item.path}?${new URLSearchParams({ search: query }).toString()}`,
+    method: "get",
+    score: 0,
   };
 }

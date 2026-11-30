@@ -49,7 +49,24 @@
         data-command-palette-target="input"
         data-action="input->command-palette#search keydown->command-palette#navigate"
       >
+
+      <span
+        class="spinner-border spinner-border-sm text-body-secondary flex-shrink-0"
+        role="status"
+        data-command-palette-target="spinner"
+        hidden
+      >
+        <span class="visually-hidden"><%= t("command_palette.searching") %></span>
+      </span>
     </div>
+
+    <p
+      class="mb-0 p-3 text-center text-body-secondary"
+      data-command-palette-target="empty"
+      hidden
+    >
+      <%= t("command_palette.no_results") %>
+    </p>
 
     <div
       id="command-palette-listbox"
@@ -70,14 +87,6 @@
       hidden
     >
       <%= t("command_palette.loading") %>
-    </p>
-
-    <p
-      class="mb-0 p-3 text-center text-body-secondary"
-      data-command-palette-target="empty"
-      hidden
-    >
-      <%= t("command_palette.no_results") %>
     </p>
 
     <p
