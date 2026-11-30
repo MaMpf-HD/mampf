@@ -9,16 +9,23 @@ module CommandPaletteDestinations
   end
 
   ROUTES = Rails.application.routes.url_helpers
-  ALWAYS = ->(_lecture) { true }
 
-  def self.destination(key, icon, path)
-    Destination.new(key: key, icon: icon, condition: ALWAYS, path: path)
+  # A tab of the lecture's edit page (`params` select the sub-tab).
+  def self.edit_tab(key, icon, tab, params: {}, condition: ->(_lecture) { true })
+    Destination.new(
+      key: key, icon: icon,
+      condition: lambda { |lecture|
+        LectureEditTabs.for(lecture).include?(tab) && condition.call(lecture)
+      },
+      path: ->(lecture) { ROUTES.edit_lecture_path(lecture, tab: tab, **params) }
+    )
   end
 
-  def self.edit_tab(key, icon, tab)
-    Destination.new(key: key, icon: icon,
-                    condition: ->(lecture) { LectureEditTabs.for(lecture).include?(tab) },
-                    path: ->(lecture) { ROUTES.edit_lecture_path(lecture, tab: tab) })
+  # Whether the assessments tab of a lecture shows the given sub-tab.
+  def self.assessment_tab_visible?(sub_tab)
+    lambda { |lecture|
+      AssessmentsOverviewComponent.new(lecture: lecture).visible_tabs.include?(sub_tab)
+    }
   end
 
   ALL = [
@@ -32,11 +39,11 @@ module CommandPaletteDestinations
     edit_tab("communication", "bi-envelope", "communication"),
     edit_tab("assessments", "bi-clipboard-data", "assessments"),
     edit_tab("exams", "bi-journal-check", "exams"),
-    destination("performance", "bi-graph-up",
-                ->(lecture) { ROUTES.lecture_student_performance_records_path(lecture) }),
-    destination("certifications", "bi-patch-check",
-                lambda { |lecture|
-                  ROUTES.lecture_student_performance_certifications_path(lecture)
-                })
+    edit_tab("performance", "bi-graph-up", "assessments",
+             params: { assessment_tab: "performance" },
+             condition: assessment_tab_visible?(:performance)),
+    edit_tab("certifications", "bi-patch-check", "assessments",
+             params: { assessment_tab: "certifications" },
+             condition: assessment_tab_visible?(:certifications))
   ].freeze
 end
