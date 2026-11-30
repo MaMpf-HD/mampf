@@ -121,7 +121,7 @@ de:
         keywords: ['personen', 'editoren', 'dozent', 'tutoren', 'personal', 'gutscheine']
       groups:
         label: 'Gruppen'
-        keywords: ['tutorien', 'vorträge']
+        keywords: ['tutorien', 'vorträge', 'anmeldung', 'kampagne', 'verteilung']
       participants:
         label: 'Teilnehmende'
         keywords: ['studierende', 'mitglieder', 'roster']
@@ -143,9 +143,6 @@ de:
       exams:
         label: 'Prüfungen'
         keywords: ['klausur', 'noten']
-      campaigns:
-        label: 'Anmeldekampagnen'
-        keywords: ['anmeldung', 'kampagne', 'verteilung']
       performance:
         label: 'Studienleistungen'
         keywords: ['zulassung', 'leistungen', 'bonus']

@@ -32,8 +32,6 @@ module CommandPaletteDestinations
     edit_tab("communication", "bi-envelope", "communication"),
     edit_tab("assessments", "bi-clipboard-data", "assessments"),
     edit_tab("exams", "bi-journal-check", "exams"),
-    destination("campaigns", "bi-signpost-split",
-                ->(lecture) { ROUTES.lecture_registration_campaigns_path(lecture) }),
     destination("performance", "bi-graph-up",
                 ->(lecture) { ROUTES.lecture_student_performance_records_path(lecture) }),
     destination("certifications", "bi-patch-check",

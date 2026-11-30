@@ -115,7 +115,7 @@ en:
         keywords: ['people', 'editors', 'teacher', 'tutors', 'staff', 'vouchers']
       groups:
         label: 'Groups'
-        keywords: ['tutorials', 'talks']
+        keywords: ['tutorials', 'talks', 'registration', 'campaign', 'allocation']
       participants:
         label: 'Participants'
         keywords: ['roster', 'students', 'members']
@@ -131,9 +131,6 @@ en:
       exams:
         label: 'Exams'
         keywords: ['exam', 'grades']
-      campaigns:
-        label: 'Registration campaigns'
-        keywords: ['registration', 'campaign', 'allocation']
       performance:
         label: 'Student performance'
         keywords: ['admission', 'performance', 'records', 'bonus']
