@@ -209,7 +209,7 @@ test.describe("command palette", () => {
 
         await palette.goto("/");
         await palette.open();
-        await palette.input.pressSequentially("determinants", { delay: 30 });
+        await palette.typeAtOnce("determinants");
         await expect(option).toBeVisible();
         expect(searchRequests).toHaveLength(1);
         await expect(palette.firstOption).toHaveAttribute("aria-selected", "true");
