@@ -1,5 +1,6 @@
 class CommandPaletteComponent < ViewComponent::Base
-  GROUPS = [:favorites, :recent, :lectures, :lecture_pages, :go_to, :actions].freeze
+  GROUPS = [:favorites, :recent, :lectures, :lecture_pages, :go_to, :actions,
+            :tags].freeze
 
   def initialize(user:, lecture: nil)
     super()
@@ -12,6 +13,8 @@ class CommandPaletteComponent < ViewComponent::Base
       controller: "command-palette",
       command_palette_me_url_value: command_palette_me_path(version: me_version),
       command_palette_catalog_url_value: command_palette_catalog_path,
+      command_palette_search_url_value: command_palette_search_path(version: me_version),
+      command_palette_search_page_value: search_page.to_json,
       command_palette_user_id_value: @user.id,
       command_palette_group_labels_value: group_labels.to_json
     }
@@ -38,6 +41,14 @@ class CommandPaletteComponent < ViewComponent::Base
       GROUPS.to_h do |group|
         [group.to_s.camelize(:lower), t("command_palette.groups.#{group}")]
       end
+    end
+
+    # An entry in the command palette that links to the search page,
+    # with the query filled in.
+    def search_page
+      { label: t("command_palette.search_page.label", query: "{query}"),
+        detail: t("command_palette.search_page.detail"),
+        path: search_index_path }
     end
 
     # Whether the user may see (and thus pin) the open lecture, as in

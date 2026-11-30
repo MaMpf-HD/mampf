@@ -68,6 +68,15 @@ RSpec.describe("Tag search", type: :request) do
     expect(response.body).not_to include("Eigenraum Delta")
   end
 
+  it "shows the results on a full page load, e.g. from the command palette" do
+    user.update!(subscription_type: 3)
+
+    get(search_index_path(search: "Eigenraum"))
+
+    expect(response.body).to include("Eigenraum Alpha", "Eigenraum Beta")
+    expect(response.body).not_to include("Eigenraum Gamma")
+  end
+
   it "reports a search without hits" do
     search("Quaternion")
 

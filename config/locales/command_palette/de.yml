@@ -4,13 +4,16 @@ de:
     placeholder: 'Springe zu einer Veranstaltung, einer Seite darin oder woandershin'
     dialog_label: 'Schnellnavigation'
     disclaimer_html: >
-      Hier springst du nur zu Veranstaltungen, ihren Seiten und anderen Orten
-      in MaMpf. Deren Inhalte werden noch nicht durchsucht. Medien, Tags und
-      mehr findest du über die %{link}.
+      Hier springst du zu Veranstaltungen, ihren Seiten und anderen Orten in
+      MaMpf und findest Tags. Medien und mehr findest du über die %{link}.
     disclaimer_link: 'Suchseite'
     no_results: 'Nichts gefunden.'
     load_error: 'Die Schnellnavigation konnte nicht geladen werden. Bitte lade die Seite neu.'
     loading: 'Lädt…'
+    searching: 'Suche Tags…'
+    search_page:
+      label: 'Tags zu „%{query}“ suchen'
+      detail: 'Suchseite'
     hint_open: 'zum Öffnen'
     hint_new_tab: 'neuer Tab'
     hint_navigate: 'zum Navigieren'
@@ -22,6 +25,7 @@ de:
       lecture_pages: 'Seiten in Veranstaltungen'
       go_to: 'Gehe zu'
       actions: 'Aktionen'
+      tags: 'Tags'
     pin: '%{title} anheften'
     unpin: '%{title} nicht mehr anheften'
     pinned: '%{title} angeheftet.'

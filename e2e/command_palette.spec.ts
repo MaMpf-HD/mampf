@@ -185,4 +185,54 @@ test.describe("command palette", () => {
       await expect(pin).toBeVisible();
       await expect(favorite).toHaveCount(0);
     });
+
+  test.describe("tags", () => {
+    async function createTagInBookmarkedLecture(factory: FactoryBot, userId: number) {
+      const lecture = await createLecture(factory);
+      await factory.create("lecture_bookmark", [],
+        { lecture_id: lecture.id, user_id: userId });
+      return await factory.create("tag", [],
+        { title: "Determinants", course_ids: [lecture.course_id] });
+    }
+
+    test("finds a tag on the server and remembers it as visited",
+      async ({ factory, student: { page, user } }) => {
+        const tag = await createTagInBookmarkedLecture(factory, user.id);
+        const palette = new CommandPalette(page);
+        const option = palette.group("Tags").getByRole("option", { name: /^Determinants/ });
+        const searchRequests: string[] = [];
+        page.on("request", (request) => {
+          if (request.url().includes("/command_palette/search")) {
+            searchRequests.push(request.url());
+          }
+        });
+
+        await palette.goto("/");
+        await palette.open();
+        await palette.typeAtOnce("determinants");
+        await expect(option).toBeVisible();
+        expect(searchRequests).toHaveLength(1);
+        await expect(palette.firstOption).toHaveAttribute("aria-selected", "true");
+        await expect(palette.firstOption).toHaveAccessibleName(/^Determinants/);
+
+        await palette.chooseActive();
+        await expect(page).toHaveURL(`/tags/${tag.id}`);
+
+        await palette.open();
+        await expect(palette.group("Recently visited")
+          .getByRole("option", { name: /^Determinants/ })).toBeVisible();
+      });
+
+    test("leads to the tag search on the search page",
+      async ({ factory, student: { page, user } }) => {
+        await createTagInBookmarkedLecture(factory, user.id);
+        const palette = new CommandPalette(page);
+
+        await palette.goto("/");
+        await palette.search("determinants");
+        await palette.option(/^Search tags for “determinants”/).click();
+        await expect(page).toHaveURL("/search/index?search=determinants");
+        await expect(page.getByRole("link", { name: "Determinants" })).toBeVisible();
+      });
+  });
 });

@@ -21,7 +21,15 @@ export class ResultList {
     private readonly groupLabels: Record<ResultGroup, string>,
   ) {}
 
-  render(results: PaletteResult[], query: string): void {
+  /**
+   * Replaces the options and highlights the first one.
+   *
+   * keepActive is for showing the same query again with more results, i.e.
+   * when tags come in from the server: if the user has moved the highlight
+   * down to another option, it stays there instead of jumping back up.
+   */
+  render(results: PaletteResult[], query: string, keepActive = false): void {
+    const activeId = keepActive && this.activeIndex > 0 ? this.active?.id : undefined;
     this.results = results;
     this.listbox.replaceChildren();
     const tokens = tokenize(query);
@@ -37,15 +45,12 @@ export class ResultList {
       groupElement.append(this.optionElement(result, index, tokens));
     });
 
-    this.activate(results.length > 0 ? 0 : -1);
+    const kept = results.findIndex(result => result.id === activeId);
+    this.activate(kept !== -1 ? kept : (results.length > 0 ? 0 : -1));
   }
 
   get active(): PaletteResult | undefined {
     return this.results[this.activeIndex];
-  }
-
-  get isEmpty(): boolean {
-    return this.results.length === 0;
   }
 
   /** Moves the active option up (-1) or down (+1), wrapping around. */

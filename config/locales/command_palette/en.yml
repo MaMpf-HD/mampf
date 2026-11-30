@@ -4,13 +4,16 @@ en:
     placeholder: 'Jump to a lecture, a page in it or anywhere else'
     dialog_label: 'Quick navigation'
     disclaimer_html: >
-      This only takes you to lectures, their pages and other places in MaMpf.
-      It does not search their contents yet. To find media, tags and more,
-      use the %{link}.
+      This takes you to lectures, their pages and other places in MaMpf, and
+      finds tags. To find media and more, use the %{link}.
     disclaimer_link: 'search page'
     no_results: 'Nothing found.'
     load_error: 'The quick navigation could not be loaded. Please reload the page.'
     loading: 'Loading…'
+    searching: 'Searching tags…'
+    search_page:
+      label: 'Search tags for “%{query}”'
+      detail: 'Search page'
     hint_open: 'to open'
     hint_new_tab: 'new tab'
     hint_navigate: 'to navigate'
@@ -22,6 +25,7 @@ en:
       lecture_pages: 'Pages in lectures'
       go_to: 'Go to'
       actions: 'Actions'
+      tags: 'Tags'
     pin: 'Pin %{title}'
     unpin: 'Unpin %{title}'
     pinned: '%{title} pinned.'

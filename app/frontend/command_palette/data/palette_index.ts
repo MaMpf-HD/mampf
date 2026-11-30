@@ -1,19 +1,20 @@
 import { itemText } from "../matching/normalize";
 import {
-  globalResult, lecturePageResult, lectureResult, parseResultId,
+  globalResult, lecturePageResult, lectureResult, tagResult,
 } from "../results";
 import type {
   GlobalItem, IndexedDestination, IndexedGlobal, IndexedLecture, IndexedRecent,
-  LectureEntry, PaletteIndex, PaletteResult,
+  LectureEntry, PaletteIndex, PaletteResult, RecentTarget,
 } from "../types";
 import type { PaletteData } from "./palette_data";
+import type { RecentEntry } from "./recent_results";
 
 /**
  * Builds the index of what the command palette can search through:
  * first the user's lectures, then the rest of the catalog.
  */
 export function buildIndex(
-  data: PaletteData, recentIds: string[], actions: GlobalItem[],
+  data: PaletteData, recent: RecentEntry[], actions: GlobalItem[],
 ): PaletteIndex {
   const myIds = new Set(data.user.lectures.map(lecture => lecture.id));
   const catalogOnly = data.catalog.filter(lecture => !myIds.has(lecture.id));
@@ -35,43 +36,48 @@ export function buildIndex(
     actions: actions.map(indexGlobal),
     recent: [],
   };
-  index.recent = resolveRecent(recentIds, index).map(indexRecent);
+  index.recent = resolveRecent(recent, index).map(indexRecent);
   return index;
 }
 
 /**
- * Check the stored recent ids against the current index to get rid of those
+ * Check the stored recent targets against the current index to get rid of those
  * that are no longer reachable (e.g. a lecture the user has left in the meantime).
  */
-function resolveRecent(ids: string[], index: PaletteIndex): PaletteResult[] {
+function resolveRecent(
+  entries: RecentEntry[], index: PaletteIndex,
+): PaletteResult<"recent">[] {
   const lectures = new Map(index.lectures.map(indexed => [indexed.lecture.id, indexed]));
-  const results: PaletteResult[] = [];
+  return entries.flatMap(({ target }) => {
+    const result = recentResult(target, index, lectures);
+    return result ? [result] : [];
+  });
+}
 
-  for (const id of ids) {
-    const { kind, key, destinationKey } = parseResultId(id);
-    if (kind === "global") {
-      const global = index.globals.find(indexed => indexed.item.key === key);
-      if (global && global.item.method === "get") {
-        results.push(globalResult(global, "recent", 0));
+function recentResult(
+  target: RecentTarget, index: PaletteIndex, lectures: Map<number, IndexedLecture>,
+): PaletteResult<"recent"> | undefined {
+  switch (target.kind) {
+    case "tag":
+      return tagResult(target.tag, "recent", 0);
+    case "global": {
+      const global = index.globals.find(indexed => indexed.item.key === target.key);
+      return global?.item.method === "get" ? globalResult(global, "recent", 0) : undefined;
+    }
+    case "lecture": {
+      const indexed = lectures.get(target.lectureId);
+      return indexed ? lectureResult(indexed.lecture, "recent", 0) : undefined;
+    }
+    case "lecturePage": {
+      const indexed = lectures.get(target.lectureId);
+      const path = indexed?.lecture.destinations?.[target.destinationKey];
+      const destination = index.destinations.get(target.destinationKey);
+      if (!indexed || !path || !destination) {
+        return undefined;
       }
-      continue;
-    }
-
-    const indexed = kind === "lecture" ? lectures.get(Number(key)) : undefined;
-    if (!indexed) {
-      continue;
-    }
-    if (destinationKey === undefined) {
-      results.push(lectureResult(indexed.lecture, "recent", 0));
-      continue;
-    }
-    const path = indexed.lecture.destinations?.[destinationKey];
-    const destination = index.destinations.get(destinationKey);
-    if (path && destination) {
-      results.push(lecturePageResult(indexed.lecture, destination, path, "recent", 0));
+      return lecturePageResult(indexed.lecture, destination, path, "recent", 0);
     }
   }
-  return results;
 }
 
 function indexLecture(lecture: LectureEntry, mine: boolean): IndexedLecture {
@@ -90,6 +96,6 @@ function indexGlobal(item: GlobalItem): IndexedGlobal {
   };
 }
 
-function indexRecent(result: PaletteResult): IndexedRecent {
+function indexRecent(result: PaletteResult<"recent">): IndexedRecent {
   return { result, texts: [itemText(result.label), itemText(result.detail)] };
 }

@@ -733,6 +733,11 @@ Rails.application.routes.draw do
       as: "command_palette_me",
       defaults: { format: :json }
 
+  get "command_palette/search",
+      to: "command_palette#search",
+      as: "command_palette_search",
+      defaults: { format: :json }
+
   namespace :dashboard do
     resources :lectures, only: [] do
       resource :bookmark, only: [:create, :destroy]

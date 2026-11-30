@@ -38,6 +38,19 @@ export class CommandPalette {
     await this.input.fill(query);
   }
 
+  /**
+   * Types the query infinitely fast, letter by letter. This is to make it
+   * independent of the machine's speed.
+   */
+  async typeAtOnce(query: string) {
+    await this.input.evaluate((input: HTMLInputElement, text: string) => {
+      for (let length = 1; length <= text.length; length++) {
+        input.value = text.slice(0, length);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }, query);
+  }
+
   async chooseActive() {
     await this.input.press("Enter");
   }

@@ -32,6 +32,24 @@ export interface GlobalItem {
   method: string;
 }
 
+/** A tag found on the server by /command_palette/search. */
+export interface TagHit {
+  id: number;
+  title: string;
+  path: string;
+}
+
+export interface SearchPayload {
+  tags: TagHit[];
+}
+
+/** Linking from the command palette to the actual search page. */
+export interface SearchPageItem {
+  label: string;
+  detail: string;
+  path: string;
+}
+
 export interface UserPayload {
   globals: GlobalItem[];
   destinations: DestinationInfo[];
@@ -75,7 +93,7 @@ export interface IndexedGlobal extends Findable {
 }
 
 export interface IndexedRecent extends Findable {
-  result: PaletteResult;
+  result: PaletteResult<"recent">;
 }
 
 /**
@@ -90,14 +108,30 @@ export interface PaletteIndex {
   recent: IndexedRecent[];
 }
 
-export type ResultGroup = "favorites" | "recent" | "lectures" | "lecturePages"
+/** The groups of the results that rank() finds in the index. */
+export type RankedGroup = "favorites" | "recent" | "lectures" | "lecturePages"
   | "goTo" | "actions";
 
-/** One option in the palette. */
-export interface PaletteResult {
+/** Tags are found on the server instead, see remote_search.ts. */
+export type ResultGroup = RankedGroup | "tags";
+
+/** What a result leads to. */
+export type ResultTarget
+  = { kind: "lecture"; lectureId: number }
+    | { kind: "lecturePage"; lectureId: number; destinationKey: string }
+    | { kind: "global"; key: string }
+    | { kind: "tag"; tag: TagHit }
+    | { kind: "searchPage" };
+
+/** The targets the palette remembers as recently visited. */
+export type RecentTarget = Exclude<ResultTarget, { kind: "searchPage" }>;
+
+/** One option in the palette, shown under the heading of its group. */
+export interface PaletteResult<Group extends ResultGroup = ResultGroup> {
   /** Identifies the target, e.g. "lecture:5:exercises", to remove duplicates. */
   id: string;
-  group: ResultGroup;
+  target: ResultTarget;
+  group: Group;
   icon: string;
   label: string;
   /** Secondary text that is shown in smaller font for a palette entry. */

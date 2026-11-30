@@ -1,10 +1,13 @@
 import { Controller } from "@hotwired/stimulus";
 import { forgetData, loadPaletteData } from "./data/palette_data";
 import { buildIndex } from "./data/palette_index";
-import { loadRecentIds, rememberRecentId } from "./data/recent_results";
+import { loadRecent, rememberRecent } from "./data/recent_results";
 import { rank } from "./matching/ranking";
 import { ResultList } from "./result_list";
-import type { GlobalItem, PaletteIndex, PaletteResult, ResultGroup } from "./types";
+import { TagSearch } from "./tag_search";
+import type {
+  GlobalItem, PaletteIndex, PaletteResult, ResultGroup, SearchPageItem,
+} from "./types";
 
 declare global {
   interface Window {
@@ -21,12 +24,14 @@ const IS_MAC = /Mac|iPhone|iPad/.test(navigator.userAgent);
 export default class extends Controller {
   static targets = [
     "dialog", "input", "listbox", "groupTemplate", "optionTemplate",
-    "loading", "empty", "error", "shortcut", "modifier",
+    "loading", "empty", "error", "shortcut", "modifier", "spinner",
   ];
 
   static values = {
     meUrl: String,
     catalogUrl: String,
+    searchUrl: String,
+    searchPage: Object,
     userId: Number,
     lectureId: Number,
     pinned: Boolean,
@@ -45,9 +50,12 @@ export default class extends Controller {
   declare readonly errorTarget: HTMLElement;
   declare readonly shortcutTargets: HTMLElement[];
   declare readonly modifierTargets: HTMLElement[];
+  declare readonly spinnerTarget: HTMLElement;
 
   declare readonly meUrlValue: string;
   declare readonly catalogUrlValue: string;
+  declare readonly searchUrlValue: string;
+  declare readonly searchPageValue: SearchPageItem;
   declare readonly userIdValue: number;
   declare readonly lectureIdValue: number;
   declare readonly hasLectureIdValue: boolean;
@@ -59,6 +67,8 @@ export default class extends Controller {
 
   private index: PaletteIndex | null = null;
   private resultList!: ResultList;
+  private tagSearch!: TagSearch;
+  private nothingFound = false;
   private pointerDownOnBackdrop = false;
   private readonly onShortcut = (event: KeyboardEvent): void => {
     this.handleShortcut(event);
@@ -71,11 +81,13 @@ export default class extends Controller {
   connect(): void {
     this.resultList = new ResultList(this.listboxTarget, this.inputTarget,
       this.groupTemplateTarget, this.optionTemplateTarget, this.groupLabelsValue);
+    this.tagSearch = new TagSearch(this.searchUrlValue, this.searchPageValue);
     document.addEventListener("keydown", this.onShortcut);
     document.addEventListener("turbo:before-cache", this.onBeforeCache);
     this.showPlatformShortcut();
     if (this.hasLectureIdValue) {
-      rememberRecentId(this.userIdValue, `lecture:${this.lectureIdValue}`);
+      rememberRecent(this.userIdValue,
+        { kind: "lecture", lectureId: this.lectureIdValue }, this.locale);
     }
     this.preloadWhenIdle();
   }
@@ -83,6 +95,7 @@ export default class extends Controller {
   disconnect(): void {
     document.removeEventListener("keydown", this.onShortcut);
     document.removeEventListener("turbo:before-cache", this.onBeforeCache);
+    this.stopRemoteSearch();
   }
 
   open(): void {
@@ -96,13 +109,16 @@ export default class extends Controller {
   }
 
   close(): void {
+    this.stopRemoteSearch();
     if (this.dialogTarget.open) {
       this.dialogTarget.close();
     }
   }
 
+  /** Shows the local results right away and asks the server once typing pauses. */
   search(): void {
-    this.render();
+    this.searchRemotely(this.render());
+    this.updateEmptyMessage();
   }
 
   navigate(event: KeyboardEvent): void {
@@ -201,7 +217,7 @@ export default class extends Controller {
     }
     try {
       const data = await loadPaletteData(this.urls);
-      this.index = buildIndex(data, loadRecentIds(this.userIdValue), this.actions);
+      this.index = buildIndex(data, loadRecent(this.userIdValue, this.locale), this.actions);
     }
     catch (error) {
       console.error(error);
@@ -210,16 +226,52 @@ export default class extends Controller {
     finally {
       this.loadingTarget.hidden = true;
     }
-    this.render();
+    this.search();
   }
 
-  private render(): void {
+  /**
+   * Shows the local results for the query, followed by the tags the server
+   * has found for it so far. Returns the local results.
+   */
+  private render(keepActive = false): PaletteResult[] {
     if (!this.index) {
-      return;
+      this.nothingFound = false;
+      return [];
     }
     const query = this.inputTarget.value;
-    this.resultList.render(rank(query, this.index), query);
-    this.emptyTarget.hidden = !this.resultList.isEmpty || query.trim() === "";
+    const local = rank(query, this.index);
+
+    const tags = this.tagSearch.results(query, local);
+    this.resultList.render([...local, ...tags], query, keepActive);
+    this.nothingFound = query.trim() !== "" && local.length === 0
+      && tags.every(result => result.target.kind === "searchPage");
+
+    return local;
+  }
+
+  private updateEmptyMessage(): void {
+    this.emptyTarget.hidden = !this.nothingFound || !this.spinnerTarget.hidden;
+  }
+
+  /**
+   * Shows the spinner while TagSearch waits for the server, and the tags
+   * once they come in for the query that is still typed.
+   */
+  private searchRemotely(local: PaletteResult[]): void {
+    const query = this.inputTarget.value.trim();
+    const pending = this.tagSearch.request(query, local, () => {
+      this.spinnerTarget.hidden = true;
+      if (this.dialogTarget.open && this.inputTarget.value.trim() === query) {
+        this.render(true);
+      }
+      this.updateEmptyMessage();
+    });
+    this.spinnerTarget.hidden = !pending;
+  }
+
+  private stopRemoteSearch(): void {
+    this.tagSearch.cancel();
+    this.spinnerTarget.hidden = true;
   }
 
   private choose(result: PaletteResult, inNewTab: boolean): void {
@@ -229,7 +281,9 @@ export default class extends Controller {
       return;
     }
 
-    rememberRecentId(this.userIdValue, result.id);
+    if (result.target.kind !== "searchPage") {
+      rememberRecent(this.userIdValue, result.target, this.locale);
+    }
     if (inNewTab) {
       window.open(result.path, "_blank", "noopener");
       return;
@@ -241,6 +295,10 @@ export default class extends Controller {
     else {
       window.location.assign(result.path);
     }
+  }
+
+  private get locale(): string {
+    return document.documentElement.lang;
   }
 
   /**
@@ -258,8 +316,9 @@ export default class extends Controller {
       form.append(hiddenInput("authenticity_token", token));
     }
 
-    const isPinToggle = result.id === `global:${this.pinActionValue.key}`
-      || result.id === `global:${this.unpinActionValue.key}`;
+    const { target } = result;
+    const isPinToggle = target.kind === "global"
+      && (target.key === this.pinActionValue.key || target.key === this.unpinActionValue.key);
     form.addEventListener("turbo:submit-end", (event) => {
       const detail = (event as CustomEvent<{ success: boolean }>).detail;
       if (isPinToggle && detail.success) {
