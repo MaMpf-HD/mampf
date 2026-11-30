@@ -17,6 +17,7 @@ module CommandPaletteGlobals
     global("comments", "bi-chat-quote", ->(_user) { ROUTES.comments_path }),
     global("notifications", "bi-bell", ->(_user) { ROUTES.notifications_path }),
     global("profile", "bi-person-circle", ->(_user) { ROUTES.edit_profile_path }),
+    global("login_data", "bi-key", ->(_user) { ROUTES.edit_user_registration_path }),
     global("annotations", "bi-stickies", ->(_user) { ROUTES.annotations_path }),
     global("watchlists", "bi-tv", ->(_user) { ROUTES.watchlists_path }),
     global("support", "bi-life-preserver", ->(_user) { ROUTES.support_users_path },

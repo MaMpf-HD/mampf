@@ -46,7 +46,11 @@ de:
         keywords: ['neuigkeiten', 'glocke']
       profile:
         label: 'Profil'
-        keywords: ['konto', 'einstellungen', 'sprache', 'passwort']
+        keywords: ['konto', 'einstellungen', 'sprache', 'name', 'e-mail-benachrichtigungen']
+      login_data:
+        label: 'Zugangsdaten ändern'
+        keywords: ['email', 'e-mail', 'mailadresse', 'passwort', 'ändern', 'login',
+                   'anmeldedaten', 'konto', 'sicherheit']
       annotations:
         label: 'Meine Annotationen'
         keywords: ['notizen', 'fehler']

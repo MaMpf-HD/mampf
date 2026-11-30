@@ -46,7 +46,11 @@ en:
         keywords: ['news', 'updates', 'bell']
       profile:
         label: 'Profile'
-        keywords: ['account', 'settings', 'language', 'email', 'password']
+        keywords: ['account', 'settings', 'language', 'name', 'email notifications']
+      login_data:
+        label: 'Change login information'
+        keywords: ['email', 'e-mail', 'mail address', 'password', 'change', 'login',
+                   'credentials', 'account', 'security']
       annotations:
         label: 'My annotations'
         keywords: ['notes', 'mistakes']
