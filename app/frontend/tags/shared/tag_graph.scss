@@ -1,0 +1,25 @@
+// Shared styles for the tag neighbourhood graph (tag page and tag edit page).
+
+@mixin tag-graph-canvas-background {
+  background-color: #f5f7fa;
+  background-image: radial-gradient(circle, #d3dae4 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+.tag-graph-canvas {
+  position: absolute;
+  inset: 0;
+
+  // set while hovering a tag, see tag_graph.controller.ts
+  &.is-pointing {
+    cursor: pointer;
+  }
+}
+
+// Graph inside a card, e.g. on the tag edit page
+.tag-graph-embedded {
+  @include tag-graph-canvas-background;
+  position: relative;
+  height: 60vh;
+  min-height: 320px;
+}

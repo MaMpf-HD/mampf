@@ -16,21 +16,21 @@
     <div class="col-12 col-xxl-6 mb-2">
       <div class="card">
         <div class="card-header bg-generic-card-header">
-          <div class="row">
-            <div class="col-3">
-              <h5 class="text">
-               <%= t('mampf_map') %>
-              </h5>
-            </div>
-          </div>
+          <h5 class="text">
+            <%= t('mampf_map') %>
+          </h5>
         </div>
-        <div class="card-body">
-          <div id="cy"
-               data-elements="<%= @graph_elements.to_json %>"
-               data-tag="<%= tag.id %>"
-               data-action="edit"
-               data-type="tag"
-               data-locale="<%= I18n.locale %>">
+        <div class="card-body p-0">
+          <%= vite_stylesheet_tag "tags/shared/tag_graph.scss" %>
+          <div class="tag-graph-embedded"
+               data-controller="tag-graph"
+               data-tag-graph-elements-value="<%= @graph_elements.to_json %>"
+               data-tag-graph-edit-value="true">
+            <div class="tag-graph-canvas"
+                 data-tag-graph-target="canvas"
+                 role="img"
+                 aria-label="<%= t('tag_explorer.graph_label', tag: tag.title) %>">
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,706 @@
+@import "~/styles/branding";
+@import "../shared/tag_graph";
+
+// Tag page: full-bleed neighbourhood graph with floating controls and a
+// related media panel (docked on large screens, bottom sheet on small ones).
+
+$tag-lg: 992px;
+$tag-xxl: 1440px;
+$tag-gap: 12px;
+$tag-line: #e1e6ed;
+$tag-ink: #1b2533;
+$tag-muted: #5e6a7b;
+$tag-faint: #8e99a8;
+$tag-soft: #e7edf5;
+$tag-hover: #f3f5f8;
+$tag-shadow: 0 4px 14px -8px rgba(20, 30, 45, 0.35);
+$tag-shadow-lg: 0 12px 32px -14px rgba(20, 30, 45, 0.35);
+
+@mixin tag-desktop {
+  @media (min-width: $tag-lg) {
+    @content;
+  }
+}
+
+@mixin tag-mobile {
+  @media (max-width: $tag-lg - 0.02px) {
+    @content;
+  }
+}
+
+@mixin tag-floating {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid $tag-line;
+  box-shadow: $tag-shadow;
+  backdrop-filter: blur(6px);
+}
+
+// The page fills the viewport below the navbar. The footer is hidden since
+// scrolling over the graph zooms it.
+body:has(.tag-explorer) {
+  height: 100dvh;
+  overflow: hidden !important;
+
+  > main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 0 !important;
+  }
+
+  > footer {
+    display: none;
+  }
+}
+
+.tag-explorer {
+  --tag-panel-width: 400px;
+  --tag-sheet-peek: 104px;
+  --tag-sheet-half: 46%;
+  --tag-sheet-full: 92%;
+
+  @include tag-graph-canvas-background;
+  position: relative;
+  display: block; // a Turbo Frame, which is an inline element by default
+  flex: 1 1 auto;
+  min-height: 420px;
+  overflow: hidden;
+  color: $tag-ink;
+
+  @media (min-width: $tag-xxl) {
+    --tag-panel-width: 440px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Graph area (Turbo Frame)
+// ---------------------------------------------------------------------------
+
+.tag-graph-area {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: bottom 0.25s ease;
+
+  @include tag-desktop {
+    right: calc(var(--tag-panel-width) + 2 * #{$tag-gap});
+  }
+
+  @include tag-mobile {
+    bottom: var(--tag-sheet-half);
+
+    .tag-explorer:has(.tag-media-panel[data-sheet="peek"]) & {
+      bottom: var(--tag-sheet-peek);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.tag-graph {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.2s ease;
+}
+
+// keep the graph clear of the synonyms and the toolbar on phones
+.tag-graph .tag-graph-canvas {
+  @include tag-mobile {
+    top: 56px;
+  }
+}
+
+// while Turbo loads another tag or other filters
+turbo-frame[aria-busy="true"] .tag-graph {
+  opacity: 0.55;
+}
+
+.tag-graph-empty {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 40px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(340px, calc(100% - 2 * #{$tag-gap}));
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid $tag-line;
+  box-shadow: $tag-shadow;
+  color: $tag-muted;
+  font-size: 0.875rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.tag-graph-topbar {
+  position: absolute;
+  z-index: 3;
+  top: $tag-gap;
+  left: $tag-gap;
+  right: $tag-gap;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  // centre the toolbar when there is enough room
+  @media (min-width: 1500px) {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+
+    .tag-graph-toolbar {
+      grid-column: 2;
+    }
+  }
+}
+
+// Synonyms (other languages and aliases) in the top left corner
+.tag-synonyms {
+  @include tag-floating;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: start;
+  gap: 2px 12px;
+  width: fit-content;
+  max-width: min(100%, 380px);
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  color: $tag-muted;
+}
+
+.tag-synonym-locale {
+  margin-right: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: $tag-soft;
+  color: $mampf-blue;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+
+.tag-synonyms-edit {
+  color: $mampf-blue-focus;
+  text-decoration: none;
+
+  &:hover {
+    color: $mampf-blue;
+    text-decoration: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Toolbar with the scope filter
+// ---------------------------------------------------------------------------
+
+.tag-graph-toolbar {
+  @include tag-floating;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.tag-toolbar-label {
+  padding-left: 4px;
+  color: $tag-faint;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  // the options explain themselves via their tooltips on small screens
+  @media (max-width: 575.98px) {
+    display: none;
+  }
+}
+
+.tag-segment {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #eef1f5;
+}
+
+.tag-segment-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: $tag-muted;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: $mampf-blue;
+    background: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+  }
+
+  &.active {
+    background: #fff;
+    color: $mampf-blue;
+    box-shadow: 0 1px 2px rgba(20, 30, 45, 0.15);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Legend & zoom controls
+// ---------------------------------------------------------------------------
+
+.tag-graph-legend {
+  @include tag-floating;
+  position: absolute;
+  left: $tag-gap;
+  bottom: $tag-gap;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: $tag-muted;
+  font-size: 0.75rem;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 575.98px) {
+    display: none;
+  }
+}
+
+.tag-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  &--0 {
+    background: $mampf-blue;
+  }
+
+  &--1 {
+    background: #fff;
+    border: 2.5px solid $mampf-blue-focus;
+  }
+
+  &--2 {
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border: 2px solid #98a3b3;
+  }
+}
+
+.tag-graph-zoom {
+  @include tag-floating;
+  position: absolute;
+  right: $tag-gap;
+  bottom: $tag-gap;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: $tag-ink;
+
+    &:hover {
+      background: $tag-hover;
+      color: $mampf-blue;
+    }
+
+    + button {
+      border-top: 1px solid $tag-line;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Related media panel
+// ---------------------------------------------------------------------------
+
+.tag-media-panel {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid $tag-line;
+  box-shadow: $tag-shadow-lg;
+
+  @include tag-desktop {
+    top: $tag-gap;
+    right: $tag-gap;
+    bottom: $tag-gap;
+    width: var(--tag-panel-width);
+    border-radius: 14px;
+  }
+
+  // bottom sheet
+  @include tag-mobile {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--tag-sheet-half);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    transition: height 0.25s ease;
+
+    &[data-sheet="peek"] {
+      height: var(--tag-sheet-peek);
+    }
+
+    &[data-sheet="full"] {
+      height: var(--tag-sheet-full);
+    }
+
+    &.is-dragging {
+      height: var(--tag-sheet-drag-height);
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
+.tag-media-handle {
+  display: none;
+
+  @include tag-mobile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 100%;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+
+    &::before {
+      content: "";
+      width: 40px;
+      height: 4px;
+      border-radius: 4px;
+      background: #c8d0db;
+    }
+  }
+}
+
+.tag-media-header {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 0;
+
+  @include tag-mobile {
+    padding-top: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+}
+
+.tag-media-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid $tag-line;
+
+  button {
+    margin-bottom: -1px;
+    padding: 6px 10px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: $tag-muted;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &[aria-selected="true"] {
+      border-bottom-color: $mampf-blue;
+      color: $mampf-blue;
+    }
+
+    &:hover {
+      color: $mampf-blue;
+    }
+  }
+}
+
+.tag-media-tab-count {
+  margin-left: 2px;
+  color: $tag-faint;
+  font-weight: 500;
+}
+
+.tag-media-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px 16px;
+
+  [role="tabpanel"]:not([hidden]) {
+    display: grid;
+    gap: 14px;
+  }
+}
+
+.tag-media-empty {
+  margin: 0;
+  color: $tag-muted;
+}
+
+.tag-media-quiz {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: $tag-soft;
+
+  form {
+    margin: 0;
+  }
+}
+
+.tag-media-quiz-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+
+  strong {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  small {
+    color: $tag-muted;
+  }
+}
+
+.tag-media-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-media-chip {
+  padding: 3px 10px;
+  border: 1px solid $tag-line;
+  border-radius: 999px;
+  background: #fff;
+  color: $tag-muted;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: $mampf-blue-focus;
+    color: $mampf-blue;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: $mampf-blue;
+    background: $mampf-blue;
+    color: #fff;
+  }
+}
+
+.tag-media-chip-count {
+  margin-left: 2px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-media-group {
+  display: grid;
+  gap: 2px;
+
+  h3 {
+    margin: 0 0 4px;
+    color: $tag-muted;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    .is-filtered & {
+      display: none;
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.tag-media-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  transition: background-color 0.15s;
+
+  &:hover,
+  &:focus-within {
+    background: $tag-hover;
+  }
+}
+
+.tag-media-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 1rem;
+
+  &--lesson_material { background: #e4ecf7; color: #2f5d96; }
+  &--worked_example { background: #e3f2ec; color: #2c7a59; }
+  &--script { background: #f4ebdc; color: #96631f; }
+  &--exercise { background: #f6e4e8; color: $mampf-red; }
+  &--quiz, &--random_quiz { background: #ece6f6; color: #6542a0; }
+  &--repetition { background: #e6eef1; color: #4d6572; }
+  &--miscellaneous { background: #eceff3; color: $tag-muted; }
+
+  .tag-media-quiz & {
+    background: $mampf-blue;
+    color: #fff;
+  }
+}
+
+.tag-media-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.tag-media-title {
+  overflow-wrap: anywhere;
+  color: $tag-ink;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $mampf-blue;
+    text-decoration: none;
+  }
+}
+
+.tag-media-subtitle {
+  overflow: hidden;
+  color: $tag-muted;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-media-actions {
+  position: relative;
+  z-index: 2; // above the stretched link of the title
+  display: flex;
+  gap: 4px;
+}
+
+.tag-media-action {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid $tag-line;
+  border-radius: 8px;
+  background: #fff;
+  color: $mampf-blue-focus;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $mampf-blue-focus;
+    color: $mampf-blue;
+  }
+}
+
+.tag-sections {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    padding: 8px 12px;
+    border: 1px solid $tag-line;
+    border-radius: 10px;
+  }
+
+  a {
+    color: $tag-ink;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $mampf-blue;
+      text-decoration: none;
+    }
+  }
+}
+
+.tag-sections-lecture {
+  color: $tag-muted;
+  font-size: 0.75rem;
+}

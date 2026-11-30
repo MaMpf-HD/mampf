@@ -1,0 +1,28 @@
+<%= vite_stylesheet_tag "tags/show/show.scss" %>
+
+<%#
+  Opening another tag (in the graph or the list) only replaces this frame,
+  not the whole page. The URL is updated nevertheless.
+%>
+
+<turbo-frame
+  id="tag_explorer"
+  class="tag-explorer"
+  target="_top"
+  data-turbo-action="advance"
+>
+  <h1 class="visually-hidden"><%= @tag.title %></h1>
+
+  <%= render partial: "tags/show/graph",
+             locals: { tag: @tag,
+                       graph_elements: @graph_elements,
+                       related_tags: @related_tags,
+                       tags_in_neighbourhood: @tags_in_neighbourhood,
+                       filters: { scope: @scope } } %>
+
+  <%= render TagMediaPanelComponent.new(tag: @tag,
+                                        media: @media,
+                                        references: @references,
+                                        questions: @questions,
+                                        sections: @sections) %>
+</turbo-frame>

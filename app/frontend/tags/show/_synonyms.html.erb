@@ -1,0 +1,29 @@
+<% other_notions = explored_tag.notions.reject do |notion|
+     notion.locale == I18n.locale.to_s || notion.title == explored_tag.title
+   end %>
+
+<% if other_notions.any? || explored_tag.aliases.any? || current_user.editor? %>
+  <div class="tag-synonyms">
+    <% if other_notions.any? || explored_tag.aliases.any? %>
+      <span class="visually-hidden"><%= t("tag_explorer.synonyms") %>:</span>
+      <% (other_notions + explored_tag.aliases.to_a).each do |notion| %>
+        <span class="tag-synonym" lang="<%= notion.locale %>">
+          <abbr class="tag-synonym-locale">
+            <%= notion.locale.to_s.upcase %>
+          </abbr>
+
+          <%= notion.title %>
+        </span>
+      <% end %>
+    <% end %>
+
+    <% if current_user.editor? %>
+      <%= link_to edit_tag_path(explored_tag),
+                  class: "tag-synonyms-edit",
+                  title: t("tag_explorer.edit"),
+                  aria: { label: t("tag_explorer.edit") } do %>
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

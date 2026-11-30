@@ -1,0 +1,156 @@
+<aside
+  class="tag-media-panel"
+  data-controller="tag-media-panel"
+  aria-labelledby="tag-media-title"
+>
+  <button
+    type="button"
+    class="tag-media-handle"
+    data-tag-media-panel-target="handle"
+    data-action="click->tag-media-panel#toggleSheet
+                       pointerdown->tag-media-panel#startDrag
+                       pointermove->tag-media-panel#moveDrag
+                       pointerup->tag-media-panel#endDrag
+                       pointercancel->tag-media-panel#endDrag"
+    aria-label="<%= t("tag_explorer.resize_sheet") %>"
+  ></button>
+
+  <div class="tag-media-header">
+    <h2 id="tag-media-title"><%= t("tag_explorer.related_media") %></h2>
+
+    <div class="tag-media-tabs" role="tablist">
+      <% tabs.each_with_index do |(tab, count), i| %>
+        <button
+          type="button"
+          role="tab"
+          id="tag-media-tab-<%= tab %>"
+          aria-controls="tag-media-tabpanel-<%= tab %>"
+          aria-selected="<%= i.zero? %>"
+          tabindex="<%= i.zero? ? 0 : -1 %>"
+          data-tab="<%= tab %>"
+          data-tag-media-panel-target="tab"
+          data-action="tag-media-panel#selectTab"
+        >
+          <%= t("tag_explorer.#{tab}_tab") %>
+          <span class="tag-media-tab-count"><%= count %></span>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="tag-media-body">
+    <div
+      role="tabpanel"
+      id="tag-media-tabpanel-media"
+      aria-labelledby="tag-media-tab-media"
+      data-tab="media"
+      data-tag-media-panel-target="tabPanel"
+    >
+      <% if question_count.positive? %>
+        <div class="tag-media-quiz">
+          <span
+            class="tag-media-icon tag-media-icon--random_quiz"
+            aria-hidden="true"
+          >
+            <i class="bi bi-shuffle"></i>
+          </span>
+
+          <div class="tag-media-quiz-text">
+            <strong><%= t("tag_explorer.practise") %></strong>
+
+            <small>
+              <%= t("tag_explorer.random_quiz_hint", count: question_count) %>
+            </small>
+          </div>
+
+          <%= button_to t("tag_explorer.start_quiz"),
+                        helpers.tag_random_quiz_path(@explored_tag),
+                        class: "btn btn-sm btn-primary",
+                        form: { target: :_blank, data: { turbo: false } } %>
+        </div>
+      <% end %>
+
+      <% if groups.empty? %>
+        <p class="tag-media-empty"><%= t("no_related_media") %></p>
+      <% else %>
+        <% if groups.size > 1 %>
+          <div
+            class="tag-media-chips"
+            role="group"
+            aria-label="<%= t("tag_explorer.filter_by_type") %>"
+          >
+            <button
+              type="button"
+              class="tag-media-chip"
+              aria-pressed="true"
+              data-sort="all"
+              data-tag-media-panel-target="chip"
+              data-action="tag-media-panel#filterSort"
+            >
+              <%= t("tag_explorer.all_media") %>
+              <span class="tag-media-chip-count"><%= media_count %></span>
+            </button>
+
+            <% groups.each do |group| %>
+              <button
+                type="button"
+                class="tag-media-chip"
+                aria-pressed="false"
+                data-sort="<%= group.sort %>"
+                data-tag-media-panel-target="chip"
+                data-action="tag-media-panel#filterSort"
+              >
+                <%= group.label %>
+
+                <span class="tag-media-chip-count">
+                  <%= group.entries.size %>
+                </span>
+              </button>
+            <% end %>
+          </div>
+        <% end %>
+        <% groups.each do |group| %>
+          <section
+            class="tag-media-group"
+            data-sort="<%= group.sort %>"
+            data-tag-media-panel-target="group"
+            aria-labelledby="<%= group.dom_id %>"
+          >
+            <h3 id="<%= group.dom_id %>"><%= group.label %></h3>
+
+            <ul>
+              <% group.entries.each do |entry| %>
+                <%= render TagMediumComponent.new(medium: entry[:medium], item: entry[:item]) %>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div
+      role="tabpanel"
+      id="tag-media-tabpanel-sections"
+      aria-labelledby="tag-media-tab-sections"
+      data-tab="sections"
+      data-tag-media-panel-target="tabPanel"
+      hidden
+    >
+      <% if sections.empty? %>
+        <p class="tag-media-empty"><%= t("no_related_sections") %></p>
+      <% else %>
+        <ul class="tag-sections">
+          <% sections.each do |section| %>
+            <li>
+              <span class="tag-sections-lecture">
+                <%= section.lecture.short_title %>
+              </span>
+
+              <%= link_to section.to_label, helpers.section_path(section) %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </div>
+</aside>

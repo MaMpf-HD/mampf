@@ -1495,12 +1495,6 @@ de:
       extra_lectures: 'Zusätzliche Veranstaltungen'
       missing_lectures: 'Fehlende Veranstaltungen'
       create: 'Tag anlegen'
-      visibility: 'Sichtbarkeit: Tags'
-      previous_courses: >
-        aus allen abonnierten und inhaltlich vorangehenden Modulen
-      subscribed_courses: 'aus allen abonnierten Modulen'
-      all_courses: 'aus allen Modulen'
-      depth: 'Tiefe'
       identify: 'Tag identifizieren'
       identified_tag: 'zu identifizierender Tag'
       identified_titles: 'Titel des identifizierten Tags'
@@ -2330,6 +2324,42 @@ de:
   next_lesson: 'nächste Sitzung'
   previous_lesson: 'vorige Sitzung'
   mampf_map: 'MaMpf-Map'
+  tag_explorer:
+    graph_label: 'Nachbarschaftsgraph des Begriffs %{tag}'
+    toolbar: 'Optionen für den Graphen'
+    scope: 'Begriffe aus'
+    scope_mine: 'Meine Veranstaltungen'
+    scope_all: 'Alle'
+    scope_mine_hint: >
+      Nur Begriffe aus Veranstaltungen, an denen Du teilnimmst oder die Du
+      Dir gemerkt hast
+    scope_all_hint: 'Begriffe aus allen Veranstaltungen'
+    no_related_tags_mine: >
+      Keiner der verknüpften Begriffe kommt in Deinen Veranstaltungen vor.
+    show_all_tags: 'Alle Begriffe anzeigen'
+    this_tag: 'Dieser Begriff'
+    directly_related: 'Direkt verknüpft'
+    two_steps_away: 'Zwei Schritte entfernt'
+    zoom_in: 'Hineinzoomen'
+    zoom_out: 'Herauszoomen'
+    fit: 'Graph einpassen'
+    synonyms: 'Auch bekannt als'
+    edit: 'Begriff bearbeiten'
+    related_media: 'Verknüpfte Medien'
+    media_tab: 'Medien'
+    sections_tab: 'Abschnitte'
+    all_media: 'Alle'
+    filter_by_type: 'Medien nach Art filtern'
+    practise: 'Übe diesen Begriff'
+    random_quiz_hint:
+      one: 'Zufallsquiz aus 1 Frage'
+      other: 'Zufallsquiz aus %{count} Fragen'
+    start_quiz: 'Quiz starten'
+    play_video: 'Video abspielen'
+    open_manuscript: 'Skript öffnen'
+    open_reference: 'Im Skript öffnen'
+    take_quiz: 'Quiz starten'
+    resize_sheet: 'Mehr oder weniger der verknüpften Medien anzeigen'
   medium:
     singular: 'Medium'
     details: 'Details ansehen'

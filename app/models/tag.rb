@@ -164,10 +164,12 @@ class Tag < ApplicationRecord
 
   # converts the subgraph of all tags of distance <= 2 to the given marked tag
   # into a cytoscape array representing this subgraph
-  def self.to_cytoscape(tags, marked_tag, highlight_related_tags: true)
+  def self.to_cytoscape(tags, marked_tag)
+    related_ids = marked_tag.related_tags.pluck(:id)
+
     # add vertices
     result = tags.map do |t|
-      { data: t.cytoscape_vertex(marked_tag, highlight_related_tags: highlight_related_tags) }
+      { data: t.cytoscape_vertex(marked_tag, related_ids) }
     end
 
     # add edges
@@ -247,41 +249,29 @@ class Tag < ApplicationRecord
     quiz
   end
 
-  # returns the vertex title color of the tag in the neighbourhood graph of
-  # the given marked tag
-  def color(marked_tag, highlight_related_tags: true)
-    return "#f00" if self == marked_tag
-    return "#ff8c00" if highlight_related_tags && in?(marked_tag.related_tags)
+  # Returns the distance (0, 1 or 2) of the tag to the given marked tag in the
+  # neighborhood graph.
+  def distance_to(marked_tag, related_ids = marked_tag.related_tags.pluck(:id))
+    return 0 if self == marked_tag
+    return 1 if id.in?(related_ids)
 
-    "#000"
+    2
   end
 
-  # returns the vertex color of the tag in the neighbourhood graph of
-  # the given marked tag
-  def background(marked_tag, highlight_related_tags: true)
-    return "#f00" if self == marked_tag
-    return "#ff8c00" if highlight_related_tags && in?(marked_tag.related_tags)
-
-    "#666"
-  end
-
-  # returns the cytoscape hash describing the tag's vertex in the neighbourhood
+  # Returns the cytoscape hash describing the tag's vertex in the neighborhood
   # graph of the marked tag
-  def cytoscape_vertex(marked_tag, highlight_related_tags: true)
+  def cytoscape_vertex(marked_tag, related_ids = marked_tag.related_tags.pluck(:id))
     { id: id.to_s,
       label: title,
-      color: color(marked_tag,
-                   highlight_related_tags: highlight_related_tags),
-      background: background(marked_tag,
-                             highlight_related_tags: highlight_related_tags) }
+      distance: distance_to(marked_tag, related_ids) }
   end
 
-  # returns the cytoscape hash describing the edge between the tag and the
-  # related tag
+  # Returns the cytoscape hash describing the edge between the tag and the
+  # related tag.
   def cytoscape_edge(related_tag)
     { id: "#{id}-#{related_tag.id}",
-      source: id,
-      target: related_tag.id }
+      source: id.to_s,
+      target: related_tag.id.to_s }
   end
 
   # published sections are sections that belong to a published lecture

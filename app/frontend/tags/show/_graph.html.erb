@@ -1,0 +1,93 @@
+<%#
+  Everything that depends on the graph filters lives inside this frame.
+  Filter links only reload this frame, links to other tags reload the whole
+  tag explorer, all other links break out of it.
+%>
+
+<turbo-frame id="tag_graph" class="tag-graph-area" target="_top">
+  <div
+    class="tag-graph"
+    data-controller="tag-graph"
+    data-tag-graph-elements-value="<%= graph_elements.to_json %>"
+    data-tag-graph-frame-value="tag_explorer"
+    data-tag-graph-params-value="<%= filters.to_json %>"
+  >
+    <div class="tag-graph-topbar">
+      <%= render partial: "tags/show/synonyms", locals: { explored_tag: tag } %>
+
+      <%= render TagGraphToolbarComponent.new(tag: tag, scope: filters[:scope]) %>
+    </div>
+
+    <% if related_tags.empty? %>
+      <div class="tag-graph-empty">
+        <% only_mine = filters[:scope] == "mine" %>
+
+        <p>
+          <%= only_mine ? t("tag_explorer.no_related_tags_mine") : t("no_related_tags") %>
+        </p>
+
+        <% if only_mine %>
+          <%= link_to t("tag_explorer.show_all_tags"),
+                      tag_path(tag, filters.merge(scope: "all")),
+                      class: "btn btn-sm btn-outline-primary",
+                      data: { turbo_frame: "tag_graph", turbo_action: "advance" } %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div
+      class="tag-graph-canvas"
+      data-tag-graph-target="canvas"
+      role="img"
+      aria-label="<%= t("tag_explorer.graph_label", tag: tag.title) %>"
+    ></div>
+
+    <ul class="tag-graph-legend" aria-hidden="true">
+      <li>
+        <i class="tag-legend-dot tag-legend-dot--0"></i><%= t("tag_explorer.this_tag") %>
+      </li>
+
+      <li>
+        <i class="tag-legend-dot tag-legend-dot--1"></i><%= t("tag_explorer.directly_related") %>
+      </li>
+
+      <li>
+        <i class="tag-legend-dot tag-legend-dot--2"></i><%= t("tag_explorer.two_steps_away") %>
+      </li>
+    </ul>
+
+    <div class="tag-graph-zoom">
+      <button
+        type="button"
+        data-action="tag-graph#zoomIn"
+        title="<%= t("tag_explorer.zoom_in") %>"
+        aria-label="<%= t("tag_explorer.zoom_in") %>"
+      >
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        data-action="tag-graph#zoomOut"
+        title="<%= t("tag_explorer.zoom_out") %>"
+        aria-label="<%= t("tag_explorer.zoom_out") %>"
+      >
+        <i class="bi bi-dash-lg" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        data-action="tag-graph#fit"
+        title="<%= t("tag_explorer.fit") %>"
+        aria-label="<%= t("tag_explorer.fit") %>"
+      >
+        <i class="bi bi-fullscreen" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <%= render partial: "tags/show/tag_links",
+               locals: { related_tags: related_tags,
+                         tags_in_neighbourhood: tags_in_neighbourhood,
+                         filters: filters } %>
+  </div>
+</turbo-frame>

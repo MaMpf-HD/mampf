@@ -1,0 +1,24 @@
+<%#
+  Text alternative for the graph canvas: the related tags as links, only
+  visible to screen readers.
+%>
+
+<nav class="visually-hidden" aria-label="<%= t("related_tags") %>">
+  <% [[t("tag_explorer.directly_related"), related_tags, 1],
+      [t("tag_explorer.two_steps_away"), tags_in_neighbourhood, 2]].each do |title, tags, distance| %>
+    <% next if tags.empty? %>
+
+    <section aria-labelledby="tag-links-<%= distance %>">
+      <h2 id="tag-links-<%= distance %>"><%= title %></h2>
+
+      <ul>
+        <% tags.natural_sort_by(&:title).each do |related| %>
+          <li>
+            <%= link_to related.title, tag_path(related, filters),
+                        data: { turbo_frame: "tag_explorer" } %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</nav>

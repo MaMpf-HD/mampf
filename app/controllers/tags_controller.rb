@@ -16,8 +16,6 @@ class TagsController < ApplicationController
   end
 
   def show
-    set_related_tags_for_user
-    @lectures = current_user.filter_lectures(@tag.lectures)
     # first, filter the media according to the users subscription type
     media = current_user.filter_media(@tag.media
                                           .where.not(sort: ["Question",
@@ -31,7 +29,8 @@ class TagsController < ApplicationController
                              description: @tag.notions.pluck(:title) +
                                             @tag.aliases.pluck(:title))
                       .where.not(pdf_destination: [nil, ""])
-    render layout: "application_no_sidebar"
+    @sections = @tag.visible_sections(current_user)
+    render template: "tags/show/show", layout: "application_no_sidebar"
   end
 
   def new
@@ -185,32 +184,28 @@ class TagsController < ApplicationController
       redirect_to :root, alert: I18n.t("controllers.no_tag")
     end
 
-    # set up cytoscape graph data for neighbourhood subgraph of @tag,
-    # using only neighbourhood tags that are allowd by the user's
-    # profile settings, depending on the parameters (selection/depth) that were
-    # specified by the user)
+    # set up cytoscape graph data for neighborhood subgraph of @tag
     def set_related_tags_for_user
-      @depth = 2
-      depth_param = params[:depth].to_i
-      @depth = depth_param if depth_param.in?([1, 2])
-      overrule_subscription_type = false
-      selection = params[:selection].to_i
-      overrule_subscription_type = selection if selection.in?([1, 2, 3])
-      @selection_type = if overrule_subscription_type
-        selection
-      else
-        current_user.subscription_type
-      end
-      user_tags = current_user.visible_tags(overrule_subscription_type: overrule_subscription_type)
-      @related_tags = @tag.related_tags & user_tags
-      @tags_in_neighbourhood = if @depth == 2
-        Tag.related_tags(@related_tags) & user_tags
-      else
-        []
-      end
-      @tags = [@tag] + @related_tags + @tags_in_neighbourhood
-      @graph_elements = Tag.to_cytoscape(@tags, @tag,
-                                         highlight_related_tags: @depth == 2)
+      @scope = tag_graph_scope
+      allowed = @scope == "mine" ? my_lecture_tags : nil
+      restrict = ->(tags) { allowed ? tags & allowed : tags }
+
+      @related_tags = restrict.call(@tag.related_tags.to_a)
+      @tags_in_neighbourhood = restrict.call(Tag.related_tags(@related_tags)) -
+                               @related_tags - [@tag]
+      @graph_elements = Tag.to_cytoscape([@tag] + @related_tags + @tags_in_neighbourhood,
+                                         @tag)
+    end
+
+    # "mine" or "all", defaults to "mine" if the user takes part in lectures
+    def tag_graph_scope
+      return params[:scope] if params[:scope].in?(["mine", "all"])
+
+      LectureAudience.lectures_of(current_user).exists? ? "mine" : "all"
+    end
+
+    def my_lecture_tags
+      LectureAudience.lectures_of(current_user).flat_map(&:tags).uniq
     end
 
     # set up cytoscape graph data for neighbourhood subgraph of @tag,

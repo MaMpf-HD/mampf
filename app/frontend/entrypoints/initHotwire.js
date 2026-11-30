@@ -263,6 +263,11 @@ window.Stimulus.register("registration-notice-removal", RegistrationNoticeRemova
 import BookmarkController from "~/lectures/search/bookmark.controller.js";
 window.Stimulus.register("bookmark", BookmarkController);
 
+import TagGraphController from "~/tags/shared/tag_graph.controller.ts";
+window.Stimulus.register("tag-graph", TagGraphController);
+import TagMediaPanelController from "~/tags/show/tag_media_panel.controller.ts";
+window.Stimulus.register("tag-media-panel", TagMediaPanelController);
+
 // Hotwire: Turbo
 import "@hotwired/turbo-rails";
 // These two fixes were originally used with Turbolinks.
