@@ -163,4 +163,66 @@ RSpec.describe("CommandPalette", type: :request) do
       expect(exercises["keywords"]).to include("Übungen")
     end
   end
+
+  describe "GET /command_palette/search" do
+    let(:lecture) { create(:lecture, :released_for_all) }
+
+    def tag_in_lecture(title)
+      create(:tag, title: title).tap do |tag|
+        create(:course_tag_join, tag: tag, course: lecture.course)
+      end
+    end
+
+    def found_tags(query)
+      get(command_palette_search_path(q: query))
+      response.parsed_body["tags"]
+    end
+
+    before do
+      user.bookmark_lecture!(lecture)
+      user.update!(subscription_type: 3)
+    end
+
+    it "finds the tags of the user's courses with their path" do
+      tag = tag_in_lecture("Determinante")
+      create(:tag, title: "Determinante einer Matrix")
+
+      expect(found_tags("Determinante"))
+        .to eq([{ "id" => tag.id, "title" => "Determinante", "path" => tag_path(tag) }])
+    end
+
+    it "shows the tag in the user's language only" do
+      tag = tag_in_lecture("Determinante")
+      create(:notion, title: "Determinant", locale: "en", tag: tag)
+
+      expect(found_tags("Determinante").pluck("title")).to eq(["Determinant"])
+    end
+
+    it "finds a tag by an alias, but shows its title" do
+      tag = tag_in_lecture("Eigenvalue")
+      create(:notion, title: "Spektralwert", aliased_tag: tag)
+
+      expect(found_tags("Spektralwert").pluck("id", "title"))
+        .to eq([[tag.id, "Eigenvalue"]])
+    end
+
+    it "returns at most eight tags" do
+      9.times { |i| tag_in_lecture("Eigenraum #{i}") }
+
+      expect(found_tags("Eigenraum").size).to eq(8)
+    end
+
+    it "does not search for fewer than three characters" do
+      tag_in_lecture("Ei")
+
+      expect(found_tags("Ei")).to be_empty
+    end
+
+    it "finds nothing for a user who has not consented yet" do
+      tag_in_lecture("Determinante")
+      user.update!(consents: false)
+
+      expect(found_tags("Determinante")).to be_empty
+    end
+  end
 end
