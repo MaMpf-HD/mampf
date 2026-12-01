@@ -70,3 +70,4 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 ## 9. History
 
 - [ ] Full history (old → new per change) or only "created / updated by"? Decides whether History flows Hi3 / Hi4 are possible. Is the old `History` field (old / new per field) actually used? → [History](18-history.md), [Domain Model](01-domain-model.md#cloning-export-access)
+- [ ] **TODO after the decision:** define the History model (e.g., `versions` table) in [Domain Model](01-domain-model.md) and add `versions.json` to the [mock data](../../mock_data/modulhandbuch/README.md), matching the existing records (field changes, status changes, structure events like "IAD removed from Wahlmodule Informatik").

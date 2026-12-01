@@ -51,6 +51,32 @@
       "label_en": "Published"
     }
   ],
+  "handbook_status": [
+    {
+      "key": "draft",
+      "label_de": "Entwurf",
+      "label_en": "Draft"
+    },
+    {
+      "key": "published",
+      "label_de": "Veröffentlicht",
+      "label_en": "Published"
+    }
+  ],
+  "heading_level": [
+    {
+      "key": "chapter",
+      "label_de": "Kapitel",
+      "label_en": "Chapter",
+      "old": "Überschrift in Tex als: chapter"
+    },
+    {
+      "key": "section",
+      "label_de": "Abschnitt",
+      "label_en": "Section",
+      "old": "Überschrift in Tex als: section"
+    }
+  ],
   "edition_source": {
     "derived": true,
     "note": "Not stored. Computed from cloned_from_id, created_by_id, updated_by_id (old Course Source).",
