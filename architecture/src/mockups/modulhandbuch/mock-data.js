@@ -46,15 +46,8 @@ function buildMockData(raw) {
   const sections = byId(raw.sections);
   const studyProgram = byId(raw.study_programs);
 
-  /* Handbooks: term, program, number of entries */
-  const handbooks = raw.handbooks.map(h => {
-    const secIds = new Set(raw.sections.filter(s => s.handbook_id === h.id).map(s => s.id));
-    const entries = raw.section_entries.filter(e => secIds.has(e.section_id));
-    return {
-      ...h, term: term[h.term_id], program: studyProgram[h.study_program_id],
-      sectionCount: secIds.size, moduleCount: entries.length,
-    };
-  });
+  /* Handbooks: term, program */
+  const handbooks = raw.handbooks.map(h => ({ ...h, term: term[h.term_id], program: studyProgram[h.study_program_id] }));
   const handbook = byId(handbooks);
 
   /* Module editions: module, users, derived source, handbooks that list it */
@@ -94,7 +87,7 @@ function buildMockData(raw) {
   });
 
   return {
-    raw, terms, term, users, editions, edition, sections, handbooks, handbook, modules, programs,
+    raw, terms, term, users, editions, edition, handbooks, handbook, modules, programs,
     module: byId(modules), program: byId(programs),
     subjectLabel: enumLabel('subject_area'),
     subjectAreas: [...raw.enums.subject_area].sort((a, b) => a.position - b.position),

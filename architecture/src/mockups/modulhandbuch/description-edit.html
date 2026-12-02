@@ -575,10 +575,6 @@ function Grid(opts) {
   };
 }
 
-/* ---- tiny deterministic "random" for mock data ---- */
-function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return Math.abs(h); }
-function pick(s, arr) { return arr[hash(s) % arr.length]; }
-
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
 </script>
 <script src="login.js"></script>
