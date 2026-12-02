@@ -362,8 +362,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown"><i class="bi bi-grid-3x3-gap"></i>Screens</button>
       <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
-    <label class="role-switch">View as
-      <select id="roleSwitch" class="filter" style="min-width:96px"><option value="admin">Editor</option><option value="viewer">Read-only</option></select>
+    <label class="role-switch">Log in as
+      <select id="roleSwitch" class="filter" style="min-width:220px"></select>
     </label>
     <span class="avatar"><i class="bi bi-person"></i></span>
   </div>
@@ -371,7 +371,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 <main class="page">
   <div class="page-head">
     <div>
-      <h1 class="page-title">Module descriptions</h1>
+      <h1 class="page-title" id="pageTitle">Module descriptions</h1>
       <div class="page-sub">One description per module and term, shared by every handbook of that term.</div>
     </div>
     <div class="page-actions">
@@ -380,6 +380,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <div class="dropdown-menu dropdown-menu-end p-3" style="width:300px" id="colMenu"></div>
       </div>
       <button class="btn btn-default" onclick="toast('CSV with current filter and columns downloaded')"><i class="bi bi-download"></i>CSV</button>
+      <button class="btn btn-primary admin-only" data-bs-toggle="modal" data-bs-target="#newDesc"><i class="bi bi-plus-lg"></i>New description</button>
     </div>
   </div>
 
@@ -406,6 +407,21 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-header"><h2 class="modal-title" id="bpTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body" id="bpBody"></div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="bpGo"></button></div>
+</div></div></div>
+
+<!-- New description (old Modul `Neu`) -->
+<div class="modal fade" id="newDesc" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title">New description</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <label class="form-label">Module</label><select class="form-select mb-3" id="ndModule"></select>
+    <label class="form-label">Term</label><select class="form-select mb-3" id="ndTerm"></select>
+    <div class="banner banner-warn mb-3" id="ndExists" style="display:none"><i class="bi bi-exclamation-triangle"></i><div>This module has a description in this term already. <a id="ndOpen" href="#">Open it</a></div></div>
+    <label class="form-label">Start</label>
+    <div class="form-check"><input class="form-check-input" type="radio" name="ndStart" id="ndCopy"><label class="form-check-label" for="ndCopy">Copy from <span id="ndSrc"></span></label></div>
+    <div class="form-check"><input class="form-check-input" type="radio" name="ndStart" id="ndEmpty"><label class="form-check-label" for="ndEmpty">Start empty</label></div>
+    <div class="form-text mt-2">Status <b>created</b>. It is in no handbook until you add it in the handbook editor.</div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="ndGo">Create description</button></div>
 </div></div></div>
 
 <!-- Delete -->
@@ -435,21 +451,6 @@ function toast(msg) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ---- Role switch (admin / viewer) ---- */
-function applyRole(role) {
-  document.body.classList.toggle('viewer', role === 'viewer');
-  $$('.ro-field').forEach(el => { el.disabled = role === 'viewer'; });
-  const sel = $('#roleSwitch'); if (sel) sel.value = role;
-  document.dispatchEvent(new CustomEvent('rolechange', { detail: role }));
-}
-function currentRole() { try { return localStorage.getItem('mhb-role') || 'admin'; } catch (e) { return 'admin'; } }
-document.addEventListener('DOMContentLoaded', () => {
-  const sel = $('#roleSwitch');
-  if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('mhb-role', sel.value); } catch (e) {} applyRole(sel.value); });
-  applyRole(currentRole());
-  $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-});
-const isViewer = () => document.body.classList.contains('viewer');
 
 /* ---- Data grid: sort, paginate, select, column visibility ---- */
 function Grid(opts) {
@@ -554,6 +555,7 @@ function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
 </script>
+<script src="login.js"></script>
 <script src="mock-data.js"></script>
 <script>
 loadMockData().then(D => {
@@ -572,6 +574,7 @@ $('#fSrc').insertAdjacentHTML('beforeend', D.editionSources.map(v => `<option va
 
 let status = '';
 const base = d => {
+  if (!inScope(d)) return false; // permissions.json scope (lecturer: own descriptions)
   const q = $('#q').value.trim().toLowerCase();
   if (q && !(d.module.code.toLowerCase().includes(q) || d.name.toLowerCase().includes(q))) return false;
   if ($('#fTerm').value && d.term_id !== +$('#fTerm').value) return false;
@@ -608,7 +611,7 @@ const grid = Grid({
     { key: 'act', label: '', cls: 'act', sortable: false, render: d => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
       <li><a class="dropdown-item" href="${editUrl(d)}"><i class="bi bi-pencil-square"></i>Open</a></li>
       <li><a class="dropdown-item" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a></li>
-      <li><a class="dropdown-item" href="public-module.html"><i class="bi bi-globe2"></i>Public page</a></li>
+      ${d.status === 'published' || PERM.kind === 'dean' ? '<li><a class="dropdown-item" href="public-module.html"><i class="bi bi-globe2"></i>Public page</a></li>' : ''}
       <li class="admin-only"><hr class="dropdown-divider"></li>
       <li class="admin-only"><a class="dropdown-item text-danger ${d.handbooks.length ? 'disabled' : ''}" href="#">${'<i class="bi bi-trash"></i>Delete'}${d.handbooks.length ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },
   ],
@@ -621,6 +624,8 @@ const grid = Grid({
     $$('#grid [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
   },
 });
+const setTitle = () => { $('#pageTitle').textContent = PERM.kind === 'lecturer' ? 'My descriptions' : 'Module descriptions'; };
+document.addEventListener('rolechange', setTitle); setTitle();
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { status = b.dataset.s; grid.refresh(); } });
 ['#q', '#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).addEventListener('input', grid.refresh));
 $('#reset').onclick = () => { $('#q').value = ''; $('#fTerm').value = String(LATEST.id); ['#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).value = ''); status = ''; grid.refresh(); };
@@ -654,6 +659,24 @@ $('#grid').addEventListener('click', e => {
   pending = { to, ok }; new bootstrap.Modal('#bulkPub').show();
 });
 $('#bpGo').onclick = () => { pending.ok.forEach(d => d.status = pending.to); bootstrap.Modal.getInstance('#bulkPub').hide(); grid.clearSelection(); toast(`${pending.ok.length} updated`); };
+/* New description: one per module and term; copy from the latest earlier term if there is one */
+$('#ndModule').innerHTML = D.modules.filter(m => m.active).sort((a, b) => a.code.localeCompare(b.code))
+  .map(m => `<option value="${m.id}">${esc(m.code)} · ${esc(m.title)}</option>`).join('');
+$('#ndTerm').innerHTML = [...D.terms].reverse().map(t => `<option value="${t.id}" ${t === LATEST ? 'selected' : ''}>${esc(t.short)}</option>`).join('');
+function ndState() {
+  const mid = +$('#ndModule').value, t = D.term[+$('#ndTerm').value];
+  const own = DESCRIPTIONS.filter(d => d.curriculum_module_id === mid);
+  const ex = own.find(d => d.term_id === t.id);
+  const src = own.filter(d => d.term.order < t.order).sort((a, b) => b.term.order - a.term.order)[0];
+  $('#ndExists').style.display = ex ? 'flex' : 'none';
+  if (ex) $('#ndOpen').href = editUrl(ex);
+  $('#ndGo').disabled = !!ex;
+  $('#ndSrc').textContent = src ? src.term.short : '(no earlier term)';
+  $('#ndCopy').disabled = !src;
+  (src ? $('#ndCopy') : $('#ndEmpty')).checked = true;
+}
+['#ndModule', '#ndTerm'].forEach(s => $(s).addEventListener('change', ndState)); ndState();
+$('#ndGo').onclick = () => { bootstrap.Modal.getInstance('#newDesc').hide(); toast('Description created · status created'); };
 $('#delGo').onclick = () => { pending.ok.forEach(d => DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1)); bootstrap.Modal.getInstance('#del').hide(); grid.clearSelection(); toast(`${pending.ok.length} deleted`); };
 });
 </script>

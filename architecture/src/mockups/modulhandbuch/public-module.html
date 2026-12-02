@@ -356,9 +356,10 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 
 <header class="pub-header"><div class="inner">
   <a class="brand" href="public-handbook.html"><span class="logo"><i class="bi bi-mortarboard"></i></span>Universität Heidelberg <span class="sub">· Fakultät für Mathematik und Informatik</span></a>
-  <div class="header-right"><a class="btn btn-ghost btn-sm" href="handbooks-list.html"><i class="bi bi-box-arrow-in-right"></i>Staff login</a></div>
+  <div class="header-right"><label class="role-switch">Log in as <select id="roleSwitch" class="filter" style="min-width:220px"></select></label><a class="btn btn-ghost btn-sm public-only" href="handbooks-list.html"><i class="bi bi-box-arrow-in-right"></i>Staff login</a></div>
 </div></header>
 <main class="pub">
+  <div class="banner banner-warn draft-only mb-3" id="draftBanner" style="display:none"><i class="bi bi-eye"></i><div>Draft preview: unreleased version of this description. Only for the Dean of Studies (⚑ public pages not designed yet).</div></div>
   <div class="crumbs"><a href="public-handbook.html">Modulhandbücher</a><i class="bi bi-chevron-right"></i><a href="public-handbook.html">Informatik MSc DaCS</a><i class="bi bi-chevron-right"></i>IACO</div>
   <div class="page-head">
     <div>
@@ -368,6 +369,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
   <div class="toolbar">
     <select class="filter"><option>WS 2026/27</option><option>WS 2025/26</option><option>WS 2024/25</option></select>
+    <button class="btn btn-default btn-sm draft-only" onclick="const b = $('#draftBanner'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'"><i class="bi bi-eye"></i>Show draft</button>
     <span class="spacer"></span>
     <button class="btn btn-default" onclick="toast('Module PDF downloaded')"><i class="bi bi-file-earmark-pdf"></i>PDF</button>
   </div>
@@ -406,21 +408,6 @@ function toast(msg) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ---- Role switch (admin / viewer) ---- */
-function applyRole(role) {
-  document.body.classList.toggle('viewer', role === 'viewer');
-  $$('.ro-field').forEach(el => { el.disabled = role === 'viewer'; });
-  const sel = $('#roleSwitch'); if (sel) sel.value = role;
-  document.dispatchEvent(new CustomEvent('rolechange', { detail: role }));
-}
-function currentRole() { try { return localStorage.getItem('mhb-role') || 'admin'; } catch (e) { return 'admin'; } }
-document.addEventListener('DOMContentLoaded', () => {
-  const sel = $('#roleSwitch');
-  if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('mhb-role', sel.value); } catch (e) {} applyRole(sel.value); });
-  applyRole(currentRole());
-  $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-});
-const isViewer = () => document.body.classList.contains('viewer');
 
 /* ---- Data grid: sort, paginate, select, column visibility ---- */
 function Grid(opts) {
@@ -706,4 +693,5 @@ function makeDescriptions() {
 const DESCRIPTIONS = makeDescriptions();
 Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, status: 'published', source: 'edited', changed: '2026-10-15', by: 'A. Becker' });
 </script>
+<script src="login.js"></script>
 </body></html>

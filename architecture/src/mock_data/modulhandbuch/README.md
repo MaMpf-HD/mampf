@@ -6,7 +6,7 @@ For mockups only. Codes and titles come from the old system; people, LV numbers 
 |---|---|---|
 | `enums.json` | `subject_area`, `language`, `edition_status`, `handbook_status`, `heading_level`; `edition_source` (derived, not stored) | – |
 | `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
-| `users.json` | `User` | 6: 2 with role `dean_of_studies`, 4 lecturers (no role) |
+| `users.json` | `User` | 7: 2 with role `dean_of_studies`, 4 lecturers (no role, assigned to descriptions), 1 student (no role, no assignment) |
 | `study_programs.json` | `Handbook::StudyProgram` | 4, one expired |
 | `curriculum_modules.json` | `Handbook::CurriculumModule` | 20 |
 | `module_editions.json` | `Handbook::ModuleEdition` | 24 |
@@ -14,7 +14,37 @@ For mockups only. Codes and titles come from the old system; people, LV numbers 
 | `sections.json` | `Handbook::Section` (old Gruppierung) | 41 |
 | `section_entries.json` | `Handbook::SectionEntry` (old Zusammenstellung) | 28 |
 
+| `permissions.json` | Rights per screen (not a model; mockups only) | 12 screens |
+
 Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course Source (→ `edition_source`, derived).
+
+## Permissions
+
+`permissions.json` is the data version of [Screen mapping](../../features/modulhandbuch/21-screen-mapping.md) and [Roles & Permissions](../../features/modulhandbuch/00c-roles-and-permissions.md). One entry per screen, one line per role:
+
+```json
+{ "role": "lecturer", "scope": "own", "allowed_actions": "all", "edit_when": "not_published",
+  "denied_actions": ["set_status", "change_responsible"] }
+```
+
+- A role not listed has no access to the screen (no menu entry, URL → not allowed / login). Links to such screens are hidden too (e.g. lecturer: "Used in" without links to the handbook editor).
+- `scope`: which records the role sees. The difference between roles is mostly here, not in the actions.
+- `denied_actions`: the few actions the role does not get although it sees the screen.
+- `edit_when`: when the role may change a record it sees (otherwise read‑only).
+- `flag`: the screen's rights are an assumption (⚑).
+
+| `role` | Who | How it is decided |
+|---|---|---|
+| `dean` | Dean of Studies | user has role `dean_of_studies` |
+| `lecturer` | assigned lecturer | logged in, `responsible_user_id` on at least one description (not a role) |
+| `other` | any other logged-in user | logged in, no role, no assignment |
+| `public` | not logged in | – |
+
+| Value | Meaning |
+|---|---|
+| `scope: "own"` | descriptions with `responsible_user_id == current_user.id` |
+| `scope: "published"` | published handbooks / descriptions only (no drafts) |
+| `edit_when: "not_published"` | the description is not `published` (⚑ assumption) |
 
 ## Scenarios covered
 

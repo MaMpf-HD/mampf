@@ -5,7 +5,7 @@ Published handbooks and modules on the web, without login. Replaces the old Outp
 | Who | Sees |
 |-----|------|
 | Anyone (no login) | published `Handbook`s, published `ModuleEdition`s |
-| Logged in, may edit the handbook | the same + **draft preview** |
+| Dean of Studies | the same + **draft preview** (handbook and module) |
 
 Roles: see [Roles & Permissions](00c-roles-and-permissions.md).
 
@@ -41,7 +41,7 @@ Roles: see [Roles & Permissions](00c-roles-and-permissions.md).
 - Module list JSON: all active `CurriculumModule`s (code, title, subject area).
 
 **Pu5. Preview a draft**
-- Logged in, with edit rights on the handbook → handbook page shows **Show draft** toggle → draft content with a "Draft" banner. Never visible without login (old `draft=1` hole closed).
+- Dean of Studies → handbook / module page shows **Show draft** toggle → draft content with a "Draft" banner. Never visible without login (old `draft=1` hole closed). Lecturers preview their own description in description edit. See [Roles & Permissions](00c-roles-and-permissions.md#decisions-taken-in-this-step) (module draft still ⚑).
 
 **Pu6. Old links**
 - Old `…/OUTPUT/web_page_display_course.php?code=IMI1` → redirect to `/modulhandbuch/module/IMI1`.

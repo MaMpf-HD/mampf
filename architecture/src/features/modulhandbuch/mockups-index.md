@@ -1,6 +1,6 @@
 # Mockups
 
-Clickable HTML mockups of the new Modulhandbuch screens. Use **View as** in the header to switch between the editing and the read‑only view; who gets which is in [Roles & Permissions](00c-roles-and-permissions.md). The data comes from the old system; the people's names are made up.
+Clickable HTML mockups of the new Modulhandbuch screens. Use **Log in as** in the header to act as a mock user (Dean of Studies, assigned lecturer, other user, not logged in). The choice is kept across pages; what each one sees comes from [`permissions.json`](../../mock_data/modulhandbuch/permissions.json), see [Roles & Permissions](00c-roles-and-permissions.md). The data comes from the old system; the people's names are made up.
 
 Start page with all screens: [All screens](../../mockups/modulhandbuch/index.html)
 
@@ -16,7 +16,7 @@ Start page with all screens: [All screens](../../mockups/modulhandbuch/index.htm
 
 | Screen | Description |
 |---|---|
-| [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | All module descriptions of a term with filters (incl. source and "in no handbook"), status chips and column chooser. Bulk status change, delete and CSV export. |
+| [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | All module descriptions of a term with filters (incl. source and "in no handbook"), status chips and column chooser. New description (as the old `Neu`), bulk status change, delete and CSV export. |
 | [Description edit](../../mockups/modulhandbuch/description-edit.html) | Edit one module description: all fields, compare with the previous term, preview as printed. Shows status, the handbooks that use it, and history. |
 
 ## Master data

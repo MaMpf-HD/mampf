@@ -362,8 +362,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown"><i class="bi bi-grid-3x3-gap"></i>Screens</button>
       <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
-    <label class="role-switch">View as
-      <select id="roleSwitch" class="filter" style="min-width:96px"><option value="admin">Editor</option><option value="viewer">Read-only</option></select>
+    <label class="role-switch">Log in as
+      <select id="roleSwitch" class="filter" style="min-width:220px"></select>
     </label>
     <span class="avatar"><i class="bi bi-person"></i></span>
   </div>
@@ -438,21 +438,6 @@ function toast(msg) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ---- Role switch (admin / viewer) ---- */
-function applyRole(role) {
-  document.body.classList.toggle('viewer', role === 'viewer');
-  $$('.ro-field').forEach(el => { el.disabled = role === 'viewer'; });
-  const sel = $('#roleSwitch'); if (sel) sel.value = role;
-  document.dispatchEvent(new CustomEvent('rolechange', { detail: role }));
-}
-function currentRole() { try { return localStorage.getItem('mhb-role') || 'admin'; } catch (e) { return 'admin'; } }
-document.addEventListener('DOMContentLoaded', () => {
-  const sel = $('#roleSwitch');
-  if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('mhb-role', sel.value); } catch (e) {} applyRole(sel.value); });
-  applyRole(currentRole());
-  $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-});
-const isViewer = () => document.body.classList.contains('viewer');
 
 /* ---- Data grid: sort, paginate, select, column visibility ---- */
 function Grid(opts) {
@@ -557,6 +542,7 @@ function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
 </script>
+<script src="login.js"></script>
 <script src="mock-data.js"></script>
 <script>
 loadMockData().then(D => {

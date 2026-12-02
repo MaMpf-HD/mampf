@@ -38,5 +38,11 @@
     "name": "Dr. David Daten",
     "email": "david.daten@example.org",
     "roles": []
+  },
+  {
+    "id": 7,
+    "name": "Stella Student",
+    "email": "stella.student@example.org",
+    "roles": []
   }
 ]

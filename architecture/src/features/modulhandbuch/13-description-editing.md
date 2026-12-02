@@ -124,6 +124,6 @@ S1 read‑only: no Save, no status buttons, internal section hidden.
 
 ## Small Decisions
 
-1. No "New description" button anywhere; descriptions come from a handbook or cloning.
+1. *New description* on the descriptions list (as the old `Neu`), besides *Add module* in a handbook and cloning. A description made there is in no handbook until it is added.
 2. Side panel for quick edits plus full page for long edits / review.
 3. Internal fields (`responsible_user_id`, `internal_remarks`) are hidden in the read‑only view.

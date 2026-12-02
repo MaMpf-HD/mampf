@@ -362,8 +362,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown"><i class="bi bi-grid-3x3-gap"></i>Screens</button>
       <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
-    <label class="role-switch">View as
-      <select id="roleSwitch" class="filter" style="min-width:96px"><option value="admin">Editor</option><option value="viewer">Read-only</option></select>
+    <label class="role-switch">Log in as
+      <select id="roleSwitch" class="filter" style="min-width:220px"></select>
     </label>
     <span class="avatar"><i class="bi bi-person"></i></span>
   </div>
@@ -477,21 +477,6 @@ function toast(msg) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ---- Role switch (admin / viewer) ---- */
-function applyRole(role) {
-  document.body.classList.toggle('viewer', role === 'viewer');
-  $$('.ro-field').forEach(el => { el.disabled = role === 'viewer'; });
-  const sel = $('#roleSwitch'); if (sel) sel.value = role;
-  document.dispatchEvent(new CustomEvent('rolechange', { detail: role }));
-}
-function currentRole() { try { return localStorage.getItem('mhb-role') || 'admin'; } catch (e) { return 'admin'; } }
-document.addEventListener('DOMContentLoaded', () => {
-  const sel = $('#roleSwitch');
-  if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('mhb-role', sel.value); } catch (e) {} applyRole(sel.value); });
-  applyRole(currentRole());
-  $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-});
-const isViewer = () => document.body.classList.contains('viewer');
 
 /* ---- Data grid: sort, paginate, select, column visibility ---- */
 function Grid(opts) {
@@ -596,6 +581,7 @@ function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
 </script>
+<script src="login.js"></script>
 <script src="mock-data.js"></script>
 <script>
 loadMockData().then(D => {
@@ -612,12 +598,15 @@ $('#crCode').textContent = e.module.code;
 $('#hTitle').textContent = `${e.module.code} · ${e.name}`;
 $('#hSub').textContent = [e.term.short, D.subjectLabel[e.module.subject_area],
   src ? `copied from ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}` : 'new in this term'].join(' · ');
-const sameTerm = D.editions.filter(x => x.term_id === e.term_id).sort((a, b) => a.module.code.localeCompare(b.module.code));
-const i = sameTerm.indexOf(e);
-$('#pos').textContent = `${i + 1} of ${sameTerm.length} · ${e.term.short}`;
-[['#prev', sameTerm[i - 1]], ['#next', sameTerm[i + 1]]].forEach(([sel, x]) => {
-  if (x) $(sel).href = url(x); else $(sel).classList.add('disabled');
-});
+/** Previous / next within the term, limited to the permission scope (lecturer: own). */
+function setNav() {
+  const sameTerm = D.editions.filter(x => x.term_id === e.term_id && inScope(x)).sort((a, b) => a.module.code.localeCompare(b.module.code));
+  const i = sameTerm.indexOf(e);
+  $('#pos').textContent = `${i + 1} of ${sameTerm.length} · ${e.term.short}`;
+  [['#prev', sameTerm[i - 1]], ['#next', sameTerm[i + 1]]].forEach(([sel, x]) => {
+    $(sel).classList.toggle('disabled', !x); $(sel).href = x ? url(x) : '#';
+  });
+}
 
 /* Used in */
 const hbLine = (h, withTerm) => `<li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)}${withTerm ? ` · ${esc(h.term.short)}` : ''}</a><span class="r st st-${h.status}">${h.status}</span></li>`;
@@ -625,7 +614,7 @@ const n = e.handbooks.length;
 $('#usedBanner').className = 'banner ' + (n ? 'banner-info' : 'banner-muted');
 $('#usedBanner').innerHTML = n
   ? `<i class="bi bi-link-45deg"></i><div>Used in <b>${n} ${n === 1 ? 'handbook' : 'handbooks'}</b> in ${esc(e.term.short)}: ${e.handbooks.map(h => esc(h.program.name)).join(', ')}.${n > 1 ? ' Changes apply to all of them.' : ''}</div>`
-  : `<i class="bi bi-link-45deg"></i><div>In no handbook of ${esc(e.term.short)}. It can be deleted.</div>`;
+  : `<i class="bi bi-link-45deg"></i><div>In no handbook of ${esc(e.term.short)}.<span id="canDelete"> It can be deleted.</span></div>`;
 $('#usedList').innerHTML = n ? e.handbooks.map(h => hbLine(h, false)).join('') : '<li class="sub">none</li>';
 $('#saveTitle').textContent = `Save changes to ${e.module.code} · ${e.term.short}?`;
 $('#saveList').innerHTML = e.handbooks.map(h => hbLine(h, true)).join('') || '<li class="sub">no handbook</li>';
@@ -693,11 +682,11 @@ $('#mpage').innerHTML = `<div class="mtitle">${esc(e.name)}</div>
 /* Details + history (created / last changed only) */
 const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);
 $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.html?id=${e.module.id}">${esc(e.module.code)}</a> · ${e.module.active ? 'active' : 'inactive'}</dd>
-  <dt>Copied from</dt><dd>${src ? `<a href="${url(src)}">${esc(src.term.short)}${src.module !== e.module ? ` · ${esc(src.module.code)}` : ''}</a>` : '<span class="sub">—</span>'}</dd>
+  <dt>Copied from</dt><dd>${src ? `<a href="${url(src)}" id="srcLink">${esc(src.term.short)}${src.module !== e.module ? ` · ${esc(src.module.code)}` : ''}</a>` : '<span class="sub">—</span>'}</dd>
   <dt>Responsible</dt><dd>${e.responsible ? esc(e.responsible.name) : '<span class="sub">none assigned</span>'}</dd>
   <dt>Created</dt><dd>${day(e.created_at)} · ${who(e.createdBy)}</dd>
   <dt>Changed</dt><dd>${day(e.updated_at)} · ${who(e.updatedBy)}</dd>
-  <dt>Other terms</dt><dd><select class="filter" id="otherTerms" style="min-width:0;height:28px">${others.map(x => `<option value="${x.id}" ${x === e ? 'selected' : ''}>${esc(x.term.short)}</option>`).join('')}</select></dd>`;
+  <dt>Other terms</dt><dd><select class="filter" id="otherTerms" style="min-width:0;height:28px">${others.map(x => `<option value="${x.id}" data-ed="${x.id}" ${x === e ? 'selected' : ''}>${esc(x.term.short)}</option>`).join('')}</select></dd>`;
 $('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${ev.target.value}`;
 const hist = [];
 if (e.updated_at !== e.created_at) hist.push([e.updatedBy, e.updated_at, `Changed · status ${e.status}`]);
@@ -707,7 +696,8 @@ $('#history').innerHTML = hist.map(([u, t, what]) => `<li><span class="dot"></sp
 /* Status + save */
 let status = e.status, dirty = false;
 function stBtns() {
-  $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn ${s === status ? 'btn-primary' : 'btn-default'}" data-to="${s}" ${dirty ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`;
+  $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn ${s === status ? 'btn-primary' : 'btn-default'}" data-to="${s}" ${dirty || !can('set_status') ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`
+    + (can('set_status') ? '' : '<div class="form-text w-100">Set by the Dean of Studies.</div>');
   $('#stPill').className = 'st ms-2 st-' + status; $('#stPill').textContent = status;
   $('#dirtyHint').style.display = dirty ? 'block' : 'none';
 }
@@ -717,8 +707,30 @@ $('#save').onclick = () => { if (dirty && status === 'published') new bootstrap.
 $('#resetGo').onclick = () => { dirty = false; stBtns(); bootstrap.Modal.getInstance('#reset').hide(); toast('Saved · still published'); };
 $('#cmp').addEventListener('change', ev => $$('.cmp').forEach(c => c.style.display = ev.target.checked ? 'block' : 'none'));
 $$('[data-tab]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === a)); $('#tabEdit').style.display = a.dataset.tab === 'edit' ? '' : 'none'; $('#tabPreview').style.display = a.dataset.tab === 'preview' ? '' : 'none'; }));
+/** Rights of the logged-in user on this description (permissions.json: scope, edit_when, denied_actions). */
+function applyEditRights() {
+  if (!PERM.rule) return; // no access to the screen: shown by login.js
+  if (!inScope(e)) { showNoAccess(`${esc(e.module.code)} · ${esc(e.term.short)} is not assigned to you.`); return; }
+  showNoAccess(null);
+  const edit = canEdit(e);
+  document.body.classList.toggle('viewer', !edit && PERM.kind !== 'lecturer');
+  $$('.ro-field').forEach(el => { el.disabled = !edit; });
+  $('#fRemarks').disabled = !edit;
+  $('#fResp').disabled = !edit || !can('change_responsible');
+  $('#save').style.display = edit ? '' : 'none';
+  if ($('#canDelete')) $('#canDelete').style.display = PERM.kind === 'dean' ? '' : 'none';
+  $$('#otherTerms option').forEach(o => { o.hidden = !inScope(D.edition[o.dataset.ed]); });
+  const sl = $('#srcLink');
+  if (sl && src) {
+    if (inScope(src)) sl.setAttribute('href', url(src));
+    sl.classList.toggle('perm-nolink', !inScope(src));
+  }
+  setNav();
+  stBtns();
+}
+document.addEventListener('rolechange', applyEditRights);
 applyRole(currentRole());
-stBtns();
+applyEditRights();
 });
 </script>
 </body></html>

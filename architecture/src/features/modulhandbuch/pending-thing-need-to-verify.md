@@ -82,3 +82,27 @@ Already on [mock data](../../mock_data/modulhandbuch/README.md): master data (mo
 - [ ] **[Index](../../mockups/modulhandbuch/index.html):** works as the start page; recheck its texts and links once the other pages are final.
 - [ ] **[Public handbook](../../mockups/modulhandbuch/public-handbook.html)** (and [Public module](../../mockups/modulhandbuch/public-module.html)): unclear what the public pages should look like; no existing site to compare with yet. Depends on the old‑links question in §7.
 - [ ] **[Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html):** convert after the History decision (§9), since a large part of the page is history.
+
+## 11. Rights per screen (next step)
+
+The mockups have a **"Log in as"** switch (users from `users.json` + "Not logged in"). It now applies `permissions.json` (see step 4).
+
+- [x] **1. List actions and visible info, screen by screen.** → [Roles & Permissions → Rights per screen](00c-roles-and-permissions.md#rights-per-screen). Each item refers to the old screen it comes from.
+- [x] **2. Check against the old screens** who could do what (per old tab). → [Rights per screen → Check against the old tabs](00c-roles-and-permissions.md#check-against-the-old-tabs). New open points below.
+- [x] **3. Save the rights as data:** → [`permissions.json`](../../mock_data/modulhandbuch/permissions.json), format in the [mock data README](../../mock_data/modulhandbuch/README.md#permissions): per screen → action → who: Dean of Studies, assigned lecturer, other logged-in user, not logged in. Some rights are conditions, not yes/no (e.g. lecturer: "own description and not `published`"), so store a condition key.
+- [x] **4. Use it in the mockups:** → [`login.js`](../../mockups/modulhandbuch/login.js), loaded by every page. the "Log in as" switch reads `permissions.json` to show / hide / disable actions and pages (replaces the `viewer` placeholder mode).
+
+Open questions from step 1 (assumed answers in [Rights per screen → Decisions](00c-roles-and-permissions.md#decisions-taken-in-this-step)):
+
+- [x] ~~Logged-in user without role or assignment: sees only the public pages?~~ → Yes. Management screens need the role or an assignment.
+- [x] ~~Do lecturers see the handbooks their descriptions are in?~~ → Only the list of handbooks that use their description (names + status). They cannot open a handbook, since it also shows other lecturers' modules.
+- [x] ~~Do lecturers see internal remarks, source and responsible?~~ → Yes, read‑only: they belong to the description.
+- [x] ~~Draft PDF of a handbook~~ → Dean of Studies only. Lecturers preview their own description in description edit (Preview tab, PDF).
+- [ ] **Public pages** (handbook and module, incl. draft preview): not designed yet, assumption kept (drafts Dean only).
+- [x] ~~Import report: Dean of Studies only, or MaMpf admins too?~~ → Dean of Studies only for now; migration is not designed yet.
+- [x] ~~No "New description" on the descriptions list (old `Neu`)?~~ → Add it, as the old `Neu` (Dean of Studies only).
+
+Open questions from step 2:
+
+- [x] ~~Old Dozent list showed **all** descriptions of the semester. Should lecturers see all of a term?~~ → No, only the descriptions they are in charge of.
+- [x] ~~Old Dozent edit form is not in the PDFs: which fields could a lecturer change?~~ → All fields of the description. New: all text fields + remarks; responsible stays with the Dean, status too.
