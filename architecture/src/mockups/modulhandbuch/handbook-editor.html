@@ -369,14 +369,14 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 </div></header>
 <main class="page">
-  <div class="crumbs"><a href="handbooks-list.html">Handbooks</a><i class="bi bi-chevron-right"></i>WS 2026/27<i class="bi bi-chevron-right"></i>Informatik BSc 100%</div>
+  <div class="crumbs"><a href="handbooks-list.html">Handbooks</a><i class="bi bi-chevron-right"></i><span id="crTerm"></span><i class="bi bi-chevron-right"></i><span id="crProg"></span></div>
   <div class="page-head">
     <div>
-      <h1 class="page-title">Informatik BSc 100% · WS 2026/27 <span class="st st-draft ms-2" id="hbStatus">draft</span></h1>
-      <div class="page-sub">Modulhandbuch Bachelorstudiengang „Informatik" · German · cloned from SoSe 2026</div>
+      <h1 class="page-title"><span id="hTitle"></span> <span class="st ms-2" id="hbStatus"></span></h1>
+      <div class="page-sub" id="hSub"></div>
     </div>
     <div class="page-actions">
-      <a class="btn btn-default" href="handbook-front-matter.html"><i class="bi bi-file-earmark-richtext"></i>Front matter</a>
+      <a class="btn btn-default" id="fmLink" href="handbook-front-matter.html"><i class="bi bi-file-earmark-richtext"></i>Front matter</a>
       <button class="btn btn-default admin-only" data-bs-toggle="modal" data-bs-target="#check"><i class="bi bi-clipboard-check"></i>Check render</button>
       <div class="dropdown">
         <button class="btn btn-default" data-bs-toggle="dropdown"><i class="bi bi-file-earmark-pdf"></i>Export<i class="bi bi-chevron-down"></i></button>
@@ -394,7 +394,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#history"><i class="bi bi-clock-history"></i>History</a></li>
           <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#publicLink"><i class="bi bi-link-45deg"></i>Public link</a></li>
-          <li class="admin-only"><a class="dropdown-item" href="#" id="langToggle"><i class="bi bi-translate"></i>Language: German</a></li>
+          <li class="admin-only"><a class="dropdown-item" href="#" id="langToggle"><i class="bi bi-translate"></i><span id="langLabel"></span></a></li>
           <li class="admin-only"><hr class="dropdown-divider"></li>
           <li class="admin-only"><a class="dropdown-item" href="handbooks-list.html"><i class="bi bi-copy"></i>Clone to another term</a></li>
           <li class="admin-only"><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#delHb"><i class="bi bi-trash"></i>Delete handbook</a></li>
@@ -412,7 +412,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     </div>
   </div>
 
-  <div class="banner banner-warn admin-only" id="issueWarn"><i class="bi bi-calendar-event"></i><div>Issue date not set. It is required before publishing.</div><span class="actions"><a class="btn btn-default btn-sm" href="handbook-front-matter.html">Set in front matter</a></span></div>
+  <div class="banner banner-warn admin-only" id="issueWarn" style="display:none"><i class="bi bi-calendar-event"></i><div>Issue date not set. It is required before publishing.</div><span class="actions"><a class="btn btn-default btn-sm" href="handbook-front-matter.html">Set in front matter</a></span></div>
   <div class="banner banner-ok" id="pubBanner" style="display:none"><i class="bi bi-broadcast"></i><div>Published: changes are visible to viewers and on the public page immediately.</div></div>
 
   <div id="sections"></div>
@@ -425,7 +425,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-body pb-2">
     <div class="d-flex gap-2 mb-2"><div class="search flex-grow-1"><i class="bi bi-search"></i><input id="amQ" class="form-control w-100" placeholder="Search code or title, e.g. ITS"></div>
       <div class="form-check align-self-center ms-2"><input class="form-check-input" type="checkbox" id="amInactive"><label class="form-check-label" for="amInactive">Show inactive</label></div></div>
-    <div class="muted mb-2">State in WS 2026/27 is shown before anything is added.</div>
+    <div class="muted mb-2" id="amHint"></div>
     <div class="box" style="max-height:360px;overflow:auto" id="amRes"></div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Done</button></div>
@@ -442,14 +442,12 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <label>LV-Nr.</label><input class="form-control ro-field" id="pLv">
       <label>ECTS</label><input class="form-control ro-field" id="pEcts" style="max-width:100px">
       <label>Lecturers</label><input class="form-control ro-field" id="pLect">
-      <label>Learning goals</label><textarea class="form-control ro-field" rows="4">Die Studierenden
-- kennen grundlegende Algorithmen und Datenstrukturen,
-- können deren Laufzeit analysieren.</textarea>
-      <label>Topics</label><textarea class="form-control ro-field" rows="3">Sortieren, Suchen, Bäume, Graphen, Hashing …</textarea>
+      <label>Learning goals</label><textarea class="form-control ro-field" rows="4" id="pGoals"></textarea>
+      <label>Topics</label><textarea class="form-control ro-field" rows="3" id="pTopics"></textarea>
     </div>
     <div class="muted mt-3">Other fields on the full page.</div>
   </div>
-  <div class="d-flex gap-2 p-3 border-top"><a class="btn btn-default" href="description-edit.html"><i class="bi bi-box-arrow-up-right"></i>Open full page</a><a class="btn btn-default" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a><span class="ms-auto"></span><button class="btn btn-primary admin-only" onclick="toast('Saved')">Save</button></div>
+  <div class="d-flex gap-2 p-3 border-top"><a class="btn btn-default" id="pFull" href="description-edit.html"><i class="bi bi-box-arrow-up-right"></i>Open full page</a><a class="btn btn-default" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a><span class="ms-auto"></span><button class="btn btn-primary admin-only" onclick="toast('Saved')">Save</button></div>
 </div>
 
 <!-- Remove entry -->
@@ -474,18 +472,18 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 
 <!-- Check render -->
 <div class="modal fade" id="check" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title">Check render · Informatik BSc 100% · WS 2026/27</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-header"><h2 class="modal-title" id="chkTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
-    <div class="d-flex gap-2 mb-3"><span class="st st-ok">38 ok</span><span class="st st-failed">1 failed</span><span class="muted ms-2">Each module is rendered alone. Checked 21.11.2026 02:41.</span></div>
+    <div class="d-flex gap-2 mb-3" id="chkSum"></div>
     <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Code</th><th>Name</th><th>Field</th><th>Problem</th><th></th></tr></thead>
-      <tbody><tr><td class="code">IPK</td><td>Programmierkurs</td><td>Literature</td><td>Table not closed (line 4)</td><td class="act"><a class="btn btn-default btn-sm" href="description-edit.html">Open</a></td></tr></tbody></table></div></div>
+      <tbody id="chkRows"></tbody></table></div></div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" onclick="toast('Check started')"><i class="bi bi-arrow-repeat"></i>Run again</button><button class="btn btn-primary" data-bs-dismiss="modal">Close</button></div>
 </div></div></div>
 
 <!-- Publish -->
 <div class="modal fade" id="publish" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title">Publish Informatik BSc 100% · WS 2026/27?</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-header"><h2 class="modal-title" id="pubTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="d-flex gap-2 align-items-start mb-3" id="pubDate"></div>
     <div class="d-flex gap-2 align-items-start"><i class="bi bi-exclamation-triangle text-warning"></i><div><span id="pubMissN"></span> descriptions are not published; they will be missing from the official PDF:</div></div>
@@ -496,22 +494,22 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 
 <!-- Public link -->
 <div class="modal fade" id="publicLink" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title">Public link · Informatik BSc 100%</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-header"><h2 class="modal-title" id="plTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="fgrid" style="grid-template-columns:70px 1fr">
-      <label>Page</label><div class="input-group"><input class="form-control" readonly value="https://mampf.mathi.uni-heidelberg.de/modulhandbuch/informatik-bsc-100"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
-      <label>Embed</label><div class="input-group"><input class="form-control" readonly value="https://mampf.mathi.uni-heidelberg.de/modulhandbuch/informatik-bsc-100?embed=1"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
-      <label>JSON</label><div class="input-group"><input class="form-control" readonly value="https://mampf.mathi.uni-heidelberg.de/modulhandbuch/informatik-bsc-100.json"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>Page</label><div class="input-group"><input class="form-control" readonly id="plPage"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>Embed</label><div class="input-group"><input class="form-control" readonly id="plEmbed"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>JSON</label><div class="input-group"><input class="form-control" readonly id="plJson"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
     </div>
-    <div class="banner banner-muted mt-3 mb-0"><i class="bi bi-info-circle"></i><div>Not published yet: the link shows the latest published term (SoSe 2026). Add <code>/ws-2026-27</code> for this term.</div></div>
+    <div class="banner banner-muted mt-3 mb-0" id="plNote"></div>
   </div>
 </div></div></div>
 
 <!-- Delete handbook -->
 <div class="modal fade" id="delHb" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title">Delete handbook?</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
-  <div class="modal-body">Deletes Informatik BSc 100% · WS 2026/27 with its <b>6 sections</b> and <b>39 entries</b>. Module descriptions stay.</div>
-  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><a class="btn btn-danger-o" href="handbooks-list.html">Delete handbook</a></div>
+  <div class="modal-body" id="delText"></div>
+  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><a class="btn btn-danger-o" id="delGo" href="handbooks-list.html">Delete handbook</a></div>
 </div></div></div>
 
 <!-- History -->
@@ -519,13 +517,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="offcanvas-header"><h2 class="offcanvas-title">History</h2><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
   <div class="offcanvas-body">
     <select class="filter mb-3"><option>All changes</option><option>Structure</option><option>Front matter</option><option>Status</option></select>
-    <ul class="timeline">
-      <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 15.11.2026 14:20</span></div><div class="what">IITS3 added to Wahlmodule Informatik</div></li>
-      <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 15.11.2026 14:18</span></div><div class="what">ILat removed from Wahlbereich Übergreifende Kompetenzen</div></li>
-      <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 15.11.2026 14:17</span></div><div class="what">MLat added to Wahlbereich Übergreifende Kompetenzen</div></li>
-      <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 12.11.2026 09:02</span></div><div class="what">Reordered Pflichtmodule Informatik</div></li>
-      <li><span class="dot"></span><div><span class="who">system</span> <span class="when">· 20.09.2026 10:05</span></div><div class="what">Cloned from SoSe 2026 (Prepare a term)</div></li>
-    </ul>
+    <!-- Created / published only; full history waits for the History model (To Verify §9) -->
+    <ul class="timeline" id="histList"></ul>
   </div>
 </div>
 
@@ -667,215 +660,52 @@ function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.cha
 function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
-
-/* ===== Mock data (codes and names from the old system) ===== */
-const SUBJECT = { cs: 'Informatik', math: 'Mathematik', general: 'Allgemeine Module' };
-const TERMS = ['WS 2026/27', 'SoSe 2026', 'WS 2025/26', 'SoSe 2025', 'WS 2024/25', 'SoSe 2024', 'WS 2023/24'];
-const USERS = ['A. Becker', 'L. Hoffmann', 'system'];
-const LECTURERS = ['N. Vogel', 'K. Brandt', 'S. Lorenz', 'J. Winter', 'M. Albrecht', 'T. Kaiser', 'R. Engel', 'depending on teaching offer'];
-
-// code, name (printed, in its language), subject, language, ECTS, active, first term
-const MODULES_RAW = [
-  ['IACO', 'Applied Combinatorial Optimization', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IAD', 'Algorithmen und Datenstrukturen', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IADS2', 'Algorithms and Data Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAE', 'Algorithm Engineering', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAF', 'Application Field', 'cs', 'en', 16, 1, 'WS 2021/22'],
-  ['IAI', 'Artificial Intelligence', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IAIP', 'Artificial Intelligence for Programming', 'cs', 'en', 6, 1, 'WS 2021/22'],
-  ['IAML', 'Advanced Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IAP', 'Anfängerpraktikum', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IARCA', 'Algorithmic Randomness and Computable Analysis', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IASE', 'Advanced Software Engineering', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAuPl', 'Automated Planning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAus', 'Auslandsstudium', 'cs', 'de', 10, 1, 'WS 2013/14'],
-  ['IBa_100', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBa_50', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBil', 'Bildung durch Sommerschule, Ferienkurs oder Konferenz', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IBK', 'Bachelor-Kolloquium', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['IBN', 'Betriebssysteme und Netzwerke', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IBS', 'Bachelor-Seminar', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['ICCS', 'Computational Cognitive Science', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['ICG', 'Computer Graphics', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICGeo', 'Computational Geometry', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['ICNA', 'Complex Network Analysis', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICS', 'Computer Games (Game Engine Design)', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ICV', 'Computer Vision', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IDB', 'Datenbanken', 'cs', 'de', 8, 1, 'SoSe 2018'],
-  ['IDI', 'Didaktik der Informatik', 'cs', 'de', 4, 1, 'SoSe 2018'],
-  ['IDPA', 'Distributed and Parallel Algorithms', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IDS1', 'Discrete Structures 1', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDS2', 'Discrete Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDSTA', 'Data Science for Text Analytics', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IEPK', 'Einführung in die Programmierung mit Kotlin', 'cs', 'de', 4, 1, 'SoSe 2023'],
-  ['IFML', 'Fundamentals of Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IFP', 'Fortgeschrittenenpraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IGMA', 'Geometric Modeling and Animation', 'cs', 'en', 8, 1, 'SoSe 2015'],
-  ['IGNNS', 'Generative Neural Networks for the Sciences', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IHASC', 'Hardware Aware Scientific Computing', 'cs', 'en', 8, 1, 'SoSe 2021'],
-  ['IInd', 'Industriepraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IIntS', 'Intelligent Systems', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IIP', 'Inverse Problems', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IITS1', 'IT-Sicherheit 1', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS2', 'IT-Sicherheit 2', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS3', 'IT-Sicherheit 3', 'cs', 'de', 8, 1, 'WS 2026/27'],
-  ['IIuG', 'Informatik und Gesellschaft', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['ILat', 'Einführung in das Textsatzsystem LaTeX', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IMBTSA', 'Model-Based Time Series Analysis', 'cs', 'en', 8, 1, 'WS 2025/26'],
-  ['IMC', "Master's Colloquium", 'cs', 'en', 2, 1, 'WS 2021/22'],
-  ['IMI1', 'Mathematik für die Informatik 1', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMI2', 'Mathematik für die Informatik 2', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMLE', 'Machine Learning Essentials', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IMMD', 'Mining Massive Datasets', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IMoCh', 'Model Checking', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IMP', "Master's Advanced Practical", 'cs', 'en', 8, 1, 'WS 2021/22'],
-  ['IMS', "Master's Advanced Seminar", 'cs', 'en', 4, 1, 'WS 2021/22'],
-  ['IMT', "Master's Thesis", 'cs', 'en', 30, 1, 'WS 2021/22'],
-  ['INLPT', 'Natural Language Processing with Transformers', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IOML', 'Optimization for Machine Learning', 'cs', 'en', 8, 0, 'SoSe 2018'],
-  ['IOPSC', 'Object-Oriented Programming for Scientific Computing', 'cs', 'en', 6, 1, 'SoSe 2017'],
-  ['IPBB', 'Projektseminar Biomedizinische Bildanalyse', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IPGeo', 'Practical Geometry', 'cs', 'en', 8, 1, 'SoSe 2019'],
-  ['IPI', 'Einführung in die Praktische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IPK', 'Programmierkurs', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['IPM', 'IT Project Management', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['IRA', 'Randomized Algorithms', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IRL', 'Reinforcement Learning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IRMI', 'Robotics and Machine Intelligence', 'cs', 'en', 8, 1, 'WS 2026/27'],
-  ['ISE', 'Einführung ins Software Engineering', 'cs', 'de', 8, 1, 'WS 2025/26'],
-  ['ISV', 'Scientific Visualization', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ISWEco', 'Software Economics', 'cs', 'en', 6, 1, 'WS 2023/24'],
-  ['ISWEvol', 'Software Evolution', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWKM', 'Knowledge Management and Decision-Making in Software Engineering', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWRE', 'Requirements Engineering', 'cs', 'de', 6, 0, 'WS 2013/14'],
-  ['ITE', 'Einführung in die Technische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['ITH', 'Einführung in die Theoretische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IVCH', 'Visualisierung im Bereich Cultural Heritage', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IVV', 'Volume Visualization', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['MA1', 'Analysis I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA2', 'Analysis II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA3', 'Höhere Analysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA4', 'Lineare Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA5', 'Lineare Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA7', 'Einführung in die Numerik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA8', 'Einführung in die Wahrscheinlichkeitstheorie und Statistik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MAMB', 'Applied Mathematics in Biology: Single-cell omics', 'math', 'en', 8, 1, 'SoSe 2024'],
-  ['MB1', 'Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB2', 'Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB3', 'Funktionentheorie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB4', 'Funktionentheorie II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB5', 'Algebraische Topologie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB7', 'Grundlagen Geometrie und Topologie', 'math', 'de', 8, 1, 'SoSe 2025'],
-  ['MBA_100', 'Bachelorarbeit', 'math', 'de', 12, 1, 'WS 2013/14'],
-  ['MC1', 'Gewöhnliche Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC2', 'Partielle Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC3', 'Funktionalanalysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC4', 'Wahrscheinlichkeitstheorie', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MD1', 'Numerik', 'math', 'de', 8, 0, 'WS 2013/14'],
-  ['MD7', 'Die Programmiersprache R und ihre Anwendungen in der Stochastik', 'math', 'de', 4, 1, 'WS 2018/19'],
-  ['MD8', 'Numerical Linear Algebra', 'math', 'en', 8, 1, 'WS 2021/22'],
-  ['ME9', 'Logic, Type Theory and Functional Programming', 'math', 'en', 8, 1, 'SoSe 2026'],
-  ['MLat', 'Introduction to LaTeX', 'math', 'en', 2, 1, 'WS 2026/27'],
-  ['MM15', 'Grundmodul Numerik und Optimierung', 'math', 'de', 8, 1, 'WS 2022/23'],
-  ['SCFA', 'Field of Application', 'general', 'en', 16, 1, 'WS 2022/23'],
-  ['SCMT', "Master's Thesis", 'general', 'en', 30, 1, 'WS 2022/23'],
-  ['SCS', 'Master Seminar (Mathematics)', 'general', 'en', 6, 1, 'WS 2013/14'],
-];
-const NOTES = {
-  IACO: 'ab WiSe 2024/25 im MHB, ersetzt Optimization for Machine Learning',
-  IAML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IFML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IOML: 'ab SS 2018 im MHB, ab WiSe 24/25 Änderung zu Applied Combinatorial Optimization',
-  ISWRE: 'Requirements Engineering, ab WS 25/26 nicht mehr im MHB',
-  MD1: 'Numerik, ab SS 2026 nicht mehr im MHB',
-  IITS3: 'IT-Sicherheit 3 (für MSc) ab WS 2026/27 im MHB',
-  IRMI: 'Robotics and Machine Intelligence ab WiSe 26/27 im MHB',
-  ISE: 'Änderung von ISW auf ISE zum WS 25/26',
-};
-
-const MODULES = MODULES_RAW.map(([code, name, subject, lng, ects, active, first]) => ({
-  id: code, code, title: name, name, subject, lang: lng, ects, active: !!active, first,
-  last: active ? 'WS 2026/27' : (code === 'ISWRE' ? 'SoSe 2025' : 'WS 2025/26'),
-  notes: NOTES[code] || '',
-}));
-function termIdx(t) { const m = t.match(/(WS|SoSe) (\d{4})/); return +m[2] * 2 + (m[1] === 'WS' ? 1 : 0); }
-MODULES.forEach(m => { m.terms = termIdx(m.last) - termIdx(m.first) + 1; });
-
-const PROGRAMS = [
-  { id: 13, name: 'Informatik BSc 100%', short: 'Informatik BSc 100', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 10, name: 'Informatik BSc 100% alt', short: 'Informatik BSc 100 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 100% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 16, name: 'Informatik BSc 50%', short: 'Informatik BSc 50', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 11, name: 'Informatik BSc 50% alt', short: 'Informatik BSc 50 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 50% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 3, name: 'Informatik BSc (alt PO 3.7.2012)', short: 'Informatik BSc alt', lang: 'de', expires: '2024-01-01', count: 21, latest: 'WS 2023/24', info: 'MHB für den Bachelor Angewandte Informatik nach der alten PO vom 3.7.2012' },
-  { id: 2, name: 'Informatik Lehramt', short: 'Informatik Lehramt', lang: 'de', expires: '2025-01-01', count: 23, latest: 'WS 2024/25', info: '' },
-  { id: 5, name: 'Informatik MSc AI alt', short: 'Informatik MSc AI alt', lang: 'de', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Angewandte Informatik nach der alten PO vom 22.07.2010 (letzte Änderung vom 07.02.2013)' },
-  { id: 15, name: 'Informatik MSc Data and Computer Science', short: 'Informatik MSc DaCS', lang: 'en', expires: '', count: 11, latest: 'WS 2026/27', info: 'MHB für den MSc DaCS (englisch) gültig ab WiSe 2021/22, PO Änderung vom 29.09.2021, letzte Änderung der PO vom 05.10.2022' },
-  { id: 6, name: 'Mathematik MSc (alt)', short: 'MaM', lang: 'de', expires: '2024-01-01', count: 1, latest: 'WS 2014/15', info: '' },
-  { id: 1, name: 'Mathematik BSc 100%', short: 'Mathematik BSc 100', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 9, name: 'Mathematik BSc 50%', short: 'Mathematik BSc 50', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 4, name: 'Mathematik Lehramt', short: 'Mathematik Lehramt', lang: 'de', expires: '2024-01-01', count: 19, latest: 'WS 2023/24', info: '' },
-  { id: 12, name: 'Mathematik MSc', short: 'Mathematik MSc', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Master Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 18, name: 'Mathematik MSc Machine Learning and Data Science', short: 'Mathematik MSc MLDS', lang: 'en', expires: '', count: 5, latest: 'WS 2026/27', info: 'MHB für den MSc MLDS (englisch) gültig ab WiSe 2024/25' },
-  { id: 17, name: 'SciComp MSc', short: 'SciComp MSc', lang: 'en', expires: '', count: 9, latest: 'WS 2026/27', info: 'MHB für den Master Scientific Computing nach der PO vom 05.10.2022' },
-  { id: 7, name: 'SciComp MSc old', short: 'SciComp MSc old', lang: 'en', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Scientific Computing nach der alten PO vom 22.04.2013' },
-];
-const TODAY = '2026-11-21';
-PROGRAMS.forEach(p => { p.expired = !!p.expires && p.expires <= TODAY; });
-const ACTIVE_PROGRAMS = PROGRAMS.filter(p => !p.expired);
-
-/* Descriptions (ModuleEdition) for the newest terms */
-function makeDescriptions() {
-  const out = [];
-  ['WS 2026/27', 'SoSe 2026', 'WS 2025/26'].forEach((term, ti) => {
-    MODULES.filter(m => m.active || ti > 0).forEach(m => {
-      if (ti === 0 && !m.active) return;
-      const h = hash(m.code + term);
-      const status = ti > 0 ? 'published' : (h % 10 < 3 ? 'created' : h % 10 < 4 ? 'checked' : 'published');
-      const used = ['ILat', 'IAML'].includes(m.code) && ti === 0 ? 0 : 1 + h % 3;
-      const source = m.first === term ? 'new' : (status === 'created' ? 'edited' : (h % 3 ? 'copied' : 'edited'));
-      const day = 1 + h % 20;
-      out.push({
-        id: m.code + '|' + term, code: m.code, name: m.name, term, lang: m.lang, ects: m.ects, subject: m.subject,
-        status, used, source, lv: '13' + String(1000000 + h % 8999999).slice(0, 8),
-        lecturers: pick(m.code, LECTURERS), cycle: pick(m.code + 'c', ['every winter semester', 'every summer semester', 'each semester', 'irregular']),
-        responsible: pick(m.code + 'r', LECTURERS.slice(0, 7)),
-        changed: (ti === 0 ? '2026-' + (10 + h % 2) + '-' : '2026-0' + (4 + ti) + '-') + String(day).padStart(2, '0'),
-        by: source === 'copied' ? 'system' : pick(m.code, USERS.slice(0, 2)),
-      });
-    });
-  });
-  return out;
-}
-const DESCRIPTIONS = makeDescriptions();
-Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, status: 'published', source: 'edited', changed: '2026-10-15', by: 'A. Becker' });
 </script>
+<script src="mock-data.js"></script>
 <script>
-const D = Object.fromEntries(DESCRIPTIONS.filter(d => d.term === 'WS 2026/27').map(d => [d.code, d]));
-const M = Object.fromEntries(MODULES.map(m => [m.code, m]));
-let SECTIONS = [
-  { id: 's1', title: 'Pflichtbereich', level: 'chapter', intro: '', entries: [] },
-  { id: 's2', title: 'Pflichtmodule Informatik', level: 'section', intro: 'Nachfolgend sind die Pflichtmodule der Informatik beschrieben. Die Reihenfolge der Module orientiert sich an der Abfolge im Studienverlaufsplan Option 1.', entries: ['IPI', 'IPK', 'ITE', 'IAD', 'IBN', 'ISE', 'ITH', 'IDB', 'IBS', 'IAP', 'IFP', 'IBa_100', 'IBK'] },
-  { id: 's3', title: 'Pflichtmodule Mathematik', level: 'section', intro: 'Hier steht die Einleitung zu den Pflichtmodulen Mathematik.', entries: ['IMI1', 'MA4', 'IMI2', 'MA1', 'MA7', 'MA8', 'MA5', 'MA2'] },
-  { id: 's4', title: 'Wahlbereich', level: 'chapter', intro: 'Im Wahlbereich wählen die Studierenden Module im Umfang von …', entries: [] },
-  { id: 's5', title: 'Wahlmodule Informatik', level: 'section', intro: 'Hier steht die Einleitung zu den Wahlmodulen Informatik.', entries: ['IAI', 'IADS2', 'ICCS', 'ICG', 'IDSTA', 'IDS1', 'IIuG', 'IITS1', 'IITS3', 'IEPK', 'IOPSC', 'IRA', 'IVCH', 'MD7', 'ME9'] },
-  { id: 's6', title: 'Wahlbereich Übergreifende Kompetenzen', level: 'section', intro: '', entries: ['IAus', 'IBil', 'IInd', 'MLat'] },
-  { id: 's7', title: 'Anwendungsgebiet', level: 'section', intro: 'Beschreibung der Anwendungsgebiete.', entries: [] },
-];
-const st = c => (D[c] || { status: 'created' }).status;
-const used = c => (D[c] || { used: 1 }).used;
+loadMockData().then(DATA => {
+const H = DATA.handbook[paramId('id', 4)] || DATA.handbooks[0];
+const T = H.term, P = H.program;
+const SRC = DATA.handbook[H.cloned_from_id] || null;
+const day = iso => fmtDate(iso.slice(0, 10));
+document.title = `${P.name} · ${T.short} · Handbook`;
+
+/* Editions by id; editions added in this session get a temporary id ("new-<module id>") */
+const E = Object.fromEntries(DATA.editions.map(e => [e.id, { ...e }]));
+const entryId = v => (E[v] ? E[v].id : v);
+let SECTIONS = DATA.raw.sections.filter(s => s.handbook_id === H.id).sort((a, b) => a.position - b.position)
+  .map(s => ({ id: String(s.id), title: s.title || '', level: s.heading_level, intro: s.intro || '', outro: s.outro || '',
+    entries: DATA.raw.section_entries.filter(x => x.section_id === s.id).sort((a, b) => a.position - b.position).map(x => x.module_edition_id) }));
+const st = id => E[id].status;
+const used = id => Math.max(1, E[id].handbooks.length);
+const code = id => E[id].module.code;
+
+/* Head */
+$('#crTerm').textContent = T.short; $('#crProg').textContent = P.name;
+$('#hTitle').textContent = `${P.name} · ${T.short}`;
+$('#hbStatus').className = `st ms-2 st-${H.status}`; $('#hbStatus').textContent = H.status;
+$('#hSub').textContent = [H.title, DATA.languageLabel[H.language], SRC ? `cloned from ${SRC.term.short}` : 'not cloned'].join(' · ');
+$('#fmLink').href = `handbook-front-matter.html?id=${H.id}`;
+$('#langLabel').textContent = `Language: ${DATA.languageLabel[H.language]}`;
+$('#issueWarn').style.display = H.issue_date ? 'none' : '';
+if (H.status === 'published') {
+  $('#pubBanner').style.display = '';
+  $('#publishBtn').outerHTML = '<button class="btn btn-default admin-only" onclick="toast(\'Unpublished\')"><i class="bi bi-eye-slash"></i>Unpublish</button>';
+}
+$('#amHint').textContent = `State in ${T.short} is shown before anything is added.`;
 
 function numbers() { let ch = 0, se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
-function entryRow(code) {
-  const m = M[code], d = D[code] || {};
-  return `<div class="entry" data-code="${code}">
+function entryRow(id) {
+  const e = E[id];
+  return `<div class="entry" data-code="${id}">
     <span class="drag admin-only"><i class="bi bi-grip-vertical"></i></span>
-    <span class="code">${esc(code)}</span>
-    <span class="name" data-open>${esc(m.name)}</span>
-    <span>${lang(m.lang)}</span>
-    <span class="muted r">${m.ects} LP</span>
-    <span>${pill(st(code))}</span>
-    <span class="muted" data-bs-toggle="tooltip" title="Used in ${used(code)} handbook(s) this term"><i class="bi bi-link-45deg"></i>${used(code)}</span>
+    <span class="code">${esc(e.module.code)}</span>
+    <span class="name" data-open>${esc(e.name)}</span>
+    <span>${lang(e.language)}</span>
+    <span class="muted r">${esc(e.ects ?? '–')} LP</span>
+    <span>${pill(st(id))}</span>
+    <span class="muted" data-bs-toggle="tooltip" title="Used in ${used(id)} handbook(s) this term"><i class="bi bi-link-45deg"></i>${used(id)}</span>
     <span class="r"><button class="row-btn" title="PDF" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
       <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-open><i class="bi bi-layout-sidebar-reverse"></i>Open description</a></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-move><i class="bi bi-arrow-left-right"></i>Move to…</a></li>
@@ -891,16 +721,16 @@ function render() {
     return `<div class="sec ${isCh ? 'chapter' : ''}" data-id="${s.id}">
       <div class="sec-head">
         <span class="drag admin-only sec-drag"><i class="bi bi-grip-vertical"></i></span>
-        <span class="num">${nums[i]}</span><span class="title">${esc(s.title)}</span>
+        <span class="num">${nums[i]}</span><span class="title">${esc(s.title) || '<span class="muted">(no heading)</span>'}</span>
         <span class="tag">${isCh ? 'chapter' : 'section'}</span>
-        ${isCh ? '' : `<span class="muted">${s.entries.length} modules</span>`}
+        <span class="muted">${s.entries.length} modules</span>
         <span class="actions">
-          ${isCh ? '' : `<button class="btn btn-ghost btn-sm admin-only" data-add><i class="bi bi-plus-lg"></i>Add module</button>`}
+          <button class="btn btn-ghost btn-sm admin-only" data-add><i class="bi bi-plus-lg"></i>Add module</button>
           <button class="btn btn-ghost btn-sm btn-icon admin-only" data-edit title="Edit section"><i class="bi bi-pencil"></i></button>
           <span class="dropdown admin-only"><button class="btn btn-ghost btn-sm btn-icon" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
             <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-insert><i class="bi bi-plus-square"></i>Insert section below</a></li>
             <li><a class="dropdown-item text-danger" href="#" data-delsec><i class="bi bi-trash"></i>Delete section</a></li></ul></span>
-          ${isCh ? '' : `<button class="btn btn-ghost btn-sm btn-icon" data-toggle title="Collapse"><i class="bi bi-chevron-down"></i></button>`}
+          <button class="btn btn-ghost btn-sm btn-icon" data-toggle title="Collapse"><i class="bi bi-chevron-down"></i></button>
         </span>
       </div>
       ${s.intro ? `<div class="sec-intro">${esc(s.intro)}</div>` : ''}
@@ -909,13 +739,14 @@ function render() {
           <label>Title</label><input class="form-control" value="${esc(s.title)}" data-f="title">
           <label>Heading level</label><div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="chapter" ${isCh ? 'checked' : ''}><label class="form-check-label">Chapter</label></div><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="section" ${isCh ? '' : 'checked'}><label class="form-check-label">Section</label></div></div>
           <label>Intro</label><textarea class="form-control" rows="2" data-f="intro">${esc(s.intro)}</textarea>
-          <label>Outro</label><textarea class="form-control" rows="1" data-f="outro"></textarea>
+          <label>Outro</label><textarea class="form-control" rows="1" data-f="outro">${esc(s.outro)}</textarea>
         </div>
         <div class="d-flex justify-content-end gap-2 mt-2"><button class="btn btn-default btn-sm" data-cancel>Cancel</button><button class="btn btn-primary btn-sm" data-save>Save</button></div>
       </div>
-      ${isCh ? '' : `<div class="sec-body"><div class="entries" data-sec="${s.id}">${entries.map(entryRow).join('')}</div>
-        ${s.entries.length ? '' : '<div class="empty-sec">No modules yet.</div>'}
-        <div class="sec-add admin-only"><button class="link-btn" data-add><i class="bi bi-plus-lg"></i> Add module</button></div></div>`}
+      <div class="sec-body"><div class="entries" data-sec="${s.id}">${entries.map(entryRow).join('')}</div>
+        ${s.entries.length || isCh ? '' : '<div class="empty-sec">No modules yet.</div>'}
+        <div class="sec-add admin-only"><button class="link-btn" data-add><i class="bi bi-plus-lg"></i> Add module</button></div></div>
+      ${s.outro ? `<div class="sec-intro">${esc(s.outro)}</div>` : ''}
     </div>`;
   }).join('');
   counts();
@@ -925,82 +756,145 @@ function render() {
   }
   $$('#sections [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 }
-function syncEntries() { $$('.entries').forEach(el => { const s = SECTIONS.find(x => x.id === el.dataset.sec); s.entries = $$('.entry', el).map(e => e.dataset.code); }); render(); toast('Order saved'); }
+function syncEntries() { $$('.entries').forEach(el => { const s = SECTIONS.find(x => x.id === el.dataset.sec); s.entries = $$('.entry', el).map(e => entryId(e.dataset.code)); }); render(); toast('Order saved'); }
 
 function counts() {
   const all = SECTIONS.flatMap(s => s.entries), c = { created: 0, checked: 0, published: 0 };
   all.forEach(x => c[st(x)]++);
   $('#cntAll').textContent = `${all.length} modules`;
   $('#cntBy').innerHTML = `${pill('created', c.created + ' created')} ${pill('checked', c.checked + ' checked')} ${pill('published', c.published + ' published')}`;
-  const w = x => (100 * x / all.length).toFixed(1) + '%';
+  const w = x => all.length ? (100 * x / all.length).toFixed(1) + '%' : '0%';
   $('#bigBar').innerHTML = `<span style="width:${w(c.published)};background:#9fd7ae"></span><span style="width:${w(c.checked)};background:#a9c8ef"></span><span style="width:${w(c.created)};background:#f0d27a"></span>`;
 }
 
-let curSec = null, curCode = null;
+let curSec = null, curId = null;
 $('#sections').addEventListener('click', e => {
   const sec = e.target.closest('.sec'), s = sec && SECTIONS.find(x => x.id === sec.dataset.id);
-  const entry = e.target.closest('.entry'); curCode = entry && entry.dataset.code;
+  const entry = e.target.closest('.entry'); curId = entry && entryId(entry.dataset.code);
   if (e.target.closest('[data-add]')) { curSec = s; $('#amSec').textContent = s.title; $('#amQ').value = ''; results(); new bootstrap.Modal('#addModule').show(); }
   else if (e.target.closest('[data-edit]')) { $('.sec-edit', sec).classList.toggle('show'); }
   else if (e.target.closest('[data-cancel]')) { $('.sec-edit', sec).classList.remove('show'); }
-  else if (e.target.closest('[data-save]')) { s.title = $('[data-f=title]', sec).value; s.intro = $('[data-f=intro]', sec).value; s.level = $(`input[name=lv${s.id}]:checked`, sec).value; render(); toast('Section saved'); }
+  else if (e.target.closest('[data-save]')) { s.title = $('[data-f=title]', sec).value; s.intro = $('[data-f=intro]', sec).value; s.outro = $('[data-f=outro]', sec).value; s.level = $(`input[name=lv${s.id}]:checked`, sec).value; render(); toast('Section saved'); }
   else if (e.target.closest('[data-toggle]')) { const b = $('.sec-body', sec); b.style.display = b.style.display === 'none' ? '' : 'none'; }
-  else if (e.target.closest('[data-insert]')) { e.preventDefault(); SECTIONS.splice(SECTIONS.indexOf(s) + 1, 0, { id: 's' + Date.now(), title: 'New section', level: 'section', intro: '', entries: [] }); render(); $$('.sec-edit')[SECTIONS.indexOf(s) + 1].classList.add('show'); }
+  else if (e.target.closest('[data-insert]')) { e.preventDefault(); SECTIONS.splice(SECTIONS.indexOf(s) + 1, 0, { id: 'n' + Date.now(), title: 'New section', level: 'section', intro: '', outro: '', entries: [] }); render(); $$('.sec-edit')[SECTIONS.indexOf(s) + 1].classList.add('show'); }
   else if (e.target.closest('[data-delsec]')) { e.preventDefault(); curSec = s; $('#dsText').innerHTML = s.entries.length ? `Removes <b>${s.entries.length} modules</b> from this handbook. The descriptions stay.` : `Section <b>${esc(s.title)}</b> is empty.`; new bootstrap.Modal('#delSec').show(); }
-  else if (e.target.closest('[data-remove]')) { e.preventDefault(); curSec = s; $('#rmCode').textContent = curCode; const u = used(curCode);
-    $('#rmText').innerHTML = u > 1 ? `Removes <b>${curCode}</b> from Informatik BSc 100% only. The ${u - 1} other handbook(s) keep it.` : `<b>${curCode} · WS 2026/27</b> is then in no handbook. It stays in the descriptions list and can be added again or deleted there.`; new bootstrap.Modal('#remove').show(); }
-  else if (e.target.closest('[data-move]')) { e.preventDefault(); curSec = s; $('#mvCode').textContent = curCode;
-    $('#mvList').innerHTML = SECTIONS.filter(x => x.level === 'section').map(x => `<button class="list-group-item list-group-item-action ${x === s ? 'disabled' : ''}" data-to="${x.id}">${esc(x.title)} ${x === s ? '<span class="muted">· current</span>' : ''}</button>`).join(''); new bootstrap.Modal('#moveTo').show(); }
-  else if (e.target.closest('[data-open]')) { e.preventDefault(); openPanel(curCode); }
+  else if (e.target.closest('[data-remove]')) {
+    e.preventDefault(); curSec = s; $('#rmCode').textContent = code(curId);
+    const others = E[curId].handbooks.filter(h => h.id !== H.id);
+    $('#rmText').innerHTML = others.length
+      ? `Removes <b>${esc(code(curId))}</b> from ${esc(P.name)} only. ${others.map(h => esc(h.program.name)).join(', ')} keep${others.length === 1 ? 's' : ''} it.`
+      : `<b>${esc(code(curId))} · ${esc(T.short)}</b> is then in no handbook. It stays in the descriptions list and can be added again or deleted there.`;
+    new bootstrap.Modal('#remove').show();
+  }
+  else if (e.target.closest('[data-move]')) { e.preventDefault(); curSec = s; $('#mvCode').textContent = code(curId);
+    $('#mvList').innerHTML = SECTIONS.map(x => `<button class="list-group-item list-group-item-action ${x === s ? 'disabled' : ''}" data-to="${x.id}">${esc(x.title)} ${x === s ? '<span class="muted">· current</span>' : ''}</button>`).join(''); new bootstrap.Modal('#moveTo').show(); }
+  else if (e.target.closest('[data-open]')) { e.preventDefault(); openPanel(curId); }
 });
-$('#mvList').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; curSec.entries = curSec.entries.filter(c => c !== curCode); SECTIONS.find(x => x.id === b.dataset.to).entries.push(curCode); bootstrap.Modal.getInstance('#moveTo').hide(); render(); toast(curCode + ' moved'); });
-$('#rmGo').onclick = () => { curSec.entries = curSec.entries.filter(c => c !== curCode); bootstrap.Modal.getInstance('#remove').hide(); render(); toast(curCode + ' removed'); };
+$('#mvList').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; curSec.entries = curSec.entries.filter(c => c !== curId); SECTIONS.find(x => x.id === b.dataset.to).entries.push(curId); bootstrap.Modal.getInstance('#moveTo').hide(); render(); toast(code(curId) + ' moved'); });
+$('#rmGo').onclick = () => { curSec.entries = curSec.entries.filter(c => c !== curId); E[curId].handbooks = E[curId].handbooks.filter(h => h.id !== H.id); bootstrap.Modal.getInstance('#remove').hide(); render(); toast(code(curId) + ' removed'); };
 $('#dsGo').onclick = () => { SECTIONS = SECTIONS.filter(x => x !== curSec); bootstrap.Modal.getInstance('#delSec').hide(); render(); toast('Section deleted'); };
-$('#addSection').onclick = () => { SECTIONS.push({ id: 's' + Date.now(), title: 'New section', level: 'section', intro: '', entries: [] }); render(); $$('.sec-edit').pop().classList.add('show'); };
+$('#addSection').onclick = () => { SECTIONS.push({ id: 'n' + Date.now(), title: 'New section', level: 'section', intro: '', outro: '', entries: [] }); render(); $$('.sec-edit').pop().classList.add('show'); };
 $('#fEntry').addEventListener('change', () => { $('#fEntry').classList.toggle('is-set', !!$('#fEntry').value); render(); });
 $('#collapseAll').onclick = () => { const hide = $$('.sec-body').some(b => b.style.display !== 'none'); $$('.sec-body').forEach(b => b.style.display = hide ? 'none' : ''); $('#collapseAll').innerHTML = hide ? '<i class="bi bi-arrows-expand"></i>Expand all' : '<i class="bi bi-arrows-collapse"></i>Collapse all'; };
 
-/* Add module search */
+/* Add module: find-or-create the edition of this term (EditionCopier) */
+const inTerm = m => Object.values(E).find(e => e.curriculum_module_id === m.id && e.term_id === T.id);
+const lastBefore = m => DATA.editions.filter(e => e.curriculum_module_id === m.id && e.term.order < T.order).sort((a, b) => b.term.order - a.term.order)[0];
+function addEdition(m, from) {
+  let e = inTerm(m);
+  if (!e) {
+    const id = 'new-' + m.id;
+    e = E[id] = { ...(from || {}), id, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
+      name: from ? from.name : (m.title || m.code), language: from ? from.language : H.language, ects: from ? from.ects : null };
+  }
+  if (!e.handbooks.some(h => h.id === H.id)) e.handbooks = [...e.handbooks, H];
+  curSec.entries.push(e.id);
+}
 function results() {
-  const q = $('#amQ').value.trim().toLowerCase(), inHb = new Set(SECTIONS.flatMap(s => s.entries));
-  let list = MODULES.filter(m => (!q || m.code.toLowerCase().includes(q) || m.title.toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
+  const q = $('#amQ').value.trim().toLowerCase(), inHb = new Set(SECTIONS.flatMap(s => s.entries).map(id => E[id].curriculum_module_id));
+  let list = DATA.modules.filter(m => (!q || m.code.toLowerCase().includes(q) || (m.title || '').toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
   if (!q) list = list.slice(0, 8);
   let h = list.map(m => {
     let state, btns;
-    if (inHb.has(m.code)) { const s = SECTIONS.find(x => x.entries.includes(m.code)); state = `already in “${esc(s.title)}”`; btns = '<button class="btn btn-default btn-sm" disabled>Added</button>'; }
+    const ed = inTerm(m), prev = lastBefore(m);
+    if (inHb.has(m.id)) { const s = SECTIONS.find(x => x.entries.some(id => E[id].curriculum_module_id === m.id)); state = `already in “${esc(s.title)}”`; btns = '<button class="btn btn-default btn-sm" disabled>Added</button>'; }
     else if (!m.active) { state = 'inactive'; btns = '<button class="btn btn-default btn-sm" disabled>Inactive</button>'; }
-    else if (D[m.code]) { state = `exists in WS 2026/27 · used in ${D[m.code].used} handbook(s)`; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.code}">Add</button>`; }
-    else if (m.first !== 'WS 2026/27') { state = 'missing · last: SoSe 2026'; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.code}">Copy from SoSe 2026</button><button class="btn btn-default btn-sm" data-pick="${m.code}">Empty</button>`; }
-    else { state = 'new · no earlier description'; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.code}">Add empty</button>`; }
-    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${esc(m.title)}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
+    else if (ed) { state = `exists in ${esc(T.short)} · used in ${ed.handbooks.length} handbook(s)`; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.id}">Add</button>`; }
+    else if (prev) { state = `missing · last: ${esc(prev.term.short)}`; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.id}" data-from="${prev.id}">Copy from ${esc(prev.term.short)}</button><button class="btn btn-default btn-sm" data-pick="${m.id}">Empty</button>`; }
+    else { state = 'new · no earlier description'; btns = `<button class="btn btn-primary btn-sm" data-pick="${m.id}">Add empty</button>`; }
+    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${esc(m.title || '—')}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
   }).join('');
   if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" onclick="toast('Module created and added')"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
   $('#amRes').innerHTML = h;
 }
 $('#amQ').addEventListener('input', results); $('#amInactive').addEventListener('change', results);
-$('#amRes').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; curSec.entries.push(b.dataset.pick); render(); results(); toast(b.dataset.pick + ' added to ' + curSec.title); });
+$('#amRes').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const m = DATA.module[+b.dataset.pick];
+  addEdition(m, b.dataset.from ? DATA.edition[+b.dataset.from] : null);
+  render(); results(); toast(m.code + ' added to ' + curSec.title);
+});
 
 /* Side panel */
-function openPanel(code) {
-  const m = M[code], d = D[code] || {};
-  $('#pTitle').textContent = `${code} · WS 2026/27`; $('#pSub').innerHTML = pill(st(code));
-  $('#pUsed').textContent = `Used in ${used(code)} handbook(s) this term. Changes apply to all of them.`;
-  $('#pName').value = m.name; $('#pLv').value = d.lv || ''; $('#pEcts').value = m.ects; $('#pLect').value = d.lecturers || '';
-  $(m.lang === 'de' ? '#pde' : '#pen').checked = true;
+function openPanel(id) {
+  const e = E[id];
+  $('#pTitle').textContent = `${e.module.code} · ${T.short}`; $('#pSub').innerHTML = pill(st(id));
+  $('#pUsed').textContent = `Used in ${used(id)} handbook(s) this term.${used(id) > 1 ? ' Changes apply to all of them.' : ''}`;
+  $('#pName').value = e.name || ''; $('#pLv').value = e.lv_number || ''; $('#pEcts').value = e.ects ?? ''; $('#pLect').value = e.lecturers || '';
+  $('#pGoals').value = e.learning_goals || ''; $('#pTopics').value = e.topics || '';
+  $(e.language === 'de' ? '#pde' : '#pen').checked = true;
+  $('#pFull').href = typeof e.id === 'number' ? `description-edit.html?id=${e.id}` : 'description-edit.html';
   new bootstrap.Offcanvas('#panel').show();
 }
 
+/* Check render: mock result, the last entry fails */
+$('#check').addEventListener('show.bs.modal', () => {
+  const all = SECTIONS.flatMap(s => s.entries), bad = all[all.length - 1];
+  $('#chkTitle').textContent = `Check render · ${P.name} · ${T.short}`;
+  $('#chkSum').innerHTML = `<span class="st st-ok">${all.length - (bad ? 1 : 0)} ok</span>${bad ? '<span class="st st-failed">1 failed</span>' : ''}<span class="muted ms-2">Each module is rendered alone.</span>`;
+  $('#chkRows').innerHTML = bad ? `<tr><td class="code">${esc(code(bad))}</td><td>${esc(E[bad].name)}</td><td>Literature</td><td>Table not closed (line 4)</td><td class="act"><a class="btn btn-default btn-sm" href="description-edit.html?id=${bad}">Open</a></td></tr>` : '';
+});
+
 /* Publish */
+$('#pubTitle').textContent = `Publish ${P.name} · ${T.short}?`;
 $('#publish').addEventListener('show.bs.modal', () => {
   const miss = SECTIONS.flatMap(s => s.entries).filter(c => st(c) !== 'published');
-  $('#pubDate').innerHTML = '<i class="bi bi-x-circle text-danger"></i><div>Issue date is not set. <a href="handbook-front-matter.html">Set it in front matter</a>. Required before publishing.</div>';
+  $('#pubDate').innerHTML = H.issue_date
+    ? `<i class="bi bi-check-circle text-success"></i><div>Issue date ${day(H.issue_date)}.</div>`
+    : `<i class="bi bi-x-circle text-danger"></i><div>Issue date is not set. <a href="${$('#fmLink').href}">Set it in front matter</a>. Required before publishing.</div>`;
   $('#pubMissN').textContent = miss.length;
-  $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${c}</span><div class="info text-truncate">${esc(M[c].name)}</div>${pill(st(c))}</div>`).join('');
-  $('#pubGo').disabled = true; $('#pubGo').title = 'Set the issue date first';
+  $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${pill(st(c))}</div>`).join('');
+  $('#pubGo').disabled = !H.issue_date; $('#pubGo').title = H.issue_date ? '' : 'Set the issue date first';
+  $('#pubGo').textContent = miss.length ? 'Publish anyway' : 'Publish';
 });
-$('#langToggle').onclick = e => { e.preventDefault(); toast('Language changes labels and section titles of this handbook only'); };
 
+/* Public link (placeholder domain) */
+const base = `https://mampf.example.org/modulhandbuch/${P.slug}`;
+const lastPub = DATA.handbooks.filter(h => h.study_program_id === P.id && h.status === 'published').sort((a, b) => b.term.order - a.term.order)[0];
+const termSlug = T.short.toLowerCase().replace(/\//g, '-').replace(/\s+/g, '-');
+$('#plTitle').textContent = `Public link · ${P.name}`;
+$('#plPage').value = base; $('#plEmbed').value = base + '?embed=1'; $('#plJson').value = base + '.json';
+$('#plNote').innerHTML = '<i class="bi bi-info-circle"></i><div>' + (lastPub && lastPub.id === H.id
+  ? 'The link shows this handbook (latest published term).'
+  : `${H.status === 'published' ? 'Not the latest published term' : 'Not published yet'}: the link shows ${lastPub ? esc(lastPub.term.short) : 'nothing yet'}. Add <code>/${esc(termSlug)}</code> for this term.`) + '</div>';
+
+/* Delete */
+const nEntries = SECTIONS.reduce((n, s) => n + s.entries.length, 0);
+$('#delText').innerHTML = H.status === 'published'
+  ? 'A published handbook cannot be deleted. Unpublish it first.'
+  : `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${SECTIONS.length} sections</b> and <b>${nEntries} entries</b>. Module descriptions stay.`;
+$('#delGo').classList.toggle('disabled', H.status === 'published');
+
+/* History: created / published from timestamps only */
+const hist = [];
+if (H.published_at) hist.push([H.published_at, 'Published']);
+hist.push([H.created_at, SRC ? `Cloned from ${SRC.term.short}` : 'Created']);
+$('#histList').innerHTML = hist.map(([t, what]) => `<li><span class="dot"></span><div><span class="when">${day(t)}</span></div><div class="what">${esc(what)}</div></li>`).join('');
+
+$('#langToggle').onclick = e => { e.preventDefault(); toast('Language changes labels and section titles of this handbook only'); };
 document.addEventListener('rolechange', render);
+applyRole(currentRole());
 render();
+});
 </script>
 </body></html>

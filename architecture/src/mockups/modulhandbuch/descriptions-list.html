@@ -385,11 +385,11 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 
   <div class="toolbar">
     <div class="search"><i class="bi bi-search"></i><input id="q" class="form-control" placeholder="Search code or name"></div>
-    <select id="fTerm" class="filter"><option value="">All terms</option><option selected>WS 2026/27</option><option>SoSe 2026</option><option>WS 2025/26</option></select>
+    <select id="fTerm" class="filter"></select>
     <select id="fProg" class="filter"></select>
-    <select id="fSubj" class="filter"><option value="">All subject areas</option><option value="cs">Informatik</option><option value="math">Mathematik</option><option value="general">Allgemeine Module</option></select>
+    <select id="fSubj" class="filter"><option value="">All subject areas</option></select>
     <select id="fLang" class="filter"><option value="">All languages</option><option value="de">German</option><option value="en">English</option></select>
-    <select id="fSrc" class="filter"><option value="">Any source</option><option value="new">New</option><option value="copied">Copied, unchanged</option><option value="edited">Edited since copy</option></select>
+    <select id="fSrc" class="filter"><option value="">Any source</option></select>
     <select id="fUsed" class="filter"><option value="">In any handbook</option><option value="none">In no handbook</option></select>
     <button class="link-btn" id="reset">Reset filters</button>
   </div>
@@ -553,203 +553,33 @@ function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.cha
 function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
-
-/* ===== Mock data (codes and names from the old system) ===== */
-const SUBJECT = { cs: 'Informatik', math: 'Mathematik', general: 'Allgemeine Module' };
-const TERMS = ['WS 2026/27', 'SoSe 2026', 'WS 2025/26', 'SoSe 2025', 'WS 2024/25', 'SoSe 2024', 'WS 2023/24'];
-const USERS = ['A. Becker', 'L. Hoffmann', 'system'];
-const LECTURERS = ['N. Vogel', 'K. Brandt', 'S. Lorenz', 'J. Winter', 'M. Albrecht', 'T. Kaiser', 'R. Engel', 'depending on teaching offer'];
-
-// code, name (printed, in its language), subject, language, ECTS, active, first term
-const MODULES_RAW = [
-  ['IACO', 'Applied Combinatorial Optimization', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IAD', 'Algorithmen und Datenstrukturen', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IADS2', 'Algorithms and Data Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAE', 'Algorithm Engineering', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAF', 'Application Field', 'cs', 'en', 16, 1, 'WS 2021/22'],
-  ['IAI', 'Artificial Intelligence', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IAIP', 'Artificial Intelligence for Programming', 'cs', 'en', 6, 1, 'WS 2021/22'],
-  ['IAML', 'Advanced Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IAP', 'Anfängerpraktikum', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IARCA', 'Algorithmic Randomness and Computable Analysis', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IASE', 'Advanced Software Engineering', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAuPl', 'Automated Planning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAus', 'Auslandsstudium', 'cs', 'de', 10, 1, 'WS 2013/14'],
-  ['IBa_100', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBa_50', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBil', 'Bildung durch Sommerschule, Ferienkurs oder Konferenz', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IBK', 'Bachelor-Kolloquium', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['IBN', 'Betriebssysteme und Netzwerke', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IBS', 'Bachelor-Seminar', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['ICCS', 'Computational Cognitive Science', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['ICG', 'Computer Graphics', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICGeo', 'Computational Geometry', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['ICNA', 'Complex Network Analysis', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICS', 'Computer Games (Game Engine Design)', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ICV', 'Computer Vision', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IDB', 'Datenbanken', 'cs', 'de', 8, 1, 'SoSe 2018'],
-  ['IDI', 'Didaktik der Informatik', 'cs', 'de', 4, 1, 'SoSe 2018'],
-  ['IDPA', 'Distributed and Parallel Algorithms', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IDS1', 'Discrete Structures 1', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDS2', 'Discrete Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDSTA', 'Data Science for Text Analytics', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IEPK', 'Einführung in die Programmierung mit Kotlin', 'cs', 'de', 4, 1, 'SoSe 2023'],
-  ['IFML', 'Fundamentals of Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IFP', 'Fortgeschrittenenpraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IGMA', 'Geometric Modeling and Animation', 'cs', 'en', 8, 1, 'SoSe 2015'],
-  ['IGNNS', 'Generative Neural Networks for the Sciences', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IHASC', 'Hardware Aware Scientific Computing', 'cs', 'en', 8, 1, 'SoSe 2021'],
-  ['IInd', 'Industriepraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IIntS', 'Intelligent Systems', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IIP', 'Inverse Problems', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IITS1', 'IT-Sicherheit 1', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS2', 'IT-Sicherheit 2', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS3', 'IT-Sicherheit 3', 'cs', 'de', 8, 1, 'WS 2026/27'],
-  ['IIuG', 'Informatik und Gesellschaft', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['ILat', 'Einführung in das Textsatzsystem LaTeX', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IMBTSA', 'Model-Based Time Series Analysis', 'cs', 'en', 8, 1, 'WS 2025/26'],
-  ['IMC', "Master's Colloquium", 'cs', 'en', 2, 1, 'WS 2021/22'],
-  ['IMI1', 'Mathematik für die Informatik 1', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMI2', 'Mathematik für die Informatik 2', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMLE', 'Machine Learning Essentials', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IMMD', 'Mining Massive Datasets', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IMoCh', 'Model Checking', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IMP', "Master's Advanced Practical", 'cs', 'en', 8, 1, 'WS 2021/22'],
-  ['IMS', "Master's Advanced Seminar", 'cs', 'en', 4, 1, 'WS 2021/22'],
-  ['IMT', "Master's Thesis", 'cs', 'en', 30, 1, 'WS 2021/22'],
-  ['INLPT', 'Natural Language Processing with Transformers', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IOML', 'Optimization for Machine Learning', 'cs', 'en', 8, 0, 'SoSe 2018'],
-  ['IOPSC', 'Object-Oriented Programming for Scientific Computing', 'cs', 'en', 6, 1, 'SoSe 2017'],
-  ['IPBB', 'Projektseminar Biomedizinische Bildanalyse', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IPGeo', 'Practical Geometry', 'cs', 'en', 8, 1, 'SoSe 2019'],
-  ['IPI', 'Einführung in die Praktische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IPK', 'Programmierkurs', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['IPM', 'IT Project Management', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['IRA', 'Randomized Algorithms', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IRL', 'Reinforcement Learning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IRMI', 'Robotics and Machine Intelligence', 'cs', 'en', 8, 1, 'WS 2026/27'],
-  ['ISE', 'Einführung ins Software Engineering', 'cs', 'de', 8, 1, 'WS 2025/26'],
-  ['ISV', 'Scientific Visualization', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ISWEco', 'Software Economics', 'cs', 'en', 6, 1, 'WS 2023/24'],
-  ['ISWEvol', 'Software Evolution', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWKM', 'Knowledge Management and Decision-Making in Software Engineering', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWRE', 'Requirements Engineering', 'cs', 'de', 6, 0, 'WS 2013/14'],
-  ['ITE', 'Einführung in die Technische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['ITH', 'Einführung in die Theoretische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IVCH', 'Visualisierung im Bereich Cultural Heritage', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IVV', 'Volume Visualization', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['MA1', 'Analysis I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA2', 'Analysis II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA3', 'Höhere Analysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA4', 'Lineare Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA5', 'Lineare Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA7', 'Einführung in die Numerik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA8', 'Einführung in die Wahrscheinlichkeitstheorie und Statistik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MAMB', 'Applied Mathematics in Biology: Single-cell omics', 'math', 'en', 8, 1, 'SoSe 2024'],
-  ['MB1', 'Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB2', 'Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB3', 'Funktionentheorie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB4', 'Funktionentheorie II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB5', 'Algebraische Topologie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB7', 'Grundlagen Geometrie und Topologie', 'math', 'de', 8, 1, 'SoSe 2025'],
-  ['MBA_100', 'Bachelorarbeit', 'math', 'de', 12, 1, 'WS 2013/14'],
-  ['MC1', 'Gewöhnliche Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC2', 'Partielle Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC3', 'Funktionalanalysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC4', 'Wahrscheinlichkeitstheorie', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MD1', 'Numerik', 'math', 'de', 8, 0, 'WS 2013/14'],
-  ['MD7', 'Die Programmiersprache R und ihre Anwendungen in der Stochastik', 'math', 'de', 4, 1, 'WS 2018/19'],
-  ['MD8', 'Numerical Linear Algebra', 'math', 'en', 8, 1, 'WS 2021/22'],
-  ['ME9', 'Logic, Type Theory and Functional Programming', 'math', 'en', 8, 1, 'SoSe 2026'],
-  ['MLat', 'Introduction to LaTeX', 'math', 'en', 2, 1, 'WS 2026/27'],
-  ['MM15', 'Grundmodul Numerik und Optimierung', 'math', 'de', 8, 1, 'WS 2022/23'],
-  ['SCFA', 'Field of Application', 'general', 'en', 16, 1, 'WS 2022/23'],
-  ['SCMT', "Master's Thesis", 'general', 'en', 30, 1, 'WS 2022/23'],
-  ['SCS', 'Master Seminar (Mathematics)', 'general', 'en', 6, 1, 'WS 2013/14'],
-];
-const NOTES = {
-  IACO: 'ab WiSe 2024/25 im MHB, ersetzt Optimization for Machine Learning',
-  IAML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IFML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IOML: 'ab SS 2018 im MHB, ab WiSe 24/25 Änderung zu Applied Combinatorial Optimization',
-  ISWRE: 'Requirements Engineering, ab WS 25/26 nicht mehr im MHB',
-  MD1: 'Numerik, ab SS 2026 nicht mehr im MHB',
-  IITS3: 'IT-Sicherheit 3 (für MSc) ab WS 2026/27 im MHB',
-  IRMI: 'Robotics and Machine Intelligence ab WiSe 26/27 im MHB',
-  ISE: 'Änderung von ISW auf ISE zum WS 25/26',
-};
-
-const MODULES = MODULES_RAW.map(([code, name, subject, lng, ects, active, first]) => ({
-  id: code, code, title: name, name, subject, lang: lng, ects, active: !!active, first,
-  last: active ? 'WS 2026/27' : (code === 'ISWRE' ? 'SoSe 2025' : 'WS 2025/26'),
-  notes: NOTES[code] || '',
-}));
-function termIdx(t) { const m = t.match(/(WS|SoSe) (\d{4})/); return +m[2] * 2 + (m[1] === 'WS' ? 1 : 0); }
-MODULES.forEach(m => { m.terms = termIdx(m.last) - termIdx(m.first) + 1; });
-
-const PROGRAMS = [
-  { id: 13, name: 'Informatik BSc 100%', short: 'Informatik BSc 100', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 10, name: 'Informatik BSc 100% alt', short: 'Informatik BSc 100 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 100% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 16, name: 'Informatik BSc 50%', short: 'Informatik BSc 50', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 11, name: 'Informatik BSc 50% alt', short: 'Informatik BSc 50 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 50% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 3, name: 'Informatik BSc (alt PO 3.7.2012)', short: 'Informatik BSc alt', lang: 'de', expires: '2024-01-01', count: 21, latest: 'WS 2023/24', info: 'MHB für den Bachelor Angewandte Informatik nach der alten PO vom 3.7.2012' },
-  { id: 2, name: 'Informatik Lehramt', short: 'Informatik Lehramt', lang: 'de', expires: '2025-01-01', count: 23, latest: 'WS 2024/25', info: '' },
-  { id: 5, name: 'Informatik MSc AI alt', short: 'Informatik MSc AI alt', lang: 'de', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Angewandte Informatik nach der alten PO vom 22.07.2010 (letzte Änderung vom 07.02.2013)' },
-  { id: 15, name: 'Informatik MSc Data and Computer Science', short: 'Informatik MSc DaCS', lang: 'en', expires: '', count: 11, latest: 'WS 2026/27', info: 'MHB für den MSc DaCS (englisch) gültig ab WiSe 2021/22, PO Änderung vom 29.09.2021, letzte Änderung der PO vom 05.10.2022' },
-  { id: 6, name: 'Mathematik MSc (alt)', short: 'MaM', lang: 'de', expires: '2024-01-01', count: 1, latest: 'WS 2014/15', info: '' },
-  { id: 1, name: 'Mathematik BSc 100%', short: 'Mathematik BSc 100', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 9, name: 'Mathematik BSc 50%', short: 'Mathematik BSc 50', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 4, name: 'Mathematik Lehramt', short: 'Mathematik Lehramt', lang: 'de', expires: '2024-01-01', count: 19, latest: 'WS 2023/24', info: '' },
-  { id: 12, name: 'Mathematik MSc', short: 'Mathematik MSc', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Master Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 18, name: 'Mathematik MSc Machine Learning and Data Science', short: 'Mathematik MSc MLDS', lang: 'en', expires: '', count: 5, latest: 'WS 2026/27', info: 'MHB für den MSc MLDS (englisch) gültig ab WiSe 2024/25' },
-  { id: 17, name: 'SciComp MSc', short: 'SciComp MSc', lang: 'en', expires: '', count: 9, latest: 'WS 2026/27', info: 'MHB für den Master Scientific Computing nach der PO vom 05.10.2022' },
-  { id: 7, name: 'SciComp MSc old', short: 'SciComp MSc old', lang: 'en', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Scientific Computing nach der alten PO vom 22.04.2013' },
-];
-const TODAY = '2026-11-21';
-PROGRAMS.forEach(p => { p.expired = !!p.expires && p.expires <= TODAY; });
-const ACTIVE_PROGRAMS = PROGRAMS.filter(p => !p.expired);
-
-/* Descriptions (ModuleEdition) for the newest terms */
-function makeDescriptions() {
-  const out = [];
-  ['WS 2026/27', 'SoSe 2026', 'WS 2025/26'].forEach((term, ti) => {
-    MODULES.filter(m => m.active || ti > 0).forEach(m => {
-      if (ti === 0 && !m.active) return;
-      const h = hash(m.code + term);
-      const status = ti > 0 ? 'published' : (h % 10 < 3 ? 'created' : h % 10 < 4 ? 'checked' : 'published');
-      const used = ['ILat', 'IAML'].includes(m.code) && ti === 0 ? 0 : 1 + h % 3;
-      const source = m.first === term ? 'new' : (status === 'created' ? 'edited' : (h % 3 ? 'copied' : 'edited'));
-      const day = 1 + h % 20;
-      out.push({
-        id: m.code + '|' + term, code: m.code, name: m.name, term, lang: m.lang, ects: m.ects, subject: m.subject,
-        status, used, source, lv: '13' + String(1000000 + h % 8999999).slice(0, 8),
-        lecturers: pick(m.code, LECTURERS), cycle: pick(m.code + 'c', ['every winter semester', 'every summer semester', 'each semester', 'irregular']),
-        responsible: pick(m.code + 'r', LECTURERS.slice(0, 7)),
-        changed: (ti === 0 ? '2026-' + (10 + h % 2) + '-' : '2026-0' + (4 + ti) + '-') + String(day).padStart(2, '0'),
-        by: source === 'copied' ? 'system' : pick(m.code, USERS.slice(0, 2)),
-      });
-    });
-  });
-  return out;
-}
-const DESCRIPTIONS = makeDescriptions();
-Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, status: 'published', source: 'edited', changed: '2026-10-15', by: 'A. Becker' });
 </script>
+<script src="mock-data.js"></script>
 <script>
-const progsFor = d => ACTIVE_PROGRAMS.filter(p => (d.subject === 'math' ? /Mathematik|SciComp/ : d.subject === 'cs' ? /Informatik|SciComp/ : /SciComp|MSc/).test(p.name) && hash(d.code + p.short) % 3 === 0).slice(0, d.used).map(p => p.name);
-DESCRIPTIONS.forEach(d => { d.programs = d.used ? progsFor(d) : []; while (d.programs.length < d.used) d.programs.push(ACTIVE_PROGRAMS[(hash(d.code) + d.programs.length) % ACTIVE_PROGRAMS.length].name); d.programs = [...new Set(d.programs)]; });
-$('#fProg').innerHTML = '<option value="">All programs</option>' + ACTIVE_PROGRAMS.map(p => `<option>${esc(p.name)}</option>`).join('');
+loadMockData().then(D => {
+const DESCRIPTIONS = D.editions;
+const LATEST = [...D.terms].reverse().find(t => DESCRIPTIONS.some(d => d.term === t));
+const SRC = Object.fromEntries(D.editionSources.map(v => [v.key, v.label_en]));
+const editUrl = d => `description-edit.html?id=${d.id}`;
+const progNames = d => d.handbooks.map(h => h.program.name);
+
+$('#fTerm').innerHTML = '<option value="">All terms</option>' + [...D.terms].reverse()
+  .map(t => `<option value="${t.id}" ${t === LATEST ? 'selected' : ''}>${esc(t.short)}</option>`).join('');
+$('#fProg').innerHTML = '<option value="">All programs</option>' + D.programs
+  .map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+$('#fSubj').insertAdjacentHTML('beforeend', D.subjectAreas.map(a => `<option value="${a.key}">${esc(a.label_de)}</option>`).join(''));
+$('#fSrc').insertAdjacentHTML('beforeend', D.editionSources.map(v => `<option value="${v.key}">${esc(v.label_en)}</option>`).join(''));
+
 let status = '';
-const SRC = { new: 'new', copied: 'copied', edited: 'edited' };
 const base = d => {
   const q = $('#q').value.trim().toLowerCase();
-  if (q && !(d.code.toLowerCase().includes(q) || d.name.toLowerCase().includes(q))) return false;
-  if ($('#fTerm').value && d.term !== $('#fTerm').value) return false;
-  if ($('#fProg').value && !d.programs.includes($('#fProg').value)) return false;
-  if ($('#fSubj').value && d.subject !== $('#fSubj').value) return false;
-  if ($('#fLang').value && d.lang !== $('#fLang').value) return false;
+  if (q && !(d.module.code.toLowerCase().includes(q) || d.name.toLowerCase().includes(q))) return false;
+  if ($('#fTerm').value && d.term_id !== +$('#fTerm').value) return false;
+  if ($('#fProg').value && !d.handbooks.some(h => h.study_program_id === +$('#fProg').value)) return false;
+  if ($('#fSubj').value && d.module.subject_area !== $('#fSubj').value) return false;
+  if ($('#fLang').value && d.language !== $('#fLang').value) return false;
   if ($('#fSrc').value && d.source !== $('#fSrc').value) return false;
-  if ($('#fUsed').value === 'none' && d.used) return false;
+  if ($('#fUsed').value === 'none' && d.handbooks.length) return false;
   return true;
 };
 const grid = Grid({
@@ -761,28 +591,28 @@ const grid = Grid({
            <li><a class="dropdown-item" href="#" data-bulk="published"><span class="st st-published">published</span></a></li></ul></div>
          <button class="btn btn-danger-o btn-sm" data-bulk="delete"><i class="bi bi-trash"></i>Delete</button>`,
   columns: [
-    { key: 'code', label: 'Code', render: d => `<span class="code">${esc(d.code)}</span>` },
+    { key: 'code', label: 'Code', sortVal: d => d.module.code, render: d => `<span class="code">${esc(d.module.code)}</span>` },
     { key: 'name', label: 'Name', cls: 'trunc' },
-    { key: 'term', label: 'Term', sortVal: d => termIdx(d.term) },
-    { key: 'lang', label: 'Lang', render: d => lang(d.lang) },
+    { key: 'term', label: 'Term', sortVal: d => d.term.order, render: d => esc(d.term.short) },
+    { key: 'language', label: 'Lang', render: d => lang(d.language) },
     { key: 'ects', label: 'ECTS', cls: 'num', visible: false },
-    { key: 'lv', label: 'LV-Nr.', visible: false },
-    { key: 'subject', label: 'Subject area', visible: false, render: d => SUBJECT[d.subject] },
+    { key: 'lv_number', label: 'LV-Nr.', visible: false },
+    { key: 'subject', label: 'Subject area', visible: false, sortVal: d => d.module.subject_area, render: d => esc(D.subjectLabel[d.module.subject_area]) },
     { key: 'lecturers', label: 'Lecturers', cls: 'trunc', visible: false },
     { key: 'cycle', label: 'Cycle', visible: false },
-    { key: 'responsible', label: 'Responsible', visible: false },
+    { key: 'responsible', label: 'Responsible', visible: false, sortVal: d => d.responsible ? d.responsible.name : '', render: d => d.responsible ? esc(d.responsible.name) : '<span class="sub">—</span>' },
     { key: 'status', label: 'Status', render: d => pill(d.status) },
-    { key: 'source', label: 'Source', render: d => `<span class="sub">${{ new: 'new', copied: 'copied, unchanged', edited: 'edited since copy' }[d.source]}</span>` },
-    { key: 'used', label: 'Used in', cls: 'num', render: d => d.used ? `<span data-bs-toggle="tooltip" title="${esc(d.programs.join(', '))}"><i class="bi bi-link-45deg"></i>${d.used}</span>` : '<span class="st st-draft">none</span>' },
-    { key: 'changed', label: 'Last changed', render: d => `${fmtDate(d.changed)} <span class="sub">· ${esc(d.by)}</span>` },
+    { key: 'source', label: 'Source', render: d => `<span class="sub">${esc(SRC[d.source])}</span>` },
+    { key: 'used', label: 'Used in', cls: 'num', sortVal: d => d.handbooks.length, render: d => d.handbooks.length ? `<span data-bs-toggle="tooltip" title="${esc(progNames(d).join(', '))}"><i class="bi bi-link-45deg"></i>${d.handbooks.length}</span>` : '<span class="st st-draft">none</span>' },
+    { key: 'changed', label: 'Last changed', sortVal: d => d.updated_at, render: d => `${fmtDate(d.updated_at.slice(0, 10))} <span class="sub">· ${esc(d.updatedBy ? d.updatedBy.name : '—')}</span>` },
     { key: 'act', label: '', cls: 'act', sortable: false, render: d => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
-      <li><a class="dropdown-item" href="description-edit.html"><i class="bi bi-pencil-square"></i>Open</a></li>
+      <li><a class="dropdown-item" href="${editUrl(d)}"><i class="bi bi-pencil-square"></i>Open</a></li>
       <li><a class="dropdown-item" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a></li>
       <li><a class="dropdown-item" href="public-module.html"><i class="bi bi-globe2"></i>Public page</a></li>
       <li class="admin-only"><hr class="dropdown-divider"></li>
-      <li class="admin-only"><a class="dropdown-item text-danger ${d.used ? 'disabled' : ''}" href="#">${'<i class="bi bi-trash"></i>Delete'}${d.used ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },
+      <li class="admin-only"><a class="dropdown-item text-danger ${d.handbooks.length ? 'disabled' : ''}" href="#">${'<i class="bi bi-trash"></i>Delete'}${d.handbooks.length ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },
   ],
-  onRow: () => location.href = 'description-edit.html',
+  onRow: d => location.href = editUrl(d),
   onRender: () => {
     const rows = DESCRIPTIONS.filter(base), c = s => rows.filter(d => d.status === s).length;
     $('#chips').innerHTML = [['', 'All', rows.length], ['created', 'Created', c('created')], ['checked', 'Checked', c('checked')], ['published', 'Published', c('published')]]
@@ -793,7 +623,7 @@ const grid = Grid({
 });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { status = b.dataset.s; grid.refresh(); } });
 ['#q', '#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).addEventListener('input', grid.refresh));
-$('#reset').onclick = () => { $('#q').value = ''; $('#fTerm').value = 'WS 2026/27'; ['#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).value = ''); status = ''; grid.refresh(); };
+$('#reset').onclick = () => { $('#q').value = ''; $('#fTerm').value = String(LATEST.id); ['#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).value = ''); status = ''; grid.refresh(); };
 
 /* Columns menu */
 $('#colMenu').innerHTML = '<div class="fw-semibold mb-2">Columns</div>' + grid.columns.filter(c => c.label).map(c =>
@@ -806,24 +636,25 @@ $('#grid').addEventListener('click', e => {
   const b = e.target.closest('[data-bulk]'); if (!b) return;
   const sel = grid.selected().map(id => DESCRIPTIONS.find(d => d.id === id));
   if (b.dataset.bulk === 'delete') {
-    const ok = sel.filter(d => !d.used), skip = sel.length - ok.length;
-    $('#delBody').innerHTML = `<div>${ok.map(d => `<div><b>${d.code}</b> · ${d.term}</div>`).join('') || 'None of the selected can be deleted.'}</div>${skip ? `<div class="muted mt-2">${skip} skipped: still in a handbook.</div>` : ''}<div class="mt-2">They are in no handbook. This cannot be undone.</div>`;
+    const ok = sel.filter(d => !d.handbooks.length), skip = sel.length - ok.length;
+    $('#delBody').innerHTML = `<div>${ok.map(d => `<div><b>${esc(d.module.code)}</b> · ${esc(d.term.short)}</div>`).join('') || 'None of the selected can be deleted.'}</div>${skip ? `<div class="muted mt-2">${skip} skipped: still in a handbook.</div>` : ''}<div class="mt-2">They are in no handbook. This cannot be undone.</div>`;
     $('#delGo').disabled = !ok.length; pending = { to: 'delete', ok };
     new bootstrap.Modal('#del').show(); return;
   }
   const to = b.dataset.bulk, need = ['created', 'checked', 'published'].filter(s => s !== to);
   const ok = sel.filter(d => need.includes(d.status)), skip = sel.filter(d => !need.includes(d.status));
-  const shared = ok.filter(d => d.used > 1).length;
+  const shared = ok.filter(d => d.handbooks.length > 1).length;
   const verb = { created: 'Set to created', checked: 'Mark checked', published: 'Publish' }[to];
   $('#bpTitle').textContent = `${verb}: ${ok.length} description${ok.length === 1 ? '' : 's'}?`;
   $('#bpBody').innerHTML = (to === 'published' ? `<div class="mb-2">They appear in the official PDF and on public pages of published handbooks.</div>` : '') +
     (to !== 'published' && ok.some(d => d.status === 'published') ? `<div class="mb-2">Published ones disappear from official PDFs until published again.</div>` : '') +
     (shared ? `<div class="mb-2"><i class="bi bi-link-45deg"></i> ${shared} are used in more than one handbook.</div>` : '') +
-    (skip.length ? `<div class="muted">${skip.length} skipped (already in that status): ${skip.slice(0, 6).map(d => d.code).join(', ')}${skip.length > 6 ? ' …' : ''}</div>` : '');
+    (skip.length ? `<div class="muted">${skip.length} skipped (already in that status): ${skip.slice(0, 6).map(d => esc(d.module.code)).join(', ')}${skip.length > 6 ? ' …' : ''}</div>` : '');
   $('#bpGo').textContent = `${verb} ${ok.length}`; $('#bpGo').disabled = !ok.length;
   pending = { to, ok }; new bootstrap.Modal('#bulkPub').show();
 });
 $('#bpGo').onclick = () => { pending.ok.forEach(d => d.status = pending.to); bootstrap.Modal.getInstance('#bulkPub').hide(); grid.clearSelection(); toast(`${pending.ok.length} updated`); };
 $('#delGo').onclick = () => { pending.ok.forEach(d => DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1)); bootstrap.Modal.getInstance('#del').hide(); grid.clearSelection(); toast(`${pending.ok.length} deleted`); };
+});
 </script>
 </body></html>

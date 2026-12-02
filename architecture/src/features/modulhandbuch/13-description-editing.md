@@ -54,8 +54,8 @@ Used in 3 handbooks: MSc Mathematik, MSc DaCS, MSc SciComp
 
 Language        (•) en  ( ) de
 Name            [Applied Combinatorial Optimization        ]
-LV-Nr.          [1300282205]       ECTS [8]
-Lecturers       [Bogdan Savchynskyy                        ]
+LV-Nr.          [9900001003]       ECTS [8]
+Lecturers       [David Daten                               ]
 Duration        [one semester]     Cycle [every winter semester]
 Format          [Lecture 4 SWS + Exercise course 2 SWS     ]
 Workload        [240 h; thereof 60 h lectures …            ]
@@ -67,9 +67,9 @@ Topics          [The course is devoted to …                 ]
 Prerequisites   [recommended: Linear Algebra, Analysis …    ]
 Exam modalities [                                           ]
 Credit award    [The module is completed with a graded oral …]
-Literature      [Savchynskyy, Bogdan. Discrete graphical …  ]
+Literature      [Daten, David. Lecture notes on …          ]
 ── internal ──────────────────────────────────────────────
-Responsible     [Savchynskyy, Bogdan ▾]
+Responsible     [Dr. David Daten ▾]
 Remarks         [                                           ]
 Status  ( ○ created | ◐ checked | ● published )         [Cancel] [Save]
 History ▸
@@ -108,7 +108,7 @@ The status stays ● published. To take it out of the official PDFs, set the sta
 
 ```
 Literature                                         compared with SoSe 2026
-  Savchynskyy, Bogdan. Discrete graphical models …
+  Daten, David. Lecture notes on combinatorial optimization …
 - Korte, Bernhard H. Combinatorial optimization. Berlin: Springer, 2008.
 + Korte, Bernhard H. Combinatorial optimization. Berlin: Springer, 2011.
   Beck, Amir. First-order methods in optimization …

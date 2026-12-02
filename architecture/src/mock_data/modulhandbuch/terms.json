@@ -30,5 +30,13 @@
     "label_de": "Wintersemester 2026/27",
     "label_en": "Winter term 2026/27",
     "short": "WS 2026/27"
+  },
+  {
+    "id": 5,
+    "year": 2027,
+    "season": "SS",
+    "label_de": "Sommersemester 2027",
+    "label_en": "Summer term 2027",
+    "short": "SoSe 2027"
   }
 ]

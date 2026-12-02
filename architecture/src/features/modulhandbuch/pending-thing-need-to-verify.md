@@ -71,3 +71,14 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 
 - [ ] Full history (old → new per change) or only "created / updated by"? Decides whether History flows Hi3 / Hi4 are possible. Is the old `History` field (old / new per field) actually used? → [History](18-history.md), [Domain Model](01-domain-model.md#cloning-export-access)
 - [ ] **TODO after the decision:** define the History model (e.g., `versions` table) in [Domain Model](01-domain-model.md) and add `versions.json` to the [mock data](../../mock_data/modulhandbuch/README.md), matching the existing records (field changes, status changes, structure events like "IAD removed from Wahlmodule Informatik").
+- [ ] **Mockups with history** (update once `versions.json` exists): [Description edit](../../mockups/modulhandbuch/description-edit.html), [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) (History panel), [Study program detail](../../mockups/modulhandbuch/study-program-detail.html) — for now these show only created / last changed / published from timestamps, or a placeholder. [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) also has a history block and is not on mock data yet (see §10).
+
+## 10. Mockups not yet on mock data
+
+Already on [mock data](../../mock_data/modulhandbuch/README.md): master data (modules, programs, program detail), descriptions list, description edit, handbooks list, handbook editor. The rest still use their own inline data:
+
+- [ ] **[Handbook front matter](../../mockups/modulhandbuch/handbook-front-matter.html):** unclear what this page must cover. Recheck against the old Latex Elemente (Header / Intro / Footer) and [Handbooks](04-handbooks.md) (`title`, `subtitle`, `issue_date`, `intro`, `outro`) before converting.
+- [ ] **[Import report](../../mockups/modulhandbuch/import-report.html):** waits for the migration decisions (see §3 and §4: code clean‑up, placeholder codes, lecturer matching).
+- [ ] **[Index](../../mockups/modulhandbuch/index.html):** works as the start page; recheck its texts and links once the other pages are final.
+- [ ] **[Public handbook](../../mockups/modulhandbuch/public-handbook.html)** (and [Public module](../../mockups/modulhandbuch/public-module.html)): unclear what the public pages should look like; no existing site to compare with yet. Depends on the old‑links question in §7.
+- [ ] **[Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html):** convert after the History decision (§9), since a large part of the page is history.

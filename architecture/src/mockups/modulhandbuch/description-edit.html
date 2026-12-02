@@ -369,143 +369,58 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 </div></header>
 <main class="page">
-  <div class="crumbs"><a href="descriptions-list.html">Module descriptions</a><i class="bi bi-chevron-right"></i>WS 2026/27<i class="bi bi-chevron-right"></i>IACO</div>
+  <div class="crumbs"><a href="descriptions-list.html">Module descriptions</a><i class="bi bi-chevron-right"></i><span id="crTerm"></span><i class="bi bi-chevron-right"></i><span id="crCode"></span></div>
   <div class="page-head">
     <div>
-      <h1 class="page-title">IACO · Applied Combinatorial Optimization <span id="stPill" class="st st-published ms-2">published</span></h1>
-      <div class="page-sub">WS 2026/27 · Informatik · copied from SoSe 2026</div>
+      <h1 class="page-title"><span id="hTitle"></span> <span id="stPill" class="st ms-2"></span></h1>
+      <div class="page-sub" id="hSub"></div>
     </div>
     <div class="page-actions">
       <div class="btn-group">
-        <a class="btn btn-default btn-icon" href="#" title="Previous" style="width:32px"><i class="bi bi-chevron-left"></i></a>
-        <span class="btn btn-default" style="pointer-events:none">3 of 12 · WS 2026/27</span>
-        <a class="btn btn-default btn-icon" href="#" title="Next" style="width:32px"><i class="bi bi-chevron-right"></i></a>
+        <a class="btn btn-default btn-icon" id="prev" href="#" title="Previous" style="width:32px"><i class="bi bi-chevron-left"></i></a>
+        <span class="btn btn-default" style="pointer-events:none" id="pos"></span>
+        <a class="btn btn-default btn-icon" id="next" href="#" title="Next" style="width:32px"><i class="bi bi-chevron-right"></i></a>
       </div>
       <button class="btn btn-default" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</button>
       <button class="btn btn-primary admin-only" id="save"><i class="bi bi-check2"></i>Save</button>
     </div>
   </div>
 
-  <div class="banner banner-info"><i class="bi bi-link-45deg"></i><div>Used in <b>3 handbooks</b> in WS 2026/27: Mathematik MSc, Informatik MSc DaCS, SciComp MSc. Changes apply to all of them.</div></div>
+  <div class="banner" id="usedBanner"></div>
 
   <div class="with-side">
     <div>
       <div class="utabs mb-3" style="margin-bottom:12px">
         <a href="#" class="active" data-tab="edit"><i class="bi bi-pencil"></i>Edit</a>
         <a href="#" data-tab="preview"><i class="bi bi-eye"></i>Preview</a>
-        <div class="ms-auto d-flex align-items-center gap-2 pb-1">
-          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="cmp"><label class="form-check-label" for="cmp">Compare with SoSe 2026</label></div>
+        <div class="ms-auto d-flex align-items-center gap-2 pb-1" id="cmpWrap">
+          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="cmp"><label class="form-check-label" for="cmp" id="cmpLabel"></label></div>
         </div>
       </div>
 
       <div id="tabEdit">
         <div class="box">
           <div class="box-head">General</div>
-          <div class="box-body">
-            <div class="fgrid">
-              <label>Language <span class="hint">Of teaching and of this text</span></label>
-              <div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input ro-field dirty" type="radio" name="lng" id="lde"><label class="form-check-label" for="lde">German</label></div><div class="form-check"><input class="form-check-input ro-field dirty" type="radio" name="lng" id="len" checked><label class="form-check-label" for="len">English</label></div></div>
-              <label>Name <span class="hint">Printed name</span></label>
-              <input class="form-control ro-field dirty" value="Applied Combinatorial Optimization">
-              <label>LV-Nr.</label>
-              <div class="row2"><input class="form-control ro-field dirty" value="1300282205"><div class="d-flex align-items-center gap-2"><label class="fw-semibold" style="width:60px">ECTS</label><input class="form-control ro-field dirty" type="number" value="8" style="max-width:100px"></div></div>
-              <label>Lecturers</label>
-              <input class="form-control ro-field dirty" value="Bogdan Savchynskyy">
-              <label>Duration</label>
-              <div class="row2"><input class="form-control ro-field dirty" value="one semester"><div class="d-flex align-items-center gap-2"><label class="fw-semibold" style="width:60px">Cycle</label><input class="form-control ro-field dirty" value="every winter semester"></div></div>
-              <label>Format <span class="hint">Lehrform / SWS</span></label>
-              <input class="form-control ro-field dirty" value="Lecture 4 SWS + Exercise course 2 SWS">
-              <label>Workload</label>
-              <textarea class="form-control ro-field dirty" rows="5">240 h; thereof
-- 60 h lectures
-- 30 h exercises
-- 24 h preparation for exam
-- 126 h self-study and working on assignments/projects (optionally in groups)</textarea>
-              <label>Usability <span class="hint">Verwendbarkeit</span></label>
-              <div><textarea class="form-control ro-field dirty" rows="5">- M.Sc. Data and Computer Science
-- M.Sc. Mathematik
-- M.Sc. Scientific Computing
-
-Cannot be combined with Optimization for Machine Learning.</textarea>
-                <div class="cmp diff" style="display:none"><div class="ctx">- M.Sc. Data and Computer Science</div><div class="ctx">- M.Sc. Mathematik</div><div class="add">- M.Sc. Scientific Computing</div><div class="ctx">Cannot be combined with Optimization for Machine Learning.</div></div></div>
-              <label>Exam scheme <span class="hint">Prüfungsschema</span></label>
-              <input class="form-control ro-field dirty" value="1+1" style="max-width:200px">
-            </div>
-          </div>
+          <div class="box-body"><div class="fgrid" id="fGeneral"></div></div>
         </div>
-
         <div class="box">
           <div class="box-head">Content</div>
-          <div class="box-body">
-            <div class="fgrid">
-              <label>Learning goals <span class="hint">Lernziele</span></label>
-              <div><textarea class="form-control ro-field dirty" rows="7">The students
-- can analyze combinatorial optimization methods and estimate the area of their potential application;
-- can competently apply existing optimization algorithms and program packages;
-- know typical combinatorial optimization techniques and have a sufficient background for an independent literature search;
-- understand the basics of convex analysis, convex optimization, convex duality theory, (integer) linear programs and their geometry.</textarea>
-                <div class="cmp muted" style="display:none"><i class="bi bi-check2"></i> unchanged</div></div>
-              <label>Topics <span class="hint">Inhalt</span></label>
-              <div><textarea class="form-control ro-field dirty" rows="9">The course is devoted to combinatorial optimization, which includes but is not limited to algorithms on graphs, integer linear programming, pseudo-boolean optimization, matroids and submodularity.
-
-- Combinatorial problems and their computational complexity: Overview
-- Linear and integer linear programs and their geometry: Convexity, polyhedra, LP relaxation
-- Lagrange duality: Subgradient, optimality conditions, relation to LP relaxation, reduced costs
-- Systematic exact combinatorial methods: Branching and cutting
-- Greedy algorithms: (Sub-)Optimality, matroids
-- Min-cost-flow: Problem subclasses, theoretical properties and practical algorithms
-- Learning parameters of combinatorial problems from training data</textarea>
-                <div class="cmp diff" style="display:none"><div class="ctx">… Systematic exact combinatorial methods: Branching and cutting</div><div class="del">- Scalable dual techniques: Non-smooth first order methods, smoothing, primal-dual algorithm</div><div class="ctx">- Greedy algorithms: (Sub-)Optimality, matroids …</div></div></div>
-              <label>Prerequisites <span class="hint">Voraussetzungen</span></label>
-              <div><textarea class="form-control ro-field dirty" rows="2">Recommended: Linear Algebra, Analysis (or, equivalently, Mathematics for computer science) and Algorithms and data structures.</textarea>
-                <div class="cmp muted" style="display:none"><i class="bi bi-check2"></i> unchanged</div></div>
-              <label>Exam modalities <span class="hint">Prüfungsmodalitäten</span></label>
-              <textarea class="form-control ro-field dirty" rows="2">Graded oral examination.</textarea>
-              <label>Credit award <span class="hint">Vergabe der LP</span></label>
-              <textarea class="form-control ro-field dirty" rows="3">The module is completed with a graded oral examination. The final grade of the module is determined by the grade of the examination. The requirements for the assignment of credits follow the regulations in section modalities for examinations.</textarea>
-              <label>Literature</label>
-              <div><textarea class="form-control ro-field dirty" rows="6">- Savchynskyy, Bogdan. Discrete graphical models – an optimization perspective. Foundations and Trends in Computer Graphics and Vision 11.3-4 (2019).
-- Boyd, Stephen P., and Lieven Vandenberghe. Convex optimization. Cambridge University Press, 2004.
-- Korte, Bernhard H. Combinatorial optimization. Berlin: Springer, 2011.
-- Beck, Amir. First-order methods in optimization. SIAM, 2017.
-- Ahuja, Ravindra K., Thomas L. Magnanti, and James B. Orlin. Network flows. 1988.</textarea>
-                <div class="cmp" style="display:none"><div class="diff"><div class="ctx">- Boyd, Stephen P., and Lieven Vandenberghe. Convex optimization …</div><div>- Korte, Bernhard H. Combinatorial optimization. Berlin: Springer, <del class="w">2008</del><ins class="w">2011</ins>.</div><div class="ctx">- Beck, Amir. First-order methods in optimization …</div></div></div></div>
-            </div>
-          </div>
+          <div class="box-body"><div class="fgrid" id="fContent"></div></div>
         </div>
-
         <div class="box admin-only">
           <div class="box-head"><i class="bi bi-lock"></i>Internal <span class="muted fw-normal">· never exported</span></div>
           <div class="box-body">
             <div class="fgrid">
               <label>Responsible <span class="hint">MaMpf user</span></label>
-              <select class="form-select" style="max-width:320px"><option>— none —</option><option selected>Savchynskyy, Bogdan</option><option>Vogel, N.</option></select>
+              <select class="form-select" id="fResp" style="max-width:320px"></select>
               <label>Remarks</label>
-              <textarea class="form-control" rows="2">New literature list received by mail on 14.10.2026.</textarea>
+              <textarea class="form-control" rows="2" id="fRemarks"></textarea>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="tabPreview" style="display:none">
-        <div class="mpage">
-          <div class="mtitle">Applied Combinatorial Optimization</div>
-          <table class="mtable"><tr><th>LV-Nr.</th><th>Name</th><th>Kürzel</th><th>LP</th><th>Dauer</th><th>Angebotsturnus</th></tr>
-            <tr><td>1300282205</td><td>Applied Combinatorial Optimization</td><td>IACO</td><td>8</td><td>one semester</td><td>every winter semester</td></tr></table>
-          <div class="mrow"><div>Format</div><div>Lecture 4 SWS + Exercise course 2 SWS</div></div>
-          <div class="mrow"><div>Arbeitsaufwand</div><div>240 h; thereof<ul><li>60 h lectures</li><li>30 h exercises</li><li>24 h preparation for exam</li><li>126 h self-study and working on assignments/projects</li></ul></div></div>
-          <div class="mrow"><div>Verwendbarkeit</div><div><ul><li>M.Sc. Data and Computer Science</li><li>M.Sc. Mathematik</li><li>M.Sc. Scientific Computing</li></ul>Cannot be combined with Optimization for Machine Learning.</div></div>
-          <div class="mrow"><div>Sprache</div><div>English</div></div>
-          <div class="mrow"><div>Lehrende</div><div>Bogdan Savchynskyy</div></div>
-          <div class="mrow"><div>Prüfungsschema</div><div>1+1</div></div>
-          <div class="mrow"><div>Lernziele</div><div>The students<ul><li>can analyze combinatorial optimization methods …</li><li>can competently apply existing optimization algorithms …</li><li>know typical combinatorial optimization techniques …</li><li>understand the basics of convex analysis …</li></ul></div></div>
-          <div class="mrow"><div>Lerninhalte</div><div>The course is devoted to combinatorial optimization …</div></div>
-          <div class="mrow"><div>Teilnahmevoraussetzungen</div><div>Recommended: Linear Algebra, Analysis and Algorithms and data structures.</div></div>
-          <div class="mrow"><div>Vergabe der LP und Modulendnote</div><div>The module is completed with a graded oral examination …</div></div>
-          <div class="mrow"><div>Nützliche Literatur</div><div><ul><li>Savchynskyy, Bogdan. Discrete graphical models …</li><li>Boyd, Stephen P., and Lieven Vandenberghe. Convex optimization …</li><li>Korte, Bernhard H. Combinatorial optimization. Springer, 2011.</li></ul></div></div>
-          <div class="muted mt-2">Labels in German: preview as in a German handbook. <a href="#">Show as in an English handbook</a></div>
-        </div>
-      </div>
+      <div id="tabPreview" style="display:none"><div class="mpage" id="mpage"></div></div>
     </div>
 
     <aside>
@@ -516,30 +431,16 @@ Cannot be combined with Optimization for Machine Learning.</textarea>
       </div>
       <div class="side-block">
         <div class="side-title">Used in</div>
-        <ul class="side-list">
-          <li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html">Mathematik MSc</a><span class="r st st-published">published</span></li>
-          <li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html">Informatik MSc DaCS</a><span class="r st st-draft">draft</span></li>
-          <li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html">SciComp MSc</a><span class="r st st-draft">draft</span></li>
-        </ul>
+        <ul class="side-list" id="usedList"></ul>
       </div>
       <div class="side-block">
         <div class="side-title">Details</div>
-        <dl class="kv" style="grid-template-columns:100px 1fr">
-          <dt>Module</dt><dd><a href="curriculum-module-detail.html">IACO</a> · active</dd>
-          <dt>Copied from</dt><dd><a href="#">SoSe 2026</a></dd>
-          <dt>Created</dt><dd>20.09.2026 · system</dd>
-          <dt>Changed</dt><dd>15.10.2026 · A. Becker</dd>
-          <dt>Other terms</dt><dd><select class="filter" style="min-width:0;height:28px" onchange="toast('Opens '+this.value)"><option>WS 2026/27</option><option>SoSe 2026</option><option>WS 2025/26</option><option>WS 2024/25</option></select></dd>
-        </dl>
+        <dl class="kv" style="grid-template-columns:100px 1fr" id="details"></dl>
       </div>
       <div class="side-block">
-        <div class="side-title">History <span class="actions"><select class="filter" style="min-width:0;height:28px"><option>All</option><option>Content</option><option>Status</option></select></span></div>
-        <ul class="timeline">
-          <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 15.10.2026</span></div><div class="what">Status checked → published</div></li>
-          <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 02.10.2026</span></div><div class="what">Status created → checked</div></li>
-          <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 01.10.2026</span></div><div class="what">Usability, Topics changed</div></li>
-          <li><span class="dot"></span><div><span class="who">system</span> <span class="when">· 20.09.2026</span></div><div class="what">Copied from SoSe 2026 (Prepare a term)</div></li>
-        </ul>
+        <div class="side-title">History</div>
+        <!-- Only created / last changed for now; full history waits for the History model (To Verify §9) -->
+        <ul class="timeline" id="history"></ul>
       </div>
     </aside>
   </div>
@@ -547,14 +448,10 @@ Cannot be combined with Optimization for Machine Learning.</textarea>
 
 <!-- Save dialog (published description) -->
 <div class="modal fade" id="reset" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title">Save changes to IACO · WS 2026/27?</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-header"><h2 class="modal-title" id="saveTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="mb-1">It is <span class="st st-published">published</span>; the change is live at once in:</div>
-    <ul class="side-list mb-2">
-      <li><i class="bi bi-journal-bookmark muted"></i>Mathematik MSc · WS 2026/27<span class="r st st-published">published</span></li>
-      <li><i class="bi bi-journal-bookmark muted"></i>Informatik MSc DaCS · WS 2026/27<span class="r st st-draft">draft</span></li>
-      <li><i class="bi bi-journal-bookmark muted"></i>SciComp MSc · WS 2026/27<span class="r st st-draft">draft</span></li>
-    </ul>
+    <ul class="side-list mb-2" id="saveList"></ul>
     <div class="muted">The status stays <span class="st st-published">published</span>. To take it out of the official PDFs, change the status separately.</div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="resetGo">Save</button></div>
@@ -698,201 +595,130 @@ function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.cha
 function pick(s, arr) { return arr[hash(s) % arr.length]; }
 
 function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${d}.${m}.${y}` : iso; }
-
-/* ===== Mock data (codes and names from the old system) ===== */
-const SUBJECT = { cs: 'Informatik', math: 'Mathematik', general: 'Allgemeine Module' };
-const TERMS = ['WS 2026/27', 'SoSe 2026', 'WS 2025/26', 'SoSe 2025', 'WS 2024/25', 'SoSe 2024', 'WS 2023/24'];
-const USERS = ['A. Becker', 'L. Hoffmann', 'system'];
-const LECTURERS = ['N. Vogel', 'K. Brandt', 'S. Lorenz', 'J. Winter', 'M. Albrecht', 'T. Kaiser', 'R. Engel', 'depending on teaching offer'];
-
-// code, name (printed, in its language), subject, language, ECTS, active, first term
-const MODULES_RAW = [
-  ['IACO', 'Applied Combinatorial Optimization', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IAD', 'Algorithmen und Datenstrukturen', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IADS2', 'Algorithms and Data Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAE', 'Algorithm Engineering', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IAF', 'Application Field', 'cs', 'en', 16, 1, 'WS 2021/22'],
-  ['IAI', 'Artificial Intelligence', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IAIP', 'Artificial Intelligence for Programming', 'cs', 'en', 6, 1, 'WS 2021/22'],
-  ['IAML', 'Advanced Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IAP', 'Anfängerpraktikum', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IARCA', 'Algorithmic Randomness and Computable Analysis', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IASE', 'Advanced Software Engineering', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAuPl', 'Automated Planning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IAus', 'Auslandsstudium', 'cs', 'de', 10, 1, 'WS 2013/14'],
-  ['IBa_100', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBa_50', 'Bachelorarbeit', 'cs', 'de', 12, 1, 'WS 2021/22'],
-  ['IBil', 'Bildung durch Sommerschule, Ferienkurs oder Konferenz', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IBK', 'Bachelor-Kolloquium', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['IBN', 'Betriebssysteme und Netzwerke', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IBS', 'Bachelor-Seminar', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['ICCS', 'Computational Cognitive Science', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['ICG', 'Computer Graphics', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICGeo', 'Computational Geometry', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['ICNA', 'Complex Network Analysis', 'cs', 'en', 8, 1, 'WS 2016/17'],
-  ['ICS', 'Computer Games (Game Engine Design)', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ICV', 'Computer Vision', 'cs', 'en', 8, 1, 'WS 2024/25'],
-  ['IDB', 'Datenbanken', 'cs', 'de', 8, 1, 'SoSe 2018'],
-  ['IDI', 'Didaktik der Informatik', 'cs', 'de', 4, 1, 'SoSe 2018'],
-  ['IDPA', 'Distributed and Parallel Algorithms', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IDS1', 'Discrete Structures 1', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDS2', 'Discrete Structures 2', 'cs', 'en', 8, 1, 'WS 2020/21'],
-  ['IDSTA', 'Data Science for Text Analytics', 'cs', 'en', 8, 1, 'WS 2022/23'],
-  ['IEPK', 'Einführung in die Programmierung mit Kotlin', 'cs', 'de', 4, 1, 'SoSe 2023'],
-  ['IFML', 'Fundamentals of Machine Learning', 'cs', 'en', 8, 0, 'WS 2015/16'],
-  ['IFP', 'Fortgeschrittenenpraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IGMA', 'Geometric Modeling and Animation', 'cs', 'en', 8, 1, 'SoSe 2015'],
-  ['IGNNS', 'Generative Neural Networks for the Sciences', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IHASC', 'Hardware Aware Scientific Computing', 'cs', 'en', 8, 1, 'SoSe 2021'],
-  ['IInd', 'Industriepraktikum', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IIntS', 'Intelligent Systems', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IIP', 'Inverse Problems', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IITS1', 'IT-Sicherheit 1', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS2', 'IT-Sicherheit 2', 'cs', 'de', 8, 1, 'WS 2022/23'],
-  ['IITS3', 'IT-Sicherheit 3', 'cs', 'de', 8, 1, 'WS 2026/27'],
-  ['IIuG', 'Informatik und Gesellschaft', 'cs', 'de', 2, 1, 'WS 2021/22'],
-  ['ILat', 'Einführung in das Textsatzsystem LaTeX', 'cs', 'de', 2, 1, 'WS 2013/14'],
-  ['IMBTSA', 'Model-Based Time Series Analysis', 'cs', 'en', 8, 1, 'WS 2025/26'],
-  ['IMC', "Master's Colloquium", 'cs', 'en', 2, 1, 'WS 2021/22'],
-  ['IMI1', 'Mathematik für die Informatik 1', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMI2', 'Mathematik für die Informatik 2', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IMLE', 'Machine Learning Essentials', 'cs', 'en', 8, 1, 'SoSe 2024'],
-  ['IMMD', 'Mining Massive Datasets', 'cs', 'en', 8, 1, 'WS 2017/18'],
-  ['IMoCh', 'Model Checking', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IMP', "Master's Advanced Practical", 'cs', 'en', 8, 1, 'WS 2021/22'],
-  ['IMS', "Master's Advanced Seminar", 'cs', 'en', 4, 1, 'WS 2021/22'],
-  ['IMT', "Master's Thesis", 'cs', 'en', 30, 1, 'WS 2021/22'],
-  ['INLPT', 'Natural Language Processing with Transformers', 'cs', 'en', 8, 1, 'WS 2023/24'],
-  ['IOML', 'Optimization for Machine Learning', 'cs', 'en', 8, 0, 'SoSe 2018'],
-  ['IOPSC', 'Object-Oriented Programming for Scientific Computing', 'cs', 'en', 6, 1, 'SoSe 2017'],
-  ['IPBB', 'Projektseminar Biomedizinische Bildanalyse', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IPGeo', 'Practical Geometry', 'cs', 'en', 8, 1, 'SoSe 2019'],
-  ['IPI', 'Einführung in die Praktische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IPK', 'Programmierkurs', 'cs', 'de', 4, 1, 'WS 2021/22'],
-  ['IPM', 'IT Project Management', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['IRA', 'Randomized Algorithms', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['IRL', 'Reinforcement Learning', 'cs', 'en', 8, 1, 'SoSe 2026'],
-  ['IRMI', 'Robotics and Machine Intelligence', 'cs', 'en', 8, 1, 'WS 2026/27'],
-  ['ISE', 'Einführung ins Software Engineering', 'cs', 'de', 8, 1, 'WS 2025/26'],
-  ['ISV', 'Scientific Visualization', 'cs', 'en', 8, 1, 'WS 2013/14'],
-  ['ISWEco', 'Software Economics', 'cs', 'en', 6, 1, 'WS 2023/24'],
-  ['ISWEvol', 'Software Evolution', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWKM', 'Knowledge Management and Decision-Making in Software Engineering', 'cs', 'en', 6, 1, 'WS 2022/23'],
-  ['ISWRE', 'Requirements Engineering', 'cs', 'de', 6, 0, 'WS 2013/14'],
-  ['ITE', 'Einführung in die Technische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['ITH', 'Einführung in die Theoretische Informatik', 'cs', 'de', 8, 1, 'WS 2013/14'],
-  ['IVCH', 'Visualisierung im Bereich Cultural Heritage', 'cs', 'de', 6, 1, 'WS 2013/14'],
-  ['IVV', 'Volume Visualization', 'cs', 'en', 6, 1, 'WS 2013/14'],
-  ['MA1', 'Analysis I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA2', 'Analysis II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA3', 'Höhere Analysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA4', 'Lineare Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA5', 'Lineare Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA7', 'Einführung in die Numerik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MA8', 'Einführung in die Wahrscheinlichkeitstheorie und Statistik', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MAMB', 'Applied Mathematics in Biology: Single-cell omics', 'math', 'en', 8, 1, 'SoSe 2024'],
-  ['MB1', 'Algebra I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB2', 'Algebra II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB3', 'Funktionentheorie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB4', 'Funktionentheorie II', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB5', 'Algebraische Topologie I', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MB7', 'Grundlagen Geometrie und Topologie', 'math', 'de', 8, 1, 'SoSe 2025'],
-  ['MBA_100', 'Bachelorarbeit', 'math', 'de', 12, 1, 'WS 2013/14'],
-  ['MC1', 'Gewöhnliche Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC2', 'Partielle Differentialgleichungen', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC3', 'Funktionalanalysis', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MC4', 'Wahrscheinlichkeitstheorie', 'math', 'de', 8, 1, 'WS 2013/14'],
-  ['MD1', 'Numerik', 'math', 'de', 8, 0, 'WS 2013/14'],
-  ['MD7', 'Die Programmiersprache R und ihre Anwendungen in der Stochastik', 'math', 'de', 4, 1, 'WS 2018/19'],
-  ['MD8', 'Numerical Linear Algebra', 'math', 'en', 8, 1, 'WS 2021/22'],
-  ['ME9', 'Logic, Type Theory and Functional Programming', 'math', 'en', 8, 1, 'SoSe 2026'],
-  ['MLat', 'Introduction to LaTeX', 'math', 'en', 2, 1, 'WS 2026/27'],
-  ['MM15', 'Grundmodul Numerik und Optimierung', 'math', 'de', 8, 1, 'WS 2022/23'],
-  ['SCFA', 'Field of Application', 'general', 'en', 16, 1, 'WS 2022/23'],
-  ['SCMT', "Master's Thesis", 'general', 'en', 30, 1, 'WS 2022/23'],
-  ['SCS', 'Master Seminar (Mathematics)', 'general', 'en', 6, 1, 'WS 2013/14'],
-];
-const NOTES = {
-  IACO: 'ab WiSe 2024/25 im MHB, ersetzt Optimization for Machine Learning',
-  IAML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IFML: 'ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB',
-  IOML: 'ab SS 2018 im MHB, ab WiSe 24/25 Änderung zu Applied Combinatorial Optimization',
-  ISWRE: 'Requirements Engineering, ab WS 25/26 nicht mehr im MHB',
-  MD1: 'Numerik, ab SS 2026 nicht mehr im MHB',
-  IITS3: 'IT-Sicherheit 3 (für MSc) ab WS 2026/27 im MHB',
-  IRMI: 'Robotics and Machine Intelligence ab WiSe 26/27 im MHB',
-  ISE: 'Änderung von ISW auf ISE zum WS 25/26',
-};
-
-const MODULES = MODULES_RAW.map(([code, name, subject, lng, ects, active, first]) => ({
-  id: code, code, title: name, name, subject, lang: lng, ects, active: !!active, first,
-  last: active ? 'WS 2026/27' : (code === 'ISWRE' ? 'SoSe 2025' : 'WS 2025/26'),
-  notes: NOTES[code] || '',
-}));
-function termIdx(t) { const m = t.match(/(WS|SoSe) (\d{4})/); return +m[2] * 2 + (m[1] === 'WS' ? 1 : 0); }
-MODULES.forEach(m => { m.terms = termIdx(m.last) - termIdx(m.first) + 1; });
-
-const PROGRAMS = [
-  { id: 13, name: 'Informatik BSc 100%', short: 'Informatik BSc 100', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 10, name: 'Informatik BSc 100% alt', short: 'Informatik BSc 100 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 100% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 16, name: 'Informatik BSc 50%', short: 'Informatik BSc 50', lang: 'de', expires: '', count: 10, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Informatik nach der neuen PO (letzte Änderung vom 05.10.2022) gültig ab WiSe 2021/22' },
-  { id: 11, name: 'Informatik BSc 50% alt', short: 'Informatik BSc 50 alt', lang: 'de', expires: '2026-01-01', count: 21, latest: 'WS 2025/26', info: 'MHB für den Bachelor 50% Angewandte Informatik nach der alten PO vom 26.03.2015' },
-  { id: 3, name: 'Informatik BSc (alt PO 3.7.2012)', short: 'Informatik BSc alt', lang: 'de', expires: '2024-01-01', count: 21, latest: 'WS 2023/24', info: 'MHB für den Bachelor Angewandte Informatik nach der alten PO vom 3.7.2012' },
-  { id: 2, name: 'Informatik Lehramt', short: 'Informatik Lehramt', lang: 'de', expires: '2025-01-01', count: 23, latest: 'WS 2024/25', info: '' },
-  { id: 5, name: 'Informatik MSc AI alt', short: 'Informatik MSc AI alt', lang: 'de', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Angewandte Informatik nach der alten PO vom 22.07.2010 (letzte Änderung vom 07.02.2013)' },
-  { id: 15, name: 'Informatik MSc Data and Computer Science', short: 'Informatik MSc DaCS', lang: 'en', expires: '', count: 11, latest: 'WS 2026/27', info: 'MHB für den MSc DaCS (englisch) gültig ab WiSe 2021/22, PO Änderung vom 29.09.2021, letzte Änderung der PO vom 05.10.2022' },
-  { id: 6, name: 'Mathematik MSc (alt)', short: 'MaM', lang: 'de', expires: '2024-01-01', count: 1, latest: 'WS 2014/15', info: '' },
-  { id: 1, name: 'Mathematik BSc 100%', short: 'Mathematik BSc 100', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 100% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 9, name: 'Mathematik BSc 50%', short: 'Mathematik BSc 50', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Bachelor 50% Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 4, name: 'Mathematik Lehramt', short: 'Mathematik Lehramt', lang: 'de', expires: '2024-01-01', count: 19, latest: 'WS 2023/24', info: '' },
-  { id: 12, name: 'Mathematik MSc', short: 'Mathematik MSc', lang: 'de', expires: '', count: 27, latest: 'WS 2026/27', info: 'MHB für den Master Mathematik nach der neuen PO vom 05.10.2022' },
-  { id: 18, name: 'Mathematik MSc Machine Learning and Data Science', short: 'Mathematik MSc MLDS', lang: 'en', expires: '', count: 5, latest: 'WS 2026/27', info: 'MHB für den MSc MLDS (englisch) gültig ab WiSe 2024/25' },
-  { id: 17, name: 'SciComp MSc', short: 'SciComp MSc', lang: 'en', expires: '', count: 9, latest: 'WS 2026/27', info: 'MHB für den Master Scientific Computing nach der PO vom 05.10.2022' },
-  { id: 7, name: 'SciComp MSc old', short: 'SciComp MSc old', lang: 'en', expires: '2026-01-01', count: 25, latest: 'WS 2025/26', info: 'MHB für den Master Scientific Computing nach der alten PO vom 22.04.2013' },
-];
-const TODAY = '2026-11-21';
-PROGRAMS.forEach(p => { p.expired = !!p.expires && p.expires <= TODAY; });
-const ACTIVE_PROGRAMS = PROGRAMS.filter(p => !p.expired);
-
-/* Descriptions (ModuleEdition) for the newest terms */
-function makeDescriptions() {
-  const out = [];
-  ['WS 2026/27', 'SoSe 2026', 'WS 2025/26'].forEach((term, ti) => {
-    MODULES.filter(m => m.active || ti > 0).forEach(m => {
-      if (ti === 0 && !m.active) return;
-      const h = hash(m.code + term);
-      const status = ti > 0 ? 'published' : (h % 10 < 3 ? 'created' : h % 10 < 4 ? 'checked' : 'published');
-      const used = ['ILat', 'IAML'].includes(m.code) && ti === 0 ? 0 : 1 + h % 3;
-      const source = m.first === term ? 'new' : (status === 'created' ? 'edited' : (h % 3 ? 'copied' : 'edited'));
-      const day = 1 + h % 20;
-      out.push({
-        id: m.code + '|' + term, code: m.code, name: m.name, term, lang: m.lang, ects: m.ects, subject: m.subject,
-        status, used, source, lv: '13' + String(1000000 + h % 8999999).slice(0, 8),
-        lecturers: pick(m.code, LECTURERS), cycle: pick(m.code + 'c', ['every winter semester', 'every summer semester', 'each semester', 'irregular']),
-        responsible: pick(m.code + 'r', LECTURERS.slice(0, 7)),
-        changed: (ti === 0 ? '2026-' + (10 + h % 2) + '-' : '2026-0' + (4 + ti) + '-') + String(day).padStart(2, '0'),
-        by: source === 'copied' ? 'system' : pick(m.code, USERS.slice(0, 2)),
-      });
-    });
-  });
-  return out;
-}
-const DESCRIPTIONS = makeDescriptions();
-Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, status: 'published', source: 'edited', changed: '2026-10-15', by: 'A. Becker' });
 </script>
+<script src="mock-data.js"></script>
 <script>
-let status = 'published', dirty = false;
+loadMockData().then(D => {
+const e = D.edition[paramId('id', 6)] || D.editions[0];
+const src = D.edition[e.cloned_from_id] || null;
+const url = x => `description-edit.html?id=${x.id}`;
+const day = iso => fmtDate(iso.slice(0, 10));
+const who = u => u ? esc(u.name) : '—';
+document.title = `${e.module.code} · ${e.term.short} · Description`;
+
+/* Head */
+$('#crTerm').textContent = e.term.short;
+$('#crCode').textContent = e.module.code;
+$('#hTitle').textContent = `${e.module.code} · ${e.name}`;
+$('#hSub').textContent = [e.term.short, D.subjectLabel[e.module.subject_area],
+  src ? `copied from ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}` : 'new in this term'].join(' · ');
+const sameTerm = D.editions.filter(x => x.term_id === e.term_id).sort((a, b) => a.module.code.localeCompare(b.module.code));
+const i = sameTerm.indexOf(e);
+$('#pos').textContent = `${i + 1} of ${sameTerm.length} · ${e.term.short}`;
+[['#prev', sameTerm[i - 1]], ['#next', sameTerm[i + 1]]].forEach(([sel, x]) => {
+  if (x) $(sel).href = url(x); else $(sel).classList.add('disabled');
+});
+
+/* Used in */
+const hbLine = (h, withTerm) => `<li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)}${withTerm ? ` · ${esc(h.term.short)}` : ''}</a><span class="r st st-${h.status}">${h.status}</span></li>`;
+const n = e.handbooks.length;
+$('#usedBanner').className = 'banner ' + (n ? 'banner-info' : 'banner-muted');
+$('#usedBanner').innerHTML = n
+  ? `<i class="bi bi-link-45deg"></i><div>Used in <b>${n} ${n === 1 ? 'handbook' : 'handbooks'}</b> in ${esc(e.term.short)}: ${e.handbooks.map(h => esc(h.program.name)).join(', ')}.${n > 1 ? ' Changes apply to all of them.' : ''}</div>`
+  : `<i class="bi bi-link-45deg"></i><div>In no handbook of ${esc(e.term.short)}. It can be deleted.</div>`;
+$('#usedList').innerHTML = n ? e.handbooks.map(h => hbLine(h, false)).join('') : '<li class="sub">none</li>';
+$('#saveTitle').textContent = `Save changes to ${e.module.code} · ${e.term.short}?`;
+$('#saveList').innerHTML = e.handbooks.map(h => hbLine(h, true)).join('') || '<li class="sub">no handbook</li>';
+
+/* Form: one entry per ModuleEdition field */
+const FIELDS = [
+  ['fGeneral', 'name', 'Name', 'Printed name', 'input'],
+  ['fGeneral', 'lv_number', 'LV-Nr.', '', 'input'],
+  ['fGeneral', 'ects', 'ECTS', '', 'number'],
+  ['fGeneral', 'lecturers', 'Lecturers', 'As printed', 'input'],
+  ['fGeneral', 'duration', 'Duration', '', 'input'],
+  ['fGeneral', 'cycle', 'Cycle', 'Angebotsturnus', 'input'],
+  ['fGeneral', 'format', 'Format', 'Lehrform / SWS', 'input'],
+  ['fGeneral', 'workload', 'Workload', 'Arbeitsaufwand', 4],
+  ['fGeneral', 'usability', 'Usability', 'Verwendbarkeit', 4],
+  ['fGeneral', 'exam_scheme', 'Exam scheme', 'Prüfungsschema', 'input'],
+  ['fContent', 'learning_goals', 'Learning goals', 'Lernziele', 5],
+  ['fContent', 'topics', 'Topics', 'Inhalt', 5],
+  ['fContent', 'prerequisites', 'Prerequisites', 'Voraussetzungen', 2],
+  ['fContent', 'exam_modalities', 'Exam modalities', 'Prüfungsmodalitäten', 2],
+  ['fContent', 'credit_award', 'Credit award', 'Vergabe der LP', 3],
+  ['fContent', 'literature', 'Literature', '', 3],
+];
+/** Line diff against the source edition: removed / added / unchanged lines. */
+function diff(oldV, newV) {
+  const o = String(oldV ?? '').split('\n'), nw = String(newV ?? '').split('\n');
+  if (o.join('\n') === nw.join('\n')) return '<div class="cmp muted" style="display:none"><i class="bi bi-check2"></i> unchanged</div>';
+  return '<div class="cmp diff" style="display:none">'
+    + o.filter(l => !nw.includes(l)).map(l => `<div class="del">${esc(l)}</div>`).join('')
+    + nw.map(l => `<div class="${o.includes(l) ? 'ctx' : 'add'}">${esc(l)}</div>`).join('') + '</div>';
+}
+$('#fGeneral').innerHTML = `<label>Language <span class="hint">Of teaching and of this text</span></label>
+  <div class="d-flex gap-3 pt-1">${['de', 'en'].map(l => `<div class="form-check"><input class="form-check-input ro-field dirty" type="radio" name="lng" id="l_${l}" ${e.language === l ? 'checked' : ''}><label class="form-check-label" for="l_${l}">${esc(D.languageLabel[l])}</label></div>`).join('')}
+  ${src && src.language !== e.language ? `<span class="cmp muted" style="display:none">was ${esc(D.languageLabel[src.language])}</span>` : ''}</div>`;
+FIELDS.forEach(([box, key, label, hint, kind]) => {
+  const v = e[key] ?? '';
+  const ctl = typeof kind === 'number'
+    ? `<textarea class="form-control ro-field dirty" rows="${Math.max(kind, String(v).split('\n').length)}">${esc(v)}</textarea>`
+    : `<input class="form-control ro-field dirty" ${kind === 'number' ? 'type="number" style="max-width:100px"' : ''} value="${esc(v)}">`;
+  $('#' + box).insertAdjacentHTML('beforeend', `<label>${esc(label)}${hint ? ` <span class="hint">${esc(hint)}</span>` : ''}</label><div>${ctl}${src ? diff(src[key], v) : ''}</div>`);
+});
+$('#fResp').innerHTML = '<option value="">— none —</option>' + Object.values(D.users)
+  .map(u => `<option ${u === e.responsible ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
+$('#fRemarks').value = e.internal_remarks || '';
+
+if (src) $('#cmpLabel').textContent = `Compare with ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}`;
+else $('#cmpWrap').style.display = 'none';
+
+/* Preview as printed (German labels) */
+const block = t => {
+  const lines = String(t ?? '').split('\n'), items = lines.filter(l => l.startsWith('- '));
+  const text = lines.filter(l => !l.startsWith('- ')).map(esc).join('<br>');
+  return text + (items.length ? '<ul>' + items.map(l => `<li>${esc(l.slice(2))}</li>`).join('') + '</ul>' : '');
+};
+$('#mpage').innerHTML = `<div class="mtitle">${esc(e.name)}</div>
+  <table class="mtable"><tr><th>LV-Nr.</th><th>Name</th><th>Kürzel</th><th>LP</th><th>Dauer</th><th>Angebotsturnus</th></tr>
+  <tr><td>${esc(e.lv_number || '—')}</td><td>${esc(e.name)}</td><td>${esc(e.module.code)}</td><td>${esc(e.ects)}</td><td>${esc(e.duration)}</td><td>${esc(e.cycle)}</td></tr></table>`
+  + [['Lehrform', 'format'], ['Arbeitsaufwand', 'workload'], ['Verwendbarkeit', 'usability'], ['Sprache', null],
+     ['Lehrende', 'lecturers'], ['Prüfungsschema', 'exam_scheme'], ['Lernziele', 'learning_goals'], ['Lerninhalte', 'topics'],
+     ['Teilnahmevoraussetzungen', 'prerequisites'], ['Prüfungsmodalitäten', 'exam_modalities'],
+     ['Vergabe der LP und Modulendnote', 'credit_award'], ['Nützliche Literatur', 'literature']]
+    .map(([l, k]) => `<div class="mrow"><div>${l}</div><div>${k ? block(e[k] || '—') : esc(D.languageLabel[e.language])}</div></div>`).join('')
+  + '<div class="muted mt-2">Labels in German: preview as in a German handbook. <a href="#">Show as in an English handbook</a></div>';
+
+/* Details + history (created / last changed only) */
+const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);
+$('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.html?id=${e.module.id}">${esc(e.module.code)}</a> · ${e.module.active ? 'active' : 'inactive'}</dd>
+  <dt>Copied from</dt><dd>${src ? `<a href="${url(src)}">${esc(src.term.short)}${src.module !== e.module ? ` · ${esc(src.module.code)}` : ''}</a>` : '<span class="sub">—</span>'}</dd>
+  <dt>Responsible</dt><dd>${e.responsible ? esc(e.responsible.name) : '<span class="sub">none assigned</span>'}</dd>
+  <dt>Created</dt><dd>${day(e.created_at)} · ${who(e.createdBy)}</dd>
+  <dt>Changed</dt><dd>${day(e.updated_at)} · ${who(e.updatedBy)}</dd>
+  <dt>Other terms</dt><dd><select class="filter" id="otherTerms" style="min-width:0;height:28px">${others.map(x => `<option value="${x.id}" ${x === e ? 'selected' : ''}>${esc(x.term.short)}</option>`).join('')}</select></dd>`;
+$('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${ev.target.value}`;
+const hist = [];
+if (e.updated_at !== e.created_at) hist.push([e.updatedBy, e.updated_at, `Changed · status ${e.status}`]);
+hist.push([e.createdBy, e.created_at, src ? `Copied from ${src.term.short}` : 'Created']);
+$('#history').innerHTML = hist.map(([u, t, what]) => `<li><span class="dot"></span><div><span class="who">${who(u)}</span> <span class="when">· ${day(t)}</span></div><div class="what">${esc(what)}</div></li>`).join('');
+
+/* Status + save */
+let status = e.status, dirty = false;
 function stBtns() {
   $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn ${s === status ? 'btn-primary' : 'btn-default'}" data-to="${s}" ${dirty ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`;
   $('#stPill').className = 'st ms-2 st-' + status; $('#stPill').textContent = status;
   $('#dirtyHint').style.display = dirty ? 'block' : 'none';
 }
-$('#stBtns').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b || b.dataset.to === status) return; status = b.dataset.to; stBtns(); toast('Status: ' + status); });
+$('#stBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-to]'); if (!b || b.dataset.to === status) return; status = b.dataset.to; stBtns(); toast('Status: ' + status); });
 $$('.dirty').forEach(el => el.addEventListener('input', () => { dirty = true; stBtns(); }));
 $('#save').onclick = () => { if (dirty && status === 'published') new bootstrap.Modal('#reset').show(); else { dirty = false; stBtns(); toast('Saved'); } };
 $('#resetGo').onclick = () => { dirty = false; stBtns(); bootstrap.Modal.getInstance('#reset').hide(); toast('Saved · still published'); };
-$('#cmp').addEventListener('change', e => $$('.cmp').forEach(c => c.style.display = e.target.checked ? 'block' : 'none'));
-$$('[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === a)); $('#tabEdit').style.display = a.dataset.tab === 'edit' ? '' : 'none'; $('#tabPreview').style.display = a.dataset.tab === 'preview' ? '' : 'none'; }));
+$('#cmp').addEventListener('change', ev => $$('.cmp').forEach(c => c.style.display = ev.target.checked ? 'block' : 'none'));
+$$('[data-tab]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === a)); $('#tabEdit').style.display = a.dataset.tab === 'edit' ? '' : 'none'; $('#tabPreview').style.display = a.dataset.tab === 'preview' ? '' : 'none'; }));
+applyRole(currentRole());
 stBtns();
+});
 </script>
 </body></html>

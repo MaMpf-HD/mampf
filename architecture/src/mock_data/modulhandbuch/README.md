@@ -1,11 +1,11 @@
 # Mock data: Modulhandbuch
 
-For mockups only. Codes and titles come from the old system; people are fictitious.
+For mockups only. Codes and titles come from the old system; people, LV numbers (`99…`) and module texts are fictitious.
 
 | File | Model | Count |
 |---|---|---|
 | `enums.json` | `subject_area`, `language`, `edition_status`, `handbook_status`, `heading_level`; `edition_source` (derived, not stored) | – |
-| `terms.json` | `Term` (reused) | 4: SoSe 2025 … WS 2026/27 |
+| `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
 | `users.json` | `User` | 6: 2 with role `dean_of_studies`, 4 lecturers (no role) |
 | `study_programs.json` | `Handbook::StudyProgram` | 4, one expired |
 | `curriculum_modules.json` | `Handbook::CurriculumModule` | 20 |
