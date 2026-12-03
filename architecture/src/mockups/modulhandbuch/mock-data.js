@@ -35,7 +35,7 @@ function showMockDataError(e) {
 
 function buildMockData(raw) {
   const byId = arr => Object.fromEntries(arr.map(x => [x.id, x]));
-  const enumLabel = key => Object.fromEntries(raw.enums[key].map(v => [v.key, v.label_de]));
+  const enumLabel = key => Object.fromEntries(raw.enums[key].map(v => [v.key, v.label_en]));
 
   /* Terms: chronological order key, short label */
   const terms = raw.terms.map(t => ({ ...t, order: t.year * 2 + (t.season === 'WS' ? 1 : 0) }))

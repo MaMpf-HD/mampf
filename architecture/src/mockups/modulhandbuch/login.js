@@ -14,6 +14,9 @@ const KIND_LABEL = { dean: 'Dean of Studies', lecturer: 'assigned lecturer', oth
 let MOCK_LOGIN = null; // { users, editions, perms, user }; user null = not logged in
 let PERM = { kind: 'dean', rule: { role: 'dean', allowed_actions: 'all' } };
 
+/** "1 module", "3 modules"; irregular plural as third argument. */
+function plural(n, one, many) { return `${n} ${n === 1 ? one : (many || one + 's')}`; }
+
 function currentUser() { return MOCK_LOGIN ? MOCK_LOGIN.user : null; }
 /** dean / lecturer (assigned to a description, no role) / other / public */
 function userKind(u) {
@@ -121,7 +124,7 @@ async function initLogin() {
     const dean = users.filter(u => u.roles.includes('dean_of_studies'));
     const lect = users.filter(u => !dean.includes(u) && nAssigned(u));
     const rest = users.filter(u => !dean.includes(u) && !lect.includes(u));
-    const opts = list => list.map(u => `<option value="${u.id}">${esc(u.name)}${lect.includes(u) ? ` (${nAssigned(u)} descriptions)` : ''}</option>`).join('');
+    const opts = list => list.map(u => `<option value="${u.id}">${esc(u.name)}${lect.includes(u) ? ` (${plural(nAssigned(u), 'description')})` : ''}</option>`).join('');
     sel.innerHTML = `<optgroup label="Role: Dean of Studies">${opts(dean)}</optgroup>`
       + `<optgroup label="Assigned lecturers (no role)">${opts(lect)}</optgroup>`
       + `<optgroup label="Other users (no role)">${opts(rest)}</optgroup>`
