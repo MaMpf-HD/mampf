@@ -12,10 +12,11 @@ Rails.application.configure do
                     :data)
     policy.frame_ancestors(:self)
     policy.frame_src(:self)
+    # Images come from MaMpf itself only. An image that a user embeds by the
+    # URL of another server would make every reader's browser fetch it there.
     policy.img_src(:self,
                    :blob,
-                   :data,
-                   :https)
+                   :data)
     policy.media_src(:self,
                      :blob)
     policy.object_src(:none)
