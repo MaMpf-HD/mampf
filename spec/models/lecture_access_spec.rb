@@ -82,5 +82,16 @@ RSpec.describe(Lecture) do
     it "is refused for an unpublished lecture" do
       expect(unpublished.bookmarkable_by?(student)).to be(false)
     end
+
+    it "needs no passphrase from the lecture's editors" do
+      expect(locked_lecture.bookmarkable_by?(locked_lecture.teacher)).to be(true)
+    end
+
+    it "needs no passphrase from an admin" do
+      admin = create(:confirmed_user, admin: true)
+
+      expect(locked_lecture.bookmarkable_by?(admin)).to be(true)
+      expect(admin.unlock_lecture!(locked_lecture)).to be(true)
+    end
   end
 end
