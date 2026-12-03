@@ -78,6 +78,33 @@ test.describe("Lecture people edit page: teacher & editor", () => {
         await searchForUserInTomSelect(page, "editor-select", student.user);
         await expectUsersInDropdown(page, "editor-select", student.user, true);
       });
+
+    test("keeps the fields intact when TomSelect is set up again and cached",
+      async ({ factory, admin: { page }, teacher }) => {
+        const lecture = await factory.create("lecture", [], { teacher_id: teacher.user.id });
+        const errors: string[] = [];
+        page.on("pageerror", error => errors.push(error.message));
+
+        await page.goto(`/lectures/${lecture.id}/edit?tab=people`);
+        const teacherSelect = page.getByTestId("teacher-admin-select");
+        await expect(teacherSelect).toHaveClass(/tomselected/);
+
+        await page.evaluate(() => {
+          // A second pass meets the wrappers, which carry the fields' `selectize` class.
+          document.dispatchEvent(new Event("turbo:load"));
+          document.dispatchEvent(new Event("turbo:before-cache"));
+          // A field that kept `tomselected` hands it on to its next wrapper.
+          for (const select of document.querySelectorAll("select.selectize")) {
+            select.classList.add("tomselected");
+          }
+          document.dispatchEvent(new Event("turbo:load"));
+          document.dispatchEvent(new Event("turbo:before-cache"));
+        });
+
+        await expect(teacherSelect).not.toHaveClass(/tomselected/);
+        await expect(teacherSelect).toHaveValue(String(teacher.user.id));
+        expect(errors).toEqual([]);
+      });
   });
 });
 
