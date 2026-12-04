@@ -161,22 +161,16 @@ de:
   disclosure: 'Impressum'
   policy: 'Datenschutzerklärung'
   navbar:
-    home: 'Home'
     search: 'Suche'
     profile: 'Profil'
     administration: 'Administration'
     comments: 'Kommentare'
-    blog: 'Blog'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Schnellzugriff Veranstaltungen'
-    no_favorite_lectures_yet: >
-      Du hast noch keine Veranstaltung angeheftet.
-      Öffne eine Veranstaltung, um sie hier anzuheften.
-    quick_access: 'Schnellzugriff'
-    pin_lecture: '%{title} anheften'
-    unpin_lecture: '%{title} nicht mehr anheften'
+    account_menu: 'Kontomenü'
+    my_annotations: 'Meine Annotationen'
+    my_watchlists: 'Meine Watchlists'
   info: 'Info'
   admin:
     navbar:
@@ -339,13 +333,10 @@ de:
     annotation:
       your_annotations: 'Deine Annotationen'
       students_annotations: 'Annotationen der Studierenden'
-      none_yet_html: >
-        Du hast noch keine Annotationen erstellt. Erfahre mehr in unserem
-        <a href="https://mampf.blog/2024/04/02/annotation-tool/">Blog post</a>.
+      none_yet: 'Du hast noch keine Annotationen erstellt.'
       none_yet_students: >
         Noch keiner Deiner Studierenden hat eine Annotation erstellt und sie
         mit Dir geteilt.
-      annotations: 'Annotationen'
       overview_description: >
         Hier findest Du eine Liste aller Annotationen, die Du zu verschiedenen
         Vorlesungen erstellt hast. Klicke auf eine Annotation, um zu ihr zu springen.
@@ -2187,8 +2178,6 @@ de:
     lectures_and_courses: Veranstaltungen und Module
     submissions: Abgabe von Übungsaufgaben
     tutorials: Tutorien
-    pin_lecture: Im Schnellzugriff anheften
-    unpin_lecture: Aus dem Schnellzugriff lösen
     media_search: Mediensuche
     my_data: Welchen Daten werden über mich gespeichert?
     data_explanation: >
