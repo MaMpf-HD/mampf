@@ -1,0 +1,103 @@
+# Mock data: Modulhandbuch
+
+For mockups only. Codes and titles come from the old system; people, LV numbers (`99…`) and module texts are fictitious.
+
+| File | Model | Count |
+|---|---|---|
+| `enums.json` | `subject_area`, `language`, `edition_status`, `handbook_status`, `heading_level`; `edition_source` (derived, not stored) | – |
+| `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
+| `users.json` | `User` | 7: 2 with role `dean_of_studies`, 4 lecturers (no role, assigned to descriptions), 1 student (no role, no assignment) |
+| `study_programs.json` | `Handbook::StudyProgram` | 4, one expired |
+| `curriculum_modules.json` | `Handbook::CurriculumModule` | 20 |
+| `module_editions.json` | `Handbook::ModuleEdition` | 24 |
+| `handbooks.json` | `Handbook::Handbook` (old Modulhandbuch + Semester, Latex Elemente) | 11 |
+| `sections.json` | `Handbook::Section` (old Gruppierung) | 41 |
+| `section_entries.json` | `Handbook::SectionEntry` (old Zusammenstellung) | 28 |
+
+| `permissions.json` | Rights per screen (not a model; mockups only) | 12 screens |
+
+Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course Source (→ `edition_source`, derived).
+
+## Permissions
+
+`permissions.json` is the data version of [Screen mapping](../../features/modulhandbuch/21-screen-mapping.md) and [Roles & Permissions](../../features/modulhandbuch/00c-roles-and-permissions.md). One entry per screen, one line per role:
+
+```json
+{ "role": "lecturer", "scope": "own", "allowed_actions": "all", "edit_when": "not_published",
+  "denied_actions": ["set_status", "change_responsible"] }
+```
+
+- A role not listed has no access to the screen (no menu entry, URL → not allowed / login). Links to such screens are hidden too (e.g. lecturer: "Used in" without links to the handbook editor).
+- `scope`: which records the role sees. The difference between roles is mostly here, not in the actions.
+- `denied_actions`: the few actions the role does not get although it sees the screen.
+- `edit_when`: when the role may change a record it sees (otherwise read‑only).
+- `flag`: the screen's rights are an assumption (⚑).
+
+| `role` | Who | How it is decided |
+|---|---|---|
+| `dean` | Dean of Studies | user has role `dean_of_studies` |
+| `lecturer` | assigned lecturer | logged in, `responsible_user_id` on at least one description (not a role) |
+| `other` | any other logged-in user | logged in, no role, no assignment |
+| `public` | not logged in | – |
+
+| Value | Meaning |
+|---|---|
+| `scope: "own"` | descriptions with `responsible_user_id == current_user.id` |
+| `scope: "published"` | published handbooks / descriptions only (no drafts) |
+| `edit_when: "not_published"` | the description is not `published` (⚑ assumption) |
+
+## Scenarios covered
+
+| Case | Records |
+|---|---|
+| Clone chain over 4 terms, last one just cloned (`created`, not edited) | IAD editions 1 → 2 → 3 → 4 |
+| Clone chain, `cycle` says winter but listed every term (as in the old system) | IACO 5 → 23 → 6, MA4 21 → 10 → 22 → 11 |
+| Just cloned, untouched (`created`, source `cloned`) | IAD 4, IRL 24 |
+| Module leaves the handbook (`active: false`) | IAML, MD1, IFML |
+| New module in SoSe 2026 | IARCA, IRL |
+| Language change between terms (de → en) | MA4 10 → 11 |
+| Rename via new code, text copied | ILat 15 → MLat 16 |
+| No lecturer assigned yet | IITS3 17, SCMT 20 |
+| Module never used ("not used yet") | IPK, IFML, MA1, MB1, ME9, SCFA, MG10 |
+| Placeholder code without title / notes | MG10 |
+| Each status | `created`, `checked`, `published` |
+| Each subject area | math, cs, general |
+
+## Handbooks
+
+| id | Program | Term | Status | Cloned from | Entries (edition ids) |
+|---|---|---|---|---|---|
+| 1 | Informatik BSc 100% | SoSe 2025 | published | – | IAD 1, MA4 21 |
+| 2 | Informatik BSc 100% | WS 2025/26 | published | 1 | IAD 2, MA4 10, MD1 9 |
+| 3 | Informatik BSc 100% | SoSe 2026 | published | 2 | IAD 3, MA4 22, ILat 15 |
+| 4 | Informatik BSc 100% | WS 2026/27 | draft | 3 | IAD 4, MA4 11, MLat 16 |
+| 5 | Informatik BSc 100% alt | WS 2025/26 | published | – | IAD 2, MA4 10, MD1 9 |
+| 6 | Informatik MSc DaCS | SoSe 2025 | published | – | IAML 7 |
+| 7 | Informatik MSc DaCS | WS 2025/26 | published | 6 | IAML 8, IACO 5 |
+| 8 | Informatik MSc DaCS | SoSe 2026 | published | 7 | IACO 23, IARCA 12, IRL 14 |
+| 9 | Informatik MSc DaCS | WS 2026/27 | draft | 8 | IACO 6, IARCA 13, IRL 24, IITS3 17 |
+| 10 | Mathematik BSc 100% | WS 2025/26 | published | – | MA4 10, MD1 9 |
+| 11 | Mathematik BSc 100% | WS 2026/27 | draft | 10 | MA4 11, MLat 16 |
+
+Sections are the same per program (positions 1…n); a cloned handbook's sections point to the source sections via `cloned_from_id`.
+
+Editions follow the clone flow: cloning a handbook find‑or‑creates an edition in the target term for each **active** module it lists (`cloned_from_id` = source edition). Modules added afterwards get a new edition (empty, or copied from an earlier term).
+
+| Case | Records |
+|---|---|
+| Clone chain, handbook ↔ edition lineage match | Handbooks 1 → 2 → 3 → 4 with IAD 1 → 2 → 3 → 4, MA4 21 → 10 → 22 → 11; DaCS 6 → 7 → 8 → 9 |
+| Clone bridging a skipped term (WS → WS) | Handbook 10 → 11 |
+| Clone reuses an existing edition | MA4 11 in 11 (created by cloning handbook 4) |
+| Clone skips inactive module | IAML not in 9, MD1 not in 3 / 11, ILat not in 4 |
+| Module added after cloning | MD1 9 in 2, ILat 15 in 3, IARCA 12 + IRL 14 in 8, IITS3 17 in 9, MLat 16 in 4 / 11 (copied from ILat) |
+| Handbook built without clone (first term in the mock data) | 1, 5, 6, 10 |
+| Draft after clone: `issue_date` empty, `published_at` empty | 4, 9, 11 |
+| One edition in several handbooks | IAD 2 (2, 5), MA4 10 (2, 5, 10), MD1 9 (2, 5, 10), MA4 11 (4, 11), MLat 16 (4, 11) |
+| Published handbook with an unreleased edition (missing from official PDF) | IRL 14 (`checked`) in 8 |
+| Edition language ≠ handbook language | MA4 11 (en) in Mathematik BSc 100% (de) |
+| Expired program: handbooks only up to its expiry, not cloned on | Informatik BSc 100% alt: only 5 |
+| Chapter heading without entries (old: chapter inside a Gruppierung intro) | Section "Wahlbereich" in Informatik BSc 100% |
+| Empty section with intro + outro | "Anwendungsgebiet", "Master's Thesis" |
+| `chapter` and `section` heading levels | "Wahlmodule Informatik" is `section` |
+| Edition in no handbook (deletable) | MLC1 18, MFIN 19, SCMT 20 |
+| English handbook | DaCS (6–9) |

@@ -1,0 +1,412 @@
+[
+  {
+    "id": 1,
+    "handbook_id": 1,
+    "title": "Pflichtmodule Informatik",
+    "heading_level": "chapter",
+    "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": null
+  },
+  {
+    "id": 2,
+    "handbook_id": 1,
+    "title": "Pflichtmodule Mathematik",
+    "heading_level": "chapter",
+    "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": null
+  },
+  {
+    "id": 3,
+    "handbook_id": 1,
+    "title": "Wahlbereich",
+    "heading_level": "chapter",
+    "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": null
+  },
+  {
+    "id": 4,
+    "handbook_id": 1,
+    "title": "Wahlmodule Informatik",
+    "heading_level": "section",
+    "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": null
+  },
+  {
+    "id": 5,
+    "handbook_id": 1,
+    "title": "Wahlbereich Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": null
+  },
+  {
+    "id": 6,
+    "handbook_id": 1,
+    "title": "Anwendungsgebiet",
+    "heading_level": "chapter",
+    "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
+    "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
+    "position": 6,
+    "cloned_from_id": null
+  },
+  {
+    "id": 7,
+    "handbook_id": 2,
+    "title": "Pflichtmodule Informatik",
+    "heading_level": "chapter",
+    "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 1
+  },
+  {
+    "id": 8,
+    "handbook_id": 2,
+    "title": "Pflichtmodule Mathematik",
+    "heading_level": "chapter",
+    "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 2
+  },
+  {
+    "id": 9,
+    "handbook_id": 2,
+    "title": "Wahlbereich",
+    "heading_level": "chapter",
+    "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": 3
+  },
+  {
+    "id": 10,
+    "handbook_id": 2,
+    "title": "Wahlmodule Informatik",
+    "heading_level": "section",
+    "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": 4
+  },
+  {
+    "id": 11,
+    "handbook_id": 2,
+    "title": "Wahlbereich Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": 5
+  },
+  {
+    "id": 12,
+    "handbook_id": 2,
+    "title": "Anwendungsgebiet",
+    "heading_level": "chapter",
+    "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
+    "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
+    "position": 6,
+    "cloned_from_id": 6
+  },
+  {
+    "id": 13,
+    "handbook_id": 3,
+    "title": "Pflichtmodule Informatik",
+    "heading_level": "chapter",
+    "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 7
+  },
+  {
+    "id": 14,
+    "handbook_id": 3,
+    "title": "Pflichtmodule Mathematik",
+    "heading_level": "chapter",
+    "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 8
+  },
+  {
+    "id": 15,
+    "handbook_id": 3,
+    "title": "Wahlbereich",
+    "heading_level": "chapter",
+    "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": 9
+  },
+  {
+    "id": 16,
+    "handbook_id": 3,
+    "title": "Wahlmodule Informatik",
+    "heading_level": "section",
+    "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": 10
+  },
+  {
+    "id": 17,
+    "handbook_id": 3,
+    "title": "Wahlbereich Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": 11
+  },
+  {
+    "id": 18,
+    "handbook_id": 3,
+    "title": "Anwendungsgebiet",
+    "heading_level": "chapter",
+    "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
+    "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
+    "position": 6,
+    "cloned_from_id": 12
+  },
+  {
+    "id": 19,
+    "handbook_id": 4,
+    "title": "Pflichtmodule Informatik",
+    "heading_level": "chapter",
+    "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 13
+  },
+  {
+    "id": 20,
+    "handbook_id": 4,
+    "title": "Pflichtmodule Mathematik",
+    "heading_level": "chapter",
+    "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 14
+  },
+  {
+    "id": 21,
+    "handbook_id": 4,
+    "title": "Wahlbereich",
+    "heading_level": "chapter",
+    "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": 15
+  },
+  {
+    "id": 22,
+    "handbook_id": 4,
+    "title": "Wahlmodule Informatik",
+    "heading_level": "section",
+    "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": 16
+  },
+  {
+    "id": 23,
+    "handbook_id": 4,
+    "title": "Wahlbereich Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": 17
+  },
+  {
+    "id": 24,
+    "handbook_id": 4,
+    "title": "Anwendungsgebiet",
+    "heading_level": "chapter",
+    "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
+    "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
+    "position": 6,
+    "cloned_from_id": 18
+  },
+  {
+    "id": 25,
+    "handbook_id": 5,
+    "title": "Pflichtmodule Informatik",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": null
+  },
+  {
+    "id": 26,
+    "handbook_id": 5,
+    "title": "Pflichtmodule Mathematik",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": null
+  },
+  {
+    "id": 27,
+    "handbook_id": 5,
+    "title": "Wahlmodule Informatik",
+    "heading_level": "chapter",
+    "intro": "Auslaufend: neue Wahlmodule werden nicht mehr aufgenommen.",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": null
+  },
+  {
+    "id": 28,
+    "handbook_id": 6,
+    "title": "Elective Modules Computer Science",
+    "heading_level": "chapter",
+    "intro": "Students choose modules worth at least 60 CP from the following list.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": null
+  },
+  {
+    "id": 29,
+    "handbook_id": 6,
+    "title": "Master's Thesis",
+    "heading_level": "chapter",
+    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": null
+  },
+  {
+    "id": 30,
+    "handbook_id": 7,
+    "title": "Elective Modules Computer Science",
+    "heading_level": "chapter",
+    "intro": "Students choose modules worth at least 60 CP from the following list.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 28
+  },
+  {
+    "id": 31,
+    "handbook_id": 7,
+    "title": "Master's Thesis",
+    "heading_level": "chapter",
+    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 29
+  },
+  {
+    "id": 32,
+    "handbook_id": 8,
+    "title": "Elective Modules Computer Science",
+    "heading_level": "chapter",
+    "intro": "Students choose modules worth at least 60 CP from the following list.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 30
+  },
+  {
+    "id": 33,
+    "handbook_id": 8,
+    "title": "Master's Thesis",
+    "heading_level": "chapter",
+    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 31
+  },
+  {
+    "id": 34,
+    "handbook_id": 9,
+    "title": "Elective Modules Computer Science",
+    "heading_level": "chapter",
+    "intro": "Students choose modules worth at least 60 CP from the following list.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 32
+  },
+  {
+    "id": 35,
+    "handbook_id": 9,
+    "title": "Master's Thesis",
+    "heading_level": "chapter",
+    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 33
+  },
+  {
+    "id": 36,
+    "handbook_id": 10,
+    "title": "Pflichtmodule",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": null
+  },
+  {
+    "id": 37,
+    "handbook_id": 10,
+    "title": "Wahlpflichtmodule",
+    "heading_level": "chapter",
+    "intro": "Aus den folgenden Modulen sind mindestens 32 LP zu wählen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": null
+  },
+  {
+    "id": 38,
+    "handbook_id": 10,
+    "title": "Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": null
+  },
+  {
+    "id": 39,
+    "handbook_id": 11,
+    "title": "Pflichtmodule",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 36
+  },
+  {
+    "id": 40,
+    "handbook_id": 11,
+    "title": "Wahlpflichtmodule",
+    "heading_level": "chapter",
+    "intro": "Aus den folgenden Modulen sind mindestens 32 LP zu wählen.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 37
+  },
+  {
+    "id": 41,
+    "handbook_id": 11,
+    "title": "Übergreifende Kompetenzen",
+    "heading_level": "chapter",
+    "intro": null,
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": 38
+  }
+]

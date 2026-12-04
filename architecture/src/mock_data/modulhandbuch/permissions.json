@@ -1,0 +1,96 @@
+[
+  {
+    "screen": "handbooks-list",
+    "file": "handbooks-list.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "handbook-editor",
+    "file": "handbook-editor.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "handbook-front-matter",
+    "file": "handbook-front-matter.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "descriptions-list",
+    "file": "descriptions-list.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" },
+      { "role": "lecturer", "scope": "own", "allowed_actions": "all", "denied_actions": [ "new_description", "delete", "set_status" ] }
+    ]
+  },
+  {
+    "screen": "description-edit",
+    "file": "description-edit.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" },
+      { "role": "lecturer", "scope": "own", "allowed_actions": "all", "edit_when": "not_published", "denied_actions": [ "set_status", "change_responsible" ] }
+    ]
+  },
+  {
+    "screen": "curriculum-modules",
+    "file": "master-data-modules.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "curriculum-module-detail",
+    "file": "curriculum-module-detail.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "study-programs",
+    "file": "master-data-programs.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "study-program-detail",
+    "file": "study-program-detail.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "public-handbook",
+    "file": "public-handbook.html",
+    "flag": "Public pages not designed yet: assumption (To Verify §11).",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" },
+      { "role": "lecturer", "scope": "published", "allowed_actions": "all" },
+      { "role": "other", "scope": "published", "allowed_actions": "all" },
+      { "role": "public", "scope": "published", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "public-module",
+    "file": "public-module.html",
+    "flag": "Public pages not designed yet: assumption (To Verify §11).",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" },
+      { "role": "lecturer", "scope": "published", "allowed_actions": "all" },
+      { "role": "other", "scope": "published", "allowed_actions": "all" },
+      { "role": "public", "scope": "published", "allowed_actions": "all" }
+    ]
+  },
+  {
+    "screen": "import-report",
+    "file": "import-report.html",
+    "applicable_roles": [
+      { "role": "dean", "allowed_actions": "all" }
+    ]
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "section_id": 1,
+    "module_edition_id": 1,
+    "position": 1
+  },
+  {
+    "id": 2,
+    "section_id": 2,
+    "module_edition_id": 21,
+    "position": 1
+  },
+  {
+    "id": 3,
+    "section_id": 7,
+    "module_edition_id": 2,
+    "position": 1
+  },
+  {
+    "id": 4,
+    "section_id": 8,
+    "module_edition_id": 10,
+    "position": 1
+  },
+  {
+    "id": 5,
+    "section_id": 10,
+    "module_edition_id": 9,
+    "position": 1
+  },
+  {
+    "id": 6,
+    "section_id": 13,
+    "module_edition_id": 3,
+    "position": 1
+  },
+  {
+    "id": 7,
+    "section_id": 14,
+    "module_edition_id": 22,
+    "position": 1
+  },
+  {
+    "id": 8,
+    "section_id": 17,
+    "module_edition_id": 15,
+    "position": 1
+  },
+  {
+    "id": 9,
+    "section_id": 19,
+    "module_edition_id": 4,
+    "position": 1
+  },
+  {
+    "id": 10,
+    "section_id": 20,
+    "module_edition_id": 11,
+    "position": 1
+  },
+  {
+    "id": 11,
+    "section_id": 23,
+    "module_edition_id": 16,
+    "position": 1
+  },
+  {
+    "id": 12,
+    "section_id": 25,
+    "module_edition_id": 2,
+    "position": 1
+  },
+  {
+    "id": 13,
+    "section_id": 26,
+    "module_edition_id": 10,
+    "position": 1
+  },
+  {
+    "id": 14,
+    "section_id": 27,
+    "module_edition_id": 9,
+    "position": 1
+  },
+  {
+    "id": 15,
+    "section_id": 28,
+    "module_edition_id": 7,
+    "position": 1
+  },
+  {
+    "id": 16,
+    "section_id": 30,
+    "module_edition_id": 8,
+    "position": 1
+  },
+  {
+    "id": 17,
+    "section_id": 30,
+    "module_edition_id": 5,
+    "position": 2
+  },
+  {
+    "id": 18,
+    "section_id": 32,
+    "module_edition_id": 23,
+    "position": 1
+  },
+  {
+    "id": 19,
+    "section_id": 32,
+    "module_edition_id": 12,
+    "position": 2
+  },
+  {
+    "id": 20,
+    "section_id": 32,
+    "module_edition_id": 14,
+    "position": 3
+  },
+  {
+    "id": 21,
+    "section_id": 34,
+    "module_edition_id": 6,
+    "position": 1
+  },
+  {
+    "id": 22,
+    "section_id": 34,
+    "module_edition_id": 13,
+    "position": 2
+  },
+  {
+    "id": 23,
+    "section_id": 34,
+    "module_edition_id": 24,
+    "position": 3
+  },
+  {
+    "id": 24,
+    "section_id": 34,
+    "module_edition_id": 17,
+    "position": 4
+  },
+  {
+    "id": 25,
+    "section_id": 36,
+    "module_edition_id": 10,
+    "position": 1
+  },
+  {
+    "id": 26,
+    "section_id": 37,
+    "module_edition_id": 9,
+    "position": 1
+  },
+  {
+    "id": 27,
+    "section_id": 39,
+    "module_edition_id": 11,
+    "position": 1
+  },
+  {
+    "id": 28,
+    "section_id": 41,
+    "module_edition_id": 16,
+    "position": 1
+  }
+]
