@@ -124,16 +124,16 @@ textarea.form-control { height: auto; padding: 6px 10px; line-height: 1.5; resiz
 .link-btn:hover { text-decoration: underline; }
 
 /* ----- Status pills (pastel) ----- */
-.st { font-size: var(--fs); display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; height: 22px; border-radius: 999px; border: 1px solid; font-weight: 500; white-space: nowrap; line-height: 1; }
-.st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
-.st-created   { background: #fff8e1; color: #7a5a00; border-color: #f2df9f; }
-.st-checked   { background: #eaf2fd; color: #1d4f91; border-color: #c9ddf6; }
-.st-published { background: #e8f5ec; color: #1d6b34; border-color: #c3e5cd; }
-.st-draft     { background: #f1f3f5; color: #57606a; border-color: #d8dee4; }
-.st-inactive  { background: #f1f3f5; color: #6e7781; border-color: #d8dee4; }
-.st-expired   { background: #fdeeee; color: #8c2f2f; border-color: #f3cfcf; }
-.st-failed    { background: #fdeeee; color: #8c2f2f; border-color: #f3cfcf; }
-.st-ok        { background: #e8f5ec; color: #1d6b34; border-color: #c3e5cd; }
+/* Status badge: muted Bootstrap badge, as .group-row__badge (app/frontend/registration/_group_rows.scss) */
+.st { display: inline-block; padding: .35em .65em; font-size: .75em; font-weight: 600; line-height: 1; border-radius: var(--bs-border-radius); white-space: nowrap; vertical-align: middle; }
+.st-created   { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.st-checked   { background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); }
+.st-published { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+.st-draft     { background: var(--bs-secondary-bg); color: var(--bs-emphasis-color); }
+.st-inactive  { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
+.st-expired   { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.st-failed    { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.st-ok        { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
 .tag { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; height: 20px; border-radius: 999px; background: #eef1f4; color: var(--muted); white-space: nowrap; }
 .lang { font-size: var(--fs); display: inline-block; min-width: 26px; text-align: center; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); padding: 0 4px; text-transform: uppercase; }
 
@@ -163,7 +163,6 @@ textarea.form-control { height: auto; padding: 6px 10px; line-height: 1.5; resiz
 .grid td.num, .grid th.num { text-align: right; }
 .grid td.chk, .grid th.chk { width: 36px; padding-right: 0; }
 .grid td.act, .grid th.act { width: 44px; text-align: right; }
-.grid .st { height: 20px; padding: 0 7px; }
 .grid .lang { padding: 0 3px; }
 .grid .empty { text-align: center; color: var(--muted); height: 80px; }
 .grid td .sub { color: var(--muted); }
@@ -282,7 +281,6 @@ ins.w { background: #aceebb; text-decoration: none; color: #116329; }
 .entry:hover { background: #f6f8fa; }
 .entry .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .entry .name:hover { color: var(--accent); }
-.entry .st { height: 20px; padding: 0 7px; }
 .entry .muted { font-size: var(--fs-td); }
 .entry .r { text-align: right; }
 .sec-add { padding: 6px 8px 6px 34px; }
@@ -352,7 +350,7 @@ body.viewer .viewer-only { display: flex !important; }
 .toc .mo .lp { text-align: right; color: var(--muted); }
 body.viewer .entry .drag.admin-only { display: inline-grid !important; visibility: hidden; }
 
-.grid .st, .entry .st, .grid .lang, .entry .lang, .grid .tag, .entry .tag { font-size: var(--fs-td); }
+.grid .lang, .entry .lang, .grid .tag, .entry .tag { font-size: var(--fs-td); }
 .page-title .st { vertical-align: 3px; }
 .grid .btn { font-size: var(--fs-td); height: 26px; padding: 0 8px; }
 </style>

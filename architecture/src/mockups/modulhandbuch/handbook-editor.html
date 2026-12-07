@@ -124,16 +124,16 @@ textarea.form-control { height: auto; padding: 6px 10px; line-height: 1.5; resiz
 .link-btn:hover { text-decoration: underline; }
 
 /* ----- Status pills (pastel) ----- */
-.st { font-size: var(--fs); display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; height: 22px; border-radius: 999px; border: 1px solid; font-weight: 500; white-space: nowrap; line-height: 1; }
-.st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
-.st-created   { background: #fff8e1; color: #7a5a00; border-color: #f2df9f; }
-.st-checked   { background: #eaf2fd; color: #1d4f91; border-color: #c9ddf6; }
-.st-published { background: #e8f5ec; color: #1d6b34; border-color: #c3e5cd; }
-.st-draft     { background: #f1f3f5; color: #57606a; border-color: #d8dee4; }
-.st-inactive  { background: #f1f3f5; color: #6e7781; border-color: #d8dee4; }
-.st-expired   { background: #fdeeee; color: #8c2f2f; border-color: #f3cfcf; }
-.st-failed    { background: #fdeeee; color: #8c2f2f; border-color: #f3cfcf; }
-.st-ok        { background: #e8f5ec; color: #1d6b34; border-color: #c3e5cd; }
+/* Status badge: muted Bootstrap badge, as .group-row__badge (app/frontend/registration/_group_rows.scss) */
+.st { display: inline-block; padding: .35em .65em; font-size: .75em; font-weight: 600; line-height: 1; border-radius: var(--bs-border-radius); white-space: nowrap; vertical-align: middle; }
+.st-created   { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.st-checked   { background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); }
+.st-published { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+.st-draft     { background: var(--bs-secondary-bg); color: var(--bs-emphasis-color); }
+.st-inactive  { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
+.st-expired   { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.st-failed    { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+.st-ok        { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
 .tag { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; height: 20px; border-radius: 999px; background: #eef1f4; color: var(--muted); white-space: nowrap; }
 .lang { font-size: var(--fs); display: inline-block; min-width: 26px; text-align: center; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); padding: 0 4px; text-transform: uppercase; }
 
@@ -163,7 +163,6 @@ textarea.form-control { height: auto; padding: 6px 10px; line-height: 1.5; resiz
 .grid td.num, .grid th.num { text-align: right; }
 .grid td.chk, .grid th.chk { width: 36px; padding-right: 0; }
 .grid td.act, .grid th.act { width: 44px; text-align: right; }
-.grid .st { height: 20px; padding: 0 7px; }
 .grid .lang { padding: 0 3px; }
 .grid .empty { text-align: center; color: var(--muted); height: 80px; }
 .grid td .sub { color: var(--muted); }
@@ -278,13 +277,18 @@ ins.w { background: #aceebb; text-decoration: none; color: #116329; }
 .drag { color: #8c959f; cursor: grab; width: 22px; display: inline-grid; place-items: center; }
 .drag:active { cursor: grabbing; }
 .entries { font-size: var(--fs-td); }
-.entry { display: grid; grid-template-columns: 22px 80px minmax(0,1fr) 40px 44px 100px 44px 70px; gap: 8px; align-items: center; height: 34px; padding: 0 8px 0 6px; border-bottom: 1px solid var(--border-soft); }
+.entry { display: grid; grid-template-columns: 22px 80px minmax(0,1fr) 64px 84px 64px; gap: 8px; align-items: center; height: 34px; padding: 0 8px 0 6px; border-bottom: 1px solid var(--border-soft); }
 .entry:hover { background: #f6f8fa; }
 .entry .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .entry .name:hover { color: var(--accent); }
-.entry .st { height: 20px; padding: 0 7px; }
 .entry .muted { font-size: var(--fs-td); }
 .entry .r { text-align: right; }
+/* Row: code + name primary, ECTS plain, status badge; language and use count only on hover */
+.entry .main { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.entry .meta { color: var(--muted); font-size: var(--fs-td); white-space: nowrap; opacity: 0; transition: opacity .1s; }
+.entry .meta .lang-off { color: var(--bs-warning-text-emphasis); }
+.entry:hover .meta, .entry:focus-within .meta, .entry .meta.always { opacity: 1; }
+.entry .ects { text-align: right; font-variant-numeric: tabular-nums; }
 .sec-add { padding: 6px 8px 6px 34px; }
 .sortable-ghost { opacity: .4; background: #eef6ff; }
 .sec-edit { display: none; padding: 12px 14px; border-top: 1px solid var(--border-soft); background: #fbfcfd; }
@@ -352,7 +356,7 @@ body.viewer .viewer-only { display: flex !important; }
 .toc .mo .lp { text-align: right; color: var(--muted); }
 body.viewer .entry .drag.admin-only { display: inline-grid !important; visibility: hidden; }
 
-.grid .st, .entry .st, .grid .lang, .entry .lang, .grid .tag, .entry .tag { font-size: var(--fs-td); }
+.grid .lang, .entry .lang, .grid .tag, .entry .tag { font-size: var(--fs-td); }
 .page-title .st { vertical-align: 3px; }
 .grid .btn { font-size: var(--fs-td); height: 26px; padding: 0 8px; }
 </style>
@@ -682,16 +686,20 @@ $('#amHint').textContent = `State in ${T.short} is shown before anything is adde
 
 function numbers() { let ch = 0, se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
+/** Muted secondary text: language and use count. Always shown when the language differs from the handbook's. */
+function entryMeta(e, id) {
+  const off = e.language !== H.language;
+  const langTxt = DATA.languageLabel[e.language] || e.language;
+  return `<span class="meta${off ? ' always' : ''}"><span class="${off ? 'lang-off' : ''}"${off ? ` title="Handbook is in ${esc(DATA.languageLabel[H.language])}"` : ''}>${esc(langTxt)}</span> · in ${plural(used(id), 'handbook')} this term</span>`;
+}
 function entryRow(id) {
   const e = E[id];
   return `<div class="entry" data-code="${id}">
     <span class="drag admin-only"><i class="bi bi-grip-vertical"></i></span>
     <span class="code">${esc(e.module.code)}</span>
-    <span class="name" data-open>${esc(e.name)}</span>
-    <span>${lang(e.language)}</span>
-    <span class="muted r">${esc(e.ects ?? '–')} ECTS</span>
+    <span class="main"><span class="name" data-open>${esc(e.name)}</span>${entryMeta(e, id)}</span>
+    <span class="ects">${esc(e.ects ?? '–')} ECTS</span>
     <span>${pill(st(id))}</span>
-    <span class="muted" data-bs-toggle="tooltip" title="Used in ${plural(used(id), 'handbook')} this term"><i class="bi bi-link-45deg"></i>${used(id)}</span>
     <span class="r"><button class="row-btn" title="PDF" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
       <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-open><i class="bi bi-layout-sidebar-reverse"></i>Open description</a></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-move><i class="bi bi-arrow-left-right"></i>Move to…</a></li>
