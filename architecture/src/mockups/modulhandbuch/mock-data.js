@@ -46,8 +46,11 @@ function buildMockData(raw) {
   const sections = byId(raw.sections);
   const studyProgram = byId(raw.study_programs);
 
-  /* Handbooks: term, program */
-  const handbooks = raw.handbooks.map(h => ({ ...h, term: term[h.term_id], program: studyProgram[h.study_program_id] }));
+  /* Handbooks: term, program, number of module entries */
+  const handbooks = raw.handbooks.map(h => ({
+    ...h, term: term[h.term_id], program: studyProgram[h.study_program_id],
+    moduleCount: raw.section_entries.filter(se => sections[se.section_id].handbook_id === h.id).length,
+  }));
   const handbook = byId(handbooks);
 
   /* Module editions: module, users, derived source, handbooks that list it */

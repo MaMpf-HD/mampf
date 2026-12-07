@@ -371,21 +371,21 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 </div></header>
 <main class="page">
-  <div class="crumbs"><a href="master-data-modules.html">Master data</a><i class="bi bi-chevron-right"></i><a href="master-data-modules.html">Curriculum modules</a><i class="bi bi-chevron-right"></i>IAML</div>
+  <div class="crumbs"><a href="master-data-modules.html">Master data</a><i class="bi bi-chevron-right"></i><a href="master-data-modules.html">Curriculum modules</a><i class="bi bi-chevron-right"></i><span id="crCode"></span></div>
   <div class="page-head">
     <div>
-      <h1 class="page-title">IAML · Advanced Machine Learning <span class="st st-inactive ms-2" id="activePill">inactive</span></h1>
-      <div class="page-sub">Computer Science · used in WS 2015/16 – WS 2025/26 · 22 terms</div>
+      <h1 class="page-title"><span id="hTitle"></span> <span class="st ms-2" id="activePill"></span></h1>
+      <div class="page-sub" id="hSub"></div>
     </div>
     <div class="page-actions admin-only">
-      <button class="btn btn-default" id="toggleActive"><i class="bi bi-play-circle"></i>Reactivate</button>
-      <span data-bs-toggle="tooltip" title="Has descriptions in 22 terms. Deactivate instead."><button class="btn btn-danger-o" disabled><i class="bi bi-trash"></i>Delete</button></span>
+      <button class="btn btn-default" id="toggleActive"></button>
+      <span id="deleteWrap" data-bs-toggle="tooltip"><button class="btn btn-danger-o" id="deleteBtn"><i class="bi bi-trash"></i>Delete</button></span>
     </div>
   </div>
 
-  <div class="banner banner-warn admin-only"><i class="bi bi-exclamation-triangle"></i>
-    <div>Used in 22 terms. <b>Title</b> and <b>subject area</b> change everywhere. Printed names are not affected: they are set per term on the description.</div></div>
-  <div class="banner banner-muted"><i class="bi bi-pause-circle"></i>
+  <div class="banner banner-warn admin-only" id="usedBanner"><i class="bi bi-exclamation-triangle"></i>
+    <div>Used in <span id="usedCount"></span>. <b>Title</b> and <b>subject area</b> change everywhere. Printed names are not affected: they are set per term on the description.</div></div>
+  <div class="banner banner-muted" id="inactiveBanner"><i class="bi bi-pause-circle"></i>
     <div>Inactive: hidden in <i>Add module</i> and skipped when cloning. Existing handbooks keep it.</div></div>
 
   <div class="with-side">
@@ -394,14 +394,14 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <div class="box-head">Module</div>
         <div class="box-body">
           <div class="fgrid">
-            <label>Code <span class="hint">Locked: has descriptions</span></label>
-            <div><input class="form-control" value="IAML" readonly style="max-width:200px"></div>
+            <label>Code <span class="hint" id="codeHint"></span></label>
+            <div><input class="form-control" id="fCode" style="max-width:200px"></div>
             <label>Title <span class="hint">Internal label</span></label>
-            <div><input class="form-control ro-field" value="Advanced Machine Learning"></div>
+            <div><input class="form-control ro-field" id="fTitle"></div>
             <label>Subject area</label>
-            <div><select class="form-select ro-field" style="max-width:260px"><option selected>Computer Science</option><option>Mathematics</option><option>General Modules</option></select></div>
+            <div><select class="form-select ro-field" id="fSubject" style="max-width:260px"></select></div>
             <label>Notes</label>
-            <div><textarea class="form-control ro-field" rows="2">ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB</textarea></div>
+            <div><textarea class="form-control ro-field" id="fNotes" rows="2"></textarea></div>
           </div>
         </div>
         <div class="d-flex justify-content-end gap-2 px-3 pb-3 admin-only">
@@ -419,20 +419,16 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="side-block">
         <div class="side-title">Details</div>
         <dl class="kv" style="grid-template-columns:110px 1fr">
-          <dt>Status</dt><dd id="sideStatus">inactive</dd>
-          <dt>First term</dt><dd>WS 2015/16</dd>
-          <dt>Last term</dt><dd>WS 2025/26</dd>
-          <dt>Created</dt><dd>14.08.2015 · A. Becker</dd>
-          <dt>Changed</dt><dd>03.03.2026 · A. Becker</dd>
+          <dt>Status</dt><dd id="sideStatus"></dd>
+          <dt>First term</dt><dd id="sideFirst"></dd>
+          <dt>Last term</dt><dd id="sideLast"></dd>
         </dl>
       </div>
       <div class="side-block">
         <div class="side-title">History <span class="actions"><a href="#" class="muted">All</a></span></div>
+        <!-- curriculum_modules.json has no timestamps: only the import is shown -->
         <ul class="timeline">
-          <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 03.03.2026</span></div><div class="what">Deactivated</div></li>
-          <li><span class="dot"></span><div><span class="who">A. Becker</span> <span class="when">· 03.03.2026</span></div><div class="what">Notes changed</div>
-            <div class="diff"><div class="del">ab WS 2015/16 im MHB</div><div class="add">ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB</div></div></li>
-          <li><span class="dot"></span><div><span class="who">system</span> <span class="when">· 01.12.2026</span></div><div class="what">Imported from old system</div></li>
+          <li><span class="dot"></span><div><span class="who">system</span></div><div class="what">Imported from old system</div></li>
         </ul>
       </div>
     </aside>
@@ -744,33 +740,74 @@ function makeDescriptions() {
 const DESCRIPTIONS = makeDescriptions();
 Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, status: 'published', source: 'edited', changed: '2026-10-15', by: 'A. Becker' });
 </script>
+<script src="mock-data.js"></script>
 <script src="login.js"></script>
 <script>
-const rows = ['WS 2025/26', 'SoSe 2025', 'WS 2024/25', 'SoSe 2024', 'WS 2023/24', 'SoSe 2023', 'WS 2022/23', 'SoSe 2022', 'WS 2021/22', 'SoSe 2021', 'WS 2020/21', 'SoSe 2020']
-  .map((t, i) => ({ id: t, term: t, name: 'Advanced Machine Learning', lang: 'en', ects: 8, status: 'published',
-    hb: i < 4 ? ['Informatik MSc DaCS', 'Mathematik MSc', 'SciComp MSc'] : ['Informatik MSc AI alt', 'Mathematik MSc', 'SciComp MSc old'] }));
+loadMockData().then(D => {
+const m = D.module[paramId('id', 1)] || D.modules[0];
+const eds = D.editions.filter(e => e.curriculum_module_id === m.id).sort((a, b) => b.term.order - a.term.order);
+const nTerms = plural(m.editionCount, 'term');
+document.title = `${m.code} · Curriculum module`;
+
+/* Head */
+$('#crCode').textContent = m.code;
+$('#hTitle').textContent = `${m.code} · ${m.title}`;
+$('#hSub').textContent = m.first
+  ? `${D.subjectLabel[m.subject_area]} · used in ${m.first.short}${m.last !== m.first ? ` – ${m.last.short}` : ''}`
+  : `${D.subjectLabel[m.subject_area]} · no descriptions yet`;
+$('#usedBanner').style.display = m.editionCount ? '' : 'none';
+$('#usedCount').textContent = nTerms;
+const del = $('#deleteBtn'), delWrap = $('#deleteWrap');
+del.disabled = m.editionCount > 0;
+if (m.editionCount) delWrap.title = `Has descriptions in ${nTerms}. Deactivate instead.`;
+else { delWrap.removeAttribute('data-bs-toggle'); del.onclick = () => toast(`${m.code} deleted`); }
+
+/* Form */
+$('#fCode').value = m.code;
+$('#fCode').readOnly = m.editionCount > 0;
+$('#codeHint').textContent = m.editionCount ? 'Locked: has descriptions' : '';
+$('#fTitle').value = m.title || '';
+$('#fSubject').innerHTML = D.subjectAreas.map(a => `<option value="${a.key}" ${a.key === m.subject_area ? 'selected' : ''}>${esc(a.label_en)}</option>`).join('');
+$('#fNotes').value = m.notes || '';
+
+/* Details */
+$('#sideFirst').textContent = m.first ? m.first.short : '—';
+$('#sideLast').textContent = m.last ? m.last.short : '—';
+
+/* Descriptions per term */
+const url = e => `description-edit.html?id=${e.id}`;
 Grid({
-  el: '#descGrid', data: rows, pageSize: 10,
+  el: '#descGrid', pageSize: 10,
+  data: eds.map(e => ({ id: e.id, term: e.term.short, order: e.term.order, name: e.name, lang: e.language,
+    ects: e.ects, status: e.status, hb: [...new Set(e.handbooks.map(h => h.program.name))] })),
   columns: [
-    { key: 'term', label: 'Term', sortVal: r => termIdx(r.term) },
+    { key: 'term', label: 'Term', sortVal: r => r.order },
     { key: 'name', label: 'Printed name' },
     { key: 'lang', label: 'Lang', render: r => lang(r.lang) },
     { key: 'ects', label: 'ECTS', cls: 'num' },
     { key: 'status', label: 'Status', render: r => pill(r.status) },
-    { key: 'hb', label: 'Handbooks', cls: 'trunc', render: r => `<span class="sub">${esc(r.hb.join(', '))}</span>` },
-    { key: 'go', label: '', cls: 'act', sortable: false, render: () => '<a class="row-btn" href="description-edit.html"><i class="bi bi-box-arrow-up-right"></i></a>' },
+    { key: 'hb', label: 'Handbooks', cls: 'trunc', render: r => `<span class="sub">${esc(r.hb.join(', ') || '—')}</span>` },
+    { key: 'go', label: '', cls: 'act', sortable: false, render: r => `<a class="row-btn" href="${url(r)}"><i class="bi bi-box-arrow-up-right"></i></a>` },
   ],
-  onRow: () => location.href = 'description-edit.html',
+  onRow: r => location.href = url(r),
 });
-let active = false;
-$('#toggleActive').onclick = () => {
-  active = !active;
+
+/* Active / inactive */
+let active = m.active;
+function showActive() {
   $('#activePill').className = 'st ms-2 ' + (active ? 'st-published' : 'st-inactive');
   $('#activePill').textContent = active ? 'active' : 'inactive';
   $('#sideStatus').textContent = active ? 'active' : 'inactive';
   $('#toggleActive').innerHTML = active ? '<i class="bi bi-pause-circle"></i>Deactivate' : '<i class="bi bi-play-circle"></i>Reactivate';
-  $$('.banner-muted').forEach(b => b.style.display = active ? 'none' : 'flex');
-  toast(active ? 'IAML reactivated' : 'IAML deactivated');
+  $('#inactiveBanner').style.display = active ? 'none' : 'flex';
+}
+$('#toggleActive').onclick = () => {
+  active = !active;
+  showActive();
+  toast(active ? `${m.code} reactivated` : `${m.code} deactivated`);
 };
+showActive();
+$$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+});
 </script>
 </body></html>

@@ -574,7 +574,7 @@ if (n) {
   $('#pDelete').disabled = true;
   $('#pDeleteWrap').title = `Has ${n} ${n === 1 ? 'handbook' : 'handbooks'}. Set an expire date instead.`;
   new bootstrap.Tooltip($('#pDeleteWrap'));
-}
+} else $('#pDelete').onclick = () => toast(`${p.name} deleted`);
 
 Grid({
   el: '#hbGrid', data: p.handbooks, pageSize: 10, sort: 'term', dir: -1,
