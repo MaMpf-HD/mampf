@@ -64,6 +64,108 @@ Portfolio_Modulhandbuch
    - Git → Export: dump LaTeX records to files for version history
 
 
+## How a Handbook Is Built
+
+Source: screenshots of the Modulhandbuch tab and its Course tab copies, example *Informatik BSc 100%, SoSe 2026*. The tab's info text: "Im Modulhandbuch-Modul werden die Modulhandbücher angelegt, die Gruppierungen der Modulhandbücher angelegt, die Module den Gruppierungen innerhalb der Modulhandbücher zugeordnet, die Latex Elemente der Modulhandbücher erfasst und gepflegt."
+
+A handbook is made of four kinds of records. Only the first is independent of the semester:
+
+```
+Modulhandbuch (no semester)                        → StudyProgram
+└── per Semester
+    ├── Latex Elemente: Header, Intro, Footer       → Handbook front matter + export template
+    └── Gruppierungen, ordered by the "01 …" prefix → Section
+        └── Zusammenstellung: Module                → SectionEntry → ModuleEdition
+```
+
+There is no handbook record per semester. "Informatik BSc 100%, SoSe 2026" is only the selector pair `Modulhandbuch → Semester` above each list. In the new model this pair becomes its own record (`Handbook`), which carries the status, language and front matter.
+
+### 1. Modulhandbuch: the study program
+
+- One per study program and PO version, 16 in total (e.g. "Informatik BSc 100%" and "Informatik BSc 100% alt").
+- Fields: `Name`, `Kurz`, `Expire Date` (three selects: year, month, day), `Info`. The Modulhandbuch tab adds `Default Sprache`.
+- `Info` holds the PO and its validity ("nach der neuen PO vom 05.10.2022, gültig ab WiSe 2021/22").
+- `Expire 2099-01-01` means "no end". Old POs have real dates (2024-01-01 … 2026-01-01), and today 8 of the 16 are expired.
+- `[n]` instead of `delete`: probably the number of Gruppierungen over all semesters (MaM: 1; Informatik BSc 100%, valid since WiSe 2021/22: 64 ≈ 11 semesters × 5–6). So a Modulhandbuch can never be deleted once it was used.
+- `History` is a text log, one block per save: `[2022-11-14 11:14:26] user_id:[42]`, then `[info][new]: <new value>`. It holds the field name and the new value; the user appears only as an id.
+
+→ `StudyProgram` (`name`, `short_name`, `default_language`, `expires_on`, `info`). The log → [History](18-history.md).
+
+### 2. Latex Elemente: front matter and template
+
+Exactly three records per Modulhandbuch and Semester, each with raw LaTeX (`Latex Source`) and a description of it (`Info`):
+
+| Element | Content (from `Info`) |
+|---|---|
+| `Header` | Document class, packages, settings; ends with `\begin{document}` |
+| `Intro` | Title page, Präambel, table of contents, chapter "Studienverlaufspläne", then chapter "Pflichtbereich" up to the section of the first Gruppierung. Note in `Info`: "Achtung: Das Datum muss noch aktualisiert werden!" |
+| `Footer` | Only `\end{document}` |
+
+- `Source: anzeigen / nicht anzeigen` shows the raw LaTeX in the list.
+- `LatexLayoutListe` shows the same records and the same edit form. Its own purpose is unclear (?).
+- Header and Footer are technical and the same every time, yet they are stored per handbook and semester: 16 programs × 2 semesters a year.
+- The date on the title page is edited by hand inside the LaTeX each semester.
+
+→ Header / Footer → one export template in code. Intro → `Handbook` front matter: `title`, `subtitle`, `issue_date` (its own field, so it can be checked before publishing), `intro`.
+
+### 3. Gruppierung: the sections
+
+An ordered list per Modulhandbuch and Semester. Informatik BSc 100%, SoSe 2026:
+
+| Kurz DE | Modules | Note (`Info`) |
+|---|---|---|
+| 01 Pflichtmodule Informatik | 13 | intro; ends with `\newpage` |
+| 02 Pflichtmodule Mathematik | 8 | intro; **after the modules: chapter "Wahlbereich" up to section "Wahlmodule Informatik"** |
+| 03 Wahlmodule Informatik | 14 | intro; ends with `\newpage` |
+| 06 Wahlbereich Übergreifende Kompetenzen | 4 | intro to the **chapter** |
+| 07 Anwendungsgebiet | 0 | "neu zum WS 16/17, tlw. neu zum WS 24/25" |
+
+- **Order = number prefix in `Kurz DE`**, with gaps (01, 02, 03, 06, 07). `Name DE` is the printed heading. `Name EN` / `Kurz EN` stay empty.
+- `delete` only for an empty Gruppierung (here 07); otherwise `[n]` = number of modules.
+- `copy` per row; a `PDF` per Gruppierung.
+- Edit form in the Course tab: `Modulhandbuch`, `Semester`, `Name DE/EN`, `Kurz DE/EN`, `Info`, `History`. The Modulhandbuch tab adds `Vorsemester Gruppierung` (the same Gruppierung one semester earlier), `Überschrift in Tex als` (heading level), `Latex Intro`, `Latex Extro`.
+- `Info` is a note on what the LaTeX intro / extro contains, because that LaTeX is not visible in the list.
+
+**Chapters are not records.** The outline of the printed handbook is partly hidden in LaTeX text:
+- "Pflichtbereich" is written at the end of the `Intro` Latex Element.
+- "Wahlbereich" is written into the `Latex Extro` of "02 Pflichtmodule Mathematik".
+- "Wahlbereich Übergreifende Kompetenzen" is a Gruppierung printed as a chapter (`Überschrift in Tex als`).
+
+So reordering Gruppierungen can move a chapter heading to the wrong place, and the list does not show the real outline.
+
+→ `Section` (`title`, `position`, `heading_level`, `intro`, `outro`, `cloned_from`). Each chapter becomes its own `Section` with `heading_level: chapter` (see [Handbooks](04-handbooks.md), ⚑ still open there).
+
+### 4. Zusammenstellung: which module goes where
+
+- Per Modulhandbuch and Semester: every Gruppierung with its module count (`Pflichtmodule Informatik [13]`) and `ADD: <select>`.
+- Each module row: `[CODE] Name`, a `PDF` (single module), `Delete`.
+- The Course tab sorts modules by code. The Modulhandbuch tab has an editable position field (only a sort key, with gaps).
+- A row points to the Modul of that Code in that Semester. That Modul is shared: the same *IAD, SoSe 2026* is listed in every Modulhandbuch that adds it.
+- An empty Gruppierung stays in the list ("Anwendungsgebiet [0]"). Whether it is printed is not visible.
+
+→ `SectionEntry` (`section`, `module_edition`, `position`). A `ModuleEdition` appears at most once per `Handbook`.
+
+### How a semester's handbook comes into being
+
+1. **Copy:** `copy to next Semester` copies Gruppierungen, Zusammenstellung and Latex Elemente of every Modulhandbuch. The screenshots show the trace: Gruppierung [1537] and Latex Element [788] for SoSe 2026 have `tst_create` 2026-01-21 13:11:45 / 13:11:44, `tst_change` with the same time, and an empty `History`. They were created in one bulk run and not edited since. `tst_change` shows `[X]` instead of a name.
+2. **Adjust:** rename or reorder Gruppierungen, add or remove modules, update the date and study plans in the `Intro` LaTeX.
+3. **PDF:** `Header` + `Intro` + for each Gruppierung (`Latex Intro` + modules + `Latex Extro`) + `Footer` (?).
+
+### What Changes in MaMpf
+
+| Old | Problem | New |
+|---|---|---|
+| No record per handbook and semester | No place for status, language, issue date | `Handbook` (`StudyProgram` + `Term`) |
+| Order by number prefix in `Kurz` | Renumbering by hand, gaps | `position`, drag and drop |
+| Chapters written inside LaTeX intros / extros | Outline hidden, breaks on reordering | `Section` with `heading_level` |
+| Header / Footer stored per handbook and semester | Same LaTeX copied every semester | One export template |
+| Date edited inside LaTeX | Easy to forget (note in `Info`) | `issue_date` field, required before publishing |
+| `Name/Kurz DE + EN` | EN mostly empty | One language per handbook |
+| `Info` describes hidden LaTeX | Notes go stale | Intro / outro visible in the editor |
+| History as text log with user ids | Hard to read, missing on Modul | [History](18-history.md) |
+| Same screens in Course and Modulhandbuch tab | Small differences between copies | One screen; roles decide the actions |
+
+
 
 ## All possible screens with its variation 
 * there is a lot of **duplicate screens**. Most likely: in this framework **access is granted per tab**. So each role gets its own tab with copies of the screens it needs

@@ -47,8 +47,9 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `term_id` | DB column | Foreign key to MaMpf `Term` |
 | `language` | DB column (Enum) | `de`, `en`; language of teaching and of the text |
 | `name` | DB column | Printed name (old Modulbezeichnung) |
-| `lv_number` | DB column | LV-Nr. |
-| `ects` | DB column (integer) | Leistungspunkte |
+| `abbreviation` | DB column, nullable | Old `Kürzel` (free text); usually the code (`IMS`), sometimes more (`IITS2, ITSec2`) |
+| `lv_number` | DB column (text), nullable | LV-Nr., free text, one number per line (`L 1100222032` / `E 1100222033`, `V …` / `Ü …`); placeholders like `110024XXXX` allowed |
+| `ects` | DB column (string), nullable | Old `Leistungspunkte`, free text as typed: `4`, `3 ÜK`, `1 ÜK pro 30 h`, empty |
 | text fields | DB columns (Markdown) | See below |
 | `responsible_user_id` | DB column, nullable | MaMpf `User`; owner of the description (see [Roles & Permissions](00c-roles-and-permissions.md)) |
 | `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
@@ -56,6 +57,8 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
 | `section_entries` | Association | Where this `ModuleEdition` is listed |
 | `handbooks` | Association | `Handbook`s listing it (through `section_entries`) |
+| `ects_value` | Method | Leading number of `ects` (`"3 ÜK"` → 3), `nil` if none; for sorting and filtering, never stored |
+| `printed_abbreviation` | Method | `abbreviation` if present, else `curriculum_module.code`; what the export prints as Kürzel |
 | `status=` | Enum setter | Set by hand; `published` needs the release right (see [Roles & Permissions](00c-roles-and-permissions.md)) |
 
 **Text fields** (one column each, Markdown):
@@ -76,7 +79,15 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `credit_award` | Vergabe der LP |
 | `literature` | Literatur |
 
-The export order and labels follow the old single‑module PDF (LV‑Nr., Name, Kürzel, LP, Dauer, Angebotsturnus, Format, Arbeitsaufwand, Verwendbarkeit, Sprache, Lehrende, Prüfungsschema, Lernziele, Lerninhalte, Teilnahmevoraussetzungen, Vergabe der LP und Modulendnote, Nützliche Literatur). Labels are printed in the `Handbook`'s language; the values in the `ModuleEdition`'s language.
+The export order and labels follow the old single‑module PDF (LV‑Nr., Name, Kürzel (= `printed_abbreviation`), LP (= `ects` as typed), Dauer, Angebotsturnus, Format, Arbeitsaufwand, Verwendbarkeit, Sprache, Lehrende, Prüfungsschema, Lernziele, Lerninhalte, Teilnahmevoraussetzungen, Vergabe der LP und Modulendnote, Nützliche Literatur). Labels are printed in the `Handbook`'s language; the values in the `ModuleEdition`'s language.
+
+```admonish example "Seen in the real handbook *Informatik MSc DaCS, version 15.07.2026*"
+- An English handbook with German descriptions (IT-Sicherheit 2/3, Projektseminar): labels English, values German ("Language: Deutsch").
+- CP empty in about 15 modules, `3 ÜK` / `1 ÜK pro 30 h` / `4 ÜK für 3 Zeitmonate` in the ÜK modules → `ects` stays free text, as in the old form.
+- LV-Nr. on two lines (lecture / exercise), placeholders `110024XXXX`, often empty → `lv_number` is free text.
+- Printed abbreviation `IITS2, ITSec2` for the module `IITS2` → old `Kürzel` = `abbreviation`. (`MLat` instead of `ILat` is a new code from WS 2026/27, not an abbreviation.)
+- Many fields empty (Duration, Offered, Examination scheme): every text field is optional.
+```
 
 ### Status Lifecycle
 
@@ -112,8 +123,9 @@ stateDiagram-v2
 
 - Take the language whose fields are filled. If both are filled, take the one matching Lehrsprache and flag the record for manual check.
 - `name` from Modulbezeichnung in the chosen language.
-- `ects` from Leistungspunkte; non‑integer values (e.g., "6 or 8") are flagged for manual fix.
-- `lv_number` from LV‑Nr. in the chosen language (DE and EN differ only by suffix, e.g. `110022xxx0 V` / `110022xxx0 L`).
+- `ects` from Leistungspunkte, as typed. Values without a leading number are listed in the import report (no fix needed).
+- `lv_number` from LV‑Nr. in the chosen language, as text, line breaks kept (DE and EN differ only by prefix, e.g. `V 110022xxx0` / `L 110022xxx0`).
+- `abbreviation` from `Kürzel`, as typed (e.g. `IMS` in the IMS record of SoSe 2026). The placeholder "info-kürzel" becomes empty.
 - `language` from the filled fields; Lehrsprache is free text ("English") and only used as a tie‑breaker.
 - `responsible_user_id`: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against users; no match → empty, listed in the import report. The text itself goes to `internal_remarks`.
 - `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") start the history if they can be matched.
@@ -134,7 +146,7 @@ Finds or builds the `ModuleEdition` for a **target term** from a **source `Modul
 ### Behavior Highlights
 
 - Never creates a second `ModuleEdition` for the same (`CurriculumModule`, `Term`); returns the existing one untouched, whatever its status.
-- Copies `language`, `name`, `lv_number`, `ects`, all text fields, `responsible_user_id`; sets `status: :created` and `cloned_from: source`. Does not copy `internal_remarks`.
+- Copies `language`, `name`, `abbreviation`, `lv_number`, `ects`, all text fields, `responsible_user_id`; sets `status: :created` and `cloned_from: source`. Does not copy `internal_remarks`.
 
 ```admonish warning "Race condition"
 Two admins cloning into the same term at once: both see "missing" and both insert. The unique index rejects the second insert; `EditionCopier` rescues `ActiveRecord::RecordNotUnique` and returns the existing `ModuleEdition` as reused.
@@ -147,7 +159,6 @@ Two admins cloning into the same term at once: both see "missing" and both inser
 | Old | Why |
 |-----|-----|
 | Fachgebiet, Kürzel / Code on Modul | Come from `CurriculumModule` |
-| `Kürzel` (free text, below Semester) | Placeholder value ("info-kürzel"); the printed Kürzel is the code. ⚑ verify it is never used |
 | Second language of every field (DE/EN pairs) | One language per `ModuleEdition` |
 | LV-Nr. (EN), Leistungspunkte (EN) | One value is enough |
 | `prerequisites`, `sugknowledge`, `objective` (JSON) | Obsolete since WS 2015/16 |

@@ -310,46 +310,6 @@
     "cloned_from_id": 29
   },
   {
-    "id": 32,
-    "handbook_id": 8,
-    "title": "Elective Modules Computer Science",
-    "heading_level": "chapter",
-    "intro": "Students choose modules worth at least 60 CP from the following list.",
-    "outro": null,
-    "position": 1,
-    "cloned_from_id": 30
-  },
-  {
-    "id": 33,
-    "handbook_id": 8,
-    "title": "Master's Thesis",
-    "heading_level": "chapter",
-    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
-    "outro": null,
-    "position": 2,
-    "cloned_from_id": 31
-  },
-  {
-    "id": 34,
-    "handbook_id": 9,
-    "title": "Elective Modules Computer Science",
-    "heading_level": "chapter",
-    "intro": "Students choose modules worth at least 60 CP from the following list.",
-    "outro": null,
-    "position": 1,
-    "cloned_from_id": 32
-  },
-  {
-    "id": 35,
-    "handbook_id": 9,
-    "title": "Master's Thesis",
-    "heading_level": "chapter",
-    "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
-    "outro": null,
-    "position": 2,
-    "cloned_from_id": 33
-  },
-  {
     "id": 36,
     "handbook_id": 10,
     "title": "Pflichtmodule",
@@ -408,5 +368,165 @@
     "outro": null,
     "position": 3,
     "cloned_from_id": 38
+  },
+  {
+    "id": 42,
+    "handbook_id": 8,
+    "title": "Compulsory modules",
+    "heading_level": "chapter",
+    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n- **Master's Advanced Seminar:** a scientific presentation of a selected topic including a discussion.\n- **Master's Advanced Practical:** practical work on a selected topic of advanced computer science.\n- **Application Field:** in-depth knowledge from one of the application areas of the examination regulations.\n- **Master's Thesis:** theoretical and practical work and thesis writing.\n- **Master's Colloquium:** presentation and defense of the results of the master's thesis.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": null
+  },
+  {
+    "id": 43,
+    "handbook_id": 8,
+    "title": "Elective modules",
+    "heading_level": "chapter",
+    "intro": "Specializations can (but do not have to) be chosen. As described in the examination regulations, three areas have to be covered when choosing modules.\n\nBesides the modules from computer science, up to one Master's Advanced Practical can be credited as elective module.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": null
+  },
+  {
+    "id": 44,
+    "handbook_id": 8,
+    "title": "Module assignment to subject areas",
+    "heading_level": "section",
+    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n- Visual Computing (VC)\n- Software Systems and Engineering (SE)\n- Scientific Computing (SC)\n- Algorithmic Data Analysis and Machine Learning (AM)\n- Algorithmics and Theoretical Computer Science (AT)\n- Computer Engineering (CE)\n\n| Module | VC | SE | SC | AM | AT | CE |\n|---|---|---|---|---|---|---|\n| Advanced Software Engineering (IASE) |  | • |  |  |  |  |\n| Algorithm Engineering (IAE) |  |  |  |  | • |  |\n| Algorithmic Randomness and Computable Analysis (IARCA) |  |  |  |  | • |  |\n| Applied Combinatorial Optimization (IACO) |  |  |  |  | • |  |\n| Artificial Intelligence for Programming (IAIP) |  |  |  | • |  |  |\n| Automated Planning (IAuPl) |  |  |  |  | • |  |\n| Complex Network Analysis (ICNA) |  |  |  |  | • |  |\n| Computational Geometry (ICGeo) | • |  |  |  |  |  |\n| Computer Games (Game Engine Design) (ICS) | • |  |  |  |  |  |\n| Computer Vision (ICV) | • |  |  |  |  |  |\n| Discrete Structures 2 (IDS2) |  |  |  |  | • |  |\n| Distributed and Parallel Algorithms (IDPA) |  |  |  |  | • |  |\n| Generative Neural Networks for the Sciences (IGNNS) |  |  |  | • |  |  |\n| Geometric Modeling and Animation (IGMA) | • |  |  |  |  |  |\n| Hardware Aware Scientific Computing (IHASC) |  |  | • |  |  |  |\n| Inverse Problems (IIP) |  |  | • |  |  |  |\n| IT Project Management (IPM) |  | • |  |  |  |  |\n| IT-Sicherheit 2 (IITS2) |  | • |  |  |  |  |\n| Knowledge Management and Decision-Making in Software Engineering (ISWKM) |  | • |  |  |  |  |\n| Machine Learning Essentials (IMLE) |  |  |  | • |  |  |\n| MKTP6 |  |  |  | • |  |  |\n| Mining Massive Datasets (IMMD) |  |  |  | • |  |  |\n| Model-Based Time Series Analysis (IMBTSA) |  |  |  | • |  |  |\n| Model Checking (IMoCh) |  |  |  |  | • |  |\n| Natural Language Processing with Transformers (INLPT) |  |  |  | • |  |  |\n| Practical Geometry (IPGeo) | • |  |  |  |  |  |\n| Reinforcement Learning (IRL) |  |  |  | • |  |  |\n| Scientific Visualization (ISV) | • |  |  |  |  |  |\n| Software Economics (ISWEco) |  | • |  |  |  |  |\n| Software Evolution (ISWEvol) |  | • |  |  |  |  |\n| Volume Visualization (IVV) | • |  |  |  |  |  |\n| MScTI |  |  |  |  |  | • |",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": null
+  },
+  {
+    "id": 45,
+    "handbook_id": 8,
+    "title": "Modules from computer science",
+    "heading_level": "section",
+    "intro": "The modules from computer science are described below in alphabetical order.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": null
+  },
+  {
+    "id": 46,
+    "handbook_id": 8,
+    "title": "Modules from BSc/MSc Mathematics",
+    "heading_level": "section",
+    "intro": "### Bachelor of Mathematics\n\nThe following modules from the Bachelor of Mathematics with 100% subject content can be credited:\n\n- Probability Theory (MC4)\n- Numerics (MD1)\n- Statistics (MD2)\n- Introduction to Optimization (MD3)\n\n### Master of Mathematics\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n**Basic Module Numerics and Optimization (MM15):** Nonlinear Optimization, Uncertainty Quantification 1\n\n**Specialization Module Numerics and Optimization (MM35):** Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n**From the supplementary modules:** Computability and Complexity I, Computability and Complexity II",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": null
+  },
+  {
+    "id": 47,
+    "handbook_id": 8,
+    "title": "Modules from MSc Physics",
+    "heading_level": "section",
+    "intro": "From the MSc Physics the module *Machine Learning and Physics (MKTP6)* can be credited. The description can be found in the module handbook of the MSc Physics.",
+    "outro": null,
+    "position": 6,
+    "cloned_from_id": null
+  },
+  {
+    "id": 48,
+    "handbook_id": 8,
+    "title": "Modules from the MSc Computer Engineering",
+    "heading_level": "section",
+    "intro": "All subject-related modules from the MSc Computer Engineering can be credited according to the content requirements. See the module handbook of the Master of Computer Engineering.",
+    "outro": null,
+    "position": 7,
+    "cloned_from_id": null
+  },
+  {
+    "id": 49,
+    "handbook_id": 8,
+    "title": "Interdisciplinary competencies",
+    "heading_level": "chapter",
+    "intro": "Interdisciplinary competencies (in German *Übergreifende Kompetenzen, ÜK*) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module *Entrepreneurship* can be chosen (6 LP). The module *Tools* can not be chosen.",
+    "outro": null,
+    "position": 8,
+    "cloned_from_id": null
+  },
+  {
+    "id": 50,
+    "handbook_id": 9,
+    "title": "Compulsory modules",
+    "heading_level": "chapter",
+    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n- **Master's Advanced Seminar:** a scientific presentation of a selected topic including a discussion.\n- **Master's Advanced Practical:** practical work on a selected topic of advanced computer science.\n- **Application Field:** in-depth knowledge from one of the application areas of the examination regulations.\n- **Master's Thesis:** theoretical and practical work and thesis writing.\n- **Master's Colloquium:** presentation and defense of the results of the master's thesis.",
+    "outro": null,
+    "position": 1,
+    "cloned_from_id": 42
+  },
+  {
+    "id": 51,
+    "handbook_id": 9,
+    "title": "Elective modules",
+    "heading_level": "chapter",
+    "intro": "Specializations can (but do not have to) be chosen. As described in the examination regulations, three areas have to be covered when choosing modules.\n\nBesides the modules from computer science, up to one Master's Advanced Practical can be credited as elective module.",
+    "outro": null,
+    "position": 2,
+    "cloned_from_id": 43
+  },
+  {
+    "id": 52,
+    "handbook_id": 9,
+    "title": "Module assignment to subject areas",
+    "heading_level": "section",
+    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n- Visual Computing (VC)\n- Software Systems and Engineering (SE)\n- Scientific Computing (SC)\n- Algorithmic Data Analysis and Machine Learning (AM)\n- Algorithmics and Theoretical Computer Science (AT)\n- Computer Engineering (CE)\n\n| Module | VC | SE | SC | AM | AT | CE |\n|---|---|---|---|---|---|---|\n| Advanced Software Engineering (IASE) |  | • |  |  |  |  |\n| Algorithm Engineering (IAE) |  |  |  |  | • |  |\n| Algorithmic Randomness and Computable Analysis (IARCA) |  |  |  |  | • |  |\n| Applied Combinatorial Optimization (IACO) |  |  |  |  | • |  |\n| Artificial Intelligence for Programming (IAIP) |  |  |  | • |  |  |\n| Automated Planning (IAuPl) |  |  |  |  | • |  |\n| Complex Network Analysis (ICNA) |  |  |  |  | • |  |\n| Computational Geometry (ICGeo) | • |  |  |  |  |  |\n| Computer Games (Game Engine Design) (ICS) | • |  |  |  |  |  |\n| Computer Vision (ICV) | • |  |  |  |  |  |\n| Discrete Structures 2 (IDS2) |  |  |  |  | • |  |\n| Distributed and Parallel Algorithms (IDPA) |  |  |  |  | • |  |\n| Generative Neural Networks for the Sciences (IGNNS) |  |  |  | • |  |  |\n| Geometric Modeling and Animation (IGMA) | • |  |  |  |  |  |\n| Hardware Aware Scientific Computing (IHASC) |  |  | • |  |  |  |\n| Inverse Problems (IIP) |  |  | • |  |  |  |\n| IT Project Management (IPM) |  | • |  |  |  |  |\n| IT-Sicherheit 2 (IITS2) |  | • |  |  |  |  |\n| Knowledge Management and Decision-Making in Software Engineering (ISWKM) |  | • |  |  |  |  |\n| Machine Learning Essentials (IMLE) |  |  |  | • |  |  |\n| MKTP6 |  |  |  | • |  |  |\n| Mining Massive Datasets (IMMD) |  |  |  | • |  |  |\n| Model-Based Time Series Analysis (IMBTSA) |  |  |  | • |  |  |\n| Model Checking (IMoCh) |  |  |  |  | • |  |\n| Natural Language Processing with Transformers (INLPT) |  |  |  | • |  |  |\n| Practical Geometry (IPGeo) | • |  |  |  |  |  |\n| Reinforcement Learning (IRL) |  |  |  | • |  |  |\n| Scientific Visualization (ISV) | • |  |  |  |  |  |\n| Software Economics (ISWEco) |  | • |  |  |  |  |\n| Software Evolution (ISWEvol) |  | • |  |  |  |  |\n| Volume Visualization (IVV) | • |  |  |  |  |  |\n| MScTI |  |  |  |  |  | • |",
+    "outro": null,
+    "position": 3,
+    "cloned_from_id": 44
+  },
+  {
+    "id": 53,
+    "handbook_id": 9,
+    "title": "Modules from computer science",
+    "heading_level": "section",
+    "intro": "The modules from computer science are described below in alphabetical order.",
+    "outro": null,
+    "position": 4,
+    "cloned_from_id": 45
+  },
+  {
+    "id": 54,
+    "handbook_id": 9,
+    "title": "Modules from BSc/MSc Mathematics",
+    "heading_level": "section",
+    "intro": "### Bachelor of Mathematics\n\nThe following modules from the Bachelor of Mathematics with 100% subject content can be credited:\n\n- Probability Theory (MC4)\n- Numerics (MD1)\n- Statistics (MD2)\n- Introduction to Optimization (MD3)\n\n### Master of Mathematics\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n**Basic Module Numerics and Optimization (MM15):** Nonlinear Optimization, Uncertainty Quantification 1\n\n**Specialization Module Numerics and Optimization (MM35):** Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n**From the supplementary modules:** Computability and Complexity I, Computability and Complexity II",
+    "outro": null,
+    "position": 5,
+    "cloned_from_id": 46
+  },
+  {
+    "id": 55,
+    "handbook_id": 9,
+    "title": "Modules from MSc Physics",
+    "heading_level": "section",
+    "intro": "From the MSc Physics the module *Machine Learning and Physics (MKTP6)* can be credited. The description can be found in the module handbook of the MSc Physics.",
+    "outro": null,
+    "position": 6,
+    "cloned_from_id": 47
+  },
+  {
+    "id": 56,
+    "handbook_id": 9,
+    "title": "Modules from the MSc Computer Engineering",
+    "heading_level": "section",
+    "intro": "All subject-related modules from the MSc Computer Engineering can be credited according to the content requirements. See the module handbook of the Master of Computer Engineering.",
+    "outro": null,
+    "position": 7,
+    "cloned_from_id": 48
+  },
+  {
+    "id": 57,
+    "handbook_id": 9,
+    "title": "Interdisciplinary competencies",
+    "heading_level": "chapter",
+    "intro": "Interdisciplinary competencies (in German *Übergreifende Kompetenzen, ÜK*) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module *Entrepreneurship* can be chosen (6 LP). The module *Tools* can not be chosen.",
+    "outro": null,
+    "position": 8,
+    "cloned_from_id": 49
   }
 ]

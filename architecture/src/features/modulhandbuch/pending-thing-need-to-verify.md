@@ -37,12 +37,13 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 ## 4. Module editions
 
 - [ ] Is **one language per module description** enough (old: DE + EN box per field, usually only one filled)? → [Module Editions](03-module-editions.md)
-- [ ] Free‑text **`Kürzel`** in the Modul form (value "info-kürzel"): ever used for something other than the code? Assumed: no, dropped. → [Module Editions](03-module-editions.md#not-migrated)
+- [x] Free‑text **`Kürzel`** in the Modul form: used: the IMS record (SoSe 2026) holds `IMS`, the printed DaCS handbook shows `IITS2, ITSec2` for `IITS2` → kept as `abbreviation`. → [Module Editions](03-module-editions.md). Still to check: where else it differs from the code.
 - [ ] Is the email in **`Dozent (intern)`** reliable enough to match lecturers to users on import? → [Module Editions](03-module-editions.md#migration-from-the-old-system)
 
 ## 5. Handbooks & LaTeX
 
-- [ ] `heading_level` on `Section` (chapter / section) vs. chapter headings written inside an intro (old way)? → [Handbooks](04-handbooks.md), [Domain Model](01-domain-model.md#old-system--new)
+- [x] `heading_level` on `Section`: decided, chapter / section, both can hold modules; text‑only sections allowed; numbering continues after the intro's chapters. Source: printed MHB Informatik MSc DaCS (15.07.2026). → [Handbooks](04-handbooks.md)
+- [ ] Is the chapter outline the same in the other handbooks (e.g. Informatik BSc: "Pflichtbereich" → "Pflichtmodule Informatik")? Check one printed BSc handbook.
 - [ ] LatexLayoutListe: the same data as LatexElementeListe, or a different element type that is empty in the PDFs? → [Old system: all screens](20-old-handbook-system-all-screens.md)
 - [ ] How exactly is the whole handbook PDF assembled (Header + Intro + Gruppierungen + Footer)? → [Old system: all screens](20-old-handbook-system-all-screens.md)
 

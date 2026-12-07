@@ -32,7 +32,7 @@ Create a `Handbook`, edit its front matter, sections and module list.
 
 **H5. Add a section**
 1. Editor → **+ Section** (at the end, or "insert below" on a section).
-2. Enter `title`, `heading_level` (chapter / section), optional `intro`, `outro`.
+2. Enter `title`, `heading_level` (chapter / section), optional `intro`, `outro`. A section may stay without modules (text only).
 - A chapter usually has no modules: it is a heading for the sections below it ("Wahlbereich").
 
 **H6. Edit / reorder a section**

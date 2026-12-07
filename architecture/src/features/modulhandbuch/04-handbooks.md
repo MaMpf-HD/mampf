@@ -101,9 +101,13 @@ A heading in the PDF with its intro text: "Pflichtmodule Informatik", "Wahlmodul
 ### Behavior Highlights
 
 - One `title`, not DE/EN: a `Section` belongs to one `Handbook`, which has one language.
+- Two levels, both can hold modules: a `chapter` with modules directly ("3 Compulsory modules") or a `chapter` with `section`s below ("4 Elective modules" → "4.2 Modules from computer science").
+- A `Section` without entries is valid: text‑only sections ("4.1 Module assignment to subject areas" with a table, "4.4 Modules from MSc Physics") and chapter headings above sections.
+- A third level ("4.3.1 Bachelor of Mathematics") is a heading inside `intro` (`###`), not a record.
 - Old trick "intro of section 2 contains the chapter *Wahlbereich*" becomes its own `Section` with `heading_level: chapter` and no entries.
+- **Numbering** is generated, never typed: chapters count on after the chapters of the front matter `intro` (level‑1 headings). In DaCS the intro prints "1 Qualification objectives …" and "2 Model study plan …", so the first `Section` is "3". Typed references go stale (the DaCS text says "Section 2.3" for today's 4.2).
 - Deleting a `Section` with entries asks first; it removes the entries, never the `ModuleEdition`s. (Old system blocked delete while non‑empty.)
-- ⚑ Open: `heading_level` (flat list, chapter/section) vs. chapter headings written inside an intro (old way). This chapter assumes `heading_level`.
+- Decided: `heading_level` (flat list, chapter / section), confirmed by the real handbook *Informatik MSc DaCS, version 15.07.2026*. Chapters written inside an intro (old way) are split into their own `Section` on import where they can be found; the rest is listed in the import report.
 
 ---
 

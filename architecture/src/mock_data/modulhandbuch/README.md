@@ -1,6 +1,8 @@
 # Mock data: Modulhandbuch
 
 For mockups only. Codes and titles come from the old system; people, LV numbers (`99…`) and module texts are fictitious.
+Fields are model fields only (1:1 to old fields); anything derived lives in the mockups (`mock-data.js`) or as a documented model method.
+Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* (version 15.07.2026): outline, intro texts, module list, CP, cycle, format and workload as printed, texts shortened; people and LV numbers still fictitious.
 
 | File | Model | Count |
 |---|---|---|
@@ -8,11 +10,11 @@ For mockups only. Codes and titles come from the old system; people, LV numbers 
 | `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
 | `users.json` | `User` | 7: 2 with role `dean_of_studies`, 4 lecturers (no role, assigned to descriptions), 1 student (no role, no assignment) |
 | `study_programs.json` | `Handbook::StudyProgram` | 4, one expired |
-| `curriculum_modules.json` | `Handbook::CurriculumModule` | 20 |
-| `module_editions.json` | `Handbook::ModuleEdition` | 24 |
+| `curriculum_modules.json` | `Handbook::CurriculumModule` | 57 |
+| `module_editions.json` | `Handbook::ModuleEdition` | 97 |
 | `handbooks.json` | `Handbook::Handbook` (old Modulhandbuch + Semester, Latex Elemente) | 11 |
-| `sections.json` | `Handbook::Section` (old Gruppierung) | 41 |
-| `section_entries.json` | `Handbook::SectionEntry` (old Zusammenstellung) | 28 |
+| `sections.json` | `Handbook::Section` (old Gruppierung) | 53 |
+| `section_entries.json` | `Handbook::SectionEntry` (old Zusammenstellung) | 103 |
 
 | `permissions.json` | Rights per screen (not a model; mockups only) | 12 screens |
 
@@ -74,8 +76,8 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 | 5 | Informatik BSc 100% alt | WS 2025/26 | published | – | IAD 2, MA4 10, MD1 9 |
 | 6 | Informatik MSc DaCS | SoSe 2025 | published | – | IAML 7 |
 | 7 | Informatik MSc DaCS | WS 2025/26 | published | 6 | IAML 8, IACO 5 |
-| 8 | Informatik MSc DaCS | SoSe 2026 | published | 7 | IACO 23, IARCA 12, IRL 14 |
-| 9 | Informatik MSc DaCS | WS 2026/27 | draft | 8 | IACO 6, IARCA 13, IRL 24, IITS3 17 |
+| 8 | Informatik MSc DaCS | SoSe 2026 | published | 7 | 40 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 23, IARCA 12, IRL 14, ILat 15) |
+| 9 | Informatik MSc DaCS | WS 2026/27 | draft | 8 | 42 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 6, IARCA 13, IRL 24, IITS3 17, MLat 16) |
 | 10 | Mathematik BSc 100% | WS 2025/26 | published | – | MA4 10, MD1 9 |
 | 11 | Mathematik BSc 100% | WS 2026/27 | draft | 10 | MA4 11, MLat 16 |
 
@@ -101,3 +103,32 @@ Editions follow the clone flow: cloning a handbook find‑or‑creates an editio
 | `chapter` and `section` heading levels | "Wahlmodule Informatik" is `section` |
 | Edition in no handbook (deletable) | MLC1 18, MFIN 19, SCMT 20 |
 | English handbook | DaCS (6–9) |
+| New outline in a cloned handbook (sections not cloned from the source) | DaCS 8 (outline differs from 7) |
+| Chapter holding modules directly | DaCS "Compulsory modules", "Interdisciplinary competencies" |
+| Chapter with sections below, text‑only sections, `###` heading in an intro | DaCS "Elective modules" → 4.1, 4.3 (4.3.1 / 4.3.2), 4.4, 4.5 |
+| Numbering after intro chapters (intro has two `#` chapters → first section is 3) | DaCS 8, 9 |
+| German editions in an English handbook | IITS2, IITS3, IPBB in DaCS 8 / 9 |
+| No CP (`ects` empty) | IASE, IARCA, IAuPl, ICV, IGNNS, IMBTSA, IMoCh, INLPT, IRL, ISWEco |
+| `ects` as free text (old Leistungspunkte) | MLat (`3 ÜK`), IInd / IBil (`1 ÜK pro 30 h`), IAus (`4 ÜK für 3 Zeitmonate`) |
+| LV-Nr. on two lines / placeholder | IASE (`L …` / `E …`), IITS2 (`V …` / `Ü …`), IMS (`990024XXXX`) |
+| `abbreviation` (old Kürzel) ≠ code; all others hold the code | IITS2 (`IITS2, ITSec2`), IITS3 (`IITS3, ITSec3`) |
+| Lecturer not a MaMpf user (no `responsible_user_id`) | most DaCS editions |
+
+## DaCS mirror
+
+Outline of handbooks 8 and 9 (as printed; intro chapters 1–2 come from the front matter):
+
+| No. | Level | Title | Modules |
+|---|---|---|---|
+| 3 | chapter | Compulsory modules | IMS, IMP, IAF, IMT, IMC |
+| 4 | chapter | Elective modules | – |
+| 4.1 | section | Module assignment to subject areas | – (table in intro) |
+| 4.2 | section | Modules from computer science | 33 in WS 2026/27, alphabetical; SoSe 2026 without IITS3, IRMI (new in WS) |
+| 4.3 | section | Modules from BSc/MSc Mathematics | – (4.3.1, 4.3.2 as `###` in intro) |
+| 4.4 | section | Modules from MSc Physics | – |
+| 4.5 | section | Modules from the MSc Computer Engineering | – |
+| 5 | chapter | Interdisciplinary competencies | MLat (SoSe 2026: ILat), IInd, IBil, IAus |
+
+WS 2026/27 editions are clones of the SoSe 2026 ones (`created`, untouched), except: `checked` IMS, IMP, IAE, IDS2, IMLE; `published` IMT, IMC, IAF; edited but `created` ICV, IPM; new without source IRMI, IITS3, MLat (from ILat).
+
+Generated once by a script from the printed handbook; edit the JSON by hand from now on.

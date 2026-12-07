@@ -43,7 +43,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Modulhandbuch | `StudyProgram` | Term‑independent, like the old one |
 | Semester | `Term` (MaMpf) | Start / Ende not needed |
 | Modul | `ModuleEdition` | One language instead of DE/EN pairs |
-| Gruppierung | `Section` | ⚑ `heading_level` open |
+| Gruppierung | `Section` | `heading_level` chapter / section (old "Überschrift in Tex als") |
 | Zusammenstellung | `SectionEntry` | |
 | Latex Elemente / Layout | `Handbook` front matter + export template | Header / Footer → template; Intro → `title`, `subtitle`, `issue_date`, `intro` |
 | Course Cycle | — (dropped) | Old values: other, SS, WS, WS/SS. Not used by the Modul edit form; the Turnus text ("every winter semester") becomes `cycle` on `ModuleEdition` |

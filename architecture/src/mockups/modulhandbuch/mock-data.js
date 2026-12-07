@@ -110,6 +110,21 @@ function editionSource(e) {
   return 'staff';
 }
 
+/** ModuleEdition#ects_value: leading number of the free-text `ects` ("3 ÜK" → 3), null if none. For sorting. */
+function ectsValue(e) { const m = String(e.ects ?? '').match(/^\s*(\d+)/); return m ? +m[1] : null; }
+
+/** `ects` for a row: "8 ECTS" when it is a plain number, else as typed ("3 ÜK"); '–' when empty. */
+function ectsLabel(e) { const v = String(e.ects ?? '').trim(); return !v ? '–' : /^\d+$/.test(v) ? `${v} ECTS` : v; }
+
+/** ModuleEdition#printed_abbreviation: `abbreviation` (old Kürzel), else the module code. */
+function abbreviationText(e) { return e.abbreviation || e.module.code; }
+
+/**
+ * Chapters printed by the front matter intro (level-1 Markdown headings). The first
+ * Section is numbered after them, as in the printed handbook (DaCS: intro has 1, 2 → first Section is 3).
+ */
+function introChapterCount(intro) { return (String(intro || '').match(/^# /gm) || []).length; }
+
 /** Query string parameter as number, or the fallback. */
 function paramId(name, fallback) {
   const v = new URLSearchParams(location.search).get(name);
