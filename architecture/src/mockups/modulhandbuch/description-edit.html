@@ -595,14 +595,13 @@ document.title = `${e.module.code} · ${e.term.short} · Description`;
 /* Head */
 $('#crTerm').textContent = e.term.short;
 $('#crCode').textContent = e.module.code;
-$('#hTitle').textContent = `${e.module.code} · ${e.name}`;
-$('#hSub').textContent = [e.term.short, D.subjectLabel[e.module.subject_area],
-  src ? `copied from ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}` : 'new in this term'].join(' · ');
+$('#hTitle').innerHTML = `${esc(e.module.code)} · ${esc(e.name)} <span class="muted fw-normal">${esc(e.term.short)}</span>`;
+$('#hSub').textContent = src ? `copied from ${src.term.short}` : '';
 /** Previous / next within the term, limited to the permission scope (lecturer: own). */
 function setNav() {
   const sameTerm = D.editions.filter(x => x.term_id === e.term_id && inScope(x)).sort((a, b) => a.module.code.localeCompare(b.module.code));
   const i = sameTerm.indexOf(e);
-  $('#pos').textContent = `${i + 1} of ${sameTerm.length} · ${e.term.short}`;
+  $('#pos').textContent = `${i + 1} of ${sameTerm.length}`;
   [['#prev', sameTerm[i - 1]], ['#next', sameTerm[i + 1]]].forEach(([sel, x]) => {
     $(sel).classList.toggle('disabled', !x); $(sel).href = x ? url(x) : '#';
   });
@@ -622,7 +621,7 @@ $('#saveList').innerHTML = e.handbooks.map(h => hbLine(h, true)).join('') || '<l
 /* Form: one entry per ModuleEdition field */
 const FIELDS = [
   ['fGeneral', 'name', 'Name', 'Printed name', 'input'],
-  ['fGeneral', 'lv_number', 'Course no.', '', 'input'],
+  ['fGeneral', 'lv_number', 'Course no.', 'LV-Nr. (Lehrveranstaltungsnummer)', 'input'],
   ['fGeneral', 'ects', 'ECTS', '', 'number'],
   ['fGeneral', 'lecturers', 'Lecturers', 'As printed', 'input'],
   ['fGeneral', 'duration', 'Duration', '', 'input'],
@@ -663,25 +662,39 @@ $('#fRemarks').value = e.internal_remarks || '';
 if (src) $('#cmpLabel').textContent = `Compare with ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}`;
 else $('#cmpWrap').style.display = 'none';
 
-/* Preview as printed (German labels) */
+/* Preview as printed: labels in the handbook language, defaulting to the description's language */
 const block = t => {
   const lines = String(t ?? '').split('\n'), items = lines.filter(l => l.startsWith('- '));
   const text = lines.filter(l => !l.startsWith('- ')).map(esc).join('<br>');
   return text + (items.length ? '<ul>' + items.map(l => `<li>${esc(l.slice(2))}</li>`).join('') + '</ul>' : '');
 };
-$('#mpage').innerHTML = `<div class="mtitle">${esc(e.name)}</div>
-  <table class="mtable"><tr><th>LV-Nr.</th><th>Name</th><th>Kürzel</th><th>LP</th><th>Dauer</th><th>Angebotsturnus</th></tr>
+const PRINT = {
+  de: { head: ['LV-Nr.', 'Name', 'Kürzel', 'LP', 'Dauer', 'Angebotsturnus'], lang: { de: 'Deutsch', en: 'Englisch' },
+        rows: ['Lehrform', 'Arbeitsaufwand', 'Verwendbarkeit', 'Sprache', 'Lehrende', 'Prüfungsschema', 'Lernziele',
+               'Lerninhalte', 'Teilnahmevoraussetzungen', 'Prüfungsmodalitäten', 'Vergabe der LP und Modulendnote',
+               'Nützliche Literatur'] },
+  en: { head: ['Course no.', 'Name', 'Code', 'ECTS', 'Duration', 'Cycle'], lang: { de: 'German', en: 'English' },
+        rows: ['Format', 'Workload', 'Usability', 'Language', 'Lecturers', 'Exam scheme', 'Learning goals', 'Topics',
+               'Prerequisites', 'Exam modalities', 'Credit award', 'Literature'] }
+};
+const PRINT_KEYS = ['format', 'workload', 'usability', null, 'lecturers', 'exam_scheme', 'learning_goals', 'topics',
+  'prerequisites', 'exam_modalities', 'credit_award', 'literature'];
+/** Renders the printed module page with labels in `lang` (de / en). */
+function renderPreview(lang) {
+  const L = PRINT[lang], other = lang === 'de' ? 'en' : 'de';
+  $('#mpage').innerHTML = `<div class="mtitle">${esc(e.name)}</div>
+  <table class="mtable"><tr>${L.head.map(h => `<th>${h}</th>`).join('')}</tr>
   <tr><td>${esc(e.lv_number || '—')}</td><td>${esc(e.name)}</td><td>${esc(e.module.code)}</td><td>${esc(e.ects)}</td><td>${esc(e.duration)}</td><td>${esc(e.cycle)}</td></tr></table>`
-  + [['Lehrform', 'format'], ['Arbeitsaufwand', 'workload'], ['Verwendbarkeit', 'usability'], ['Sprache', null],
-     ['Lehrende', 'lecturers'], ['Prüfungsschema', 'exam_scheme'], ['Lernziele', 'learning_goals'], ['Lerninhalte', 'topics'],
-     ['Teilnahmevoraussetzungen', 'prerequisites'], ['Prüfungsmodalitäten', 'exam_modalities'],
-     ['Vergabe der LP und Modulendnote', 'credit_award'], ['Nützliche Literatur', 'literature']]
-    .map(([l, k]) => `<div class="mrow"><div>${l}</div><div>${k ? block(e[k] || '—') : ({ de: 'Deutsch', en: 'Englisch' }[e.language] || e.language)}</div></div>`).join('')
-  + '<div class="muted mt-2">Labels in German: preview as in a German handbook. <a href="#">Show as in an English handbook</a></div>';
+  + PRINT_KEYS.map((k, i) => `<div class="mrow"><div>${L.rows[i]}</div><div>${k ? block(e[k] || '—') : (L.lang[e.language] || e.language)}</div></div>`).join('')
+  + `<div class="muted mt-2">Labels as in ${lang === 'de' ? 'a German' : 'an English'} handbook. <a href="#" id="pvLang">Show as in ${other === 'de' ? 'a German' : 'an English'} handbook</a></div>`;
+  $('#pvLang').onclick = ev => { ev.preventDefault(); renderPreview(other); };
+}
+renderPreview(e.language === 'en' ? 'en' : 'de');
 
 /* Details + history (created / last changed only) */
 const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);
 $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.html?id=${e.module.id}">${esc(e.module.code)}</a> · ${e.module.active ? 'active' : 'inactive'}</dd>
+  <dt>Subject</dt><dd>${esc(D.subjectLabel[e.module.subject_area])}</dd>
   <dt>Copied from</dt><dd>${src ? `<a href="${url(src)}" id="srcLink">${esc(src.term.short)}${src.module !== e.module ? ` · ${esc(src.module.code)}` : ''}</a>` : '<span class="sub">—</span>'}</dd>
   <dt>Responsible</dt><dd>${e.responsible ? esc(e.responsible.name) : '<span class="sub">none assigned</span>'}</dd>
   <dt>Created</dt><dd>${day(e.created_at)} · ${who(e.createdBy)}</dd>

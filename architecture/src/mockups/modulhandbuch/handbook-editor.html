@@ -443,7 +443,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div class="fgrid" style="grid-template-columns:110px 1fr">
       <label>Language</label><div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input ro-field" type="radio" name="pl" id="pde"><label class="form-check-label" for="pde">de</label></div><div class="form-check"><input class="form-check-input ro-field" type="radio" name="pl" id="pen"><label class="form-check-label" for="pen">en</label></div></div>
       <label>Name</label><input class="form-control ro-field" id="pName">
-      <label>Course no.</label><input class="form-control ro-field" id="pLv">
+      <label>Course no. <span class="muted fw-normal">(LV-Nr.)</span></label><input class="form-control ro-field" id="pLv">
       <label>ECTS</label><input class="form-control ro-field" id="pEcts" style="max-width:100px">
       <label>Lecturers</label><input class="form-control ro-field" id="pLect">
       <label>Learning goals</label><textarea class="form-control ro-field" rows="4" id="pGoals"></textarea>
@@ -670,7 +670,7 @@ const code = id => E[id].module.code;
 $('#crTerm').textContent = T.short; $('#crProg').textContent = P.name;
 $('#hTitle').textContent = `${P.name} · ${T.short}`;
 $('#hbStatus').className = `st ms-2 st-${H.status}`; $('#hbStatus').textContent = H.status;
-$('#hSub').textContent = [H.title, DATA.languageLabel[H.language], SRC ? `cloned from ${SRC.term.short}` : 'not cloned'].join(' · ');
+$('#hSub').textContent = SRC ? `cloned from ${SRC.term.short}` : '';
 $('#fmLink').href = `handbook-front-matter.html?id=${H.id}`;
 $('#langLabel').textContent = `Language: ${DATA.languageLabel[H.language]}`;
 $('#issueWarn').style.display = H.issue_date ? 'none' : '';
@@ -689,7 +689,7 @@ function entryRow(id) {
     <span class="code">${esc(e.module.code)}</span>
     <span class="name" data-open>${esc(e.name)}</span>
     <span>${lang(e.language)}</span>
-    <span class="muted r">${esc(e.ects ?? '–')} LP</span>
+    <span class="muted r">${esc(e.ects ?? '–')} ECTS</span>
     <span>${pill(st(id))}</span>
     <span class="muted" data-bs-toggle="tooltip" title="Used in ${plural(used(id), 'handbook')} this term"><i class="bi bi-link-45deg"></i>${used(id)}</span>
     <span class="r"><button class="row-btn" title="PDF" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>

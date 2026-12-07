@@ -599,7 +599,7 @@ const grid = Grid({
     { key: 'term', label: 'Term', sortVal: d => d.term.order, render: d => esc(d.term.short) },
     { key: 'language', label: 'Lang', render: d => lang(d.language) },
     { key: 'ects', label: 'ECTS', cls: 'num', visible: false },
-    { key: 'lv_number', label: 'Course no.', visible: false },
+    { key: 'lv_number', label: 'Course no. (LV-Nr.)', visible: false },
     { key: 'subject', label: 'Subject area', visible: false, sortVal: d => d.module.subject_area, render: d => esc(D.subjectLabel[d.module.subject_area]) },
     { key: 'lecturers', label: 'Lecturers', cls: 'trunc', visible: false },
     { key: 'cycle', label: 'Cycle', visible: false },

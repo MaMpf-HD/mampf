@@ -363,7 +363,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="header-right"><label class="role-switch">Log in as <select id="roleSwitch" class="filter" style="min-width:220px"></select></label><a class="btn btn-ghost btn-sm public-only" href="handbooks-list.html">Staff login</a></div>
 </div></header>
 <main class="pub">
-  <div class="crumbs"><a href="#">Modulhandbücher</a><i class="bi bi-chevron-right"></i>Informatik BSc 100%</div>
+  <div class="crumbs"><a href="#">Module handbooks</a><i class="bi bi-chevron-right"></i>Informatik BSc 100%</div>
   <div class="page-head">
     <div>
       <h1 class="page-title">Modulhandbuch Bachelorstudiengang „Informatik“ mit einem Fachanteil von 100%</h1>
@@ -381,7 +381,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="banner banner-warn draft-only" id="draftBanner" style="display:none"><i class="bi bi-eye"></i><div>Draft preview (WS 2026/27). Only for the Dean of Studies (⚑ public pages not designed yet).</div></div>
 
   <div class="box mb-3">
-    <div class="box-head" data-bs-toggle="collapse" data-bs-target="#about" style="cursor:pointer"><i class="bi bi-chevron-right"></i>About this handbook <span class="muted fw-normal">· Präambel, Profil, Studienverlaufsplan</span></div>
+    <div class="box-head" data-bs-toggle="collapse" data-bs-target="#about" style="cursor:pointer"><i class="bi bi-chevron-right"></i>About this handbook <span class="muted fw-normal">· preamble, profile, study plan</span></div>
     <div class="collapse" id="about"><div class="box-body">
       <p class="mb-2"><b>Profil des Studiengangs.</b> Der Bachelorstudiengang Informatik mit einem Fachanteil von 100% wird von der Fakultät für Mathematik und Informatik angeboten. Regelstudienzeit 6 Semester, 180 LP.</p>
       <table class="mtable" style="max-width:640px"><tr><th>Semester</th><th>Module</th><th>LP</th></tr><tr><td>1</td><td>IPI, IMI1, ITE, Übergreifende Kompetenzen</td><td>30</td></tr><tr><td>2</td><td>IPK, IAD, IMI2, Anwendungsgebiet</td><td>30</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></table>
@@ -709,7 +709,7 @@ const T = [
 ];
 const MM = Object.fromEntries(MODULES.map(m => [m.code, m]));
 $('#toc').innerHTML = T.map(([k, v]) => k === 'mo'
-  ? `<li class="mo"><a href="public-module.html" class="code">${v}</a><a href="public-module.html" class="text-body">${esc(MM[v].name)}</a><span class="lp">${MM[v].ects} LP</span></li>`
+  ? `<li class="mo"><a href="public-module.html" class="code">${v}</a><a href="public-module.html" class="text-body">${esc(MM[v].name)}</a><span class="lp">${MM[v].ects} ECTS</span></li>`
   : `<li class="${k}">${esc(v)}</li>`).join('');
 $('#term').addEventListener('change', () => toast('Shows ' + $('#term').value));
 </script>
