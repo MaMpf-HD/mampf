@@ -63,6 +63,7 @@ WORKDIR /usr/src/app
 RUN groupadd -g 501 app && useradd -g 501 -u 501 -m -d /usr/src/app app
 
 COPY ./Gemfile ./Gemfile.lock ./yarn.lock ./package.json ./.yarnrc.yml /usr/src/app/
+COPY ./vendor/gems /usr/src/app/vendor/gems
 RUN bundle config set --local build.or-tools --with-or-tools-dir=/opt/or-tools
 RUN bundle install
 RUN yarn install --immutable

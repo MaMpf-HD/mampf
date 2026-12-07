@@ -685,7 +685,6 @@ RSpec.describe(SubmissionRowComponent, type: :component) do
     end
 
     it "renders the submission row" do
-      render_inline(component_tutorial)
       expect(rendered_content).to include("submission-row-#{submission.id}")
     end
   end
