@@ -1,0 +1,458 @@
+[
+  {
+    "id": 1,
+    "code": "IAD",
+    "title": "Algorithmen und Datenstrukturen",
+    "subject_area": "cs",
+    "notes": "Algorithmen und Datenstrukturen",
+    "active": true
+  },
+  {
+    "id": 2,
+    "code": "IPK",
+    "title": "Programmierkurs",
+    "subject_area": "cs",
+    "notes": "Programmierkurs mit C++ mit 4 LP für die neue PO im BSc Informatik ab WS 2021/22 im MHB",
+    "active": true
+  },
+  {
+    "id": 3,
+    "code": "IACO",
+    "title": "Applied Combinatorial Optimization",
+    "subject_area": "cs",
+    "notes": "Applied Combinatorial Optimization, ab WiSe 2024/25 im MHB, ersetzt Optimization for Machine Learning",
+    "active": true
+  },
+  {
+    "id": 4,
+    "code": "IAML",
+    "title": "Advanced Machine Learning",
+    "subject_area": "cs",
+    "notes": "Advanced Machine Learning, ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB",
+    "active": false
+  },
+  {
+    "id": 5,
+    "code": "IFML",
+    "title": "Fundamentals of Machine Learning",
+    "subject_area": "cs",
+    "notes": "Fundamentals of Machine Learning, ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB",
+    "active": false
+  },
+  {
+    "id": 6,
+    "code": "IARCA",
+    "title": "Algorithmic Randomness and Computable Analysis",
+    "subject_area": "cs",
+    "notes": "Algorithmic Randomness and Computable Analysis, ab SoSe 2026 im MHB",
+    "active": true
+  },
+  {
+    "id": 7,
+    "code": "IRL",
+    "title": "Reinforcement Learning",
+    "subject_area": "cs",
+    "notes": "Reinforcement Learning, ab SoSe 2026 im MHB",
+    "active": true
+  },
+  {
+    "id": 8,
+    "code": "IITS3",
+    "title": "IT-Sicherheit 3",
+    "subject_area": "cs",
+    "notes": "IT-Sicherheit 3 (für MSc) ab WS 2026/27 im MHB",
+    "active": true
+  },
+  {
+    "id": 9,
+    "code": "ILat",
+    "title": "Einführung in das Textsatzsystem LaTeX",
+    "subject_area": "cs",
+    "notes": "Einführung in das Textsatzsystem LaTeX, ab WiSe 26/27 nicht mehr im MHB, ersetzt durch MLat",
+    "active": false
+  },
+  {
+    "id": 10,
+    "code": "MLat",
+    "title": "Introduction to LaTeX",
+    "subject_area": "math",
+    "notes": "Introduction to LaTeX, ab WiSe 26/27 im MHB, ersetzt ILat",
+    "active": true
+  },
+  {
+    "id": 11,
+    "code": "MA1",
+    "title": "Analysis 1",
+    "subject_area": "math",
+    "notes": "Analysis 1",
+    "active": true
+  },
+  {
+    "id": 12,
+    "code": "MA4",
+    "title": "Lineare Algebra I",
+    "subject_area": "math",
+    "notes": "Taught in English as Linear Algebra I from WS 2026/27",
+    "active": true
+  },
+  {
+    "id": 13,
+    "code": "MB1",
+    "title": "Algebra 1",
+    "subject_area": "math",
+    "notes": "Algebra 1",
+    "active": true
+  },
+  {
+    "id": 14,
+    "code": "MD1",
+    "title": "Numerik",
+    "subject_area": "math",
+    "notes": "Numerik, ab SS 2026 nicht mehr im MHB",
+    "active": false
+  },
+  {
+    "id": 15,
+    "code": "ME9",
+    "title": "Logic, Type Theory and Functional Programming",
+    "subject_area": "math",
+    "notes": "Logic, Type Theory and Functional Programming, ab SoSe 2026 im MHB",
+    "active": true
+  },
+  {
+    "id": 16,
+    "code": "MLC1",
+    "title": "Geometric Methods for Machine Learning",
+    "subject_area": "math",
+    "notes": "Geometric Methods for Machine Learning, Core Module MMLDS",
+    "active": true
+  },
+  {
+    "id": 17,
+    "code": "MFIN",
+    "title": "Finanz- und Versicherungsmathematik",
+    "subject_area": "general",
+    "notes": "Finanz- und Versicherungsmathematik",
+    "active": true
+  },
+  {
+    "id": 18,
+    "code": "SCFA",
+    "title": "Field of Application",
+    "subject_area": "general",
+    "notes": "Field of Application, ab WiSe 2022/23 in MHB mit 16 LP",
+    "active": true
+  },
+  {
+    "id": 19,
+    "code": "SCMT",
+    "title": "Master's Thesis (Scientific Computing)",
+    "subject_area": "general",
+    "notes": "Master's Thesis, ab WiSe 2022/23 im MHB",
+    "active": true
+  },
+  {
+    "id": 20,
+    "code": "MG10",
+    "title": null,
+    "subject_area": "math",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 21,
+    "code": "IMS",
+    "title": "Master's Advanced Seminar",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 22,
+    "code": "IMP",
+    "title": "Master's Advanced Practical",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 23,
+    "code": "IAF",
+    "title": "Application Field",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 24,
+    "code": "IMT",
+    "title": "Master's Thesis",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 25,
+    "code": "IMC",
+    "title": "Master's Colloquium",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 26,
+    "code": "IASE",
+    "title": "Advanced Software Engineering",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 27,
+    "code": "IAE",
+    "title": "Algorithm Engineering",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 28,
+    "code": "IAIP",
+    "title": "Artificial Intelligence for Programming",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 29,
+    "code": "IAuPl",
+    "title": "Automated Planning",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 30,
+    "code": "ICNA",
+    "title": "Complex Network Analysis",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 31,
+    "code": "ICGeo",
+    "title": "Computational Geometry",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 32,
+    "code": "ICS",
+    "title": "Computer Games (Game Engine Design)",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 33,
+    "code": "ICV",
+    "title": "Computer Vision",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 34,
+    "code": "IDS2",
+    "title": "Discrete Structures 2",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 35,
+    "code": "IDPA",
+    "title": "Distributed and Parallel Algorithms",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 36,
+    "code": "IGNNS",
+    "title": "Generative Neural Networks for the Sciences",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 37,
+    "code": "IGMA",
+    "title": "Geometric Modeling and Animation",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 38,
+    "code": "IHASC",
+    "title": "Hardware Aware Scientific Computing",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 39,
+    "code": "IIP",
+    "title": "Inverse Problems",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 40,
+    "code": "IPM",
+    "title": "IT Project Management",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 41,
+    "code": "IITS2",
+    "title": "IT-Sicherheit 2",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 42,
+    "code": "ISWKM",
+    "title": "Knowledge Management and Decision-Making in Software Engineering",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 43,
+    "code": "IMLE",
+    "title": "Machine Learning Essentials",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 44,
+    "code": "IMMD",
+    "title": "Mining Massive Datasets",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 45,
+    "code": "IMBTSA",
+    "title": "Model-Based Time Series Analysis",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 46,
+    "code": "IMoCh",
+    "title": "Model Checking",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 47,
+    "code": "INLPT",
+    "title": "Natural Language Processing with Transformers",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 48,
+    "code": "IPGeo",
+    "title": "Practical Geometry",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 49,
+    "code": "IPBB",
+    "title": "Projektseminar Biomedizinische Bildanalyse",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 50,
+    "code": "IRMI",
+    "title": "Robotics and Machine Intelligence",
+    "subject_area": "cs",
+    "notes": "Robotics and Machine Intelligence, ab WS 2026/27 im MHB",
+    "active": true
+  },
+  {
+    "id": 51,
+    "code": "ISV",
+    "title": "Scientific Visualization",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 52,
+    "code": "ISWEco",
+    "title": "Software Economics",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 53,
+    "code": "ISWEvol",
+    "title": "Software Evolution",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 54,
+    "code": "IVV",
+    "title": "Volume Visualization",
+    "subject_area": "cs",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 55,
+    "code": "IInd",
+    "title": "Industrial Internship",
+    "subject_area": "general",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 56,
+    "code": "IBil",
+    "title": "Education through Summer School, Holiday Course, or Conference",
+    "subject_area": "general",
+    "notes": null,
+    "active": true
+  },
+  {
+    "id": 57,
+    "code": "IAus",
+    "title": "Study Abroad",
+    "subject_area": "general",
+    "notes": null,
+    "active": true
+  }
+]

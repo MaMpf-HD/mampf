@@ -1,0 +1,163 @@
+# Screen mapping
+
+### Handbooks list (Dean only)
+
+| Item | Old |
+|---|---|
+| Filters term, program, status, expired programs | selector *Modulhandbuch → Semester* |
+| Columns program, term, language, status, module count, created / checked / published bar, last changed | new |
+| Row: Open (→ editor) | ZusammenstellungListe |
+| Row: Draft PDF, Official PDF | Modulhandbuch → Draft PDF / PDF |
+| Row: Public page | Output_Html TOC |
+| Row: Clone to another term | Semester → `copy to next Semester` (whole semester only) |
+| Row: Delete (only if not published) | new (old: delete Gruppierungen one by one) |
+| New handbook (clone from earlier term / start empty) | new (old: came from the semester copy) |
+| Prepare a term (+ result table, link "Review descriptions") | Semester → `copy to next Semester` |
+
+### Handbook editor (Dean only)
+
+| Item | Old |
+|---|---|
+| Header: program, term, language, status, module counts | Zusammenstellung header ("Informatik BSc 100% - 2026 SoSe - de") |
+| Banners: issue date missing, "published: changes are live" | new |
+| Status filter, collapse all | new |
+| Sections: add, insert below, edit (name, heading), delete, reorder | Gruppierung `Neu` / edit / copy / delete‑if‑empty; order by `Kurz` prefix |
+| Entries: reorder (drag), move to section, remove from handbook | position field, `Delete` |
+| Add module (find‑or‑create): add existing description, copy from earlier term, add empty, create curriculum module, show inactive | Zusammenstellung `ADD`; Modul `Neu` / `copy`; Code `Neu` |
+| Side panel: quick edit of the description, save, open full page, module PDF | Modul edit; PDF per module |
+| Link to front matter | LatexElementeListe |
+| Check render | `Check PDF generation of all modules` |
+| Export: Draft PDF, Official PDF, LaTeX (draft / official) | Draft PDF, PDF, Output (Latex) |
+| Publish / unpublish (warns about unpublished descriptions) | new |
+| Public link (page / embed / JSON) | Output_Html docs |
+| History panel | `History` field (Gruppierung, Latex) |
+| Clone to another term | `copy to next Semester` |
+| Delete handbook | new |
+
+
+### Handbook front matter (Dean only)
+
+| Item | Old |
+|---|---|
+| Title, subtitle, issue date, language | Latex Intro (title page); Modulhandbuch `Default Sprache` |
+| Intro (Präambel, Studienverlaufspläne), outro, live preview | Latex Elemente Intro / Footer; Gruppierung Latex Intro / Extro |
+| Copy from previous term | `copy to next Semester` (Latex Elemente) |
+| Save, back to handbook | Speichern |
+
+### Descriptions list
+
+| Item | Old | Dean | Lecturer | Other | Public |
+|---|---|---|---|---|---|
+| Page | Course (Liste), ModulListe, Dozent CourseListe | ✓ all | `own` (*My descriptions*) | – | – |
+| Filters search, term, subject area, language | Semester, Fachgebiet, Sprache | ✓ | ✓ | – | – |
+| Filter program (= used in a handbook of that program) | Modulhandbuch selector | ✓ | ✓ | – | – |
+| Filter source | `Quelle` (StudDekanin) | ✓ | ✓ | – | – |
+| Filter "in no handbook" | `[n]` column | ✓ | ✓ | – | – |
+| Status chips with counts | new | ✓ | ✓ | – | – |
+| Column chooser | `Ansicht`, `Extra Feld 1–4` | ✓ | ✓ | – | – |
+| Columns code, name, term, language, status, last changed, ECTS, LV‑Nr., subject area, lecturers, cycle | Code, Name, Semester, Fachgebiet | ✓ | ✓ | – | – |
+| Column used in (handbook count, program names) | `[n]` | ✓ | ✓ | – | – |
+| Column source | `Quelle` | ✓ | ✓ | – | – |
+| Column responsible | `Dozent (intern)` | ✓ | ✓ | – | – |
+| Row: Open | `edit` | ✓ | `own` (read‑only if published) | – | – |
+| Row: PDF | `pdf` | ✓ | `own` | – | – |
+| Row: Public page | Output_Html | ✓ | `own` + `pub` | – | – |
+| Row: Delete (only if in no handbook) | `delete` (Course / Dozent: if unused; StudDekanin: always) | ✓ | – | – | – |
+| Select rows, bulk *Set status*, bulk *Delete* | Freigabe (not visible in PDFs) | ✓ | – | – | – |
+| CSV | Abfragen (Excel export) | ✓ | ✓ (own rows) | – | – |
+| New description (module + term; empty or copied from an earlier term) | `Neu` (all three tabs) | ✓ | – | – | – |
+
+### Description edit
+
+| Item | Old | Dean | Lecturer | Other | Public |
+|---|---|---|---|---|---|
+| Page | ModulListe → Edit, Dozent edit | ✓ | `own` | – | – |
+| Header: code · name, status, term, subject area, "copied from" | form head | ✓ | ✓ | – | – |
+| Previous / next | new | ✓ all of the term | ✓ within `own` | – | – |
+| PDF | `pdf` | ✓ | ✓ | – | – |
+| General fields (language, name, LV‑Nr., ECTS, lecturers, duration, cycle, format, workload, usability, exam scheme) | head + DE/EN pairs | ✓ | `own·draft`, else R | – | – |
+| Content fields (learning goals, topics, prerequisites, exam modalities, credit award, literature) | DE/EN pairs | ✓ | `own·draft`, else R | – | – |
+| Save | Speichern | ✓ | `own·draft` | – | – |
+| Save dialog "published: change is live in …" | new | ✓ | – (cannot edit published) | – | – |
+| Internal: responsible (select) | `Dozent (intern)` | ✓ | R | – | – |
+| Internal: remarks | `Bemerkungen` | ✓ | `own·draft`, else R | – | – |
+| Compare with previous term | new | ✓ | ✓ | – | – |
+| Preview as printed | Dozent → pdf layout | ✓ | ✓ | – | – |
+| Status buttons `created` / `checked` / `published` | Freigabe (not visible) | ✓ | R (pill only) ⚑ | – | – |
+| Banner and panel "Used in": handbook names + status | `[n]` | ✓ with links to editor | R, no links | – | – |
+| Banner "in no handbook, can be deleted" | `delete` if unused | ✓ | – | – | – |
+| Details: module (link to curriculum module) | `Kürzel / Code` | ✓ | R, no link | – | – |
+| Details: copied from, other terms | new | ✓ | only to `own` descriptions | – | – |
+| Details: responsible, created / changed (who, when) | `Erstellt` / `Geändert` | ✓ | ✓ | – | – |
+| History | none (Modul form has no `History`) | ✓ | ✓ | – | – |
+
+### Curriculum modules (Dean only)
+
+| Item | Old |
+|---|---|
+| List: code, title, subject area, active, counts; search; filters subject area, active / inactive | Code list (Kurz, Name, Fachgebiet, Info, `tst_change`) |
+| Row: Open | `edit` |
+| Row: Delete (only if no descriptions) | `delete` / `[n]` |
+| CSV | Abfragen |
+| New module (also from an empty search) | `Neu` |
+| – | `copy`: dropped |
+
+### Curriculum module detail (Dean only)
+
+| Item | Old |
+|---|---|
+| Edit title, subject area, notes; save | Code → Edit: `Name`, `Fachgebiet`, `Info` |
+| Code (locked once it has descriptions) | `Kurz` / `Name` |
+| Deactivate / reactivate | new (old: note in `Info`, e.g. "nicht mehr im MHB") |
+| Delete (only if no descriptions) | `delete` / `[n]` |
+| Descriptions per term (links to description edit) | Course (Liste) filtered by Code |
+| Details, history | `tst_create` / `tst_change`, `History` |
+
+### Study programs (Dean only)
+
+| Item | Old |
+|---|---|
+| List: name, short name, language, expires, handbook count; filters language, expired | ModulhandbuchListe: Kurz, Name, L, Info, Expire, `[n]` |
+| Row: Open, Handbooks | `edit`; selector on other screens |
+| Row: Delete (only if no handbooks) | `delete` / `[n]` |
+| New program | `Neu` |
+
+### Study program detail (Dean only)
+
+| Item | Old |
+|---|---|
+| Edit name, short name (warning: public URLs change), default language, info; save | Modulhandbuch → Edit: `Name`, `Kurz`, `Default Sprache`, `Info` |
+| Expires on, clear | `Expire Date` |
+| Delete | `delete` / `[n]` |
+| Handbooks per term (links to editor) | new |
+| Public URL | Output_Html `id_modulhandbuch` |
+| History | `History` |
+
+### Public handbook
+
+| Item | Old | Dean | Lecturer | Other | Public |
+|---|---|---|---|---|---|
+| Page of a published handbook | `web_(page_)display_toc.php` | ✓ | ✓ | ✓ | ✓ |
+| Term selector (published terms) | `semester` param | ✓ | ✓ | ✓ | ✓ |
+| About (intro), contents with links to modules | TOC | ✓ | ✓ | ✓ | ✓ |
+| Official PDF | PDF | ✓ | ✓ | ✓ | ✓ |
+| Draft preview of the whole handbook (unpublished term, all modules incl. unreleased) | `draft=1` on the TOC (open to anyone) | ✓ | – ⚑ | – ⚑ | – ⚑ |
+
+### Public module
+
+| Item | Old | Dean | Lecturer | Other | Public |
+|---|---|---|---|---|---|
+| Page of a published description | `web_(page_)display_course.php` | ✓ | ✓ | ✓ | ✓ |
+| Term selector, PDF, "Listed in" (published handbooks) | `pdf`, `semester` param | ✓ | ✓ | ✓ | ✓ |
+| JSON / embed | `json_course.php`, `web_display_course.php` | ✓ | ✓ | ✓ | ✓ |
+| Draft preview of an unpublished description | `draft=1` (open to anyone) | ✓ | – (uses Preview / PDF in description edit) | – ⚑ | – ⚑ |
+
+### Import report (Dean only)
+
+Migration is not designed yet; Dean only until then.
+
+| Item | Old |
+|---|---|
+| Run selector, record counts, CSV | new |
+| Flagged records by reason; filters term, state | new (data quality, see [Old system](20-old-handbook-system-all-screens.md#course--code)) |
+| Open record, mark resolved, "repeat after final import" + note | new |
