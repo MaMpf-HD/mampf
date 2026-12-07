@@ -7,7 +7,8 @@
     "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
     "outro": null,
     "position": 1,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 2,
@@ -17,7 +18,8 @@
     "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 3,
@@ -27,7 +29,8 @@
     "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
     "outro": null,
     "position": 3,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 4,
@@ -37,7 +40,8 @@
     "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 5,
@@ -47,7 +51,8 @@
     "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
     "outro": null,
     "position": 5,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 6,
@@ -57,7 +62,8 @@
     "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
     "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
     "position": 6,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 7,
@@ -67,7 +73,8 @@
     "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
     "outro": null,
     "position": 1,
-    "cloned_from_id": 1
+    "cloned_from_id": 1,
+    "info": null
   },
   {
     "id": 8,
@@ -77,7 +84,8 @@
     "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 2
+    "cloned_from_id": 2,
+    "info": null
   },
   {
     "id": 9,
@@ -87,7 +95,8 @@
     "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
     "outro": null,
     "position": 3,
-    "cloned_from_id": 3
+    "cloned_from_id": 3,
+    "info": null
   },
   {
     "id": 10,
@@ -97,7 +106,8 @@
     "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": 4
+    "cloned_from_id": 4,
+    "info": null
   },
   {
     "id": 11,
@@ -107,7 +117,8 @@
     "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
     "outro": null,
     "position": 5,
-    "cloned_from_id": 5
+    "cloned_from_id": 5,
+    "info": null
   },
   {
     "id": 12,
@@ -117,7 +128,8 @@
     "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
     "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
     "position": 6,
-    "cloned_from_id": 6
+    "cloned_from_id": 6,
+    "info": null
   },
   {
     "id": 13,
@@ -125,9 +137,10 @@
     "title": "Pflichtmodule Informatik",
     "heading_level": "chapter",
     "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
-    "outro": null,
+    "outro": "\\newpage",
     "position": 1,
-    "cloned_from_id": 7
+    "cloned_from_id": 7,
+    "info": "Hier steht die Einleitung zu \"Pflichtmodule Informatik\" und am Ende der Befehl \"\\newpage\"."
   },
   {
     "id": 14,
@@ -137,7 +150,8 @@
     "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 8
+    "cloned_from_id": 8,
+    "info": "Einleitung zu \"Pflichtmodule Mathematik\"; nach den Modulen das Kapitel \"Wahlbereich\" (alter Weg, hier als eigene Section)."
   },
   {
     "id": 15,
@@ -147,7 +161,8 @@
     "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
     "outro": null,
     "position": 3,
-    "cloned_from_id": 9
+    "cloned_from_id": 9,
+    "info": null
   },
   {
     "id": 16,
@@ -157,7 +172,8 @@
     "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": 10
+    "cloned_from_id": 10,
+    "info": null
   },
   {
     "id": 17,
@@ -167,7 +183,8 @@
     "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
     "outro": null,
     "position": 5,
-    "cloned_from_id": 11
+    "cloned_from_id": 11,
+    "info": null
   },
   {
     "id": 18,
@@ -177,7 +194,8 @@
     "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
     "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
     "position": 6,
-    "cloned_from_id": 12
+    "cloned_from_id": 12,
+    "info": null
   },
   {
     "id": 19,
@@ -187,7 +205,8 @@
     "intro": "Die folgenden Module sind für alle Studierenden verpflichtend.",
     "outro": null,
     "position": 1,
-    "cloned_from_id": 13
+    "cloned_from_id": 13,
+    "info": null
   },
   {
     "id": 20,
@@ -197,7 +216,8 @@
     "intro": "Mathematische Grundlagen, die alle Studierenden belegen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 14
+    "cloned_from_id": 14,
+    "info": null
   },
   {
     "id": 21,
@@ -207,7 +227,8 @@
     "intro": "Im Wahlbereich werden insgesamt mindestens 40 LP erbracht. Er gliedert sich in die folgenden Abschnitte.",
     "outro": null,
     "position": 3,
-    "cloned_from_id": 15
+    "cloned_from_id": 15,
+    "info": null
   },
   {
     "id": 22,
@@ -217,7 +238,8 @@
     "intro": "Aus den folgenden Modulen sind Module im Umfang von mindestens 24 LP zu wählen.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": 16
+    "cloned_from_id": 16,
+    "info": null
   },
   {
     "id": 23,
@@ -227,7 +249,8 @@
     "intro": "Module zum Erwerb übergreifender Kompetenzen (insgesamt 20 LP).",
     "outro": null,
     "position": 5,
-    "cloned_from_id": 17
+    "cloned_from_id": 17,
+    "info": null
   },
   {
     "id": 24,
@@ -237,7 +260,8 @@
     "intro": "Das Anwendungsgebiet wird aus einem anderen Fach gewählt. Die zugehörigen Module sind im Modulhandbuch des jeweiligen Fachs beschrieben.",
     "outro": "Weitere Anwendungsgebiete können auf Antrag genehmigt werden.",
     "position": 6,
-    "cloned_from_id": 18
+    "cloned_from_id": 18,
+    "info": null
   },
   {
     "id": 25,
@@ -247,7 +271,8 @@
     "intro": null,
     "outro": null,
     "position": 1,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 26,
@@ -257,7 +282,8 @@
     "intro": null,
     "outro": null,
     "position": 2,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 27,
@@ -267,7 +293,8 @@
     "intro": "Auslaufend: neue Wahlmodule werden nicht mehr aufgenommen.",
     "outro": null,
     "position": 3,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 28,
@@ -277,7 +304,8 @@
     "intro": "Students choose modules worth at least 60 CP from the following list.",
     "outro": null,
     "position": 1,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 29,
@@ -287,7 +315,8 @@
     "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 30,
@@ -297,7 +326,8 @@
     "intro": "Students choose modules worth at least 60 CP from the following list.",
     "outro": null,
     "position": 1,
-    "cloned_from_id": 28
+    "cloned_from_id": 28,
+    "info": null
   },
   {
     "id": 31,
@@ -307,7 +337,8 @@
     "intro": "The Master's thesis (30 CP) is written in the fourth semester.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 29
+    "cloned_from_id": 29,
+    "info": null
   },
   {
     "id": 36,
@@ -317,7 +348,8 @@
     "intro": null,
     "outro": null,
     "position": 1,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 37,
@@ -327,7 +359,8 @@
     "intro": "Aus den folgenden Modulen sind mindestens 32 LP zu wählen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 38,
@@ -337,7 +370,8 @@
     "intro": null,
     "outro": null,
     "position": 3,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 39,
@@ -347,7 +381,8 @@
     "intro": null,
     "outro": null,
     "position": 1,
-    "cloned_from_id": 36
+    "cloned_from_id": 36,
+    "info": null
   },
   {
     "id": 40,
@@ -357,7 +392,8 @@
     "intro": "Aus den folgenden Modulen sind mindestens 32 LP zu wählen.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 37
+    "cloned_from_id": 37,
+    "info": null
   },
   {
     "id": 41,
@@ -367,17 +403,19 @@
     "intro": null,
     "outro": null,
     "position": 3,
-    "cloned_from_id": 38
+    "cloned_from_id": 38,
+    "info": null
   },
   {
     "id": 42,
     "handbook_id": 8,
     "title": "Compulsory modules",
     "heading_level": "chapter",
-    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n- **Master's Advanced Seminar:** a scientific presentation of a selected topic including a discussion.\n- **Master's Advanced Practical:** practical work on a selected topic of advanced computer science.\n- **Application Field:** in-depth knowledge from one of the application areas of the examination regulations.\n- **Master's Thesis:** theoretical and practical work and thesis writing.\n- **Master's Colloquium:** presentation and defense of the results of the master's thesis.",
+    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n\\begin{itemize}\n  \\item \\textbf{Master's Advanced Seminar:} a scientific presentation of a selected topic including a discussion.\n  \\item \\textbf{Master's Advanced Practical:} practical work on a selected topic of advanced computer science.\n  \\item \\textbf{Application Field:} in-depth knowledge from one of the application areas of the examination regulations.\n  \\item \\textbf{Master's Thesis:} theoretical and practical work and thesis writing.\n  \\item \\textbf{Master's Colloquium:} presentation and defense of the results of the master's thesis.\n\\end{itemize}",
     "outro": null,
     "position": 1,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 43,
@@ -387,17 +425,19 @@
     "intro": "Specializations can (but do not have to) be chosen. As described in the examination regulations, three areas have to be covered when choosing modules.\n\nBesides the modules from computer science, up to one Master's Advanced Practical can be credited as elective module.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 44,
     "handbook_id": 8,
     "title": "Module assignment to subject areas",
     "heading_level": "section",
-    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n- Visual Computing (VC)\n- Software Systems and Engineering (SE)\n- Scientific Computing (SC)\n- Algorithmic Data Analysis and Machine Learning (AM)\n- Algorithmics and Theoretical Computer Science (AT)\n- Computer Engineering (CE)\n\n| Module | VC | SE | SC | AM | AT | CE |\n|---|---|---|---|---|---|---|\n| Advanced Software Engineering (IASE) |  | • |  |  |  |  |\n| Algorithm Engineering (IAE) |  |  |  |  | • |  |\n| Algorithmic Randomness and Computable Analysis (IARCA) |  |  |  |  | • |  |\n| Applied Combinatorial Optimization (IACO) |  |  |  |  | • |  |\n| Artificial Intelligence for Programming (IAIP) |  |  |  | • |  |  |\n| Automated Planning (IAuPl) |  |  |  |  | • |  |\n| Complex Network Analysis (ICNA) |  |  |  |  | • |  |\n| Computational Geometry (ICGeo) | • |  |  |  |  |  |\n| Computer Games (Game Engine Design) (ICS) | • |  |  |  |  |  |\n| Computer Vision (ICV) | • |  |  |  |  |  |\n| Discrete Structures 2 (IDS2) |  |  |  |  | • |  |\n| Distributed and Parallel Algorithms (IDPA) |  |  |  |  | • |  |\n| Generative Neural Networks for the Sciences (IGNNS) |  |  |  | • |  |  |\n| Geometric Modeling and Animation (IGMA) | • |  |  |  |  |  |\n| Hardware Aware Scientific Computing (IHASC) |  |  | • |  |  |  |\n| Inverse Problems (IIP) |  |  | • |  |  |  |\n| IT Project Management (IPM) |  | • |  |  |  |  |\n| IT-Sicherheit 2 (IITS2) |  | • |  |  |  |  |\n| Knowledge Management and Decision-Making in Software Engineering (ISWKM) |  | • |  |  |  |  |\n| Machine Learning Essentials (IMLE) |  |  |  | • |  |  |\n| MKTP6 |  |  |  | • |  |  |\n| Mining Massive Datasets (IMMD) |  |  |  | • |  |  |\n| Model-Based Time Series Analysis (IMBTSA) |  |  |  | • |  |  |\n| Model Checking (IMoCh) |  |  |  |  | • |  |\n| Natural Language Processing with Transformers (INLPT) |  |  |  | • |  |  |\n| Practical Geometry (IPGeo) | • |  |  |  |  |  |\n| Reinforcement Learning (IRL) |  |  |  | • |  |  |\n| Scientific Visualization (ISV) | • |  |  |  |  |  |\n| Software Economics (ISWEco) |  | • |  |  |  |  |\n| Software Evolution (ISWEvol) |  | • |  |  |  |  |\n| Volume Visualization (IVV) | • |  |  |  |  |  |\n| MScTI |  |  |  |  |  | • |",
+    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n\\begin{itemize}\n  \\item Visual Computing (VC)\n  \\item Software Systems and Engineering (SE)\n  \\item Scientific Computing (SC)\n  \\item Algorithmic Data Analysis and Machine Learning (AM)\n  \\item Algorithmics and Theoretical Computer Science (AT)\n  \\item Computer Engineering (CE)\n\\end{itemize}\n\n\\begin{tabular}{lllllll}\n\\hline\nModule & VC & SE & SC & AM & AT & CE \\\\ \\hline\nAdvanced Software Engineering (IASE) &  & • &  &  &  &  \\\\\nAlgorithm Engineering (IAE) &  &  &  &  & • &  \\\\\nAlgorithmic Randomness and Computable Analysis (IARCA) &  &  &  &  & • &  \\\\\nApplied Combinatorial Optimization (IACO) &  &  &  &  & • &  \\\\\nArtificial Intelligence for Programming (IAIP) &  &  &  & • &  &  \\\\\nAutomated Planning (IAuPl) &  &  &  &  & • &  \\\\\nComplex Network Analysis (ICNA) &  &  &  &  & • &  \\\\\nComputational Geometry (ICGeo) & • &  &  &  &  &  \\\\\nComputer Games (Game Engine Design) (ICS) & • &  &  &  &  &  \\\\\nComputer Vision (ICV) & • &  &  &  &  &  \\\\\nDiscrete Structures 2 (IDS2) &  &  &  &  & • &  \\\\\nDistributed and Parallel Algorithms (IDPA) &  &  &  &  & • &  \\\\\nGenerative Neural Networks for the Sciences (IGNNS) &  &  &  & • &  &  \\\\\nGeometric Modeling and Animation (IGMA) & • &  &  &  &  &  \\\\\nHardware Aware Scientific Computing (IHASC) &  &  & • &  &  &  \\\\\nInverse Problems (IIP) &  &  & • &  &  &  \\\\\nIT Project Management (IPM) &  & • &  &  &  &  \\\\\nIT-Sicherheit 2 (IITS2) &  & • &  &  &  &  \\\\\nKnowledge Management and Decision-Making in Software Engineering (ISWKM) &  & • &  &  &  &  \\\\\nMachine Learning Essentials (IMLE) &  &  &  & • &  &  \\\\\nMKTP6 &  &  &  & • &  &  \\\\\nMining Massive Datasets (IMMD) &  &  &  & • &  &  \\\\\nModel-Based Time Series Analysis (IMBTSA) &  &  &  & • &  &  \\\\\nModel Checking (IMoCh) &  &  &  &  & • &  \\\\\nNatural Language Processing with Transformers (INLPT) &  &  &  & • &  &  \\\\\nPractical Geometry (IPGeo) & • &  &  &  &  &  \\\\\nReinforcement Learning (IRL) &  &  &  & • &  &  \\\\\nScientific Visualization (ISV) & • &  &  &  &  &  \\\\\nSoftware Economics (ISWEco) &  & • &  &  &  &  \\\\\nSoftware Evolution (ISWEvol) &  & • &  &  &  &  \\\\\nVolume Visualization (IVV) & • &  &  &  &  &  \\\\\nMScTI &  &  &  &  &  & • \\\\\n\\hline\n\\end{tabular}",
     "outro": null,
     "position": 3,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 45,
@@ -407,27 +447,30 @@
     "intro": "The modules from computer science are described below in alphabetical order.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 46,
     "handbook_id": 8,
     "title": "Modules from BSc/MSc Mathematics",
     "heading_level": "section",
-    "intro": "### Bachelor of Mathematics\n\nThe following modules from the Bachelor of Mathematics with 100% subject content can be credited:\n\n- Probability Theory (MC4)\n- Numerics (MD1)\n- Statistics (MD2)\n- Introduction to Optimization (MD3)\n\n### Master of Mathematics\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n**Basic Module Numerics and Optimization (MM15):** Nonlinear Optimization, Uncertainty Quantification 1\n\n**Specialization Module Numerics and Optimization (MM35):** Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n**From the supplementary modules:** Computability and Complexity I, Computability and Complexity II",
+    "intro": "\\subsection{Bachelor of Mathematics}\n\nThe following modules from the Bachelor of Mathematics with 100\\% subject content can be credited:\n\n\\begin{itemize}\n  \\item Probability Theory (MC4)\n  \\item Numerics (MD1)\n  \\item Statistics (MD2)\n  \\item Introduction to Optimization (MD3)\n\\end{itemize}\n\n\\subsection{Master of Mathematics}\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n\\textbf{Basic Module Numerics and Optimization (MM15):} Nonlinear Optimization, Uncertainty Quantification 1\n\n\\textbf{Specialization Module Numerics and Optimization (MM35):} Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n\\textbf{From the supplementary modules:} Computability and Complexity I, Computability and Complexity II",
     "outro": null,
     "position": 5,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 47,
     "handbook_id": 8,
     "title": "Modules from MSc Physics",
     "heading_level": "section",
-    "intro": "From the MSc Physics the module *Machine Learning and Physics (MKTP6)* can be credited. The description can be found in the module handbook of the MSc Physics.",
+    "intro": "From the MSc Physics the module \\emph{Machine Learning and Physics (MKTP6)} can be credited. The description can be found in the module handbook of the MSc Physics.",
     "outro": null,
     "position": 6,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 48,
@@ -437,27 +480,30 @@
     "intro": "All subject-related modules from the MSc Computer Engineering can be credited according to the content requirements. See the module handbook of the Master of Computer Engineering.",
     "outro": null,
     "position": 7,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 49,
     "handbook_id": 8,
     "title": "Interdisciplinary competencies",
     "heading_level": "chapter",
-    "intro": "Interdisciplinary competencies (in German *Übergreifende Kompetenzen, ÜK*) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module *Entrepreneurship* can be chosen (6 LP). The module *Tools* can not be chosen.",
+    "intro": "Interdisciplinary competencies (in German \\emph{Übergreifende Kompetenzen, ÜK}) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module \\emph{Entrepreneurship} can be chosen (6 LP). The module \\emph{Tools} can not be chosen.",
     "outro": null,
     "position": 8,
-    "cloned_from_id": null
+    "cloned_from_id": null,
+    "info": null
   },
   {
     "id": 50,
     "handbook_id": 9,
     "title": "Compulsory modules",
     "heading_level": "chapter",
-    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n- **Master's Advanced Seminar:** a scientific presentation of a selected topic including a discussion.\n- **Master's Advanced Practical:** practical work on a selected topic of advanced computer science.\n- **Application Field:** in-depth knowledge from one of the application areas of the examination regulations.\n- **Master's Thesis:** theoretical and practical work and thesis writing.\n- **Master's Colloquium:** presentation and defense of the results of the master's thesis.",
+    "intro": "The master's program consists of the following compulsory modules (short summaries; details in the module descriptions that follow):\n\n\\begin{itemize}\n  \\item \\textbf{Master's Advanced Seminar:} a scientific presentation of a selected topic including a discussion.\n  \\item \\textbf{Master's Advanced Practical:} practical work on a selected topic of advanced computer science.\n  \\item \\textbf{Application Field:} in-depth knowledge from one of the application areas of the examination regulations.\n  \\item \\textbf{Master's Thesis:} theoretical and practical work and thesis writing.\n  \\item \\textbf{Master's Colloquium:} presentation and defense of the results of the master's thesis.\n\\end{itemize}",
     "outro": null,
     "position": 1,
-    "cloned_from_id": 42
+    "cloned_from_id": 42,
+    "info": null
   },
   {
     "id": 51,
@@ -467,17 +513,19 @@
     "intro": "Specializations can (but do not have to) be chosen. As described in the examination regulations, three areas have to be covered when choosing modules.\n\nBesides the modules from computer science, up to one Master's Advanced Practical can be credited as elective module.",
     "outro": null,
     "position": 2,
-    "cloned_from_id": 43
+    "cloned_from_id": 43,
+    "info": null
   },
   {
     "id": 52,
     "handbook_id": 9,
     "title": "Module assignment to subject areas",
     "heading_level": "section",
-    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n- Visual Computing (VC)\n- Software Systems and Engineering (SE)\n- Scientific Computing (SC)\n- Algorithmic Data Analysis and Machine Learning (AM)\n- Algorithmics and Theoretical Computer Science (AT)\n- Computer Engineering (CE)\n\n| Module | VC | SE | SC | AM | AT | CE |\n|---|---|---|---|---|---|---|\n| Advanced Software Engineering (IASE) |  | • |  |  |  |  |\n| Algorithm Engineering (IAE) |  |  |  |  | • |  |\n| Algorithmic Randomness and Computable Analysis (IARCA) |  |  |  |  | • |  |\n| Applied Combinatorial Optimization (IACO) |  |  |  |  | • |  |\n| Artificial Intelligence for Programming (IAIP) |  |  |  | • |  |  |\n| Automated Planning (IAuPl) |  |  |  |  | • |  |\n| Complex Network Analysis (ICNA) |  |  |  |  | • |  |\n| Computational Geometry (ICGeo) | • |  |  |  |  |  |\n| Computer Games (Game Engine Design) (ICS) | • |  |  |  |  |  |\n| Computer Vision (ICV) | • |  |  |  |  |  |\n| Discrete Structures 2 (IDS2) |  |  |  |  | • |  |\n| Distributed and Parallel Algorithms (IDPA) |  |  |  |  | • |  |\n| Generative Neural Networks for the Sciences (IGNNS) |  |  |  | • |  |  |\n| Geometric Modeling and Animation (IGMA) | • |  |  |  |  |  |\n| Hardware Aware Scientific Computing (IHASC) |  |  | • |  |  |  |\n| Inverse Problems (IIP) |  |  | • |  |  |  |\n| IT Project Management (IPM) |  | • |  |  |  |  |\n| IT-Sicherheit 2 (IITS2) |  | • |  |  |  |  |\n| Knowledge Management and Decision-Making in Software Engineering (ISWKM) |  | • |  |  |  |  |\n| Machine Learning Essentials (IMLE) |  |  |  | • |  |  |\n| MKTP6 |  |  |  | • |  |  |\n| Mining Massive Datasets (IMMD) |  |  |  | • |  |  |\n| Model-Based Time Series Analysis (IMBTSA) |  |  |  | • |  |  |\n| Model Checking (IMoCh) |  |  |  |  | • |  |\n| Natural Language Processing with Transformers (INLPT) |  |  |  | • |  |  |\n| Practical Geometry (IPGeo) | • |  |  |  |  |  |\n| Reinforcement Learning (IRL) |  |  |  | • |  |  |\n| Scientific Visualization (ISV) | • |  |  |  |  |  |\n| Software Economics (ISWEco) |  | • |  |  |  |  |\n| Software Evolution (ISWEvol) |  | • |  |  |  |  |\n| Volume Visualization (IVV) | • |  |  |  |  |  |\n| MScTI |  |  |  |  |  | • |",
+    "intro": "Three of the following subject areas have to be covered with at least 6 CP each:\n\n\\begin{itemize}\n  \\item Visual Computing (VC)\n  \\item Software Systems and Engineering (SE)\n  \\item Scientific Computing (SC)\n  \\item Algorithmic Data Analysis and Machine Learning (AM)\n  \\item Algorithmics and Theoretical Computer Science (AT)\n  \\item Computer Engineering (CE)\n\\end{itemize}\n\n\\begin{tabular}{lllllll}\n\\hline\nModule & VC & SE & SC & AM & AT & CE \\\\ \\hline\nAdvanced Software Engineering (IASE) &  & • &  &  &  &  \\\\\nAlgorithm Engineering (IAE) &  &  &  &  & • &  \\\\\nAlgorithmic Randomness and Computable Analysis (IARCA) &  &  &  &  & • &  \\\\\nApplied Combinatorial Optimization (IACO) &  &  &  &  & • &  \\\\\nArtificial Intelligence for Programming (IAIP) &  &  &  & • &  &  \\\\\nAutomated Planning (IAuPl) &  &  &  &  & • &  \\\\\nComplex Network Analysis (ICNA) &  &  &  &  & • &  \\\\\nComputational Geometry (ICGeo) & • &  &  &  &  &  \\\\\nComputer Games (Game Engine Design) (ICS) & • &  &  &  &  &  \\\\\nComputer Vision (ICV) & • &  &  &  &  &  \\\\\nDiscrete Structures 2 (IDS2) &  &  &  &  & • &  \\\\\nDistributed and Parallel Algorithms (IDPA) &  &  &  &  & • &  \\\\\nGenerative Neural Networks for the Sciences (IGNNS) &  &  &  & • &  &  \\\\\nGeometric Modeling and Animation (IGMA) & • &  &  &  &  &  \\\\\nHardware Aware Scientific Computing (IHASC) &  &  & • &  &  &  \\\\\nInverse Problems (IIP) &  &  & • &  &  &  \\\\\nIT Project Management (IPM) &  & • &  &  &  &  \\\\\nIT-Sicherheit 2 (IITS2) &  & • &  &  &  &  \\\\\nKnowledge Management and Decision-Making in Software Engineering (ISWKM) &  & • &  &  &  &  \\\\\nMachine Learning Essentials (IMLE) &  &  &  & • &  &  \\\\\nMKTP6 &  &  &  & • &  &  \\\\\nMining Massive Datasets (IMMD) &  &  &  & • &  &  \\\\\nModel-Based Time Series Analysis (IMBTSA) &  &  &  & • &  &  \\\\\nModel Checking (IMoCh) &  &  &  &  & • &  \\\\\nNatural Language Processing with Transformers (INLPT) &  &  &  & • &  &  \\\\\nPractical Geometry (IPGeo) & • &  &  &  &  &  \\\\\nReinforcement Learning (IRL) &  &  &  & • &  &  \\\\\nScientific Visualization (ISV) & • &  &  &  &  &  \\\\\nSoftware Economics (ISWEco) &  & • &  &  &  &  \\\\\nSoftware Evolution (ISWEvol) &  & • &  &  &  &  \\\\\nVolume Visualization (IVV) & • &  &  &  &  &  \\\\\nMScTI &  &  &  &  &  & • \\\\\n\\hline\n\\end{tabular}",
     "outro": null,
     "position": 3,
-    "cloned_from_id": 44
+    "cloned_from_id": 44,
+    "info": null
   },
   {
     "id": 53,
@@ -487,27 +535,30 @@
     "intro": "The modules from computer science are described below in alphabetical order.",
     "outro": null,
     "position": 4,
-    "cloned_from_id": 45
+    "cloned_from_id": 45,
+    "info": null
   },
   {
     "id": 54,
     "handbook_id": 9,
     "title": "Modules from BSc/MSc Mathematics",
     "heading_level": "section",
-    "intro": "### Bachelor of Mathematics\n\nThe following modules from the Bachelor of Mathematics with 100% subject content can be credited:\n\n- Probability Theory (MC4)\n- Numerics (MD1)\n- Statistics (MD2)\n- Introduction to Optimization (MD3)\n\n### Master of Mathematics\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n**Basic Module Numerics and Optimization (MM15):** Nonlinear Optimization, Uncertainty Quantification 1\n\n**Specialization Module Numerics and Optimization (MM35):** Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n**From the supplementary modules:** Computability and Complexity I, Computability and Complexity II",
+    "intro": "\\subsection{Bachelor of Mathematics}\n\nThe following modules from the Bachelor of Mathematics with 100\\% subject content can be credited:\n\n\\begin{itemize}\n  \\item Probability Theory (MC4)\n  \\item Numerics (MD1)\n  \\item Statistics (MD2)\n  \\item Introduction to Optimization (MD3)\n\\end{itemize}\n\n\\subsection{Master of Mathematics}\n\nFrom the Master of Mathematics, the following courses can be credited.\n\n\\textbf{Basic Module Numerics and Optimization (MM15):} Nonlinear Optimization, Uncertainty Quantification 1\n\n\\textbf{Specialization Module Numerics and Optimization (MM35):} Computational Fluid Dynamics, Fundamentals of Computational Environmental Physics, Mathematical Methods of Image and Pattern Analysis II\n\n\\textbf{From the supplementary modules:} Computability and Complexity I, Computability and Complexity II",
     "outro": null,
     "position": 5,
-    "cloned_from_id": 46
+    "cloned_from_id": 46,
+    "info": null
   },
   {
     "id": 55,
     "handbook_id": 9,
     "title": "Modules from MSc Physics",
     "heading_level": "section",
-    "intro": "From the MSc Physics the module *Machine Learning and Physics (MKTP6)* can be credited. The description can be found in the module handbook of the MSc Physics.",
+    "intro": "From the MSc Physics the module \\emph{Machine Learning and Physics (MKTP6)} can be credited. The description can be found in the module handbook of the MSc Physics.",
     "outro": null,
     "position": 6,
-    "cloned_from_id": 47
+    "cloned_from_id": 47,
+    "info": null
   },
   {
     "id": 56,
@@ -517,16 +568,18 @@
     "intro": "All subject-related modules from the MSc Computer Engineering can be credited according to the content requirements. See the module handbook of the Master of Computer Engineering.",
     "outro": null,
     "position": 7,
-    "cloned_from_id": 48
+    "cloned_from_id": 48,
+    "info": null
   },
   {
     "id": 57,
     "handbook_id": 9,
     "title": "Interdisciplinary competencies",
     "heading_level": "chapter",
-    "intro": "Interdisciplinary competencies (in German *Übergreifende Kompetenzen, ÜK*) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module *Entrepreneurship* can be chosen (6 LP). The module *Tools* can not be chosen.",
+    "intro": "Interdisciplinary competencies (in German \\emph{Übergreifende Kompetenzen, ÜK}) go beyond subject-specific knowledge. A maximum of 6 credit points can be earned in this area. Language courses and courses of the Career Service (after consulting the Examination Office) can be accepted.\n\nFrom the Master of Computer Engineering the module \\emph{Entrepreneurship} can be chosen (6 LP). The module \\emph{Tools} can not be chosen.",
     "outro": null,
     "position": 8,
-    "cloned_from_id": 49
+    "cloned_from_id": 49,
+    "info": null
   }
 ]

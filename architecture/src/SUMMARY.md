@@ -68,6 +68,7 @@
   - [Descriptions List](features/modulhandbuch/15-descriptions-list.md)
   - [Cloning](features/modulhandbuch/16-cloning.md)
   - [Export](features/modulhandbuch/17-export.md)
+    - [LaTeX: Old → New](features/modulhandbuch/22-latex.md)
   - [History](features/modulhandbuch/18-history.md)
   - [Public Pages](features/modulhandbuch/19-public-pages.md)
 - [Future Extensions](features/modulhandbuch/09-future-extensions.md)

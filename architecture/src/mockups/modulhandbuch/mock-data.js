@@ -21,7 +21,7 @@ async function loadMockData() {
     showMockDataError(e);
     throw e;
   }
-  return buildMockData(raw);
+  return (globalThis.MOCK_DATA = buildMockData(raw));
 }
 
 function showMockDataError(e) {
@@ -120,10 +120,74 @@ function ectsLabel(e) { const v = String(e.ects ?? '').trim(); return !v ? '–'
 function abbreviationText(e) { return e.abbreviation || e.module.code; }
 
 /**
- * Chapters printed by the front matter intro (level-1 Markdown headings). The first
- * Section is numbered after them, as in the printed handbook (DaCS: intro has 1, 2 → first Section is 3).
+ * Chapters printed by the front matter intro (`\chapter{…}` in the LaTeX). LaTeX numbers the
+ * Sections after them, as in the printed handbook (DaCS: intro has 1, 2 → first Section is 3).
  */
-function introChapterCount(intro) { return (String(intro || '').match(/^# /gm) || []).length; }
+function introChapterCount(intro) { return (String(intro || '').match(/^\s*\\chapter\{/gm) || []).length; }
+
+/* ===== Module page (single module PDF, preview) ===== */
+
+/** Printed labels per language: German as in the old PDF, English as in the DaCS handbook. */
+const MODULE_PAGE_LABELS = {
+  de: { lv: 'LV-Nr.', name: 'Name', abbr: 'Kürzel', ects: 'LP', duration: 'Dauer', cycle: 'Angebotsturnus',
+        format: 'Lehrform', workload: 'Arbeitsaufwand', usability: 'Verwendbarkeit', language: 'Sprache',
+        lecturers: 'Lehrende', exam_scheme: 'Prüfungsschema', learning_goals: 'Lernziele', topics: 'Lerninhalte',
+        prerequisites: 'Teilnahmevoraussetzungen', credit_award: 'Vergabe der LP und Modulendnote',
+        literature: 'Nützliche Literatur', langs: { de: 'Deutsch', en: 'Englisch' } },
+  en: { lv: 'LV-Nr.', name: 'Name', abbr: 'Abbreviation', ects: 'CP', duration: 'Duration', cycle: 'Offered',
+        format: 'Format', workload: 'Workload', usability: 'Availability', language: 'Language',
+        lecturers: 'Lecturer(s)', exam_scheme: 'Examination scheme', learning_goals: 'Learning objectives',
+        topics: 'Learning content', prerequisites: 'Requirements for participation',
+        credit_award: 'Requirements for the assignment of credits and final grade', literature: 'Useful literature',
+        langs: { de: 'German', en: 'English' } },
+};
+
+/** A stored LaTeX fragment as HTML, roughly: escapes undone, line breaks kept (old PDFs print "- " lines as typed). */
+function texFragmentHtml(t) {
+  const h = String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\\([%&_#$])/g, '$1').replace(/\\textbf\{(.+?)\}/g, '<b>$1</b>').replace(/\\emph\{(.+?)\}/g, '<i>$1</i>');
+  return h.split('\n').join('<br>');
+}
+
+/**
+ * The printed module page of one ModuleEdition (layout of the DaCS handbook). `lang` = label language,
+ * default the edition's own (single module PDF). Exam modalities are not printed, as in the old PDF.
+ */
+function modulePageHtml(e, lang) {
+  const L = MODULE_PAGE_LABELS[lang || (e.language === 'en' ? 'en' : 'de')];
+  const cell = (label, value) => `<td><b>${label}</b><br>${value ? texFragmentHtml(value) : ''}</td>`;
+  const row = (label, value) => `<tr><th>${label}</th><td colspan="2">${value ? texFragmentHtml(value) : ''}</td></tr>`;
+  return `<h3 class="mp-title">${texFragmentHtml(e.name)}</h3>
+  <table class="mp">
+    <tr>${cell(L.lv, e.lv_number)}${cell(L.name, e.name)}${cell(L.abbr, abbreviationText(e))}</tr>
+    <tr>${cell(L.ects, e.ects)}${cell(L.duration, e.duration)}${cell(L.cycle, e.cycle)}</tr>
+    <tr>${cell(L.format, e.format)}${cell(L.workload, e.workload)}${cell(L.usability, e.usability)}</tr>
+    <tr>${cell(L.language, L.langs[e.language] || e.language)}${cell(L.lecturers, e.lecturers)}${cell(L.exam_scheme, e.exam_scheme)}</tr>
+    ${row(L.learning_goals, e.learning_goals)}${row(L.topics, e.topics)}${row(L.prerequisites, e.prerequisites)}
+    ${row(L.credit_award, e.credit_award)}${row(L.literature, e.literature)}
+  </table>`;
+}
+
+const MODULE_PAGE_CSS = `.mp-title { font: 600 14pt/1.3 "Latin Modern Sans", Helvetica, Arial, sans-serif; margin: 0 0 10px; }
+.mp { width: 100%; border-collapse: collapse; font: 10.5pt/1.35 "Latin Modern Roman", "Times New Roman", serif; }
+.mp td, .mp th { border: 1px solid #000; padding: 4px 6px; vertical-align: top; text-align: left; }
+.mp th { width: 18%; font-weight: 700; }
+.mp tr:nth-child(-n+4) td { width: 33%; }`;
+
+/**
+ * Quick export: one module page as a printable page (browser print → PDF). Stands in for the
+ * single module PDF (Export E3); the real one is rendered by the LaTeX template.
+ */
+function exportModulePage(e, lang) {
+  if (!e) return;
+  const w = window.open('', '_blank');
+  if (!w) { if (typeof toast === 'function') toast('Allow pop-ups to export the module page'); return; }
+  const code = abbreviationText(e), term = e.term ? e.term.short : '';
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${code} · ${term}</title>
+    <style>@page { size: A4; margin: 20mm; } body { margin: 20mm; } @media print { body { margin: 0; } } ${MODULE_PAGE_CSS}</style>
+    </head><body>${modulePageHtml(e, lang)}<script>window.onload = () => window.print();<\/script></body></html>`);
+  w.document.close();
+}
 
 /** Query string parameter as number, or the fallback. */
 function paramId(name, fallback) {

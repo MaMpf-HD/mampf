@@ -292,7 +292,7 @@ ins.w { background: #aceebb; text-decoration: none; color: #116329; }
 .res .state { color: var(--muted); }
 .res .btns { display: flex; gap: 6px; }
 
-/* Markdown editor + preview */
+/* Text editor (LaTeX source) + preview */
 .md-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .md-wrap textarea { border: 0; border-radius: 0; min-height: 320px; box-shadow: none !important; }
 .md-wrap .pv { border-left: 1px solid var(--border); padding: 10px 14px; background: #fbfcfd; overflow: auto; max-height: 520px; }
@@ -604,7 +604,7 @@ const grid = Grid({
     { key: 'changed', label: 'Last changed', sortVal: d => d.updated_at, render: d => `${fmtDate(d.updated_at.slice(0, 10))} <span class="sub">· ${esc(d.updatedBy ? d.updatedBy.name : '—')}</span>` },
     { key: 'act', label: '', cls: 'act', sortable: false, render: d => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
       <li><a class="dropdown-item" href="${editUrl(d)}"><i class="bi bi-pencil-square"></i>Open</a></li>
-      <li><a class="dropdown-item" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a></li>
+      <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); exportModulePage(MOCK_DATA.edition[${d.id}])"><i class="bi bi-file-earmark-pdf"></i>PDF</a></li>
       ${d.status === 'published' || PERM.kind === 'dean' ? '<li><a class="dropdown-item" href="public-module.html"><i class="bi bi-globe2"></i>Public page</a></li>' : ''}
       <li class="admin-only"><hr class="dropdown-divider"></li>
       <li class="admin-only"><a class="dropdown-item text-danger ${d.handbooks.length ? 'disabled' : ''}" href="#">${'<i class="bi bi-trash"></i>Delete'}${d.handbooks.length ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },

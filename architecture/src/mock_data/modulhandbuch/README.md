@@ -2,6 +2,7 @@
 
 For mockups only. Codes and titles come from the old system; people, LV numbers (`99…`) and module texts are fictitious.
 Fields are model fields only (1:1 to old fields); anything derived lives in the mockups (`mock-data.js`) or as a documented model method.
+Stored texts are LaTeX fragments, as in the old system (`Handbook#intro` / `#outro`, `Section#intro` / `#outro`, module text fields); `Handbook#latex_header` is empty everywhere (built‑in preamble). `Section#info` is the old Gruppierung Info (filled for Informatik BSc 100% SoSe 2026).
 Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* (version 15.07.2026): outline, intro texts, module list, CP, cycle, format and workload as printed, texts shortened; people and LV numbers still fictitious.
 
 | File | Model | Count |

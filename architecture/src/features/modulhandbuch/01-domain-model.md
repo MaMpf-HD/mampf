@@ -9,6 +9,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | `Handbook::StudyProgram` | ActiveRecord | Study program variant incl. PO version (e.g., "Informatik BSc 100%", "Informatik BSc 100% alt"); default language, expire date |
 | `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, internal title, subject area, notes, active |
 | `Term` | ActiveRecord (MaMpf, reused) | Semester (e.g., WS 2026/27) |
+| `Handbook::HeadingSuggestion` | ActiveRecord | Suggested section headings with German and English name; picked text is copied into `Section#title` (see [LaTeX](22-latex.md#headings)) |
 
 ## Module Editions
 
@@ -21,7 +22,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 
 | Component | Type | Description |
 |-----------|------|-------------|
-| `Handbook::Handbook` | ActiveRecord | One `StudyProgram` in one `Term`: language, front matter (title, intro incl. Studienverlaufspläne), ordered sections, status (draft/published) |
+| `Handbook::Handbook` | ActiveRecord | One `StudyProgram` in one `Term`: language, front matter (title, LaTeX intro incl. Studienverlaufspläne, optional LaTeX header), ordered sections, status (draft/published) |
 | `Handbook::Section` | ActiveRecord | Ordered, titled group inside one `Handbook`, with optional intro / outro |
 | `Handbook::SectionEntry` | ActiveRecord | Ordered link (`Section`, `ModuleEdition`); a `ModuleEdition` appears at most once per `Handbook` |
 
@@ -45,7 +46,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Modul | `ModuleEdition` | One language instead of DE/EN pairs |
 | Gruppierung | `Section` | `heading_level` chapter / section (old "Überschrift in Tex als") |
 | Zusammenstellung | `SectionEntry` | |
-| Latex Elemente / Layout | `Handbook` front matter + export template | Header / Footer → template; Intro → `title`, `subtitle`, `issue_date`, `intro` |
+| Latex Elemente / Layout | `Handbook` front matter + export template | Header → template per language or `latex_header`; Footer → template; Intro → `title`, `subtitle`, `issue_date` + `intro` (LaTeX). See [LaTeX](22-latex.md) |
 | Course Cycle | — (dropped) | Old values: other, SS, WS, WS/SS. Not used by the Modul edit form; the Turnus text ("every winter semester") becomes `cycle` on `ModuleEdition` |
 | Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = who edited last (**needs History**); Test = not migrated |
 | LSF‑Sortierung + LSF fields | — | **TODO: verify if still needed (LSF replaced by heiCO since SoSe 2024). Do not implement.** |

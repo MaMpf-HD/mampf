@@ -50,7 +50,7 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `abbreviation` | DB column, nullable | Old `Kürzel` (free text); usually the code (`IMS`), sometimes more (`IITS2, ITSec2`) |
 | `lv_number` | DB column (text), nullable | LV-Nr., free text, one number per line (`L 1100222032` / `E 1100222033`, `V …` / `Ü …`); placeholders like `110024XXXX` allowed |
 | `ects` | DB column (string), nullable | Old `Leistungspunkte`, free text as typed: `4`, `3 ÜK`, `1 ÜK pro 30 h`, empty |
-| text fields | DB columns (Markdown) | See below |
+| text fields | DB columns (LaTeX) | See below |
 | `responsible_user_id` | DB column, nullable | MaMpf `User`; owner of the description (see [Roles & Permissions](00c-roles-and-permissions.md)) |
 | `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
@@ -61,7 +61,7 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `printed_abbreviation` | Method | `abbreviation` if present, else `curriculum_module.code`; what the export prints as Kürzel |
 | `status=` | Enum setter | Set by hand; `published` needs the release right (see [Roles & Permissions](00c-roles-and-permissions.md)) |
 
-**Text fields** (one column each, Markdown):
+**Text fields** (one column each, LaTeX fragments as in the old form: mostly plain text with line breaks, a little math):
 
 | Column | Old field |
 |--------|-----------|

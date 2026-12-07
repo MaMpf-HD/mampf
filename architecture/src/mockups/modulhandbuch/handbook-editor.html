@@ -273,7 +273,13 @@ ins.w { background: #aceebb; text-decoration: none; color: #116329; }
 .sec:not(.chapter) .sec-body, .sec:not(.chapter) .sec-intro, .sec:not(.chapter) .sec-edit { margin-left: 16px; }
 .sec-head .count { margin-left: auto; color: var(--muted); font-size: var(--fs-td); font-weight: 400; }
 .sec-head .actions { display: flex; gap: 2px; align-items: center; font-size: var(--fs); }
-.sec-intro { padding: 0 0 8px 44px; color: var(--muted); }
+.sec-intro { padding: 0 0 8px 44px; color: var(--muted); font-size: var(--fs-td); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.sec-intro .lbl { font-weight: 600; color: var(--text); }
+.sec-intro .sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+.sec-intro .src { display: none; flex-basis: 100%; max-height: 240px; overflow: auto; margin: 4px 0 0; padding: 8px 10px; background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: var(--radius); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; color: var(--text); }
+.sec-intro.open .src { display: block; }
+.sec-intro.open .sum { white-space: normal; }
+.mono-src { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-td); }
 .sec-body { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
 .sec-body .entry:last-child { border-bottom: 0; }
 body.viewer .sec-body:not(:has(.entry)) { display: none; }
@@ -305,7 +311,7 @@ body.viewer .sec-body:not(:has(.entry)) { display: none; }
 .res .state { color: var(--muted); }
 .res .btns { display: flex; gap: 6px; }
 
-/* Markdown editor + preview */
+/* Text editor (LaTeX source) + preview */
 .md-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .md-wrap textarea { border: 0; border-radius: 0; min-height: 320px; box-shadow: none !important; }
 .md-wrap .pv { border-left: 1px solid var(--border); padding: 10px 14px; background: #fbfcfd; overflow: auto; max-height: 520px; }
@@ -667,7 +673,7 @@ document.title = `${P.name} · ${T.short} · Handbook`;
 const E = Object.fromEntries(DATA.editions.map(e => [e.id, { ...e }]));
 const entryId = v => (E[v] ? E[v].id : v);
 let SECTIONS = DATA.raw.sections.filter(s => s.handbook_id === H.id).sort((a, b) => a.position - b.position)
-  .map(s => ({ id: String(s.id), title: s.title || '', level: s.heading_level, intro: s.intro || '', outro: s.outro || '',
+  .map(s => ({ id: String(s.id), title: s.title || '', level: s.heading_level, intro: s.intro || '', outro: s.outro || '', info: s.info || '',
     entries: DATA.raw.section_entries.filter(x => x.section_id === s.id).sort((a, b) => a.position - b.position).map(x => x.module_edition_id) }));
 const st = id => E[id].status;
 const used = id => Math.max(1, E[id].handbooks.length);
@@ -687,6 +693,22 @@ if (H.status === 'published') {
 }
 $('#amHint').textContent = `State in ${T.short} is shown before anything is added.`;
 
+/**
+ * One-line summary of a LaTeX fragment for the outline: first words of the text, then what else it contains
+ * (lists, tables, page break). The full source opens on click.
+ */
+function texBrief(src, label) {
+  const tables = (src.match(/\\begin\{tabular\}/g) || []).length;
+  const rows = tables ? (src.match(/\\\\\s*(\\hline)?\s*$/gm) || []).length : 0;
+  const items = (src.match(/\\item\b/g) || []).length;
+  const text = src.replace(/\\begin\{tabular\}[\s\S]*?\\end\{tabular\}/g, ' ')
+    .replace(/\\(chapter|section|subsection)\{([^}]*)\}/g, '$2:').replace(/\\item\s*/g, '').replace(/\\(begin|end)\{\w+\}/g, ' ')
+    .replace(/\\(textbf|emph)\{([^}]*)\}/g, '$2').replace(/\\href\{[^}]*\}\{([^}]*)\}/g, '$1').replace(/\\newpage/g, ' ')
+    .replace(/\\([%&_#$])/g, '$1').replace(/\s+/g, ' ').trim();
+  const tags = [items && `list · ${items}`, tables && `table · ${rows} rows`, /\\newpage/.test(src) && 'page break'].filter(Boolean);
+  return `<div class="sec-intro"><span class="lbl">${label}</span><span class="sum">${esc(text.length > 140 ? text.slice(0, 140) + '…' : text) || '<span class="muted">—</span>'}</span>${tags.map(t => `<span class="tag">${t}</span>`).join('')}<button class="link-btn" data-src>Source</button>
+    <pre class="src">${esc(src)}</pre></div>`;
+}
 function numbers() { let ch = introChapterCount(H.intro), se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
 /** Muted secondary text: language and use count. Always shown when the language differs from the handbook's. */
@@ -703,7 +725,7 @@ function entryRow(id) {
     <span class="main"><span class="name" data-open>${esc(e.name)}</span>${entryMeta(e, id)}</span>
     <span class="ects">${esc(ectsLabel(e))}</span>
     <span>${pill(st(id))}</span>
-    <span class="r"><button class="row-btn" title="PDF" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
+    <span class="r"><button class="row-btn" title="Module page (PDF)" onclick="exportModulePage(MOCK_DATA.edition[${e.id}])"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
       <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-open><i class="bi bi-layout-sidebar-reverse"></i>Open description</a></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-move><i class="bi bi-arrow-left-right"></i>Move to…</a></li>
       <li class="admin-only"><a class="dropdown-item text-danger" href="#" data-remove><i class="bi bi-x-circle"></i>Remove from handbook</a></li></ul></span></span>
@@ -729,20 +751,21 @@ function render() {
           <button class="btn btn-ghost btn-sm btn-icon" data-toggle title="Collapse"><i class="bi bi-chevron-down"></i></button>
         </span>
       </div>
-      ${s.intro ? `<div class="sec-intro">${esc(s.intro)}</div>` : ''}
+      ${s.intro ? texBrief(s.intro, 'Intro') : ''}
       <div class="sec-edit">
         <div class="fgrid" style="grid-template-columns:120px 1fr">
           <label>Title</label><input class="form-control" value="${esc(s.title)}" data-f="title">
           <label>Heading level</label><div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="chapter" ${isCh ? 'checked' : ''}><label class="form-check-label">Chapter</label></div><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="section" ${isCh ? '' : 'checked'}><label class="form-check-label">Section</label></div></div>
-          <label>Intro</label><textarea class="form-control" rows="2" data-f="intro">${esc(s.intro)}</textarea>
-          <label>Outro</label><textarea class="form-control" rows="1" data-f="outro">${esc(s.outro)}</textarea>
+          <label>Intro <span class="hint">LaTeX</span></label><textarea class="form-control mono-src" rows="3" data-f="intro">${esc(s.intro)}</textarea>
+          <label>Outro <span class="hint">LaTeX</span></label><textarea class="form-control mono-src" rows="1" data-f="outro">${esc(s.outro)}</textarea>
+          <label>Info <span class="hint">Internal note, not printed</span></label><textarea class="form-control" rows="1" data-f="info">${esc(s.info)}</textarea>
         </div>
         <div class="d-flex justify-content-end gap-2 mt-2"><button class="btn btn-default btn-sm" data-cancel>Cancel</button><button class="btn btn-primary btn-sm" data-save>Save</button></div>
       </div>
       <div class="sec-body"><div class="entries" data-sec="${s.id}">${entries.map(entryRow).join('')}</div>
         ${s.entries.length || isCh ? '' : '<div class="empty-sec">No modules yet.</div>'}
         <div class="sec-add admin-only"><button class="link-btn" data-add><i class="bi bi-plus-lg"></i> Add module</button></div></div>
-      ${s.outro ? `<div class="sec-intro">${esc(s.outro)}</div>` : ''}
+      ${s.outro ? texBrief(s.outro, 'Outro') : ''}
     </div>`;
   }).join('');
   counts();
@@ -767,10 +790,11 @@ let curSec = null, curId = null;
 $('#sections').addEventListener('click', e => {
   const sec = e.target.closest('.sec'), s = sec && SECTIONS.find(x => x.id === sec.dataset.id);
   const entry = e.target.closest('.entry'); curId = entry && entryId(entry.dataset.code);
+  if (e.target.closest('[data-src]')) { const b = e.target.closest('.sec-intro'); b.classList.toggle('open'); e.target.textContent = b.classList.contains('open') ? 'Hide source' : 'Source'; return; }
   if (e.target.closest('[data-add]')) { curSec = s; $('#amSec').textContent = s.title; $('#amQ').value = ''; results(); new bootstrap.Modal('#addModule').show(); }
   else if (e.target.closest('[data-edit]')) { $('.sec-edit', sec).classList.toggle('show'); }
   else if (e.target.closest('[data-cancel]')) { $('.sec-edit', sec).classList.remove('show'); }
-  else if (e.target.closest('[data-save]')) { s.title = $('[data-f=title]', sec).value; s.intro = $('[data-f=intro]', sec).value; s.outro = $('[data-f=outro]', sec).value; s.level = $(`input[name=lv${s.id}]:checked`, sec).value; render(); toast('Section saved'); }
+  else if (e.target.closest('[data-save]')) { s.title = $('[data-f=title]', sec).value; s.intro = $('[data-f=intro]', sec).value; s.outro = $('[data-f=outro]', sec).value; s.info = $('[data-f=info]', sec).value; s.level = $(`input[name=lv${s.id}]:checked`, sec).value; render(); toast('Section saved'); }
   else if (e.target.closest('[data-toggle]')) { const b = $('.sec-body', sec); b.style.display = b.style.display === 'none' ? '' : 'none'; }
   else if (e.target.closest('[data-insert]')) { e.preventDefault(); SECTIONS.splice(SECTIONS.indexOf(s) + 1, 0, { id: 'n' + Date.now(), title: 'New section', level: 'section', intro: '', outro: '', entries: [] }); render(); $$('.sec-edit')[SECTIONS.indexOf(s) + 1].classList.add('show'); }
   else if (e.target.closest('[data-delsec]')) { e.preventDefault(); curSec = s; $('#dsText').innerHTML = s.entries.length ? `Removes <b>${plural(s.entries.length, 'module')}</b> from this handbook. The descriptions stay.` : `Section <b>${esc(s.title)}</b> is empty.`; new bootstrap.Modal('#delSec').show(); }

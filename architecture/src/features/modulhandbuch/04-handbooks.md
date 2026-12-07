@@ -24,7 +24,7 @@ A `Handbook` is the ordered list of modules a `StudyProgram` offers in a `Term`.
 
 - **`Handbook` = (`StudyProgram`, `Term`)**, unique. One `StudyProgram` per `Handbook`; the old system never combines programs (BSc 100% and BSc 50% are separate Modulhandbücher).
 - **One language per `Handbook`**, default from `StudyProgram#default_language`. It applies to the handbook's own text (front matter, section titles, field labels). `ModuleEdition` text is printed in the `ModuleEdition`'s language.
-- **Front matter as text fields on `Handbook`** (Markdown formatting), not raw LaTeX. Preamble and layout live in the export template (see [Export](17-export.md)).
+- **Front matter as LaTeX fields on `Handbook`**, like the old Latex Elemente; the title page as plain fields. Preamble and layout live in the export template; one handbook can replace the preamble. Old → new: see [LaTeX](22-latex.md).
 - **`Section`s belong to exactly one `Handbook`**; reuse across handbooks is not worth the coupling.
 - **Membership only through `SectionEntry`**: no direct `Handbook` ↔ `ModuleEdition` link, so there is one source of truth. "Module belongs to K in X but not in Y" falls out of which entries exist.
 - **Ordering via `position`** on `Section`s and `SectionEntry`s. Replaces the old sort by `Kurz` prefix ("01 …", "02 …").
@@ -56,8 +56,9 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 | `title` | DB column | Cover title (default "Modulhandbuch <program name>") |
 | `subtitle` | DB column, nullable | Cover subtitle (e.g., PO version and date) |
 | `issue_date` | DB column, nullable | Date on the cover (old: "Das Datum muss noch aktualisiert werden!") |
-| `intro` | DB column (Markdown) | Text before the first section: Präambel, Studienverlaufspläne |
-| `outro` | DB column (Markdown), nullable | Text after the last section |
+| `intro` | DB column (LaTeX) | Text before the first section: Präambel, Studienverlaufspläne (`\chapter`, `\section`, `tabular`) |
+| `outro` | DB column (LaTeX), nullable | Text after the last section |
+| `latex_header` | DB column (LaTeX), nullable | Replaces the built‑in preamble (everything up to `\begin{document}`); empty = built‑in for `language` |
 | `status` | DB column (Enum) | `draft`, `published` |
 | `published_at` | DB column, nullable | Set on publish |
 | `cloned_from_id` | DB column, nullable | Source `Handbook` |
@@ -90,10 +91,11 @@ A heading in the PDF with its intro text: "Pflichtmodule Informatik", "Wahlmodul
 | Name/Field | Type/Kind | Description |
 |------------|-----------|-------------|
 | `handbook_id` | DB column | Foreign key to the `Handbook` |
-| `title` | DB column, nullable | Heading, in the `Handbook`'s language; empty = no heading |
+| `title` | DB column, nullable | Heading text, in the `Handbook`'s language; empty = no heading. Picked from a suggestion or typed (see [LaTeX → Headings](22-latex.md#headings)) |
 | `heading_level` | DB column (Enum) | `chapter`, `section` (old "Überschrift in Tex als") |
-| `intro` | DB column (Markdown), nullable | Text before the modules (old Latex Intro) |
-| `outro` | DB column (Markdown), nullable | Text after the modules (old Latex Extro) |
+| `intro` | DB column (LaTeX), nullable | Text before the modules (old Latex Intro) |
+| `outro` | DB column (LaTeX), nullable | Text after the modules (old Latex Extro), e.g. `\newpage` |
+| `info` | DB column, nullable | Internal note, not printed (old Gruppierung Info) |
 | `position` | DB column | Order within the `Handbook` |
 | `cloned_from_id` | DB column, nullable | Same `Section` in the source `Handbook` (old Vorsemester Gruppierung) |
 | `section_entries` | Association | Ordered `SectionEntry`s |
@@ -163,12 +165,11 @@ erDiagram
 
 | Old | Why |
 |-----|-----|
-| Latex Elemente `Header` / `Footer` | Preamble and `\end{document}` live in the export template |
-| Latex Elemente `Intro` as raw LaTeX | Split into `title`, `subtitle`, `issue_date`, `intro` (Markdown) |
+| Latex Elemente `Header` / `Footer` | Preamble (per language) and `\end{document}` live in the export template; `latex_header` for exceptions |
+| Latex Elemente `Intro` title page | Cut out into `title`, `subtitle`, `issue_date`; the rest stays LaTeX in `intro` |
 | Latex Layout | Same records as Latex Elemente in the old system |
 | Gruppierung `Kurz DE/EN` | Only used for sorting; replaced by `position` |
 | Gruppierung `Name EN` / `Kurz EN` | One `title` in the `Handbook`'s language |
-| Gruppierung `Info` | Internal note about the LaTeX; not needed with Markdown |
 
 ---
 

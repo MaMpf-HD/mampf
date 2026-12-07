@@ -292,7 +292,7 @@ ins.w { background: #aceebb; text-decoration: none; color: #116329; }
 .res .state { color: var(--muted); }
 .res .btns { display: flex; gap: 6px; }
 
-/* Markdown editor + preview */
+/* Text editor (LaTeX source) + preview */
 .md-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .md-wrap textarea { border: 0; border-radius: 0; min-height: 320px; box-shadow: none !important; }
 .md-wrap .pv { border-left: 1px solid var(--border); padding: 10px 14px; background: #fbfcfd; overflow: auto; max-height: 520px; }
@@ -379,7 +379,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <span class="btn btn-default" style="pointer-events:none" id="pos"></span>
         <a class="btn btn-default btn-icon" id="next" href="#" title="Next" style="width:36px"><i class="bi bi-chevron-right"></i></a>
       </div>
-      <button class="btn btn-default" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</button>
+      <button class="btn btn-default" id="pdfBtn" title="Quick export: this module page, print or save as PDF"><i class="bi bi-file-earmark-pdf"></i>PDF</button>
       <button class="btn btn-primary admin-only" id="save"><i class="bi bi-check2"></i>Save</button>
     </div>
   </div>
@@ -658,33 +658,15 @@ if (src) $('#cmpLabel').textContent = `Compare with ${src.term.short}${src.modul
 else $('#cmpWrap').style.display = 'none';
 
 /* Preview as printed: labels in the handbook language, defaulting to the description's language */
-const block = t => {
-  const lines = String(t ?? '').split('\n'), items = lines.filter(l => l.startsWith('- '));
-  const text = lines.filter(l => !l.startsWith('- ')).map(esc).join('<br>');
-  return text + (items.length ? '<ul>' + items.map(l => `<li>${esc(l.slice(2))}</li>`).join('') + '</ul>' : '');
-};
-const PRINT = {
-  de: { head: ['LV-Nr.', 'Name', 'Kürzel', 'LP', 'Dauer', 'Angebotsturnus'], lang: { de: 'Deutsch', en: 'Englisch' },
-        rows: ['Lehrform', 'Arbeitsaufwand', 'Verwendbarkeit', 'Sprache', 'Lehrende', 'Prüfungsschema', 'Lernziele',
-               'Lerninhalte', 'Teilnahmevoraussetzungen', 'Prüfungsmodalitäten', 'Vergabe der LP und Modulendnote',
-               'Nützliche Literatur'] },
-  en: { head: ['Course no.', 'Name', 'Code', 'ECTS', 'Duration', 'Cycle'], lang: { de: 'German', en: 'English' },
-        rows: ['Format', 'Workload', 'Usability', 'Language', 'Lecturers', 'Exam scheme', 'Learning goals', 'Topics',
-               'Prerequisites', 'Exam modalities', 'Credit award', 'Literature'] }
-};
-const PRINT_KEYS = ['format', 'workload', 'usability', null, 'lecturers', 'exam_scheme', 'learning_goals', 'topics',
-  'prerequisites', 'exam_modalities', 'credit_award', 'literature'];
 /** Renders the printed module page with labels in `lang` (de / en). */
 function renderPreview(lang) {
-  const L = PRINT[lang], other = lang === 'de' ? 'en' : 'de';
-  $('#mpage').innerHTML = `<div class="mtitle">${esc(e.name)}</div>
-  <table class="mtable"><tr>${L.head.map(h => `<th>${h}</th>`).join('')}</tr>
-  <tr><td>${e.lv_number ? block(e.lv_number) : '—'}</td><td>${esc(e.name)}</td><td>${esc(abbreviationText(e))}</td><td>${esc(e.ects ?? '')}</td><td>${esc(e.duration)}</td><td>${esc(e.cycle)}</td></tr></table>`
-  + PRINT_KEYS.map((k, i) => `<div class="mrow"><div>${L.rows[i]}</div><div>${k ? block(e[k] || '—') : (L.lang[e.language] || e.language)}</div></div>`).join('')
+  const other = lang === 'de' ? 'en' : 'de';
+  $('#mpage').innerHTML = `<style>${MODULE_PAGE_CSS}</style>` + modulePageHtml(e, lang)
   + `<div class="muted mt-2">Labels as in ${lang === 'de' ? 'a German' : 'an English'} handbook. <a href="#" id="pvLang">Show as in ${other === 'de' ? 'a German' : 'an English'} handbook</a></div>`;
   $('#pvLang').onclick = ev => { ev.preventDefault(); renderPreview(other); };
 }
 renderPreview(e.language === 'en' ? 'en' : 'de');
+$('#pdfBtn').onclick = () => exportModulePage(e);
 
 /* Details + history (created / last changed only) */
 const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);

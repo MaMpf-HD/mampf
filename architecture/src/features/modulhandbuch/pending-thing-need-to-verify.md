@@ -44,8 +44,9 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 
 - [x] `heading_level` on `Section`: decided, chapter / section, both can hold modules; text‑only sections allowed; numbering continues after the intro's chapters. Source: printed MHB Informatik MSc DaCS (15.07.2026). → [Handbooks](04-handbooks.md)
 - [ ] Is the chapter outline the same in the other handbooks (e.g. Informatik BSc: "Pflichtbereich" → "Pflichtmodule Informatik")? Check one printed BSc handbook.
-- [ ] LatexLayoutListe: the same data as LatexElementeListe, or a different element type that is empty in the PDFs? → [Old system: all screens](20-old-handbook-system-all-screens.md)
-- [ ] How exactly is the whole handbook PDF assembled (Header + Intro + Gruppierungen + Footer)? → [Old system: all screens](20-old-handbook-system-all-screens.md)
+- [x] LatexLayoutListe: the same data as LatexElementeListe (record [788] in both) → nothing to migrate. → [LaTeX](22-latex.md)
+- [x] Do the 16 LaTeX Headers differ? Only by language → one template preamble per language. → [LaTeX](22-latex.md)
+- [ ] Confirm the old assembly order (Header + Intro + per Gruppierung Latex Intro / modules / Latex Extro + Footer), as reconstructed in [LaTeX](22-latex.md#old-design).
 
 - [ ] Section order: old Gruppierungen are ordered by a number prefix in their short name (01, 02, 03, 06, 07, gaps), module positions are sort keys with gaps (1, 2, 5, 6, 8, 12, …). Assumption: drag‑to‑reorder replaces both, and the import keeps only the **order**, not the numbers. Do the numbers mean anything else (e.g., printed chapter numbers)? → [Old system: all screens](20-old-handbook-system-all-screens.md)
 
@@ -58,9 +59,9 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 ## 7. Export & public pages
 
 - [x] ~~Output format?~~ → **PDF** (old system has Draft PDF / PDF / single module PDF buttons). → [Export](17-export.md)
-- [ ] Does anyone **edit the generated LaTeX by hand** before printing (old Output → Latex)? If no: no source download (E5), and the engine can be Typst. → [Export](17-export.md#rendering-engine)
-- [ ] Do module texts contain **LaTeX markup** (formulas, tables, `\newpage`, …)? How much? Decides the Markdown conversion and the engine. → [Export](17-export.md#rendering-engine)
-- [ ] **Studienverlaufspläne** in the old Intro: plain LaTeX tables or graphics? Can they become Markdown tables or an uploaded image/PDF? → [Handbooks](04-handbooks.md)
+- [x] Source download (E5) wanted → kept, engine **LaTeX**. → [Export](17-export.md#rendering-engine)
+- [x] LaTeX in module texts: a little math, otherwise plain text → kept as LaTeX, as in the old system. → [Export](17-export.md#rendering-engine)
+- [x] **Studienverlaufspläne**: plain text tables → `tabular` in `Handbook#intro`, as before. → [Handbooks](04-handbooks.md)
 - [ ] **Old links:** which external websites use Output_Html (html / JSON), and which scripts / parameters do they call? They must keep working or be switched to the new public pages. Links use database ids (`id_modulhandbuch=13`), so we need an old‑id → new‑page mapping or redirects. → [Old system: all screens](20-old-handbook-system-all-screens.md)
 
 ## 8. Dropped features
