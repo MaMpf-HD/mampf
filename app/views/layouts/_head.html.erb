@@ -12,6 +12,14 @@
     matches no policy. rails-ujs and jQuery read the page's nonce from
     `content`. %>
 <%= csp_meta_tag(nonce: "withheld") %>
+<%# Trix adds <style> elements of its own and gives them the nonce of this tag,
+    which it prefers over the one above. %>
+<meta name="trix-csp-nonce" content="<%= content_security_policy_nonce %>">
+<%# Vite's dev server adds the CSS that scripts import as <style> elements and
+    gives them the nonce of this tag. The build links that CSS as files. %>
+<% if Rails.env.local? %>
+  <meta property="csp-nonce" nonce="<%= content_security_policy_nonce %>">
+<% end %>
 <%= vite_stylesheet_tag "application.scss",
                         media: "all",
                         "data-turbo-track": "reload" %>
