@@ -49,33 +49,29 @@ class TimeStamp
   # t.vtt_string
   # => "03:15:20.729"
   def vtt_string
-    # rubocop:disable Style/FormatStringToken
+    # rubocop:disable-next Style/FormatStringToken
     format("%02d:%02d:%02d.%03d", @hours, @minutes, @seconds, @milliseconds)
-    # rubocop:enable Style/FormatStringToken
   end
 
   # t.simple_vtt_string
   # => "3:15:20.729"
   def simple_vtt_string
-    # rubocop:disable Style/FormatStringToken
+    # rubocop:disable-next Style/FormatStringToken
     format("%01d:%02d:%02d.%03d", @hours, @minutes, @seconds, @milliseconds)
-    # rubocop:enable Style/FormatStringToken
   end
 
   # t.hms_string
   # => "3h15m20s"
   def hms_string
-    # rubocop:disable Style/FormatStringToken
+    # rubocop:disable-next Style/FormatStringToken
     format("%01dh%02dm%02ds", @hours, @minutes, @seconds)
-    # rubocop:enable Style/FormatStringToken
   end
 
   # t.hms_colon_string
   # => "3:15:20"
   def hms_colon_string
-    # rubocop:disable Style/FormatStringToken
+    # rubocop:disable-next Style/FormatStringToken
     format("%01d:%02d:%02d", @hours, @minutes, @seconds)
-    # rubocop:enable Style/FormatStringToken
   end
 
   # t.floor_seconds

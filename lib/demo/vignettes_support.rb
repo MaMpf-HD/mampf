@@ -48,11 +48,10 @@ module Demo
 
     private
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       def ensure_non_production!
         abort("Cannot run in production!") if Rails.env.production?
       end
-      # rubocop:enable Rails/Exit
 
       def lecture!(lecture_id)
         lecture = Lecture.find_by(id: lecture_id)

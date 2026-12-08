@@ -200,22 +200,20 @@ module Rosters
         now = Time.current
 
         Registration::Item.where(registerable: rosterable).find_each do |item|
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           item.user_registrations.where(user: user)
               .update_all(materialized_at: now)
-          # rubocop:enable Rails/SkipsModelValidations
         end
 
         return if override_rejection_in.blank?
 
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         Registration::UserRegistration.rejected
                                       .where(user: user,
                                              registration_campaign_id: override_rejection_in,
                                              rejection_overridden_at: nil)
                                       .update_all(rejection_overridden_at: now,
                                                   updated_at: now)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def ensure_uniqueness!(user, rosterable)

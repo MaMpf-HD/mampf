@@ -189,9 +189,8 @@ RSpec.describe(Assessment::Participation, type: :model) do
       # A certificate handed in after the window closed has to take the no-show
       # grade with it; clearing is not grading.
       it "allows an exemption to clear an existing grade" do
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         participation.update_columns(status: :absent, grade_numeric: 5.0)
-        # rubocop:enable Rails/SkipsModelValidations
         participation.reload
 
         participation.assign_attributes(status: :exempt, grade_numeric: nil,

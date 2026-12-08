@@ -56,9 +56,8 @@ RSpec.describe("Auth sessions", type: :request) do
     end
 
     it "redirects stale users to the password change form before restoring their target" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       get comments_path
       expect(response).to redirect_to(new_user_session_path)
 
@@ -290,9 +289,8 @@ RSpec.describe("Auth sessions", type: :request) do
     end
 
     it "allows stale users to sign out" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
 
       delete destroy_user_session_path
 

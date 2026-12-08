@@ -85,9 +85,8 @@ RSpec.describe(Registration::AllocationMaterializer, type: :model) do
 
       context "when no users are confirmed for an item" do
         before do
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           user.user_registrations.update_all(status: :pending)
-          # rubocop:enable Rails/SkipsModelValidations
         end
 
         it "does not send an email for that item" do

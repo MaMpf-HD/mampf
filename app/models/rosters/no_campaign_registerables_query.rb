@@ -33,8 +33,8 @@ module Rosters
         base.where(skip_campaigns: true).or(
           base.where.not(
             id: active_items
-              .where(registerable_type: "Tutorial")
-              .select(:registerable_id)
+                .where(registerable_type: "Tutorial")
+                .select(:registerable_id)
           )
         )
       end
@@ -44,8 +44,8 @@ module Rosters
         base.where(skip_campaigns: true).or(
           base.where.not(
             id: active_items
-              .where(registerable_type: "Talk")
-              .select(:registerable_id)
+                .where(registerable_type: "Talk")
+                .select(:registerable_id)
           )
         )
       end
@@ -53,8 +53,8 @@ module Rosters
       def cohorts_scope(active_items)
         @lecture.cohorts.includes(:tutors).where.not(
           id: active_items
-            .where(registerable_type: "Cohort")
-            .select(:registerable_id)
+              .where(registerable_type: "Cohort")
+              .select(:registerable_id)
         )
       end
   end
