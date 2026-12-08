@@ -125,3 +125,48 @@ test.describe("an injected script that Turbo renders", () => {
     await expect.poll(() => page.evaluate(() => window.ranWithNonce)).toBe(true);
   });
 });
+
+/**
+ * A <style> element can restyle a whole page, so one applies only with the
+ * nonce of the page. The ones that Turbo and Trix add on every page apply.
+ */
+test.describe("a style element", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/users/sign_in");
+  });
+
+  test("of Turbo and Trix applies", async ({ page }) => {
+    const applied = (selector: string, text: string) => page.evaluate(
+      ([selector, text]) => Array.from(document.querySelectorAll("style"))
+        .filter(style => style.matches(selector) && style.textContent.includes(text))
+        .map(style => style.sheet !== null),
+      [selector, text]);
+
+    expect(await applied("style", ".turbo-progress-bar")).toEqual([true]);
+    expect(await applied("[data-tag-name=trix-editor]", "trix-editor")).toEqual([true]);
+  });
+
+  test("applies with the nonce of the page", async ({ page }) => {
+    const nonce = await pageNonce(page);
+    const visibility = await page.evaluate((nonce) => {
+      document.body.insertAdjacentHTML("beforeend",
+        `<style nonce="${nonce}">body { visibility: hidden; }</style>`);
+      return getComputedStyle(document.body).visibility;
+    }, nonce);
+
+    expect(visibility).toBe("hidden");
+  });
+
+  test("does not apply without it", async ({ page, cspViolations }) => {
+    const visibility = await page.evaluate(() => {
+      document.body.insertAdjacentHTML("beforeend",
+        "<style>body { visibility: hidden; }</style>");
+      return getComputedStyle(document.body).visibility;
+    });
+
+    expect(visibility).toBe("visible");
+    await expect.poll(() => cspViolations)
+      .toEqual([expect.objectContaining({ directive: "style-src-elem", blocked: "inline" })]);
+    cspViolations.length = 0;
+  });
+});
