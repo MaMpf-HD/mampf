@@ -52,3 +52,22 @@ test.describe("forum posts", () => {
       });
   }
 });
+
+test.describe("forum topics", () => {
+  test("asks before deleting a topic", async ({ factory, admin }) => {
+    const page = admin.page;
+    await openTopic(page, factory, admin.user.id, "Some content.");
+
+    const dialog = page.waitForEvent("dialog");
+    const click = page.getByRole("button", { name: "Delete Topic" }).click();
+    const confirmation = await dialog;
+    expect(confirmation.message()).toContain("Are you sure you want to delete this topic?");
+    await confirmation.dismiss();
+    await click;
+    await expect(page.getByRole("heading", { name: "Pythagoras" })).toBeVisible();
+
+    page.once("dialog", accepted => accepted.accept());
+    await page.getByRole("button", { name: "Delete Topic" }).click();
+    await expect(page.getByRole("link", { name: "Pythagoras" })).toHaveCount(0);
+  });
+});

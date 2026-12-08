@@ -121,7 +121,7 @@ Thredded.messageboard_name_length_range = (1..120)
 # Change the HTML sanitization settings used by Thredded.
 # See the Sanitize docs for more information on the underlying library: https://github.com/rgrove/sanitize/#readme
 # E.g. to allow a custom element <custom-element>:
-# Thredded::ContentFormatter.whitelist[:elements] += %w(custom-element)
+# Thredded::ContentFormatter.allowlist[:elements] += %w(custom-element)
 
 # ==> Link attributes in posts
 # thredded-markdown_katex adds SVG and MathML to the allowlist. Only `a[href]`
@@ -134,19 +134,6 @@ allowlist = Thredded::ContentFormatter.allowlist
 allowlist[:attributes] = allowlist[:attributes].to_h do |tag, attributes|
   checked = allowlist[:protocols].fetch(tag, {}).keys
   [tag, attributes - (link_attributes - checked)]
-end
-
-# ==> Server-side link previews (onebox) — DISABLED for SSRF safety.
-# OneboxFilter fetches user-supplied URLs server-side from the app host, which sits
-# inside the WireGuard overlay / Uninetz — a request-forgery perimeter bypass. Removing
-# it keeps autolinking (plain, sanitized <a> tags); only the server-side fetch is gone.
-Thredded::ContentFormatter.after_sanitization_filters =
-  Thredded::ContentFormatter.after_sanitization_filters -
-  [Thredded::HtmlPipeline::OneboxFilter]
-
-# ==> Patches
-Rails.application.config.to_prepare do
-  Thredded::TopicForm.prepend(Extensions::Thredded::TopicFormPatch)
 end
 
 # ==> User autocompletion (Private messages and @-mentions)
