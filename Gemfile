@@ -38,8 +38,6 @@ gem "js-routes", "~> 2.3"
 gem "kramdown-parser-gfm", "~> 1.1"
 gem "mobility", "~> 1.2"
 gem "net-smtp", "~> 0.5"
-# Stand-in for onebox, which thredded requires: see vendor/gems/onebox
-gem "onebox", path: "vendor/gems/onebox"
 gem "or-tools", "~> 0.17"
 gem "pagy", "~> 43.2"
 gem "pdf-reader", "~> 2.12"
@@ -64,7 +62,7 @@ gem "sprockets-rails", "~>3.5"
 gem "streamio-ffmpeg", "~> 3.0"
 gem "terser", "~> 1.2" # Ruby wrapper for UglifyJS JavaScript compressor
 gem "thredded", git: "https://github.com/thredded/thredded.git",
-                ref: "566100f6a020ccc390aa60689d58b007a55506d2"
+                ref: "483dc61262f94a1eac2bfee63d096e7ccbc40076"
 gem "thredded-markdown_katex",
     git: "https://github.com/thredded/thredded-markdown_katex.git",
     ref: "e2830bdb40880018a0e59d2b82c94b0a9f237365"
