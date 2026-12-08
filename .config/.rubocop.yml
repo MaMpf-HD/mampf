@@ -94,6 +94,16 @@ Rails/HasAndBelongsToMany:
 Rails/UniqueValidationWithoutIndex:
   Enabled: false
 
+# Also flags optional `params[:key]` and corrects it to `params.expect(:key)`,
+# which answers 400 when the key is missing.
+Rails/StrongParametersExpect:
+  Enabled: false
+
+# `parsed_body` is a Nokogiri document only for text/html. For a Turbo Stream
+# or script answer it is the plain string, so `css` and `at_css` fail.
+Rails/ResponseParsedBody:
+  Enabled: false
+
 #############################################
 # Naming
 #############################################

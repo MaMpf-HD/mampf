@@ -80,9 +80,9 @@ group :development do
   gem "marcel", "~> 1.0"
   gem "pgreset", "~> 0.4"
   gem "rails-erd", "~> 1.7"
-  gem "rubocop", "1.81.7", require: false
+  gem "rubocop", "~> 1.93", require: false
   gem "rubocop-performance", "~> 1.21", require: false
-  gem "rubocop-rails", "2.34.3", require: false
+  gem "rubocop-rails", "~> 2.38", require: false
   gem "spring", "~> 4.3" # app preloader, keeps app running in background for development
   gem "spring-watcher-listen", "~> 2.0"
   gem "strong_migrations", ">= 2.8", "< 3.0", require: false

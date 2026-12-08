@@ -89,16 +89,17 @@ RSpec.describe(Redeemer, type: :model) do
         end
 
         mail = ActionMailer::Base.deliveries.last
-        I18n.locale = user.locale
-        assert_from_notification_mailer(mail)
-        expect(mail.to).to include(user.email)
-        expect(mail.subject).to include(
-          I18n.t("mailer.new_editor_subject", title: lecture.title_for_viewers)
-        )
-        expect(mail).to include_in_html_body(
-          I18n.t("mailer.new_editor",
-                 title: lecture.title_with_teacher, username: user.tutorial_name)
-        )
+        I18n.with_locale(user.locale) do
+          assert_from_notification_mailer(mail)
+          expect(mail.to).to include(user.email)
+          expect(mail.subject).to include(
+            I18n.t("mailer.new_editor_subject", title: lecture.title_for_viewers)
+          )
+          expect(mail).to include_in_html_body(
+            I18n.t("mailer.new_editor",
+                   title: lecture.title_with_teacher, username: user.tutorial_name)
+          )
+        end
       end
     end
 
@@ -149,34 +150,36 @@ RSpec.describe(Redeemer, type: :model) do
 
         # Mail to previous teacher
         mail = ActionMailer::Base.deliveries.last
-        I18n.locale = previous_teacher.locale
-        assert_from_notification_mailer(mail)
-        expect(mail[:from].display_names).to include(I18n.t("mailer.notification"))
-        expect(mail.to).to include(previous_teacher.email)
-        expect(mail.subject).to include(
-          I18n.t("mailer.previous_teacher_subject", title: lecture.title_for_viewers,
-                                                    new_teacher: user.tutorial_name)
-        )
-        expect(mail).to include_in_html_body(
-          I18n.t("mailer.previous_teacher",
-                 title: lecture.title_with_teacher,
-                 new_teacher: lecture.teacher.info,
-                 username: previous_teacher.tutorial_name)
-        )
+        I18n.with_locale(previous_teacher.locale) do
+          assert_from_notification_mailer(mail)
+          expect(mail[:from].display_names).to include(I18n.t("mailer.notification"))
+          expect(mail.to).to include(previous_teacher.email)
+          expect(mail.subject).to include(
+            I18n.t("mailer.previous_teacher_subject", title: lecture.title_for_viewers,
+                                                      new_teacher: user.tutorial_name)
+          )
+          expect(mail).to include_in_html_body(
+            I18n.t("mailer.previous_teacher",
+                   title: lecture.title_with_teacher,
+                   new_teacher: lecture.teacher.info,
+                   username: previous_teacher.tutorial_name)
+          )
+        end
 
         # Mail to new teacher
         mail = ActionMailer::Base.deliveries[-2]
-        I18n.locale = user.locale
-        assert_from_notification_mailer(mail)
-        expect(mail.to).to include(user.email)
-        expect(mail.subject).to include(
-          I18n.t("mailer.new_teacher_subject", title: lecture.title_for_viewers)
-        )
-        expect(mail).to include_in_html_body(
-          I18n.t("mailer.new_teacher",
-                 title: lecture.title_with_teacher,
-                 username: user.tutorial_name)
-        )
+        I18n.with_locale(user.locale) do
+          assert_from_notification_mailer(mail)
+          expect(mail.to).to include(user.email)
+          expect(mail.subject).to include(
+            I18n.t("mailer.new_teacher_subject", title: lecture.title_for_viewers)
+          )
+          expect(mail).to include_in_html_body(
+            I18n.t("mailer.new_teacher",
+                   title: lecture.title_with_teacher,
+                   username: user.tutorial_name)
+          )
+        end
       end
     end
   end

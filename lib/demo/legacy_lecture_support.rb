@@ -37,11 +37,10 @@ module Demo
 
     private
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       def ensure_non_production!
         abort("Cannot run in production!") if Rails.env.production?
       end
-      # rubocop:enable Rails/Exit
 
       def ensure_lecture!
         term = Term.active || raise("No active term found. Run just seed first.")
@@ -104,9 +103,8 @@ module Demo
           assignment = lecture.assignments.create!(title: attrs[:title],
                                                    deadline: 1.year.from_now,
                                                    accepted_file_type: ".pdf")
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, attrs[:due_in].from_now)
-          # rubocop:enable Rails/SkipsModelValidations
           assignment.assessment&.destroy
           assignment.reload
         end

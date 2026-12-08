@@ -11,9 +11,8 @@ RSpec.describe(StudentPerformance::DuePoints) do
   # and the assignment factory work around it.
   def sheet(deadline:, points:)
     assignment = FactoryBot.create(:assignment, lecture: lecture)
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     assignment.update_column(:deadline, deadline)
-    # rubocop:enable Rails/SkipsModelValidations
     assessment = assignment.assessment
     FactoryBot.create(:assessment_task, assessment: assessment,
                                         max_points: points)
@@ -84,9 +83,8 @@ RSpec.describe(StudentPerformance::DuePoints) do
     it "gives a test no grace period, whatever the lecture grants its sheets" do
       lecture.update!(submission_grace_period: 60)
       test = sheet(deadline: 30.minutes.ago, points: 10)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       test.assessable.update_column(:kind, Assignment.kinds.fetch("test"))
-      # rubocop:enable Rails/SkipsModelValidations
 
       expect(due_points.total).to eq(10)
       expect(due_points.due?(test.id)).to be(true)
@@ -210,9 +208,8 @@ RSpec.describe(StudentPerformance::DuePoints) do
 
     def test(deadline:, points:)
       assessment = sheet(deadline: deadline, points: points)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       assessment.assessable.update_column(:kind, Assignment.kinds.fetch("test"))
-      # rubocop:enable Rails/SkipsModelValidations
       assessment
     end
 
@@ -398,9 +395,8 @@ RSpec.describe(StudentPerformance::DuePoints) do
                                                    submitted_at: 3.days.ago)
       expect(due_points.pending_points_for(student.id)).to eq(20)
 
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       assessment.assessable.update_column(:deadline, 3.days.from_now)
-      # rubocop:enable Rails/SkipsModelValidations
       extended = described_class.new(lecture: lecture)
 
       expect(extended.pending_points_for(student.id)).to be_zero

@@ -66,7 +66,7 @@ module SearchForm
     #   GET search keeps its query in the URL.
     # @param values [Object, nil] Supplies values through methods named after the
     #   fields, so a search shown again fills them.
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def initialize(url:, scope: :search, method: :get, context: nil,
                    container_class: "row mb-3 p-2", turbo_frame: nil, local: false,
                    values: nil)
@@ -82,7 +82,6 @@ module SearchForm
       @hidden_fields = {}
       @container_class = container_class
     end
-    # rubocop:enable Metrics/ParameterLists
 
     # Adds a hidden field to the form.
     #

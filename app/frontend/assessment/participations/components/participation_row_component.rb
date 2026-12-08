@@ -10,7 +10,7 @@ class ParticipationRowComponent < ViewComponent::Base
   # What a grade scheme would give the row, and how to explain it.
   Proposal = Struct.new(:grade, :tooltip, keyword_init: true)
 
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(participation:, assessment:, grading_scope:, table_option: :points,
                  proposal: nil, filter_tutorial_id: nil)
     super()
@@ -30,7 +30,6 @@ class ParticipationRowComponent < ViewComponent::Base
           I18n.t("assessment.grading_tutorial.no_user_for_config",
                  participation_id: @participation&.id))
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def grading_enabled?
     @assessment.persisted?

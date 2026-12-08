@@ -178,9 +178,8 @@ RSpec.describe("Dean's office", type: :request) do
     it "counts the people in the groups once the places are allocated" do
       tutorial = create(:tutorial, lecture: lecture, capacity: 20)
       campaign = open_campaign(lecture, [tutorial])
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       campaign.update_columns(status: Registration::Campaign.statuses[:completed])
-      # rubocop:enable Rails/SkipsModelValidations
       3.times { create(:tutorial_membership, tutorial: tutorial) }
 
       get deans_office_path(term: term.dashboard_param)

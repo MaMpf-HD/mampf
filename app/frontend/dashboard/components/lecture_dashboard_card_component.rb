@@ -8,7 +8,7 @@ class LectureDashboardCardComponent < ViewComponent::Base
   # sections leave out the student-only points progress and quick actions.
   # `term` is the semester the board shows; removing the card re-renders the
   # board for it. `talks` are the user's own talks in this seminar.
-  # rubocop: disable Metrics/ParameterLists
+  # rubocop: disable-next Metrics/ParameterLists
   def initialize(lecture:, user:, term:, activity: nil, section: :enrolled, talks: [])
     super()
     @lecture = lecture
@@ -18,7 +18,6 @@ class LectureDashboardCardComponent < ViewComponent::Base
     @section = section
     @talks = talks
   end
-  # rubocop: enable Metrics/ParameterLists
 
   attr_reader :lecture, :user, :term, :activity, :section, :talks
 

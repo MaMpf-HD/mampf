@@ -196,7 +196,7 @@ RSpec.describe(Tutorial, type: :model) do
       before do
         # Insert directly to simulate the state a concurrent transaction would
         # leave: a conflicting membership that bypasses model validations.
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         TutorialMembership.insert_all([{
                                         user_id: user.id,
                                         tutorial_id: other_tutorial.id,
@@ -204,7 +204,6 @@ RSpec.describe(Tutorial, type: :model) do
                                         created_at: Time.current,
                                         updated_at: Time.current
                                       }])
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       it "raises UserAlreadyInBundleError instead of RecordNotUnique" do
@@ -226,7 +225,7 @@ RSpec.describe(Tutorial, type: :model) do
     let(:campaign) { create(:registration_campaign) }
 
     it "updates updated_at when a user is moved to a new tutorial on conflict" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       TutorialMembership.insert_all([{
                                       user_id: user.id,
                                       tutorial_id: tutorial_a.id,
@@ -234,7 +233,6 @@ RSpec.describe(Tutorial, type: :model) do
                                       created_at: 1.day.ago,
                                       updated_at: 1.day.ago
                                     }])
-      # rubocop:enable Rails/SkipsModelValidations
 
       membership = TutorialMembership.find_by(user: user, lecture: lecture)
       old_updated_at = membership.updated_at
