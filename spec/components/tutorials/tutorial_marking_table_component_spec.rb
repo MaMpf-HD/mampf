@@ -308,9 +308,8 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
       # away and left a blank row; the row goes to the group they are in now,
       # and the old group's tutor finds it held there.
       it "hands a blank row on to the new group from the old group's page too" do
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         assignment.update_column(:deadline, 1.week.ago.end_of_week)
-        # rubocop:enable Rails/SkipsModelValidations
         new_group = create(:tutorial, lecture: lecture, title: "New group")
         row = create(:assessment_participation, assessment: assessment, user: member,
                                                 tutorial: tutorial)

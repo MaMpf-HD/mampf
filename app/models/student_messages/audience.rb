@@ -8,7 +8,7 @@ module StudentMessages
   class Audience
     attr_reader :key, :label, :heading, :users, :detail
 
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def initialize(key:, label:, heading:, users:, count: nil, detail: nil)
       @key = key
       @label = label
@@ -17,7 +17,6 @@ module StudentMessages
       @count = count
       @detail = detail
     end
-    # rubocop:enable Metrics/ParameterLists
 
     # Everybody in any of the audiences, once: one query with a subselect
     # per audience, however many were picked.

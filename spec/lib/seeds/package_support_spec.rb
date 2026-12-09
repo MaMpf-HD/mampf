@@ -36,9 +36,8 @@ RSpec.describe(Seeds::PackageSupport) do
       data["derivatives"] = { "thumb" => { "id" => derivative,
                                            "storage" => "seed_package_spec" } }
     end
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     record.update_columns(column => data.to_json)
-    # rubocop:enable Rails/SkipsModelValidations
   end
 
   def write!(name)

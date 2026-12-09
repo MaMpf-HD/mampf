@@ -86,7 +86,7 @@ module UserRegistrations
                                       .where(user_registrations: {
                                                user_id: @user.id,
                                                status: Registration::UserRegistration
-                                                 .statuses[:confirmed]
+                                                       .statuses[:confirmed]
                                              })
                                       .distinct
       return unless dependent_campaigns_confirmed.size.positive?

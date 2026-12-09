@@ -44,9 +44,8 @@ module Demo
       lecture = eligibility_lecture!
       return lecture if StudentPerformance::Certification.exists?(lecture_id: lecture.id)
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       abort("Lecture #{lecture.id} has no certifications. Run demo:eligibility first.")
-      # rubocop:enable Rails/Exit
     end
 
     private

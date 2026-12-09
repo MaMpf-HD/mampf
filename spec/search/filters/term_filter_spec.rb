@@ -43,9 +43,8 @@ RSpec.describe(Search::Filters::TermFilter, type: :filter) do
 
     context "when no active term exists" do
       before do
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         Term.update_all(active: false)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       let(:params) { { term_ids: [active_term.id.to_s] } }

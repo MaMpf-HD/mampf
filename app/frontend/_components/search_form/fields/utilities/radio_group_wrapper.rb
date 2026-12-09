@@ -21,7 +21,7 @@ module SearchForm
         # @param legend_class [String] The CSS class for the legend element.
         # Defaults to "visually-hidden".
         # @param options [Hash] A hash of additional HTML attributes to be applied to the fieldset.
-        # rubocop:disable Metrics/ParameterLists
+        # rubocop:disable-next Metrics/ParameterLists
         def initialize(name: nil, parent_field: nil, radio_buttons: [], legend: nil,
                        legend_class: "visually-hidden", **options)
           @name = name
@@ -31,7 +31,6 @@ module SearchForm
           @legend_class = legend_class
           @options = options
         end
-        # rubocop:enable Metrics/ParameterLists
 
         # Sets the radio buttons to be rendered by the wrapper.
         #

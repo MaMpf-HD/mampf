@@ -61,7 +61,7 @@ module SearchForm
         # This method intentionally accepts many parameters because this class acts as a
         # Parameter Object. Each keyword argument represents a distinct, core configuration
         # option for a field, and keeping them explicit improves API discoverability.
-        # rubocop:disable Metrics/ParameterLists
+        # rubocop:disable-next Metrics/ParameterLists
         def initialize(name:, label:, form_state:, help_text: nil, options: {},
                        multiple: nil, disabled: nil, required: nil, prompt: nil,
                        selected: nil, value: nil, use_value_in_id: false)
@@ -87,7 +87,6 @@ module SearchForm
           # Initialize service objects for CSS and HTML management
           initialize_services
         end
-        # rubocop:enable Metrics/ParameterLists
 
         # Delegates form builder access to the form state
         delegate :form, to: :form_state

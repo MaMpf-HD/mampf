@@ -51,11 +51,10 @@ module Assessment
       # One statement rather than one per participation, inside the create
       # transaction — the task and the reopening stand or fall together.
       def reopen_reviewed_participations
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         assessment.assessment_participations
                   .where(status: :reviewed)
                   .update_all(status: :pending, updated_at: Time.current)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def recompute_all_performance_records

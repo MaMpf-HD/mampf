@@ -65,9 +65,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def sheet(deadline:, points:)
           assignment = FactoryBot.create(:assignment, lecture: lecture,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, deadline)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task,
                             assessment: assignment.assessment,
                             max_points: points)
@@ -145,12 +144,11 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
           FactoryBot.create(:assessment_participation, assessment: waiting,
                                                        user: member,
                                                        submitted_at: 1.day.ago)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: member)
             .update_all(points_total_materialized: 20,
                         points_max_materialized: 40)
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
 
@@ -165,13 +163,12 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
           sheet(deadline: 2.days.ago, points: 20)
           sheet(deadline: 3.days.from_now, points: 20)
           FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: member)
             .update_all(points_total_materialized: 20,
                         points_max_materialized: 40,
                         percentage_materialized: 50)
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
 
@@ -263,9 +260,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def test(deadline:, points:)
           assignment = FactoryBot.create(:assignment, lecture: lecture, kind: :test,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, deadline)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task, assessment: assignment.assessment,
                                               max_points: points)
           assignment.assessment.reload
@@ -374,11 +370,10 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(achievements_met_ids: [achievement.id])
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           heading = Nokogiri::HTML(response.body).css("thead abbr").first
@@ -396,14 +391,13 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(
               achievements_met_ids: [],
               achievements_ungraded_ids: []
             )
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           expect(response.body).to include(achievement.title)
@@ -419,14 +413,13 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(
               achievements_met_ids: [],
               achievements_ungraded_ids: [achievement.id]
             )
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           expect(response.body).to include(achievement.title)
@@ -570,9 +563,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def sheet(points)
           assignment = FactoryBot.create(:assignment, lecture: lecture,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, 2.days.ago)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task,
                             assessment: assignment.assessment,
                             max_points: points)
@@ -680,9 +672,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         it "orders by the tests' share, largest first" do
           test = FactoryBot.create(:assignment, lecture: lecture, kind: :test,
                                                 deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           test.update_column(:deadline, 1.week.ago.end_of_week)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task, assessment: test.assessment, max_points: 10)
           FactoryBot.create(:assessment_participation, :reviewed, assessment: test.assessment,
                                                                   user: nina, points_total: 9)

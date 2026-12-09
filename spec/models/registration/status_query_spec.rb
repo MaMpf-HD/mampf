@@ -98,9 +98,8 @@ RSpec.describe(Registration::StatusQuery) do
 
   it "leaves exam campaigns out" do
     exam = create(:exam, lecture: lecture)
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     exam.registration_campaign.update_columns(status: Registration::Campaign.statuses[:open])
-    # rubocop:enable Rails/SkipsModelValidations
 
     expect(status).to be_nil
   end

@@ -121,9 +121,8 @@ RSpec.describe(Assessment::TaskPoint, type: :model) do
     end
 
     it "refreshes points_total even when participation validations are closed" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       participation.update_column(:points_total, nil)
-      # rubocop:enable Rails/SkipsModelValidations
       allow_any_instance_of(Assessment::Assessment)
         .to receive(:grading_open?).and_return(false)
 
