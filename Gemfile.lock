@@ -192,8 +192,8 @@ GEM
       database_cleaner-core (~> 2.0)
     database_cleaner-core (2.1.0)
     date (3.5.1)
-    db_text_search (1.0.0)
-      activerecord (>= 4.1.15)
+    db_text_search (2.0.0)
+      activerecord (>= 8.0)
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
@@ -382,6 +382,7 @@ GEM
     or-tools (0.18.0)
       rice (>= 4.8)
     orm_adapter (0.5.0)
+    ostruct (0.6.3)
     pagy (43.6.1)
       json
       uri
@@ -755,6 +756,7 @@ DEPENDENCIES
   mobility (~> 1.2)
   net-smtp (~> 0.5)
   or-tools (~> 0.17)
+  ostruct (~> 0.6)
   pagy (~> 43.2)
   parallel_tests (~> 5.0)
   pdf-reader (~> 2.12)
@@ -803,7 +805,7 @@ DEPENDENCIES
   zxcvbn-ruby (~> 1.4)
 
 RUBY VERSION
-  ruby 3.4.13
+  ruby 4.0.10
 
 BUNDLED WITH
   4.0.19

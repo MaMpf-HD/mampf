@@ -2,7 +2,7 @@ source "https://rubygems.org"
 # We only pin versions to specific Git commits when they are "problem childs"
 # and we want to review each commit before updating to the latest version.
 
-ruby "3.4.13"
+ruby "4.0.10"
 
 gem "active_model_serializers", "~> 0.10"
 gem "activerecord-import", "~> 2.0"
@@ -39,6 +39,7 @@ gem "kramdown-parser-gfm", "~> 1.1"
 gem "mobility", "~> 1.2"
 gem "net-smtp", "~> 0.5"
 gem "or-tools", "~> 0.17"
+gem "ostruct", "~> 0.6" # sprockets-es6 (via thredded) loads it, no default gem since Ruby 4.0
 gem "pagy", "~> 43.2"
 gem "pdf-reader", "~> 2.12"
 gem "pg", "~> 1.5"
