@@ -2,7 +2,7 @@ class SubmissionRowComponent < ViewComponent::Base
   # The table hands its rows the team's participations and the group's
   # non-submitters, read once for the whole page; a row rendered on its own
   # reads them itself.
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(submission:, assignment:, grading_scope:, participations: nil,
                  addable_members: nil, member_tutorials: nil)
     super()
@@ -16,7 +16,6 @@ class SubmissionRowComponent < ViewComponent::Base
     @addable_members = addable_members
     @member_tutorials = member_tutorials
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def grading_scope_type
     @grading_scope.class.name.downcase

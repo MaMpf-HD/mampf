@@ -16,10 +16,9 @@ module Registration
             campaign: @campaign
           )
 
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           item.user_registrations.where(user_id: user_ids)
               .update_all(materialized_at: Time.current)
-          # rubocop:enable Rails/SkipsModelValidations
 
           pending_notifications << [item.registerable, added_ids] if added_ids&.any?
         end

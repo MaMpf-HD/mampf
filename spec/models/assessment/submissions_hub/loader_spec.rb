@@ -755,9 +755,8 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       # The order it happens in: marking is refused before the deadline, so the
       # deadline moves afterwards - which is what the lecturer does when they
       # give the group another week.
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       sheet.update_column(:deadline, 1.week.from_now)
-      # rubocop:enable Rails/SkipsModelValidations
 
       expect(result.standing.points_marked_so_far).to eq(10)
     end

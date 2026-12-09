@@ -46,9 +46,8 @@ module Demo
                           title: Demo::ExamSetupSupport::DEMO_MIDTERM_TITLE)
       return exam if exam&.exam_roster_entries&.exists?
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       abort("No finalized demo exam roster. Run demo:exams first.")
-      # rubocop:enable Rails/Exit
     end
 
     private

@@ -597,7 +597,7 @@ module Registration
       end
 
       def reset_registrations_to_pending!(scope)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         scope.update_all(
           status: :pending,
           rejection_reason_type: nil,
@@ -609,7 +609,6 @@ module Registration
           dismissed_at: nil,
           updated_at: Time.current
         )
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def reject_pending_registrations!
@@ -617,7 +616,7 @@ module Registration
 
         # Safe here because this scope only contains pending rows, so bypassing
         # per-record callbacks cannot affect confirmed registration counters
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         user_registrations.pending.update_all(
           status: Registration::UserRegistration.statuses[:rejected],
           rejection_reason_type: Registration::UserRegistration::REJECTION_REASON_TYPE_CAPACITY,
@@ -630,7 +629,6 @@ module Registration
           dismissed_at: nil,
           updated_at: now
         )
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def ensure_editable
@@ -678,9 +676,8 @@ module Registration
 
         ids_by_type = @registerables_to_release.group_by(&:class)
         ids_by_type.each do |klass, records|
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           klass.where(id: records.map(&:id)).update_all(skip_campaigns: true)
-          # rubocop:enable Rails/SkipsModelValidations
         end
       end
 

@@ -33,7 +33,7 @@ class CoursesController < ApplicationController
       flash.now[:notice] = I18n.t("controllers.created_course_success",
                                   course: @course.title,
                                   editors: @course.editors.map(&:name)
-                                                          .join(", "))
+                                                  .join(", "))
       courses = current_user.edited_courses.natural_sort_by(&:title)
 
       render turbo_stream: [

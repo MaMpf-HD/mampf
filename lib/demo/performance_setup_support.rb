@@ -27,9 +27,8 @@ module Demo
       lecture = assessment_lecture!
       return lecture if demo_assignments(lecture).exists?
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       abort("Lecture 1 has no demo assignments. Run demo:assessment first.")
-      # rubocop:enable Rails/Exit
     end
 
     private

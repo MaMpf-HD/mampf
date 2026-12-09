@@ -31,7 +31,7 @@ class SearchClient
     end
   end
 
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def transcribe_lesson(media_rails_id:, course_rails_id:, video_url:,
                         transcript_upload_url:, video_version:,
                         transcription_failed_url: nil, lecture_rails_id: nil,
@@ -57,7 +57,6 @@ class SearchClient
       client.post("/lesson/ingest", json: payload)
     end
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def delete_media(media_rails_id)
     perform_request(scope: "/lesson/media/#{media_rails_id}") do |client|

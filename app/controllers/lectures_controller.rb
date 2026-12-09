@@ -379,12 +379,12 @@ class LecturesController < ApplicationController
                                     :announcements, :imported_media,
                                     course: [:editors],
                                     media: [:teachable, :tags],
-                                    lessons: [media: [:tags]],
+                                    lessons: [{ media: [:tags] }],
                                     chapters: [:lecture,
-                                               { sections: [lessons: [:tags],
-                                                            chapter: [:lecture],
-                                                            tags: [:notions,
-                                                                   :lessons]] }])
+                                               { sections: [{ lessons: [:tags],
+                                                              chapter: [:lecture],
+                                                              tags: [:notions,
+                                                                     :lessons] }] }])
                           .find_by(id: params[:id])
         @notifications = current_user.active_notifications(@lecture)
         @new_topics_count = @lecture.unread_forum_topics_count(current_user) || 0
@@ -483,12 +483,12 @@ class LecturesController < ApplicationController
                                   :announcements, :imported_media,
                                   course: [:editors],
                                   media: [:teachable, :tags],
-                                  lessons: [media: [:tags]],
+                                  lessons: [{ media: [:tags] }],
                                   chapters: [:lecture,
-                                             { sections: [lessons: [:tags],
-                                                          chapter: [:lecture],
-                                                          tags: [:notions,
-                                                                 :lessons]] }])
+                                             { sections: [{ lessons: [:tags],
+                                                            chapter: [:lecture],
+                                                            tags: [:notions,
+                                                                   :lessons] }] }])
                         .find_by(id: params[:id])
       @media = @lecture.media_with_inheritance_uncached_eagerload_stuff
       @announcements = @lecture.announcements.includes(:announcer).order(:created_at).reverse

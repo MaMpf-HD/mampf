@@ -41,9 +41,8 @@ namespace :db do
 
     with_config do |_app, host, db, user|
       full_path = "#{backup_dir}/#{Time.zone.now.strftime("%Y%m%d%H%M%S")}_#{db}.#{dump_sfx}"
-      # rubocop:disable Layout/LineLength
+      # rubocop:disable-next Layout/LineLength
       cmd       = "pg_dump -F #{dump_fmt} -v -O -w -U '#{user}' -h '#{host}' -d '#{db}' -f '#{full_path}'"
-      # rubocop:enable Layout/LineLength
     end
 
     puts cmd

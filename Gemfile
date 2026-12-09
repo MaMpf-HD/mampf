@@ -2,7 +2,7 @@ source "https://rubygems.org"
 # We only pin versions to specific Git commits when they are "problem childs"
 # and we want to review each commit before updating to the latest version.
 
-ruby "3.4.13"
+ruby "4.0.10"
 
 gem "active_model_serializers", "~> 0.10"
 gem "activerecord-import", "~> 2.0"
@@ -38,9 +38,8 @@ gem "js-routes", "~> 2.3"
 gem "kramdown-parser-gfm", "~> 1.1"
 gem "mobility", "~> 1.2"
 gem "net-smtp", "~> 0.5"
-# Stand-in for onebox, which thredded requires: see vendor/gems/onebox
-gem "onebox", path: "vendor/gems/onebox"
 gem "or-tools", "~> 0.17"
+gem "ostruct", "~> 0.6" # sprockets-es6 (via thredded) loads it, no default gem since Ruby 4.0
 gem "pagy", "~> 43.2"
 gem "pdf-reader", "~> 2.12"
 gem "pg", "~> 1.5"
@@ -64,7 +63,7 @@ gem "sprockets-rails", "~>3.5"
 gem "streamio-ffmpeg", "~> 3.0"
 gem "terser", "~> 1.2" # Ruby wrapper for UglifyJS JavaScript compressor
 gem "thredded", git: "https://github.com/thredded/thredded.git",
-                ref: "566100f6a020ccc390aa60689d58b007a55506d2"
+                ref: "483dc61262f94a1eac2bfee63d096e7ccbc40076"
 gem "thredded-markdown_katex",
     git: "https://github.com/thredded/thredded-markdown_katex.git",
     ref: "e2830bdb40880018a0e59d2b82c94b0a9f237365"
@@ -80,9 +79,9 @@ group :development do
   gem "marcel", "~> 1.0"
   gem "pgreset", "~> 0.4"
   gem "rails-erd", "~> 1.7"
-  gem "rubocop", "1.81.7", require: false
+  gem "rubocop", "~> 1.93", require: false
   gem "rubocop-performance", "~> 1.21", require: false
-  gem "rubocop-rails", "2.34.3", require: false
+  gem "rubocop-rails", "~> 2.38", require: false
   gem "spring", "~> 4.3" # app preloader, keeps app running in background for development
   gem "spring-watcher-listen", "~> 2.0"
   gem "strong_migrations", ">= 2.8", "< 3.0", require: false
