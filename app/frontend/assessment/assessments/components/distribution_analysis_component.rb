@@ -61,14 +61,17 @@ class DistributionAnalysisComponent < ViewComponent::Base
       mp = max_possible.zero? ? 100 : max_possible
       return [] if mp.zero?
 
-      count = (mp / 4.0).round.clamp(10, 30)
-      width = (mp.to_f / count).ceil
+      target = (mp / 4.0).round.clamp(10, 30)
+      width = [(mp.to_f / target).round, 1].max
+      count = (mp.to_f / width).ceil
 
       bins = Array.new(count) do |i|
         low = i * width
-        high = ((i + 1) * width) - 1
-        high = mp if i == count - 1
-        { low: low, high: high, count: 0 }
+        last = i == count - 1
+        high = last ? mp : ((i + 1) * width) - 1
+        span = (last ? mp : (i + 1) * width) - low
+        label = low == high ? low.to_s : "#{low}–#{plain_number(high)}"
+        { low: low, high: high, span: span.to_f, label: label, count: 0 }
       end
 
       reviewed_points.each do |pts|
@@ -84,6 +87,11 @@ class DistributionAnalysisComponent < ViewComponent::Base
       end
 
       bins
+    end
+
+    # Renders e.g. BigDecimal("12.0") as "12" and BigDecimal("12.5") as "12.5".
+    def plain_number(value)
+      value == value.to_i ? value.to_i.to_s : value.to_f.to_s
     end
 
     def build_axis_tick_items
