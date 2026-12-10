@@ -334,10 +334,11 @@ module Assessment
         unsupported_assessable
       end
 
-      # An exam's candidate or somebody on an achievement can be excused with a
-      # certificate; a sheet's exemption is recorded on the student's record.
+      # An exam's candidate, somebody on an achievement, or somebody who
+      # handed nothing in for a sheet or a test can be excused with a
+      # certificate; the participation refuses it once something came in.
       def refuse_unless_excusable
-        return if @assessable.is_a?(Exam) || @assessable.is_a?(Achievement)
+        return if [Exam, Achievement, Assignment].any? { |kind| @assessable.is_a?(kind) }
 
         unsupported_assessable
       end

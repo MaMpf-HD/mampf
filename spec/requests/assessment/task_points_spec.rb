@@ -1783,6 +1783,65 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
     end
   end
 
+  # A certificate for a sheet or a test is entered from the lecture's
+  # table, where the row answers in the table's shape.
+  describe "exemption on a sheet or a test" do
+    let!(:row) do
+      create(:assessment_participation, assessment: assessment, user: student,
+                                        tutorial: tutorial)
+    end
+
+    before { Timecop.travel(3.hours.from_now) }
+
+    after { Timecop.return }
+
+    context "as the teacher" do
+      before { sign_in teacher }
+
+      it "excuses somebody who handed nothing in, and takes that back" do
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"),
+              params: { note: "certificate" }, as: :turbo_stream
+
+        expect(row.reload).to have_attributes(status: "exempt", note: "certificate")
+        expect(response.body).to include("points-participation-row-#{row.id}")
+        expect(response.body).to include(I18n.t("assessment.grading_exam.remove_exempt"))
+
+        patch remove_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to have_attributes(status: "pending", note: nil)
+      end
+
+      it "refuses to excuse somebody who handed in" do
+        row.update!(submitted_at: 1.day.ago)
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to be_pending
+      end
+
+      it "excuses somebody from a test" do
+        test = create(:assignment, lecture: lecture, kind: :test,
+                                   deadline: Time.zone.now.end_of_week)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(test_row.reload).to be_exempt
+      end
+    end
+
+    it "keeps a tutor from excusing" do
+      tutorial.tutors << tutor
+      sign_in tutor
+
+      patch mark_as_exempt_path(row, grading_scope_type: "tutorial"), as: :turbo_stream
+
+      expect(response).to redirect_to(root_path)
+      expect(row.reload).to be_pending
+    end
+  end
+
   describe "absence and exemption on an exam" do
     let(:exam) { create(:exam, lecture: lecture) }
     let(:exam_assessment) { create(:assessment, :with_points, assessable: exam) }

@@ -35,8 +35,11 @@ class MarkingTableLayout
       end
       columns += [:hand_in, :correction] unless assessable.kind_test?
       # Up to four buttons stand beside a team's names here: hand over, put
-      # on, take off and email.
-      new(columns: columns, body: :tasks, widths: { team: 240 })
+      # on, take off and email. A test's row holds four in the save column
+      # as well: absence, exemption, save and reload.
+      widths = { team: 240 }
+      widths[:save] = 170 if assessable.kind_test?
+      new(columns: columns, body: :tasks, widths: widths)
     when Talk
       new(columns: [:talk, :team, :status, :grade, :note, :graded, :save],
           body: :single_grade, left: [:talk, :team])

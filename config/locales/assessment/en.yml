@@ -366,6 +366,9 @@ en:
       roster_heading: 'Grading'
       proposed_tooltip: 'Proposal from the current grade scheme (not yet applied).'
     grading_tutorial:
+      exempt_modal_title:
+        sheet: 'Excuse from the sheet'
+        test: 'Excuse from the test'
       save_all: 'Save all changes'
       task: 'Task'
       total_points: 'Total Points'

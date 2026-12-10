@@ -109,6 +109,11 @@
       <p class="text-muted my-3" hidden data-status-filter-target="empty">
         <%= t("assessment.grading_tutorial.filter_no_match") %>
       </p>
+
+      <% if grading_enabled? %>
+        <%= render partial: "assessment/participations/exempt_modal",
+                   locals: { title: exempt_modal_title } %>
+      <% end %>
     </div>
   <% else %>
     <div class="jumbotron mt-3">

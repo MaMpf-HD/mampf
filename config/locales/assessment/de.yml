@@ -366,6 +366,9 @@ de:
       roster_heading: 'Notenvergabe'
       proposed_tooltip: 'Vorschlag aus dem aktuellen Notenschema (noch nicht angewendet).'
     grading_tutorial:
+      exempt_modal_title:
+        sheet: 'Vom Übungsblatt befreien'
+        test: 'Vom Test befreien'
       save_all: 'Alle Änderungen speichern'
       task: 'Aufgabe'
       total_points: 'Gesamtpunkte'
