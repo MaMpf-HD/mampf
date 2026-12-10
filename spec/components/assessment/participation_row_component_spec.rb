@@ -640,6 +640,61 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
     end
   end
 
+  # A certificate is the lecturer's to enter, once the sheet is due and
+  # while nothing came in for it.
+  describe "the exemption button" do
+    let(:offer) { I18n.t("assessment.grading_exam.mark_exempt") }
+    let(:take_back) { I18n.t("assessment.grading_exam.remove_exempt") }
+
+    before do
+      participation.update!(submitted_at: nil)
+      allow(vc_test_controller).to receive(:current_user).and_return(teacher)
+    end
+
+    it "is offered on a due sheet nothing came in for" do
+      Timecop.travel(3.hours.from_now) { render_inline(component_teacher) }
+
+      expect(rendered_content).to include(offer)
+    end
+
+    it "is not offered before the sheet is due" do
+      render_inline(component_teacher)
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered once the sheet was handed in" do
+      participation.update!(submitted_at: 1.day.ago)
+      Timecop.travel(3.hours.from_now) { render_inline(component_teacher) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered to a tutor" do
+      allow(vc_test_controller).to receive(:current_user).and_return(tutor)
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "offers to take an exemption back" do
+      participation.update!(status: :exempt)
+      render_inline(component_teacher)
+
+      expect(rendered_content).to include(take_back)
+    end
+
+    it "is offered on a test somebody missed" do
+      test = create(:assignment, :expired, lecture: lecture, kind: :test)
+      row = create(:assessment_participation, assessment: test.assessment, user: student,
+                                              tutorial: tutorial, status: :absent)
+      render_inline(described_class.new(participation: row, assessment: test.assessment,
+                                        grading_scope: lecture))
+
+      expect(rendered_content).to include(offer)
+    end
+  end
+
   def helpers_time_ago(time)
     ActionController::Base.helpers.time_ago_in_words(time)
   end

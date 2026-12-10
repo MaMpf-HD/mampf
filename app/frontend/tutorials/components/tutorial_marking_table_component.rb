@@ -126,6 +126,11 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @assignment.assessable?
   end
 
+  def exempt_modal_title
+    kind = @assignment.kind_test? ? "test" : "sheet"
+    t("assessment.grading_tutorial.exempt_modal_title.#{kind}")
+  end
+
   def layout
     @layout ||= MarkingTableLayout.for(assessable: @assignment, grading_scope: @grading_scope)
   end

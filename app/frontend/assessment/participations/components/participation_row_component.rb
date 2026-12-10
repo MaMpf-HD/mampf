@@ -314,11 +314,12 @@ class ParticipationRowComponent < ViewComponent::Base
   # the failing grade, so an absent row can be exempted directly.
   def exemption_button
     return unless helpers.current_user.can_edit?(@assessable.lecture)
+    return unless @participation.persisted?
 
     if @participation.exempt?
       row_action_link(remove_exempt_path(@participation, grading_scope_type: grading_scope_type),
                       "bi-file-earmark-x-fill", t("assessment.grading_exam.remove_exempt"))
-    elsif @participation.pending? || @participation.absent? || achievement?
+    elsif exemption_offered?
       label = t("assessment.grading_exam.mark_exempt")
       tag.button(type: "button",
                  class: ROW_ACTION_CLASSES,
@@ -331,6 +332,20 @@ class ParticipationRowComponent < ViewComponent::Base
         tag.i(class: "bi bi-file-earmark-medical-fill")
       end
     end
+  end
+
+  # A sheet or a test is excused only once it is due and while nothing came
+  # in: until then a hand-in may still arrive, and one that did is marked.
+  def exemption_offered?
+    return true if achievement?
+    return @participation.pending? || @participation.absent? unless sheet_or_test?
+    return false if elsewhere? || left_lecture? || !allow_grading?
+
+    @participation.absent? || (@participation.pending? && !paper_hand_in?)
+  end
+
+  def sheet_or_test?
+    @assessable.is_a?(Assignment)
   end
 
   def row_action_link(url, icon, label)
