@@ -11,7 +11,10 @@ module Assessment
     # and `tests_failed` those of them the student can see a result for.
     # `past_tests_without_threshold` counts the tests whose week is over and
     # that can be neither passed nor failed.
-    Standing = Struct.new(:record, :rule, :achievement_values,
+    #
+    # `achievements` holds every achievement of the lecture, the required ones
+    # included.
+    Standing = Struct.new(:record, :rule, :achievements, :achievement_values,
                           :points_still_open, :points_marked_so_far,
                           :points_awaiting_marks, :sheets_awaiting_marks,
                           :assignments_complete, :uses_exam_eligibility,
@@ -22,6 +25,13 @@ module Assessment
                           keyword_init: true) do
       def required_achievements
         rule ? rule.required_achievements.to_a : []
+      end
+
+      # What the rule does not ask for - every achievement while there is no
+      # rule yet, which in many lectures lasts until near the end of term.
+      def other_achievements
+        required_ids = required_achievements.map(&:id)
+        achievements.to_a.reject { |achievement| achievement.id.in?(required_ids) }
       end
 
       # Not in either list means the lecture graded it and the value fell short.

@@ -114,7 +114,7 @@ module Assessment
         end
 
         def standing
-          Standing.new(record: record, rule: rule,
+          Standing.new(record: record, rule: rule, achievements: achievements,
                        achievement_values: achievement_values,
                        points_still_open: points_still_open,
                        points_marked_so_far: points_marked_so_far,
@@ -277,6 +277,10 @@ module Assessment
         def rule
           lecture.active_performance_rule
                  &.tap { |active_rule| active_rule.required_achievements.load }
+        end
+
+        def achievements
+          lecture.achievements.order(:title).to_a
         end
 
         # The record says which achievements were met and which are not graded yet,

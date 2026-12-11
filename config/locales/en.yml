@@ -2778,6 +2778,11 @@ en:
         other: "You are in the tutorial %{tutorial} with %{tutors}."
       heading: Earlier sheets
       heading_with_tests: Earlier sheets and tests
+      achievements:
+        heading: Achievements
+        heading_other: Other achievements
+        done: done
+        not_done: not done
       standing:
         mark_percentage: "%{percentage} %"
         heading: Exam admission

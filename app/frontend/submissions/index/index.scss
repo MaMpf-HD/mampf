@@ -40,6 +40,23 @@
   }
 }
 
+/* The standing and, below it, the achievements the rule does not ask for. The
+   last panel takes up what the card beside them leaves, so that the grey ends
+   where the card does. */
+.standing-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  > .standing-panel {
+    height: auto;
+  }
+
+  > .standing-panel:last-child {
+    flex-grow: 1;
+  }
+}
+
 /* The one bordered element on the page, and the only one carrying colour: what
    can still be handed in is where reading starts. */
 .next-action {

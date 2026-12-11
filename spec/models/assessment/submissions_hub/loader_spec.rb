@@ -1083,6 +1083,23 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       expect(result.standing.required_achievements).to eq([achievement])
     end
 
+    it "carries every achievement of the lecture as other while there is no rule" do
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      create(:achievement, title: "Elsewhere")
+
+      expect(result.standing.other_achievements).to eq([attendance, talk])
+    end
+
+    it "leaves the required achievements out of the other ones" do
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      rule = create(:student_performance_rule, :active, lecture: lecture)
+      rule.required_achievements << talk
+
+      expect(result.standing.other_achievements).to eq([attendance])
+    end
+
     describe "the standing of one achievement" do
       let(:achievement) { create(:achievement, lecture: lecture) }
 
@@ -1182,10 +1199,11 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       loaded.due
       loaded.latest_marked
       standing = loaded.standing
-      standing.required_achievements.each do |achievement|
-        standing.achievement_status(achievement)
-        standing.achievement_value(achievement)
-      end
+      (standing.required_achievements + standing.other_achievements)
+        .each do |achievement|
+          standing.achievement_status(achievement)
+          standing.achievement_value(achievement)
+        end
     end
 
     # A lecture of its own per measurement, so the second does not read the
@@ -1204,6 +1222,7 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       achievement = create(:achievement, lecture: built)
       rule = create(:student_performance_rule, :active, lecture: built)
       rule.required_achievements << achievement
+      create(:achievement, lecture: built, title: "Blackboard Talk")
       create(:assessment_participation, assessment: achievement.assessment,
                                         user: user, grade_text: "pass")
       create(:student_performance_record, lecture: built, user: user,
@@ -1222,7 +1241,7 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
     end
 
     it "stays in the low teens" do
-      expect(queries_for(12)).to be <= 16
+      expect(queries_for(12)).to be <= 17
     end
   end
 end

@@ -107,4 +107,40 @@ test.describe("the standing beside the card", () => {
     await expect(standing.getByText("of 8 points possible so far")).toBeVisible();
     await expect(standing.getByText("still with your tutor")).toHaveCount(0);
   });
+
+  // Many lectures write their rule near the end of term. Until then, what the
+  // tutor ticks has to be visible all the same.
+  test("lists the achievements while there is no rule yet", async ({
+    factory,
+    teacher,
+    student,
+  }) => {
+    const lecture = await factory.create("lecture", ["released_for_all"], {
+      teacher_id: teacher.user.id, uses_exam_eligibility: true,
+    });
+    const talk = await factory.create("achievement", [], {
+      lecture_id: lecture.id, title: "Blackboard Talk",
+    });
+    await factory.create("achievement", [], {
+      lecture_id: lecture.id, title: "Project",
+    });
+    const talkBook = await talk.__call("assessment");
+    await factory.create("assessment_participation", [], {
+      assessment_id: talkBook.id, user_id: student.user.id, grade_text: "pass",
+    });
+    // Joining last: a new achievement seeds a row for every member already in,
+    // and joining computes the record from the rows that are there.
+    await factory.create("lecture_membership", [], {
+      lecture_id: lecture.id, user_id: student.user.id,
+    });
+
+    await student.page.goto(`/lectures/${lecture.id}/submissions`);
+    const achievements = student.page
+      .getByRole("complementary", { name: "Achievements" });
+
+    await expect(achievements.getByText("Blackboard Talk")).toBeVisible();
+    await expect(achievements.getByText("done", { exact: true })).toBeVisible();
+    await expect(achievements.getByText("Project")).toBeVisible();
+    await expect(achievements.getByText("not recorded yet")).toBeVisible();
+  });
 });

@@ -2992,6 +2992,11 @@ de:
         other: "Du bist im Tutorium %{tutorial} bei %{tutors}."
       heading: Frühere Blätter
       heading_with_tests: Frühere Blätter und Tests
+      achievements:
+        heading: Zusatzkriterien
+        heading_other: Weitere Zusatzkriterien
+        done: erledigt
+        not_done: nicht erledigt
       standing:
         mark_percentage: "%{percentage} %"
         heading: Klausurzulassung
