@@ -42,7 +42,7 @@ jobs:
           bundle exec rubocop --config ./.config/.rubocop.yml --format github --fail-level 'convention' --force-exclusion -- $CHANGED_FILES
 
   eslint:
-      name: ESLint (JS)
+      name: ESLint (JS/TS)
       runs-on: ubuntu-latest
       steps:
         - name: Checkout code
@@ -100,6 +100,59 @@ jobs:
           run: |
             echo "🚨 Running ESLint version: $(yarn run --silent eslint --version)"
             yarn run eslint --config ./.config/eslint.mjs --max-warnings 0 --no-warn-ignored ${{ steps.js-changed.outputs.changed-files }}
+
+  tsc:
+    name: Type Checking (TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          fetch-depth: 2 # to also fetch parent of PR (used to get changed files)
+
+      - name: Get changed files
+        id: ts-changed
+        uses: ./.github/actions/changed_files/
+        with:
+          file-extensions: ^app/frontend/.*\.ts$|^tsconfig.*\.json$
+
+      - name: Setup Node.js
+        if: ${{ steps.ts-changed.outputs.changed-files != ''}}
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24' # End of Life (EOL): April 2028
+          # see the ESLint job above for why the built-in cache is off
+          package-manager-cache: false
+
+      - name: Enable Corepack
+        if: ${{ steps.ts-changed.outputs.changed-files != ''}}
+        run: |
+          corepack enable
+          COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare "$(node -p 'require("./package.json").packageManager')" --activate
+
+      - name: Restore Yarn cache
+        if: ${{ steps.ts-changed.outputs.changed-files != ''}}
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            ~/.yarn/berry/cache
+            .yarn/install-state.gz
+            node_modules
+          key: ${{ runner.os }}-node24-yarn4-${{ hashFiles('package.json', 'yarn.lock', '.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node24-yarn4-
+
+      - name: Install dependencies
+        if: ${{ steps.ts-changed.outputs.changed-files != ''}}
+        run: yarn install --immutable
+
+      # Vite only strips types, so this is the only place where the
+      # TypeScript in app/frontend/ is actually type-checked.
+      - name: Run tsc
+        if: ${{ steps.ts-changed.outputs.changed-files != ''}}
+        run: |
+          echo "🚨 Running tsc version: $(yarn run --silent tsc --version)"
+          yarn run tsc --noEmit -p tsconfig.frontend.json
 
   herb:
     name: Herb (HTML & ERB)

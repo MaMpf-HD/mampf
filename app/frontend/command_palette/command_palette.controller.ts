@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { Turbo } from "@hotwired/turbo-rails";
 import { loadPaletteData, reloadUser } from "./data/palette_data";
 import { buildIndex } from "./data/palette_index";
 import { loadRecentIds, rememberRecentId } from "./data/recent_results";
@@ -6,12 +7,6 @@ import { rank } from "./matching/ranking";
 import { isPinButton, submitPinToggle } from "./pinning";
 import { ResultList } from "./result_list";
 import type { PaletteIndex, PaletteResult, ResultGroup } from "./types";
-
-declare global {
-  interface Window {
-    Turbo?: { visit(location: string): void };
-  }
-}
 
 /** Elements in which Ctrl+K already means something (Trix: insert a link). */
 const OWN_CTRL_K_SELECTOR = "trix-editor, .CodeMirror, .cm-editor";
@@ -319,12 +314,7 @@ export default class extends Controller {
       return;
     }
     this.close();
-    if (window.Turbo) {
-      window.Turbo.visit(result.path);
-    }
-    else {
-      window.location.assign(result.path);
-    }
+    Turbo.visit(result.path);
   }
 
   /** Pins or unpins the lecture of a result and keeps the palette open. */
