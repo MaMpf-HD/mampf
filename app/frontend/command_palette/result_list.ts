@@ -1,4 +1,4 @@
-import { tokenize } from "./matching/normalize";
+import { compactWithOffsets, tokenize } from "./matching/normalize";
 import { fillPinButton, type PinLabels } from "./pinning";
 import type { PaletteResult, ResultGroup } from "./types";
 
@@ -134,7 +134,8 @@ export class ResultList {
 }
 
 /**
- * Wraps the first occurrence of each query word in <mark> to highlight it.
+ * Wraps the first occurrence of each query word in <mark> to highlight it,
+ * ignoring case, accents and punctuation.
  */
 function appendHighlighted(element: HTMLElement, text: string, tokens: string[]): void {
   const ranges = highlightRanges(text, tokens);
@@ -149,14 +150,18 @@ function appendHighlighted(element: HTMLElement, text: string, tokens: string[])
   element.append(text.slice(position));
 }
 
-/** Sorted, non-overlapping [start, end) ranges of the words in the text. */
+/**
+ * Sorted, non-overlapping [start, end) ranges of the words in the text. The
+ * words are searched in the compact folded text, so that "ubungen" highlights
+ * "Übungen" and "la2" highlights "LA 2".
+ */
 function highlightRanges(text: string, tokens: string[]): [number, number][] {
-  const lowercase = text.toLowerCase();
+  const { compact, starts, ends } = compactWithOffsets(text);
   const ranges: [number, number][] = [];
   for (const token of tokens) {
-    const start = lowercase.indexOf(token);
+    const start = compact.indexOf(token);
     if (start !== -1) {
-      ranges.push([start, start + token.length]);
+      ranges.push([starts[start], ends[start + token.length - 1]]);
     }
   }
   ranges.sort((a, b) => a[0] - b[0]);
