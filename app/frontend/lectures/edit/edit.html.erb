@@ -12,10 +12,11 @@
   <%= turbo_frame_tag "lecture-area", target: "_top",
                       data: { controller: "lecture-highlights" } do %>
     <% active_tab = params[:tab] || "content" %>
-    <% tabs = LectureEditTabs.for(@lecture) %>
+    <% tabs = LectureEditTabs.for(@lecture).map(&:name) %>
+    <% labels = LectureEditTabs::ALL.to_h { |tab| [tab.name, t(tab.label_key)] } %>
     <%= render LectureTabsComponent.new(active_tab) do |component| %>
 
-      <% component.with_tab(name: "content", label: t("content")) do %>
+      <% component.with_tab(name: "content", label: labels["content"]) do %>
         <div class="row px-4 py-2">
           <% if !@lecture.seminar? || @lecture.legacy_seminar %>
             <div id="lecture-content-card"
@@ -41,20 +42,20 @@
         </div>
       <% end %>
 
-      <% component.with_tab(name: "home", label: t("admin.lecture.home_tab")) do %>
+      <% component.with_tab(name: "home", label: labels["home"]) do %>
         <div class="container small-width lecture-pane" id="edit_home">
           <%= render partial: 'lectures/edit/home', locals: { lecture: @lecture } %>
         </div>
       <% end %>
 
-      <% component.with_tab(name: "settings", label: t("basics.preferences")) do %>
+      <% component.with_tab(name: "settings", label: labels["settings"]) do %>
         <div class="container small-width lecture-pane" id="edit_preferences">
           <%= render partial: 'lectures/edit/preferences', locals: { lecture: @lecture } %>
         </div>
       <% end %>
 
       <% legacy_seminar = @lecture.legacy_seminar %>
-      <% people_label = legacy_seminar ? "#{t('basics.people')}/#{t('basics.tutorials')}" : t('basics.personnel') %>
+      <% people_label = legacy_seminar ? "#{t('basics.people')}/#{t('basics.tutorials')}" : labels["people"] %>
 
       <% component.with_tab(name: "people", label: people_label) do %>
         <div class="container small-width lecture-pane">
@@ -69,7 +70,7 @@
       <% end %>
 
       <% if tabs.include?("groups") %>
-        <% component.with_tab(name: "groups", label: t("roster.tabs.groups")) do %>
+        <% component.with_tab(name: "groups", label: labels["groups"]) do %>
           <div class="container small-width lecture-pane">
             <%= render partial: 'lectures/edit/roster',
                        locals: { lecture: @lecture,
@@ -79,7 +80,7 @@
       <% end %>
 
       <% if tabs.include?("participants") %>
-        <% component.with_tab(name: "participants", label: t("basics.participants")) do %>
+        <% component.with_tab(name: "participants", label: labels["participants"]) do %>
           <div class="container-fluid medium-width lecture-pane">
             <%= render partial: 'lectures/edit/participants',
                        locals: { lecture: @lecture } %>
@@ -87,14 +88,14 @@
         <% end %>
       <% end %>
 
-      <% component.with_tab(name: "orga", label: t("admin.lecture.orga")) do %>
+      <% component.with_tab(name: "orga", label: labels["orga"]) do %>
         <div class="container small-width lecture-pane">
           <%= render partial: 'lectures/edit/organizational_concept',
                      locals: { lecture: @lecture } %>
         </div>
       <% end %>
 
-      <% component.with_tab(name: "communication", label: t("admin.lecture.communication")) do %>
+      <% component.with_tab(name: "communication", label: labels["communication"]) do %>
         <div class="container small-width lecture-pane">
           <%= render partial: 'lectures/edit/announcements',
                      locals: { lecture: @lecture, announcements: @announcements } %>
@@ -107,7 +108,7 @@
         </div>
       <% end %>
 
-      <% component.with_tab(name: "assessments", label: t("assessment.assessments")) do %>
+      <% component.with_tab(name: "assessments", label: labels["assessments"]) do %>
         <div class="container-fluid medium-width lecture-pane">
           <%= turbo_frame_tag "assessment-assessments-frame",
                               src: assessment_frame_src(@lecture), loading: "lazy" do %>
@@ -120,7 +121,7 @@
         </div>
       <% end %>
 
-      <% component.with_tab(name: "exams", label: t("assessment.exams")) do %>
+      <% component.with_tab(name: "exams", label: labels["exams"]) do %>
         <div class="container-fluid medium-width lecture-pane">
           <div id="exams_container">
             <%= render partial: 'exams/list', locals: { lecture: @lecture } %>

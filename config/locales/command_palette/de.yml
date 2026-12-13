@@ -114,25 +114,18 @@ de:
         label: 'Startseite bearbeiten'
         keywords: ['intro']
       settings:
-        label: 'Einstellungen'
         keywords: ['einstellungen', 'veröffentlichen', 'passphrase']
       people:
-        label: 'Personal'
         keywords: ['personen', 'editoren', 'dozent', 'tutoren', 'personal', 'gutscheine']
       groups:
-        label: 'Gruppen'
         keywords: ['tutorien', 'vorträge', 'anmeldung', 'kampagne', 'verteilung']
       participants:
-        label: 'Teilnehmende'
         keywords: ['studierende', 'mitglieder', 'roster']
       orga:
-        label: 'Orga'
         keywords: ['organisatorisches', 'orga', 'konzept']
       communication:
-        label: 'Kommunikation'
         keywords: ['e-mail', 'mail an studierende', 'nachricht', 'mitteilung']
       assessments:
-        label: 'Testate'
         keywords:
           - 'leistungen'
           - 'hausaufgaben'
@@ -141,7 +134,6 @@ de:
           - 'punkte'
           - 'bewertung'
       exams:
-        label: 'Prüfungen'
         keywords: ['klausur', 'noten']
       performance:
         label: 'Studienleistungen'

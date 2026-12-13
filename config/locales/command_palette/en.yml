@@ -108,28 +108,20 @@ en:
         label: 'Edit home page'
         keywords: ['edit home', 'intro']
       settings:
-        label: 'Preferences'
         keywords: ['settings', 'preferences', 'publish', 'passphrase']
       people:
-        label: 'Personnel'
         keywords: ['people', 'editors', 'teacher', 'tutors', 'staff', 'vouchers']
       groups:
-        label: 'Groups'
         keywords: ['tutorials', 'talks', 'registration', 'campaign', 'allocation']
       participants:
-        label: 'Participants'
         keywords: ['roster', 'students', 'members']
       orga:
-        label: 'Orga'
         keywords: ['organizational', 'orga', 'concept']
       communication:
-        label: 'Communication'
         keywords: ['email', 'mail students', 'message', 'announcement']
       assessments:
-        label: 'Assessments'
         keywords: ['homework', 'assignments', 'sheets', 'points', 'grading']
       exams:
-        label: 'Exams'
         keywords: ['exam', 'grades']
       performance:
         label: 'Student performance'

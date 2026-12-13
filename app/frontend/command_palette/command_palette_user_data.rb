@@ -30,7 +30,7 @@ class CommandPaletteUserData
       pages + CommandPaletteDestinations::ALL.map do |destination|
         prefix = "command_palette.destinations.#{destination.key}"
         { key: destination.key, icon: destination.icon,
-          **translation("#{prefix}.label", "#{prefix}.keywords") }
+          **translation(destination.label_key, "#{prefix}.keywords") }
       end
     end
 
