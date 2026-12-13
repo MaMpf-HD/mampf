@@ -9,6 +9,9 @@ de:
       mehr findest du über die %{link}.
     disclaimer_link: 'Suchseite'
     no_results: 'Nichts gefunden.'
+    results:
+      one: '1 Ergebnis'
+      other: '%{count} Ergebnisse'
     load_error: 'Die Schnellnavigation konnte nicht geladen werden. Bitte lade die Seite neu.'
     loading: 'Lädt…'
     hint_open: 'zum Öffnen'

@@ -22,7 +22,7 @@ const IS_MAC = /Mac|iPhone|iPad/.test(navigator.userAgent);
 export default class extends Controller {
   static targets = [
     "dialog", "input", "listbox", "groupTemplate", "optionTemplate",
-    "loading", "empty", "error", "shortcut", "modifier",
+    "loading", "empty", "error", "status", "shortcut", "modifier",
   ];
 
   static values = {
@@ -35,6 +35,8 @@ export default class extends Controller {
     pinLabel: String,
     unpinLabel: String,
     groupLabels: Object,
+    resultCountOne: String,
+    resultCountOther: String,
   };
 
   declare readonly dialogTarget: HTMLDialogElement;
@@ -45,6 +47,7 @@ export default class extends Controller {
   declare readonly loadingTarget: HTMLElement;
   declare readonly emptyTarget: HTMLElement;
   declare readonly errorTarget: HTMLElement;
+  declare readonly statusTarget: HTMLElement;
   declare readonly shortcutTargets: HTMLElement[];
   declare readonly modifierTargets: HTMLElement[];
 
@@ -58,6 +61,8 @@ export default class extends Controller {
   declare readonly pinLabelValue: string;
   declare readonly unpinLabelValue: string;
   declare readonly groupLabelsValue: Record<ResultGroup, string>;
+  declare readonly resultCountOneValue: string;
+  declare readonly resultCountOtherValue: string;
 
   private index: PaletteIndex | null = null;
   private resultList!: ResultList;
@@ -286,7 +291,25 @@ export default class extends Controller {
     }
     const query = this.inputTarget.value;
     this.resultList.render(rank(query, this.index), query, keepActive);
-    this.emptyTarget.hidden = !this.resultList.isEmpty || query.trim() === "";
+    const isEmpty = this.resultList.isEmpty;
+    this.emptyTarget.hidden = !isEmpty || query.trim() === "";
+    this.inputTarget.setAttribute("aria-expanded", String(!isEmpty));
+    this.announce(query);
+  }
+
+  /** Tells screen readers how many results there are (or that there are none). */
+  private announce(query: string): void {
+    const count = this.resultList.count;
+    if (count === 0) {
+      this.statusTarget.textContent = query.trim() === ""
+        ? ""
+        : this.emptyTarget.textContent.trim();
+    }
+    else {
+      this.statusTarget.textContent = count === 1
+        ? this.resultCountOneValue
+        : this.resultCountOtherValue.replace("{count}", String(count));
+    }
   }
 
   private choose(result: PaletteResult, inNewTab: boolean): void {

@@ -9,6 +9,9 @@ en:
       use the %{link}.
     disclaimer_link: 'search page'
     no_results: 'Nothing found.'
+    results:
+      one: '1 result'
+      other: '%{count} results'
     load_error: 'The quick navigation could not be loaded. Please reload the page.'
     loading: 'Loading…'
     hint_open: 'to open'

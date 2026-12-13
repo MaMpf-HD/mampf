@@ -212,7 +212,18 @@ test.describe("command palette", () => {
       await expect(palette.option(/^Exercises\s*Topo/)).toHaveCount(0);
 
       await palette.search("secret");
-      await expect(palette.dialog.getByText("Nothing found.")).toBeVisible();
+      await expect(palette.dialog.getByText("Nothing found.").first())
+        .toBeVisible();
+      await expect(palette.dialog.getByRole("status"))
+        .toHaveText("Nothing found.");
+      await expect(palette.dialog.getByRole("combobox"))
+        .toHaveAttribute("aria-expanded", "false");
+
+      await palette.search("topo");
+      await expect(palette.dialog.getByRole("status"))
+        .toHaveText(/^\d+ results?$/);
+      await expect(palette.dialog.getByRole("combobox"))
+        .toHaveAttribute("aria-expanded", "true");
 
       await palette.search("topology");
       await palette.chooseActive();

@@ -17,7 +17,10 @@ class CommandPaletteComponent < ViewComponent::Base
       command_palette_pin_path_value: pin_lecture_path,
       command_palette_unpin_path_value: unpin_lecture_path,
       command_palette_pin_label_value: t("command_palette.pin"),
-      command_palette_unpin_label_value: t("command_palette.unpin")
+      command_palette_unpin_label_value: t("command_palette.unpin"),
+      command_palette_result_count_one_value: t("command_palette.results.one"),
+      command_palette_result_count_other_value:
+        t("command_palette.results.other", count: "{count}")
     }
     return data if @lecture.blank?
 

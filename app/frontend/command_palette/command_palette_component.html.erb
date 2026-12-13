@@ -40,7 +40,7 @@
         type="text"
         class="form-control form-control-lg border-0 shadow-none px-1"
         role="combobox"
-        aria-expanded="true"
+        aria-expanded="false"
         aria-controls="command-palette-listbox"
         aria-autocomplete="list"
         aria-label="<%= t("command_palette.dialog_label") %>"
@@ -64,6 +64,12 @@
         mousemove->command-palette#hover
       "
     ></div>
+
+    <p
+      class="visually-hidden"
+      role="status"
+      data-command-palette-target="status"
+    ></p>
 
     <p
       class="mb-0 p-3 text-center text-body-secondary"

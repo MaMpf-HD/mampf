@@ -56,6 +56,10 @@ export class ResultList {
     return this.results.length === 0;
   }
 
+  get count(): number {
+    return this.results.length;
+  }
+
   /** Moves the active option up (-1) or down (+1), wrapping around. */
   move(step: number): void {
     if (this.results.length === 0) {
