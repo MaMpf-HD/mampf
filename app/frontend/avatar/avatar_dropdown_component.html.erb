@@ -52,9 +52,8 @@
       <% end %>
 
       <li>
-        <%= link_to logout_path,
-                    class: "dropdown-item rounded-2",
-                    data: { turbo_method: :delete } do %>
+        <%= button_to logout_path, method: :delete,
+                      class: "dropdown-item rounded-2" do %>
           <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
           <%= t("navbar.logout") %>
         <% end %>

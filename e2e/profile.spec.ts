@@ -107,7 +107,7 @@ test.describe("Account settings", () => {
       );
 
       await page.getByRole("button", { name: "Account menu" }).click();
-      await page.getByRole("link", { name: "Logout" }).click();
+      await page.getByRole("button", { name: "Logout" }).click();
       await expect(page.getByRole("alert")).toContainText("Signed out successfully.");
 
       const loginPage = new LoginPage(page);
