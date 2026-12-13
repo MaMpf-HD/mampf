@@ -86,6 +86,60 @@ test.describe("command palette", () => {
       });
   });
 
+  test.describe("refreshing the user's data", () => {
+    const MINUTE = 60_000;
+
+    test("picks up a role change on the server when opened after a minute",
+      async ({ factory, student: { page, user } }) => {
+        const lecture = await createLecture(factory);
+        await factory.create("lecture_bookmark", [],
+          { lecture_id: lecture.id, user_id: user.id });
+        const palette = new CommandPalette(page);
+
+        await palette.goto("/");
+        await page.clock.install();
+        await palette.search("advcalc homework");
+        await expect(palette.firstOption).toHaveAccessibleName(/^Submissions/);
+        await page.keyboard.press("Escape");
+        await expect(palette.dialog).toBeHidden();
+
+        await factory.create("tutorial", ["with_tutor_by_id"],
+          { lecture_id: lecture.id, tutor_id: user.id });
+        await page.clock.fastForward(MINUTE + 1000);
+
+        await palette.search("advcalc homework");
+        await expect(palette.firstOption).toHaveAccessibleName(/^Tutorials/);
+      });
+
+    test("does not request the data again when opened within a minute",
+      async ({ factory, student: { page, user } }) => {
+        const lecture = await createLecture(factory);
+        await factory.create("lecture_bookmark", [],
+          { lecture_id: lecture.id, user_id: user.id });
+        const palette = new CommandPalette(page);
+        let requests = 0;
+        page.on("request", (request) => {
+          if (request.url().includes("/command_palette/me")) {
+            requests += 1;
+          }
+        });
+
+        await palette.goto("/");
+        await page.clock.install();
+        for (let i = 0; i < 3; i++) {
+          await palette.search("advcalc");
+          await expect(palette.firstOption).toBeVisible();
+          await page.keyboard.press("Escape");
+          await expect(palette.dialog).toBeHidden();
+        }
+        expect(requests).toBe(1);
+
+        await page.clock.fastForward(MINUTE + 1000);
+        await palette.search("advcalc");
+        await expect.poll(() => requests).toBe(2);
+      });
+  });
+
   test("prefers the lecture of the current semester over older ones of the course",
     async ({ factory, teacher: { page, user } }) => {
       const course = await factory.create("course", [], {

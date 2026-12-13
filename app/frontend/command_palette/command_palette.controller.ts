@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { forgetData, loadPaletteData } from "./data/palette_data";
+import { loadPaletteData, reloadUser } from "./data/palette_data";
 import { buildIndex } from "./data/palette_index";
 import { loadRecentIds, rememberRecentId } from "./data/recent_results";
 import { rank } from "./matching/ranking";
@@ -237,6 +237,9 @@ export default class extends Controller {
   /**
    * Rebuilds the index when the palette opens. The underlying data is cached,
    * but some things like "recently visited" and "pinned" change over time.
+   * The user's data (roles, visible lectures) can change on the server without
+   * the page noticing, so it is revalidated in the background while the cached
+   * data is already shown.
    */
   private async refresh(keepActive = false): Promise<void> {
     this.errorTarget.hidden = true;
@@ -255,6 +258,27 @@ export default class extends Controller {
       this.loadingTarget.hidden = true;
     }
     this.render(keepActive);
+    if (this.index) {
+      await this.revalidate();
+    }
+  }
+
+  /**
+   * Swaps in freshly fetched user data, keeping the cached data on failure.
+   * Data that was fetched recently is left alone unless `force` is set.
+   */
+  private async revalidate(force = false): Promise<void> {
+    try {
+      const data = await reloadUser(this.urls, force);
+      if (!data) {
+        return;
+      }
+      this.index = buildIndex(data, loadRecentIds(this.userIdValue));
+      this.render(true);
+    }
+    catch (error) {
+      console.warn("Failed to refresh command palette data.", error);
+    }
   }
 
   private render(keepActive = false): void {
@@ -288,9 +312,7 @@ export default class extends Controller {
     }
     const paths = { pin: this.pinPathValue, unpin: this.unpinPathValue };
     if (await submitPinToggle(result.pin, paths)) {
-      // Pinning touches the user, which makes the cached data outdated.
-      forgetData(this.meUrlValue);
-      await this.refresh(true);
+      await this.revalidate(true);
     }
   }
 

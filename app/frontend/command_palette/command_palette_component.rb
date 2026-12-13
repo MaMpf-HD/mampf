@@ -27,9 +27,12 @@ class CommandPaletteComponent < ViewComponent::Base
   private
 
     # The browser keeps the user's data across Turbo visits, keyed by this URL.
-    # Another user, locale or pin (which touches the user) needs fresh data.
+    #
+    # The data is revalidated when the palette opens (at most once a minute). This
+    # key is used to make sure that the data is only valid for the current user
+    # and locale.
     def me_version
-      "#{@user.id}-#{I18n.locale}-#{@user.updated_at.to_i}"
+      "#{@user.id}-#{I18n.locale}"
     end
 
     # The ResultGroup names of types.ts mapped to their headings.

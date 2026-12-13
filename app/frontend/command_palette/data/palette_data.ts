@@ -11,11 +11,18 @@ export interface PaletteData {
 }
 
 /**
- * Module-level, so the data outlives the navbar, which Turbo replaces on every
- * visit. Keyed by URL: the me URL carries the user, locale and their last
- * change (CommandPaletteComponent#me_version).
+ * Requests that are currently being fetched. It's marked global here to outlive
+ * the navbar, which Turbo replaces on every visit.
+ *
+ * Keyed by URL: the `me` URL carries the user and locale.
+ * See also `reloadUser` below for revalidation of the user data.
  */
 const requests = new Map<string, Promise<unknown>>();
+const reloads = new Map<string, Promise<UserPayload>>();
+const fetchedAt = new Map<string, number>();
+
+/** Cached user data younger than this is not refetched (in milliseconds). */
+const USER_MAX_AGE = 60_000;
 
 /** Loads the palette's data once per URL and hands out the same promise afterwards. */
 export function loadPaletteData(urls: PaletteDataUrls): Promise<PaletteData> {
@@ -31,9 +38,32 @@ export function loadPaletteData(urls: PaletteDataUrls): Promise<PaletteData> {
   ]).then(([user, catalog]) => ({ user, catalog }));
 }
 
-/** Makes the next load fetch this URL again, e.g. the user's data after pinning. */
-export function forgetData(url: string): void {
-  requests.delete(url);
+/**
+ * Fetches the user's data again since data might have changed on the server
+ * (e.g. a student becoming a tutor).
+ *
+ * Updates the cached data and resolves to the new data if it is older than
+ * USER_MAX_AGE or `force` is set, otherwise resolves to null.
+ */
+export async function reloadUser(
+  urls: PaletteDataUrls, force = false,
+): Promise<PaletteData | null> {
+  const age = Date.now() - (fetchedAt.get(urls.me) ?? 0);
+  if (!force && age < USER_MAX_AGE) {
+    return null;
+  }
+  let reload = reloads.get(urls.me);
+  if (!reload) {
+    reload = fetchJson<UserPayload>(urls.me).then((user) => {
+      requests.set(urls.me, Promise.resolve(user));
+      return user;
+    }).finally(() => reloads.delete(urls.me));
+    reloads.set(urls.me, reload);
+  }
+  const [user, catalog] = await Promise.all([
+    reload, cachedFetch<LectureEntry[]>(urls.catalog),
+  ]);
+  return { user, catalog };
 }
 
 function cachedFetch<T>(url: string): Promise<T> {
@@ -56,5 +86,7 @@ async function fetchJson<T>(url: string): Promise<T> {
   if (!response.ok) {
     throw new Error(`Command palette: ${url} answered ${response.status}`);
   }
-  return await response.json() as T;
+  const data = await response.json() as T;
+  fetchedAt.set(url, Date.now());
+  return data;
 }
