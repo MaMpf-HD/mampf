@@ -16,25 +16,22 @@ en:
     hint_navigate: 'to navigate'
     hint_close: 'to close'
     groups:
-      favorites: 'Favorites'
+      pinned: 'Pinned'
       recent: 'Recently visited'
       lectures: 'Lectures'
       lecture_pages: 'Pages in lectures'
       go_to: 'Go to'
-      actions: 'Actions'
-    pin: 'Pin %{title}'
-    unpin: 'Unpin %{title}'
+    pin: 'Pin lecture'
+    unpin: 'Unpin lecture'
     pinned: '%{title} pinned.'
     unpinned: '%{title} unpinned.'
-    pin_keywords: ['pin', 'favorite', 'bookmark']
-    unpin_keywords: ['unpin', 'favorite', 'remove']
     globals:
       start:
         label: 'Start page'
         keywords: ['home', 'dashboard', 'overview']
       lecture_search:
         label: 'Lecture search'
-        keywords: ['find lecture', 'all lectures', 'subscribe', 'catalog']
+        keywords: ['find lecture', 'all lectures', 'bookmark', 'subscribe', 'catalog']
       search:
         label: 'Search'
         keywords: ['media', 'tags', 'find']

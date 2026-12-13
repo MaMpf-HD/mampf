@@ -28,6 +28,7 @@
     aria-label="<%= t("command_palette.dialog_label") %>"
     data-command-palette-target="dialog"
     data-action="
+      close->command-palette#lowerFlash
       pointerdown->command-palette#notePointerDown
       click->command-palette#closeOnBackdrop
     "
@@ -110,7 +111,8 @@
       aria-hidden="true"
     >
       <% [[["↑", "↓"], "hint_navigate"], [["↵"], "hint_open"],
-          [["Ctrl", "↵"], "hint_new_tab"], [["Esc"], "hint_close"]].each do |keys, hint| %>
+          [["Ctrl", "↵"], "hint_new_tab"],
+          [["Esc"], "hint_close"]].each do |keys, hint| %>
         <span class="d-inline-flex align-items-center gap-1">
           <% keys.each do |key| %>
             <%= tag.kbd key,
@@ -151,6 +153,19 @@
           class="small text-body-secondary text-truncate"
           data-slot="detail"
         ></span>
+
+        <button
+          type="button"
+          class="
+            command-palette-pin btn btn-sm btn-outline-secondary border-0
+            ms-auto px-1 py-1 lh-1 align-self-center flex-shrink-0
+          "
+          tabindex="-1"
+          data-slot="pin"
+          hidden
+        >
+          <i class="bi" data-slot="pin-icon" aria-hidden="true"></i>
+        </button>
       </div>
     </template>
   </dialog>

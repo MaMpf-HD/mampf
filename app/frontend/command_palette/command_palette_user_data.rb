@@ -18,7 +18,7 @@ class CommandPaletteUserData
       globals.map do |global|
         prefix = "command_palette.globals.#{global.key}"
         { key: global.key, icon: global.icon, path: global.path.call(@user),
-          method: "get", **translation("#{prefix}.label", "#{prefix}.keywords") }
+          **translation("#{prefix}.label", "#{prefix}.keywords") }
       end
     end
 
@@ -34,15 +34,15 @@ class CommandPaletteUserData
       end
     end
 
-    # Lecture entries, ordered by favorites first, then by term and title.
+    # Lecture entries, ordered by pinned lectures first, then by term and title.
     def lecture_entries
       openable = lectures.select { |lecture| openable?(lecture) }
-      favorites, others = openable.partition { |lecture| favorite?(lecture) }
-      sorted = favorites.sort_by { |lecture| [sort_title(lecture), -term_begin(lecture)] } +
+      pinned, others = openable.partition { |lecture| pinned?(lecture) }
+      sorted = pinned.sort_by { |lecture| [sort_title(lecture), -term_begin(lecture)] } +
                others.sort_by { |lecture| [-term_begin(lecture), sort_title(lecture)] }
       sorted.map do |lecture|
         CommandPaletteCatalog.entry(lecture, term_distances)
-                             .merge(favorite: favorite?(lecture),
+                             .merge(pinned: pinned?(lecture),
                                     participation: participation(lecture),
                                     destinations: destination_paths(lecture))
       end
@@ -70,9 +70,9 @@ class CommandPaletteUserData
       @term_distances ||= CommandPaletteCatalog.term_distances
     end
 
-    def favorite?(lecture)
-      @favorite_ids ||= Set.new(@user.favorite_lectures.pluck(:id))
-      @favorite_ids.include?(lecture.id)
+    def pinned?(lecture)
+      @pinned_ids ||= Set.new(@user.favorite_lectures.pluck(:id))
+      @pinned_ids.include?(lecture.id)
     end
 
     def sort_title(lecture)

@@ -16,25 +16,22 @@ de:
     hint_navigate: 'zum Navigieren'
     hint_close: 'zum Schließen'
     groups:
-      favorites: 'Favoriten'
+      pinned: 'Angeheftet'
       recent: 'Zuletzt besucht'
       lectures: 'Veranstaltungen'
       lecture_pages: 'Seiten in Veranstaltungen'
       go_to: 'Gehe zu'
-      actions: 'Aktionen'
-    pin: '%{title} anheften'
-    unpin: '%{title} nicht mehr anheften'
+    pin: 'Vorlesung anheften'
+    unpin: 'Vorlesung nicht mehr anheften'
     pinned: '%{title} angeheftet.'
     unpinned: '%{title} nicht mehr angeheftet.'
-    pin_keywords: ['anheften', 'favorit', 'merken']
-    unpin_keywords: ['lösen', 'favorit', 'entfernen']
     globals:
       start:
         label: 'Startseite'
         keywords: ['übersicht', 'dashboard']
       lecture_search:
         label: 'Veranstaltungssuche'
-        keywords: ['veranstaltung finden', 'alle veranstaltungen', 'abonnieren', 'katalog']
+        keywords: ['veranstaltung finden', 'alle veranstaltungen', 'merken', 'abonnieren', 'katalog']
       search:
         label: 'Suche'
         keywords: ['medien', 'tags', 'finden']

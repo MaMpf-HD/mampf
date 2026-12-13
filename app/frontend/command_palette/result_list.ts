@@ -1,4 +1,5 @@
 import { tokenize } from "./matching/normalize";
+import { fillPinButton, type PinLabels } from "./pinning";
 import type { PaletteResult, ResultGroup } from "./types";
 
 const OPTION_ID_PREFIX = "command-palette-option-";
@@ -19,9 +20,15 @@ export class ResultList {
     private readonly groupTemplate: HTMLTemplateElement,
     private readonly optionTemplate: HTMLTemplateElement,
     private readonly groupLabels: Record<ResultGroup, string>,
+    private readonly pinLabels: PinLabels,
   ) {}
 
-  render(results: PaletteResult[], query: string): void {
+  /**
+   * With keepActive, the option that was active stays so (if it is still
+   * there), e.g. after pinning a lecture.
+   */
+  render(results: PaletteResult[], query: string, keepActive = false): void {
+    const activeId = keepActive ? this.active?.id : undefined;
     this.results = results;
     this.listbox.replaceChildren();
     const tokens = tokenize(query);
@@ -37,7 +44,8 @@ export class ResultList {
       groupElement.append(this.optionElement(result, index, tokens));
     });
 
-    this.activate(results.length > 0 ? 0 : -1);
+    const kept = results.findIndex(result => result.id === activeId);
+    this.activate(kept !== -1 ? kept : (results.length > 0 ? 0 : -1));
   }
 
   get active(): PaletteResult | undefined {
@@ -116,6 +124,10 @@ export class ResultList {
     const detail = element.querySelector<HTMLElement>("[data-slot=detail]");
     if (detail) {
       appendHighlighted(detail, result.detail, tokens);
+    }
+    const pin = element.querySelector<HTMLButtonElement>("[data-slot=pin]");
+    if (pin && result.pin) {
+      fillPinButton(pin, result.pin.pinned, this.pinLabels);
     }
     return element;
   }

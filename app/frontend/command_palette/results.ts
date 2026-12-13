@@ -29,7 +29,7 @@ export function lectureResult(
     label: lectureName(lecture),
     detail: lecture.title,
     path: lecture.path,
-    method: "get",
+    pin: { lectureId: lecture.id, pinned: lecture.pinned === true },
     score: score,
   };
 }
@@ -45,7 +45,6 @@ export function lecturePageResult(
     label: destination.info.label,
     detail: lectureName(lecture),
     path: path,
-    method: "get",
     score: score,
   };
 }
@@ -60,7 +59,6 @@ export function globalResult(
     label: indexed.item.label,
     detail: "",
     path: indexed.item.path,
-    method: indexed.item.method,
     score: score,
   };
 }

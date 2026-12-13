@@ -3,8 +3,9 @@ import { forgetData, loadPaletteData } from "./data/palette_data";
 import { buildIndex } from "./data/palette_index";
 import { loadRecentIds, rememberRecentId } from "./data/recent_results";
 import { rank } from "./matching/ranking";
+import { isPinButton, submitPinToggle } from "./pinning";
 import { ResultList } from "./result_list";
-import type { GlobalItem, PaletteIndex, PaletteResult, ResultGroup } from "./types";
+import type { PaletteIndex, PaletteResult, ResultGroup } from "./types";
 
 declare global {
   interface Window {
@@ -29,9 +30,10 @@ export default class extends Controller {
     catalogUrl: String,
     userId: Number,
     lectureId: Number,
-    pinned: Boolean,
-    pinAction: Object,
-    unpinAction: Object,
+    pinPath: String,
+    unpinPath: String,
+    pinLabel: String,
+    unpinLabel: String,
     groupLabels: Object,
   };
 
@@ -51,15 +53,16 @@ export default class extends Controller {
   declare readonly userIdValue: number;
   declare readonly lectureIdValue: number;
   declare readonly hasLectureIdValue: boolean;
-  declare pinnedValue: boolean;
-  declare readonly pinActionValue: GlobalItem;
-  declare readonly unpinActionValue: GlobalItem;
-  declare readonly hasPinActionValue: boolean;
+  declare readonly pinPathValue: string;
+  declare readonly unpinPathValue: string;
+  declare readonly pinLabelValue: string;
+  declare readonly unpinLabelValue: string;
   declare readonly groupLabelsValue: Record<ResultGroup, string>;
 
   private index: PaletteIndex | null = null;
   private resultList!: ResultList;
   private pointerDownOnBackdrop = false;
+  private flashHome: { flash: HTMLElement; placeholder: Comment } | null = null;
   private readonly onShortcut = (event: KeyboardEvent): void => {
     this.handleShortcut(event);
   };
@@ -70,7 +73,8 @@ export default class extends Controller {
 
   connect(): void {
     this.resultList = new ResultList(this.listboxTarget, this.inputTarget,
-      this.groupTemplateTarget, this.optionTemplateTarget, this.groupLabelsValue);
+      this.groupTemplateTarget, this.optionTemplateTarget, this.groupLabelsValue,
+      { pin: this.pinLabelValue, unpin: this.unpinLabelValue });
     document.addEventListener("keydown", this.onShortcut);
     document.addEventListener("turbo:before-cache", this.onBeforeCache);
     this.showPlatformShortcut();
@@ -83,6 +87,7 @@ export default class extends Controller {
   disconnect(): void {
     document.removeEventListener("keydown", this.onShortcut);
     document.removeEventListener("turbo:before-cache", this.onBeforeCache);
+    this.lowerFlash();
   }
 
   open(): void {
@@ -91,6 +96,7 @@ export default class extends Controller {
     }
     this.inputTarget.value = "";
     this.dialogTarget.showModal();
+    this.raiseFlash();
     this.inputTarget.focus();
     void this.refresh();
   }
@@ -99,6 +105,31 @@ export default class extends Controller {
     if (this.dialogTarget.open) {
       this.dialogTarget.close();
     }
+  }
+
+  /**
+   * The open dialog is in the browser's top layer, above everything else on
+   * the page, including the flash messages. So while it is open, the flash
+   * messages live inside of it.
+   */
+  private raiseFlash(): void {
+    const flash = document.getElementById("flash-messages");
+    if (!flash || this.flashHome) {
+      return;
+    }
+    const placeholder = document.createComment("flash-messages");
+    flash.replaceWith(placeholder);
+    this.dialogTarget.append(flash);
+    this.flashHome = { flash, placeholder };
+  }
+
+  /** Puts the flash messages back to their place when the dialog closes. */
+  lowerFlash(): void {
+    if (!this.flashHome) {
+      return;
+    }
+    this.flashHome.placeholder.replaceWith(this.flashHome.flash);
+    this.flashHome = null;
   }
 
   search(): void {
@@ -116,16 +147,29 @@ export default class extends Controller {
     else if (event.key === "Enter") {
       event.preventDefault();
       const result = this.resultList.active;
-      if (result) {
+      if (!result) {
+        return;
+      }
+      if (event.shiftKey) {
+        void this.togglePin(result);
+      }
+      else {
         this.choose(result, event.ctrlKey || event.metaKey);
       }
     }
   }
 
   pick(event: MouseEvent): void {
-    const result = this.resultList.resultFor(event.target as Element);
-    if (result) {
-      event.preventDefault();
+    const target = event.target as Element;
+    const result = this.resultList.resultFor(target);
+    if (!result) {
+      return;
+    }
+    event.preventDefault();
+    if (isPinButton(target)) {
+      void this.togglePin(result);
+    }
+    else {
       this.choose(result, event.ctrlKey || event.metaKey);
     }
   }
@@ -194,14 +238,14 @@ export default class extends Controller {
    * Rebuilds the index when the palette opens. The underlying data is cached,
    * but some things like "recently visited" and "pinned" change over time.
    */
-  private async refresh(): Promise<void> {
+  private async refresh(keepActive = false): Promise<void> {
     this.errorTarget.hidden = true;
     if (!this.index) {
       this.loadingTarget.hidden = false;
     }
     try {
       const data = await loadPaletteData(this.urls);
-      this.index = buildIndex(data, loadRecentIds(this.userIdValue), this.actions);
+      this.index = buildIndex(data, loadRecentIds(this.userIdValue));
     }
     catch (error) {
       console.error(error);
@@ -210,25 +254,19 @@ export default class extends Controller {
     finally {
       this.loadingTarget.hidden = true;
     }
-    this.render();
+    this.render(keepActive);
   }
 
-  private render(): void {
+  private render(keepActive = false): void {
     if (!this.index) {
       return;
     }
     const query = this.inputTarget.value;
-    this.resultList.render(rank(query, this.index), query);
+    this.resultList.render(rank(query, this.index), query, keepActive);
     this.emptyTarget.hidden = !this.resultList.isEmpty || query.trim() === "";
   }
 
   private choose(result: PaletteResult, inNewTab: boolean): void {
-    if (result.method !== "get") {
-      this.close();
-      this.submit(result);
-      return;
-    }
-
     rememberRecentId(this.userIdValue, result.id);
     if (inNewTab) {
       window.open(result.path, "_blank", "noopener");
@@ -243,42 +281,17 @@ export default class extends Controller {
     }
   }
 
-  /**
-   * Sends a non-GET result (pinning, unpinning) as a form, so that Turbo
-   * handles the response like any other form submission.
-   */
-  private submit(result: PaletteResult): void {
-    const form = document.createElement("form");
-    form.method = "post";
-    form.action = result.path;
-    form.hidden = true;
-    form.append(hiddenInput("_method", result.method));
-    const token = document.querySelector<HTMLMetaElement>("meta[name=csrf-token]")?.content;
-    if (token) {
-      form.append(hiddenInput("authenticity_token", token));
+  /** Pins or unpins the lecture of a result and keeps the palette open. */
+  private async togglePin(result: PaletteResult): Promise<void> {
+    if (!result.pin) {
+      return;
     }
-
-    const isPinToggle = result.id === `global:${this.pinActionValue.key}`
-      || result.id === `global:${this.unpinActionValue.key}`;
-    form.addEventListener("turbo:submit-end", (event) => {
-      const detail = (event as CustomEvent<{ success: boolean }>).detail;
-      if (isPinToggle && detail.success) {
-        this.pinnedValue = !this.pinnedValue;
-        forgetData(this.meUrlValue);
-      }
-      form.remove();
-    });
-
-    document.body.append(form);
-    form.requestSubmit();
-  }
-
-  /** Commands that depend on the current page: (un)pinning its lecture. */
-  private get actions(): GlobalItem[] {
-    if (!this.hasPinActionValue) {
-      return [];
+    const paths = { pin: this.pinPathValue, unpin: this.unpinPathValue };
+    if (await submitPinToggle(result.pin, paths)) {
+      // Pinning touches the user, which makes the cached data outdated.
+      forgetData(this.meUrlValue);
+      await this.refresh(true);
     }
-    return [this.pinnedValue ? this.unpinActionValue : this.pinActionValue];
   }
 
   private get urls(): { me: string; catalog: string } {
@@ -311,12 +324,4 @@ export default class extends Controller {
       modifier.textContent = "⌘";
     }
   }
-}
-
-function hiddenInput(name: string, value: string): HTMLInputElement {
-  const input = document.createElement("input");
-  input.type = "hidden";
-  input.name = name;
-  input.value = value;
-  return input;
 }

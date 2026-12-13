@@ -135,22 +135,22 @@ RSpec.describe("CommandPalette", type: :request) do
         .to eq([1, 1, 2])
     end
 
-    it "lists favorites first, by course and with the newest term first" do
+    it "lists pinned lectures first, by course and with the newest term first" do
       course = create(:course)
       summer = create(:term, :summer, year: 2025)
       winter = create(:term, :winter, year: 2025)
       older = create(:term, :winter, year: 2024)
-      favorites = [summer, older, winter].map do |term|
+      pinned = [summer, older, winter].map do |term|
         create(:lecture, :released_for_all, course: course, term: term)
       end
       other = create(:lecture, :released_for_all)
-      user.favorite_lectures << favorites
+      user.favorite_lectures << pinned
       create(:lecture_bookmark, lecture: other, user: user)
 
       get command_palette_me_path
 
       expect(response.parsed_body["lectures"].pluck("id"))
-        .to eq([favorites[2], favorites[0], favorites[1], other].map(&:id))
+        .to eq([pinned[2], pinned[0], pinned[1], other].map(&:id))
     end
 
     it "labels the pages in the user's locale and finds them in all locales" do

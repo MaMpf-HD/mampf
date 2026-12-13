@@ -12,7 +12,8 @@ module CommandPaletteGlobals
 
   ALL = [
     global("start", "bi-house", ->(_user) { ROUTES.root_path }),
-    global("lecture_search", "bi-journal-text", ->(_user) { ROUTES.search_lectures_path }),
+    global("lecture_search", "bi-journal-text",
+           ->(_user) { ROUTES.root_path(anchor: "lecture-search") }),
     global("search", "bi-search", ->(_user) { ROUTES.search_index_path }),
     global("comments", "bi-chat-quote", ->(_user) { ROUTES.comments_path }),
     global("notifications", "bi-bell", ->(_user) { ROUTES.notifications_path }),

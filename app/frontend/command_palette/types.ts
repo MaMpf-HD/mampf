@@ -6,7 +6,7 @@ export interface LectureEntry {
   term: string | null;
   /** Distance of the lecture's term to the current term. */
   term_distance: number | null;
-  favorite?: boolean;
+  pinned?: boolean;
   participation?: Participation;
   destinations?: Record<string, string>;
 }
@@ -22,14 +22,13 @@ export interface DestinationInfo {
   keywords: string[];
 }
 
-/** A page outside of lectures, e.g. "Profile", or an action like "Pin LA 2". */
+/** A page outside of lectures, e.g. "Profile". */
 export interface GlobalItem {
   key: string;
   icon: string;
   label: string;
   keywords: string[];
   path: string;
-  method: string;
 }
 
 export interface UserPayload {
@@ -86,12 +85,11 @@ export interface PaletteIndex {
   lectures: IndexedLecture[];
   destinations: Map<string, IndexedDestination>;
   globals: IndexedGlobal[];
-  actions: IndexedGlobal[];
   recent: IndexedRecent[];
 }
 
-export type ResultGroup = "favorites" | "recent" | "lectures" | "lecturePages"
-  | "goTo" | "actions";
+export type ResultGroup = "pinned" | "recent" | "lectures" | "lecturePages"
+  | "goTo";
 
 /** One option in the palette. */
 export interface PaletteResult {
@@ -103,6 +101,12 @@ export interface PaletteResult {
   /** Secondary text that is shown in smaller font for a palette entry. */
   detail: string;
   path: string;
-  method: string;
+  /** Set for lectures, which can be pinned right in the palette. */
+  pin?: PinState;
   score: number;
+}
+
+export interface PinState {
+  lectureId: number;
+  pinned: boolean;
 }

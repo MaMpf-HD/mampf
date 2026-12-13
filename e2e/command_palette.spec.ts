@@ -163,26 +163,58 @@ test.describe("command palette", () => {
       await expect(page).toHaveURL(`/lectures/${lecture.id}`);
     });
 
-  test("pins and unpins the open lecture",
-    async ({ factory, student: { page } }) => {
-      const lecture = await createLecture(factory);
+  test("leads to the lecture search on the start page",
+    async ({ student: { page } }) => {
       const palette = new CommandPalette(page);
-      const pin = palette.option("Pin AdvCalc");
-      const unpin = palette.option("Unpin AdvCalc");
-      const favorite = palette.group("Favorites").getByRole("option", { name: /^AdvCalc/ });
 
-      await palette.goto(`/lectures/${lecture.id}`);
-      await palette.open();
+      await palette.goto("/support");
+      await palette.search("bookmark");
+      await palette.option("Lecture search").click();
+      await expect(page).toHaveURL(/\/#lecture-search$/);
+      await expect(page.getByTestId("lecture-search")).toBeVisible();
+    });
+
+  test("pins and unpins a lecture right in its search result",
+    async ({ factory, student: { page } }) => {
+      await createLecture(factory);
+      const palette = new CommandPalette(page);
+      const result = palette.option(/^AdvCalc/);
+      const pin = result.getByRole("button", { name: "Pin lecture" });
+      const unpin = result.getByRole("button", { name: "Unpin lecture" });
+      const pinned = palette.group("Pinned").getByRole("option", { name: /^AdvCalc/ });
+
+      await palette.goto("/");
+      await palette.search("advcalc");
       await pin.click();
       await expect(page.getByText("AdvCalc pinned.")).toBeVisible();
+      await expect(unpin).toBeVisible();
+      await expect(palette.dialog).toBeVisible();
 
-      await palette.open();
-      await expect(favorite).toBeVisible();
+      // Clicking works only if the message is in front of the backdrop.
+      await page.getByRole("button", { name: "Close" }).click();
+      await expect(page.getByText("AdvCalc pinned.")).toBeHidden();
+
+      await palette.input.fill("");
+      await expect(pinned).toBeVisible();
+      await palette.input.fill("advcalc");
       await unpin.click();
       await expect(page.getByText("AdvCalc unpinned.")).toBeVisible();
-
-      await palette.open();
       await expect(pin).toBeVisible();
-      await expect(favorite).toHaveCount(0);
+
+      await palette.input.fill("");
+      await expect(pinned).toHaveCount(0);
+    });
+
+  test("pins the active result with Shift+Enter",
+    async ({ factory, student: { page } }) => {
+      await createLecture(factory);
+      const palette = new CommandPalette(page);
+
+      await palette.goto("/");
+      await palette.search("advcalc");
+      await palette.input.press("Shift+Enter");
+      await expect(page.getByText("AdvCalc pinned.")).toBeVisible();
+      await expect(palette.option(/^AdvCalc/)
+        .getByRole("button", { name: "Unpin lecture" })).toBeVisible();
     });
 });

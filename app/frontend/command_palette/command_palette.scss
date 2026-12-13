@@ -48,6 +48,17 @@
         background: var(--bs-primary-bg-subtle);
     }
 
+    // Unpinned lectures show their pin faintly, until the row is in focus.
+    .command-palette-pin:not([data-pinned="true"]) {
+        opacity: 0.4;
+    }
+
+    &:hover .command-palette-pin,
+    &[aria-selected="true"] .command-palette-pin,
+    .command-palette-pin:hover {
+        opacity: 1;
+    }
+
     mark {
         padding: 0;
         background: none;

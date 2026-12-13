@@ -18,7 +18,7 @@ const Boost = {
   BOOKMARKED: 1.1,
   CATALOG: 1,
   /** Pinned lectures. */
-  FAVORITE: 1.05,
+  PINNED: 1.05,
   RECENT: 0.95,
   /** A lecture page found by the action only, e.g. "exercises", see bareDestinationResults. */
   IMPLIED_LECTURE: 0.85,
@@ -44,17 +44,16 @@ const MAX_LECTURES_WITH_PAGES = 5;
 const LECTURES_FOR_BARE_DESTINATION = 3;
 
 const GROUP_LIMITS: Record<ResultGroup, number> = {
-  favorites: 8,
+  pinned: 8,
   recent: 5,
   lectures: 6,
   lecturePages: 8,
   goTo: 6,
-  actions: 3,
 };
 
 /**
- * Lectures, lecture pages ("la2 exercises", "übungen la 2", "skript"), globals,
- * actions and recent results for the query, grouped and best first; an empty
+ * Lectures, lecture pages ("la2 exercises", "übungen la 2", "skript"), globals
+ * and recent results for the query, grouped and best first; an empty
  * query gets suggestions().
  */
 export function rank(query: string, index: PaletteIndex): PaletteResult[] {
@@ -68,25 +67,23 @@ export function rank(query: string, index: PaletteIndex): PaletteResult[] {
     ...lecturePageResults(tokens, index),
     ...bareDestinationResults(tokens, index),
     ...globalResults(tokens, index.globals, "goTo"),
-    ...globalResults(tokens, index.actions, "actions"),
     ...recentResults(tokens, index),
   ]);
 }
 
 /** What the palette shows before anything is typed. */
 function suggestions(index: PaletteIndex): PaletteResult[] {
-  const favorites = index.lectures
-    .filter(indexed => indexed.lecture.favorite === true)
-    .map(indexed => lectureResult(indexed.lecture, "favorites", ScoreTier.EXACT))
-    .slice(0, GROUP_LIMITS.favorites);
-  const favoriteIds = new Set(favorites.map(result => result.id));
+  const pinned = index.lectures
+    .filter(indexed => indexed.lecture.pinned === true)
+    .map(indexed => lectureResult(indexed.lecture, "pinned", ScoreTier.EXACT))
+    .slice(0, GROUP_LIMITS.pinned);
+  const pinnedIds = new Set(pinned.map(result => result.id));
   const recent = index.recent
     .map(indexed => indexed.result)
-    .filter(result => !favoriteIds.has(result.id))
+    .filter(result => !pinnedIds.has(result.id))
     .slice(0, GROUP_LIMITS.recent);
-  const actions = index.actions.map(indexed => globalResult(indexed, "actions", ScoreTier.EXACT));
 
-  return [...favorites, ...recent, ...actions];
+  return [...pinned, ...recent];
 }
 
 function lectureResults(tokens: string[], lectures: IndexedLecture[]): PaletteResult[] {
@@ -213,7 +210,7 @@ function lectureWeight(indexed: IndexedLecture): number {
 
 function roleBoost(indexed: IndexedLecture): number {
   const boost = indexed.mine ? participationBoost(indexed.lecture.participation) : Boost.CATALOG;
-  return indexed.lecture.favorite === true ? boost * Boost.FAVORITE : boost;
+  return indexed.lecture.pinned === true ? boost * Boost.PINNED : boost;
 }
 
 function participationBoost(participation: Participation | undefined): number {

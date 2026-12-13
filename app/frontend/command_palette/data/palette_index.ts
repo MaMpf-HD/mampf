@@ -13,7 +13,7 @@ import type { PaletteData } from "./palette_data";
  * first the user's lectures, then the rest of the catalog.
  */
 export function buildIndex(
-  data: PaletteData, recentIds: string[], actions: GlobalItem[],
+  data: PaletteData, recentIds: string[],
 ): PaletteIndex {
   const myIds = new Set(data.user.lectures.map(lecture => lecture.id));
   const catalogOnly = data.catalog.filter(lecture => !myIds.has(lecture.id));
@@ -32,7 +32,6 @@ export function buildIndex(
       return [info.key, indexed];
     })),
     globals: data.user.globals.map(indexGlobal),
-    actions: actions.map(indexGlobal),
     recent: [],
   };
   index.recent = resolveRecent(recentIds, index).map(indexRecent);
@@ -51,7 +50,7 @@ function resolveRecent(ids: string[], index: PaletteIndex): PaletteResult[] {
     const { kind, key, destinationKey } = parseResultId(id);
     if (kind === "global") {
       const global = index.globals.find(indexed => indexed.item.key === key);
-      if (global && global.item.method === "get") {
+      if (global) {
         results.push(globalResult(global, "recent", 0));
       }
       continue;
