@@ -108,6 +108,7 @@ RUN bundle config set --global build.or-tools --with-or-tools-dir=/opt/or-tools
 RUN which node && node --version && which yarn && yarn --version
 
 COPY --chown=$USERNAME Gemfile Gemfile.lock package.json yarn.lock .yarnrc.yml /workspaces/mampf/
+COPY --chown=$USERNAME vendor/gems /workspaces/mampf/vendor/gems
 
 ARG CI_BUILD
 RUN if [ "$CI_BUILD" = "true" ]; then \
