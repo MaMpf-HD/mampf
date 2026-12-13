@@ -7,7 +7,7 @@
       aria-expanded="false"
       aria-label="<%= t("navbar.account_menu") %>"
     >
-      <%= render(AvatarComponent.new(user: @user)) %>
+      <%= render(AvatarComponent.new(name: display_name)) %>
     </button>
 
     <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2">

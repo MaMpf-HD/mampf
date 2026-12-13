@@ -15,6 +15,25 @@ RSpec.describe(AvatarDropdownComponent, type: :component) do
     render_menu(user).css("a.dropdown-item").map { |link| link.text.strip }
   end
 
+  describe "avatar initials" do
+    def initials(user)
+      render_menu(user).at_css(".user-avatar").text
+    end
+
+    it "prefers first and last name over the display name" do
+      user = build(:user, first_name: "Ada", last_name: "Lovelace",
+                          name: "Countess")
+      expect(initials(user)).to eq("AL")
+    end
+
+    it "falls back to the name, then the email" do
+      no_full_name = { first_name: nil, last_name: nil }
+      expect(initials(build(:user, name: "max", **no_full_name))).to eq("M")
+      expect(initials(build(:user, name: nil, email: "x@example.com",
+                                   **no_full_name))).to eq("X")
+    end
+  end
+
   it "shows the role links only to users having the role" do
     support_labels = link_labels(build(:user, support: true))
     expect(support_labels).to include("Support")
