@@ -9,8 +9,15 @@ module CommandPaletteCatalog
     Rails.cache.fetch(["command_palette/catalog", version]) do
       distances = term_distances
       Lecture.published.includes(:course, :term)
+             .sort_by { |lecture| sort_key(lecture) }
              .map { |lecture| entry(lecture, distances) }
     end
+  end
+
+  # Newest term first; the id keeps lectures of the same term (and thus equal
+  # term_distance) in a stable order.
+  def sort_key(lecture)
+    [-(lecture.term&.begin_date || Date.new(0)).jd, lecture.id]
   end
 
   # The fields by which the palette finds and shows a lecture.
