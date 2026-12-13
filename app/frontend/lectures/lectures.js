@@ -19,7 +19,7 @@ $(document).on("turbo:load", function () {
     $("#secondnav").show();
     $("#lecturesDropdown").appendTo($("#secondnav"));
     $("#notificationDropdown").appendTo($("#secondnav"));
-    $("#searchField").appendTo($("#secondnav"));
+    $("#navbarActions").appendTo($("#secondnav"));
     $("#avatarDropdown").appendTo($("#secondnav"));
     $("#second-admin-nav").show();
     $("#adminDetails").appendTo($("#second-admin-nav"));
@@ -41,7 +41,7 @@ $(document).on("turbo:load", function () {
     $("#secondnav").hide();
     $("#lecturesDropdown").appendTo($("#firstnav"));
     $("#notificationDropdown").appendTo($("#firstnav"));
-    $("#searchField").appendTo($("#firstnav"));
+    $("#navbarActions").appendTo($("#firstnav"));
     $("#avatarDropdown").appendTo($("#firstnav"));
     $("#second-admin-nav").hide();
     $("#teachableDrop").appendTo($("#first-admin-nav"));
