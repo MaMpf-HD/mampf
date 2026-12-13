@@ -36,7 +36,7 @@ class CommandPaletteUserData
 
     # Lecture entries, ordered by pinned lectures first, then by term and title.
     def lecture_entries
-      openable = lectures.select { |lecture| openable?(lecture) }
+      openable = lectures.select { |lecture| lecture.published_or_edited_by?(@user) }
       pinned, others = openable.partition { |lecture| pinned?(lecture) }
       sorted = pinned.sort_by { |lecture| [sort_title(lecture), -term_begin(lecture)] } +
                others.sort_by { |lecture| [-term_begin(lecture), sort_title(lecture)] }
@@ -60,10 +60,6 @@ class CommandPaletteUserData
 
     def board
       @board ||= Dashboard::Board.new(user: @user, term: nil)
-    end
-
-    def openable?(lecture)
-      lecture.published? || staff?(lecture)
     end
 
     def term_distances

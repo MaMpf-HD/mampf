@@ -655,6 +655,11 @@ class Lecture < ApplicationRecord
     false
   end
 
+  # Unpublished lectures are only open to admins and the lecture's editors.
+  def published_or_edited_by?(user)
+    published? || user.admin? || edited_by?(user)
+  end
+
   # Trix leaves wrapper markup ("<div><br></div>") behind for an editor that was
   # emptied again, which a plain #present? would count as content.
   def home_intro_present?

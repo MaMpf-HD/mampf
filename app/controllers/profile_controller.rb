@@ -66,7 +66,7 @@ class ProfileController < ApplicationController
 
   def subscribe_lecture
     @success = false
-    unless lecture_visible_to_user?
+    unless @lecture.published_or_edited_by?(current_user)
       @unpublished = true
       return
     end
@@ -80,7 +80,7 @@ class ProfileController < ApplicationController
   end
 
   def pin_lecture
-    unless lecture_visible_to_user?
+    unless @lecture.published_or_edited_by?(current_user)
       head :forbidden
       return
     end
@@ -165,12 +165,6 @@ class ProfileController < ApplicationController
       @current = !@parent.in?(["lectureSearch", "inactive",
                                "next_term_subscribed", "next_term_registered"])
       redirect_to root_path unless @lecture
-    end
-
-    # Unpublished lectures are only open to admins and the lecture's editors.
-    def lecture_visible_to_user?
-      @lecture.published? || current_user.admin ||
-        @lecture.edited_by?(current_user)
     end
 
     def respond_to_pin(message_key)
