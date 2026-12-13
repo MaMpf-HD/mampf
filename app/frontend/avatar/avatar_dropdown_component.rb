@@ -41,7 +41,7 @@ class AvatarDropdownComponent < ViewComponent::Base
       items
     end
 
-    def item(path, icon, label, active: request.path == path)
+    def item(path, icon, label, active: current_page?(path))
       Item.new(path: path, icon: icon, label: label, active: active)
     end
 end
