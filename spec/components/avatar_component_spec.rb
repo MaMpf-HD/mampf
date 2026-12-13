@@ -32,6 +32,10 @@ RSpec.describe(AvatarComponent, type: :component) do
     expect(initials_for(name: " (Ada) 🇩🇪　Lovelace ")).to eq("AL")
   end
 
+  it "ignores words starting with a digit" do
+    expect(initials_for(name: "3rd Tutor Smith 2")).to eq("TS")
+  end
+
   it "shows a question mark if there is nothing to take letters from" do
     expect(initials_for(name: "🎉", email: "")).to eq("?")
   end
