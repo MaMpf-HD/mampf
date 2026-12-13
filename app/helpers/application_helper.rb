@@ -307,24 +307,12 @@ module ApplicationHelper
   # https://gist.github.com/mynameispj/5692162
   ACTIVE_CSS_CLASS = "active-item".freeze
 
-  def get_class_for_project(project)
-    request.params["project"] == project ? ACTIVE_CSS_CLASS : ""
-  end
-
   def get_class_for_path(path)
     request.path == path ? ACTIVE_CSS_CLASS : ""
   end
 
   def get_class_for_path_startswith(path)
     request.path.starts_with?(path) ? ACTIVE_CSS_CLASS : ""
-  end
-
-  def get_class_for_any_path(paths)
-    paths.include?(request.path) ? ACTIVE_CSS_CLASS : ""
-  end
-
-  def get_class_for_any_path_startswith(paths)
-    paths.any? { |path| request.path.starts_with?(path) } ? ACTIVE_CSS_CLASS : ""
   end
 
   def truncate_result(result, length = 40)
