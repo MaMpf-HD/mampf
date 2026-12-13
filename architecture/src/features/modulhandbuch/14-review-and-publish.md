@@ -108,7 +108,7 @@ Disabled while there are unsaved changes ("Save first").
 ## Small Decisions
 
 1. Three statuses (`created` / `checked` / `published`), set by hand. `created` / `checked` by anyone who may edit; `published` only with the release right.
-2. Saving never changes the status. History records who changed what.
+2. Saving never changes the status. It sets `updated_by_id` (see [History](18-history.md)).
 3. `issue_date` must be set before publishing a handbook (old: the "Datum muss noch aktualisiert werden!" note was easy to forget).
 4. Unpublished descriptions do not block handbook publishing; they are listed and left out.
 5. Bulk publish of a whole term's handbooks (R6) for the semester start.

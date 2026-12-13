@@ -55,6 +55,8 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
+| `created_by_id` | DB column, nullable | MaMpf `User` who created it (also by cloning) |
+| `updated_by_id` | DB column, nullable | MaMpf `User` who saved last; not set by cloning (see [History](18-history.md)) |
 | `section_entries` | Association | Where this `ModuleEdition` is listed |
 | `handbooks` | Association | `Handbook`s listing it (through `section_entries`) |
 | `ects_value` | Method | Leading number of `ects` (`"3 ÜK"` → 3), `nil` if none; for sorting and filtering, never stored |
@@ -128,7 +130,7 @@ stateDiagram-v2
 - `abbreviation` from `Kürzel`, as typed (e.g. `IMS` in the IMS record of SoSe 2026). The placeholder "info-kürzel" becomes empty.
 - `language` from the filled fields; Lehrsprache is free text ("English") and only used as a tie‑breaker.
 - `responsible_user_id`: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against users; no match → empty, listed in the import report. The text itself goes to `internal_remarks`.
-- `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") start the history if they can be matched.
+- `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") → `created_by_id` / `updated_by_id` if they can be matched, else empty.
 
 ---
 
@@ -162,7 +164,7 @@ Two admins cloning into the same term at once: both see "missing" and both inser
 | Second language of every field (DE/EN pairs) | One language per `ModuleEdition` |
 | LV-Nr. (EN), Leistungspunkte (EN) | One value is enough |
 | `prerequisites`, `sugknowledge`, `objective` (JSON) | Obsolete since WS 2015/16 |
-| Course Source (Quelle) | Derived from history and `cloned_from` |
+| Course Source (Quelle) | Derived from `cloned_from`, `updated_by_id` and timestamps (see [History](18-history.md)) |
 | `sws_vorlesung`, `sws_uebung`, `leistungspunkte_lsf`, `typ_veranstaltung_lsf`, `lsfsort`, LSF-Sortierung | **TODO: verify if still needed (LSF replaced by heiCO since SoSe 2024). Do not implement anything related to this.** |
 
 ---

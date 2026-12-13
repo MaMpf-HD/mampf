@@ -40,7 +40,7 @@ Edit one `ModuleEdition` (one module in one term).
 2. Hint: "Translate name and text fields; the handbook prints them as entered." Nothing is translated automatically.
 
 **D8. See who changed it**
-- **History** panel at the bottom (see [History](18-history.md)).
+- "Last changed <date> · <name>" at the bottom (see [History](18-history.md)).
 
 ---
 
@@ -72,7 +72,7 @@ Literature      [Daten, David. Lecture notes on …          ]
 Responsible     [Dr. David Daten ▾]
 Remarks         [                                           ]
 Status  ( ○ created | ◐ checked | ● published )         [Cancel] [Save]
-History ▸
+Last changed 15.10.2026 · P.-Schmid
 ```
 
 - Status buttons (see [Review & Publish](14-review-and-publish.md)) are disabled while there are unsaved changes.

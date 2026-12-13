@@ -30,7 +30,6 @@
 | Export: Draft PDF, Official PDF, LaTeX (draft / official) | Draft PDF, PDF, Output (Latex) |
 | Publish / unpublish (warns about unpublished descriptions) | new |
 | Public link (page / embed / JSON) | Output_Html docs |
-| History panel | `History` field (Gruppierung, Latex) |
 | Clone to another term | `copy to next Semester` |
 | Delete handbook | new |
 
@@ -89,7 +88,6 @@
 | Details: module (link to curriculum module) | `Kürzel / Code` | ✓ | R, no link | – | – |
 | Details: copied from, other terms | new | ✓ | only to `own` descriptions | – | – |
 | Details: responsible, created / changed (who, when) | `Erstellt` / `Geändert` | ✓ | ✓ | – | – |
-| History | none (Modul form has no `History`) | ✓ | ✓ | – | – |
 
 ### Curriculum modules (Dean only)
 
@@ -111,7 +109,7 @@
 | Deactivate / reactivate | new (old: note in `Info`, e.g. "nicht mehr im MHB") |
 | Delete (only if no descriptions) | `delete` / `[n]` |
 | Descriptions per term (links to description edit) | Course (Liste) filtered by Code |
-| Details, history | `tst_create` / `tst_change`, `History` |
+| Details: created / last changed | `tst_create` / `tst_change` |
 
 ### Study programs (Dean only)
 
@@ -131,7 +129,7 @@
 | Delete | `delete` / `[n]` |
 | Handbooks per term (links to editor) | new |
 | Public URL | Output_Html `id_modulhandbuch` |
-| History | `History` |
+| Created / last changed | `tst_create` / `tst_change` |
 
 ### Public handbook
 

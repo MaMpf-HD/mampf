@@ -67,13 +67,12 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 ## 8. Dropped features
 
 - [ ] **Abfragen** (raw SQL with Excel export) belongs to the generic "Portfolio" framework (`portfolio.iwr…`), not to the handbook. **Planned: drop it** (replaced by filters + CSV export). Confirm nobody uses stored queries (the list is empty in the PDFs). → [Old system: all screens](20-old-handbook-system-all-screens.md)
-- [ ] **Git Export**: OK to replace by export snapshots ([Future Extensions](09-future-extensions.md))?
+- [x] ~~**Git Export**~~ → dropped: only the final version per term counts; Header / Footer live in the export template. → [History](18-history.md)
 
 ## 9. History
 
-- [ ] Full history (old → new per change) or only "created / updated by"? Decides whether History flows Hi3 / Hi4 are possible. Is the old `History` field (old / new per field) actually used? → [History](18-history.md), [Domain Model](01-domain-model.md#cloning-export-access)
-- [ ] **TODO after the decision:** define the History model (e.g., `versions` table) in [Domain Model](01-domain-model.md) and add `versions.json` to the [mock data](../../mock_data/modulhandbuch/README.md), matching the existing records (field changes, status changes, structure events like "IAD removed from Wahlmodule Informatik").
-- [ ] **Mockups with history** (update once `versions.json` exists): [Description edit](../../mockups/modulhandbuch/description-edit.html), [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) (History panel), [Study program detail](../../mockups/modulhandbuch/study-program-detail.html) — for now these show only created / last changed / published from timestamps, or a placeholder. [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) also has a history block and is not on mock data yet (see §10).
+- [x] ~~Full history or only "created / updated by"?~~ → **Only the final version per term** (staff: changes during a term don't matter). No `versions` table; timestamps + `updated_by_id` on `ModuleEdition`. → [History](18-history.md)
+- [x] ~~Mockups: remove the History panels~~ → done; description edit shows created / last changed in Details, mock data already has `created_by_id` / `updated_by_id`.
 
 ## 10. Mockups not yet on mock data
 
@@ -83,7 +82,7 @@ Already on [mock data](../../mock_data/modulhandbuch/README.md): master data (mo
 - [ ] **[Import report](../../mockups/modulhandbuch/import-report.html):** waits for the migration decisions (see §3 and §4: code clean‑up, placeholder codes, lecturer matching).
 - [ ] **[Index](../../mockups/modulhandbuch/index.html):** works as the start page; recheck its texts and links once the other pages are final.
 - [ ] **[Public handbook](../../mockups/modulhandbuch/public-handbook.html)** (and [Public module](../../mockups/modulhandbuch/public-module.html)): unclear what the public pages should look like; no existing site to compare with yet. Depends on the old‑links question in §7.
-- [ ] **[Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html):** convert after the History decision (§9), since a large part of the page is history.
+- [ ] **[Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html):** History block removed (§9); convert to mock data.
 
 ## 11. Rights per screen (next step)
 

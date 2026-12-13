@@ -135,7 +135,7 @@ A semester, e.g., "WS 2026/27". Existing MaMpf model, no changes.
 |-----|-----|
 | Fachgebiet table | Enum `subject_area` on `CurriculumModule` |
 | Course Cycle table | Old values: other, SS, WS, WS/SS. Not referenced by the Modul edit form (Turnus is free text there), so dropped. `cycle` on `ModuleEdition` comes from Turnus |
-| Course Source table | Old values: 01 Admin, 02 Semester‑Copy, 03/04 Dozent, 05 Test. Not in the Modul edit form → the old system set it itself. Derived: Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = who edited last (needs History); Test = not migrated |
+| Course Source table | Old values: 01 Admin, 02 Semester‑Copy, 03/04 Dozent, 05 Test. Not in the Modul edit form → the old system set it itself. Derived: Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = not migrated |
 | Fachgebiet on the per‑semester Modul | Belongs to `CurriculumModule`, not to the term |
 
 ```admonish warning "⚑ To verify: lookup values move from the UI into code"

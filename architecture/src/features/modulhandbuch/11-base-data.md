@@ -103,7 +103,7 @@ Notes         [ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB ]
 Descriptions per term
   WS 2025/26  Advanced Machine Learning  en  published  BSc 100%, MSc DaCS   → open
   SS 2025     …
-History  ▸
+Last changed 15.10.2026 · P.-Schmid
 ```
 
 - "Descriptions per term": each `ModuleEdition` with name, language, status, handbooks. Replaces looking the module up in the old Course list over all semesters.
@@ -140,7 +140,7 @@ Info              [MHB für den Bachelor 100% Angewandte Informatik nach der alt
 Handbooks
   WS 2025/26  published   → open
   SS 2025     published   → open
-History  ▸
+Last changed 15.10.2026 · P.-Schmid
 ```
 
 ### Read-only view

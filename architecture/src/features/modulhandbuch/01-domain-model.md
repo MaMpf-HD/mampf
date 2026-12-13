@@ -33,7 +33,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | `Handbook::CloneService` | Service | Copies a `Handbook` into a target term; find‑or‑create `ModuleEdition`s. "Prepare a term" runs it for many programs at once |
 | `Handbook::Exporter` | Service | Renders a `Handbook` (draft = all, official = published only) through a template; also single `ModuleEdition`s |
 | `HandbookAbility` | Ability (CanCanCan) | Permissions per action; roles see [Roles & Permissions](00c-roles-and-permissions.md) |
-| History | TBD (e.g., versions table) | Who changed what and when, on all models above. For module texts this is **new** (the old Modul form had no History). See [History](18-history.md) |
+| History | No table | Only the final version per term counts: timestamps, plus `updated_by_id` on `ModuleEdition`; no change log. See [History](18-history.md) |
 
 ## Old System → New
 
@@ -48,10 +48,10 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Zusammenstellung | `SectionEntry` | |
 | Latex Elemente / Layout | `Handbook` front matter + export template | Header → template per language or `latex_header`; Footer → template; Intro → `title`, `subtitle`, `issue_date` + `intro` (LaTeX). See [LaTeX](22-latex.md) |
 | Course Cycle | — (dropped) | Old values: other, SS, WS, WS/SS. Not used by the Modul edit form; the Turnus text ("every winter semester") becomes `cycle` on `ModuleEdition` |
-| Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = who edited last (**needs History**); Test = not migrated |
+| Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = not migrated |
 | LSF‑Sortierung + LSF fields | — | **TODO: verify if still needed (LSF replaced by heiCO since SoSe 2024). Do not implement.** |
 | Abfragen | — | Dropped; filters + CSV export instead |
-| Git Export | Export snapshots | [Future extension](09-future-extensions.md) |
+| Git Export | Dropped | Header / Footer in the export template (code); see [History](18-history.md) |
 
 ## Linking Concepts
 

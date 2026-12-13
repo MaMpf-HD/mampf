@@ -27,4 +27,4 @@ An optional link from a `ModuleEdition` to the `Lecture` that teaches it, e.g., 
 
 ## Export snapshots
 
-Keep a copy of every official export (replaces the old Git Export), so an issued PDF can be reproduced later.
+Keep a copy of every official export, so an issued PDF can be reproduced later.

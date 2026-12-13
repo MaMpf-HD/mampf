@@ -409,7 +409,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="dropdown">
         <button class="btn btn-default btn-icon" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
         <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#history"><i class="bi bi-clock-history"></i>History</a></li>
           <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#publicLink"><i class="bi bi-link-45deg"></i>Public link</a></li>
           <li class="admin-only"><a class="dropdown-item" href="#" id="langToggle"><i class="bi bi-translate"></i><span id="langLabel"></span></a></li>
           <li class="admin-only"><hr class="dropdown-divider"></li>
@@ -529,15 +528,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><a class="btn btn-danger-o" id="delGo" href="handbooks-list.html">Delete handbook</a></div>
 </div></div></div>
 
-<!-- History -->
-<div class="offcanvas offcanvas-end" tabindex="-1" id="history" style="width:460px">
-  <div class="offcanvas-header"><h2 class="offcanvas-title">History</h2><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
-  <div class="offcanvas-body">
-    <select class="filter mb-3"><option>All changes</option><option>Structure</option><option>Front matter</option><option>Status</option></select>
-    <!-- Created / published only; full history waits for the History model (To Verify §9) -->
-    <ul class="timeline" id="histList"></ul>
-  </div>
-</div>
 
 
 
@@ -904,12 +894,6 @@ $('#delText').innerHTML = H.status === 'published'
   ? 'A published handbook cannot be deleted. Unpublish it first.'
   : `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${plural(SECTIONS.length, 'section')}</b> and <b>${plural(nEntries, 'entry', 'entries')}</b>. Module descriptions stay.`;
 $('#delGo').classList.toggle('disabled', H.status === 'published');
-
-/* History: created / published from timestamps only */
-const hist = [];
-if (H.published_at) hist.push([H.published_at, 'Published']);
-hist.push([H.created_at, SRC ? `Cloned from ${SRC.term.short}` : 'Created']);
-$('#histList').innerHTML = hist.map(([t, what]) => `<li><span class="dot"></span><div><span class="when">${day(t)}</span></div><div class="what">${esc(what)}</div></li>`).join('');
 
 $('#langToggle').onclick = e => { e.preventDefault(); toast('Language changes labels and section titles of this handbook only'); };
 document.addEventListener('rolechange', render);

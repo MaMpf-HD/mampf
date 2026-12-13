@@ -89,7 +89,7 @@ There is no handbook record per semester. "Informatik BSc 100%, SoSe 2026" is on
 - `[n]` instead of `delete`: probably the number of Gruppierungen over all semesters (MaM: 1; Informatik BSc 100%, valid since WiSe 2021/22: 64 ≈ 11 semesters × 5–6). So a Modulhandbuch can never be deleted once it was used.
 - `History` is a text log, one block per save: `[2022-11-14 11:14:26] user_id:[42]`, then `[info][new]: <new value>`. It holds the field name and the new value; the user appears only as an id.
 
-→ `StudyProgram` (`name`, `short_name`, `default_language`, `expires_on`, `info`). The log → [History](18-history.md).
+→ `StudyProgram` (`name`, `short_name`, `default_language`, `expires_on`, `info`). The log is dropped → [History](18-history.md).
 
 ### 2. Latex Elemente: front matter and template
 
@@ -162,7 +162,7 @@ So reordering Gruppierungen can move a chapter heading to the wrong place, and t
 | Date edited inside LaTeX | Easy to forget (note in `Info`) | `issue_date` field, required before publishing |
 | `Name/Kurz DE + EN` | EN mostly empty | One language per handbook |
 | `Info` describes hidden LaTeX | Notes go stale | Intro / outro visible in the editor |
-| History as text log with user ids | Hard to read, missing on Modul | [History](18-history.md) |
+| History as text log with user ids; Git Export of LaTeX | Hard to read, missing on Modul | Dropped: final version per term only, "last changed by" ([History](18-history.md)) |
 | Same screens in Course and Modulhandbuch tab | Small differences between copies | One screen; roles decide the actions |
 
 

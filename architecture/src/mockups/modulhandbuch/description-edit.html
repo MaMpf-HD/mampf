@@ -435,11 +435,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <div class="side-title">Details</div>
         <dl class="kv" style="grid-template-columns:100px 1fr" id="details"></dl>
       </div>
-      <div class="side-block">
-        <div class="side-title">History</div>
-        <!-- Only created / last changed for now; full history waits for the History model (To Verify §9) -->
-        <ul class="timeline" id="history"></ul>
-      </div>
     </aside>
   </div>
 </main>
@@ -668,7 +663,7 @@ function renderPreview(lang) {
 renderPreview(e.language === 'en' ? 'en' : 'de');
 $('#pdfBtn').onclick = () => exportModulePage(e);
 
-/* Details + history (created / last changed only) */
+/* Details: created / last changed (no change log, see History doc) */
 const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);
 $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.html?id=${e.module.id}">${esc(e.module.code)}</a> · ${e.module.active ? 'active' : 'inactive'}</dd>
   <dt>Subject</dt><dd>${esc(D.subjectLabel[e.module.subject_area])}</dd>
@@ -678,10 +673,6 @@ $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.
   <dt>Changed</dt><dd>${day(e.updated_at)} · ${who(e.updatedBy)}</dd>
   <dt>Other terms</dt><dd><select class="filter" id="otherTerms" style="min-width:0;height:28px">${others.map(x => `<option value="${x.id}" data-ed="${x.id}" ${x === e ? 'selected' : ''}>${esc(x.term.short)}</option>`).join('')}</select></dd>`;
 $('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${ev.target.value}`;
-const hist = [];
-if (e.updated_at !== e.created_at) hist.push([e.updatedBy, e.updated_at, `Changed · status ${e.status}`]);
-hist.push([e.createdBy, e.created_at, src ? `Copied from ${src.term.short}` : 'Created']);
-$('#history').innerHTML = hist.map(([u, t, what]) => `<li><span class="dot"></span><div><span class="who">${who(u)}</span> <span class="when">· ${day(t)}</span></div><div class="what">${esc(what)}</div></li>`).join('');
 
 /* Status + save */
 let status = e.status, dirty = false;

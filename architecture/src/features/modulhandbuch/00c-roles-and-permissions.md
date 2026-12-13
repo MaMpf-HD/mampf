@@ -66,7 +66,7 @@ One person can hold both roles.
 | Draft PDF, official PDF, check render of a handbook | Modulhandbuch | ✓ | – |
 | Publish / unpublish a `Handbook` | none (new) | ✓ | – |
 | Single module PDF | all tabs | ✓ | ✓ |
-| See history of a record | edit forms | ✓ | ✓ |
+| See who changed a record last | edit forms (`Erstellt` / `Geändert`) | ✓ | ✓ |
 | Public handbook / module pages (published only) | Output → Html | anyone | anyone |
 
 Outside the handbook:
