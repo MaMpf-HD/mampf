@@ -216,12 +216,11 @@ export default class extends Controller {
       return;
     }
     const isK = event.key.toLowerCase() === "k" || event.code === "KeyK";
-    const isJ = event.key.toLowerCase() === "j" || event.code === "KeyJ";
-    if (!isK && !isJ) {
+    if (!isK) {
       return;
     }
     const target = event.target as Element | null;
-    if (isK && target?.closest(OWN_CTRL_K_SELECTOR)) {
+    if (target?.closest(OWN_CTRL_K_SELECTOR)) {
       return;
     }
 
