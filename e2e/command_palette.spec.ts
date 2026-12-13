@@ -17,6 +17,8 @@ test.describe("command palette", () => {
       const lecture = await createLecture(factory);
       await factory.create("lecture_bookmark", [],
         { lecture_id: lecture.id, user_id: user.id });
+      await factory.create("lecture_medium", ["with_lecture_by_id", "released"],
+        { lecture_id: lecture.id, sort: "Exercise" });
       const palette = new CommandPalette(page);
 
       await palette.goto("/");
