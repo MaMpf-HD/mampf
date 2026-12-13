@@ -309,10 +309,12 @@ class Lecture < ApplicationRecord
 
   # Whether the user may bookmark this lecture without entering its
   # passphrase. A seat on the lecture's roster outranks the passphrase shared
-  # with everyone.
+  # with everyone. Admins and the lecture's editors see its content anyway
+  # and get no passphrase form on its home page, so they need none either.
   def bookmarkable_by?(user)
     return true if bookmarked_by?(user)
-    return false unless published? || user.admin || edited_by?(user)
+    return true if user.admin || edited_by?(user)
+    return false unless published?
 
     passphrase.blank? || lecture_memberships.exists?(user: user)
   end

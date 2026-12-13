@@ -120,9 +120,10 @@ RSpec.describe(MarkingTableHeaderComponent, type: :component) do
       # Two icons need no heading over them, but a screen reader still gets
       # one.
       it "puts the save column beside the total, with a heading only for readers" do
-        classes = classes_for(component)
-        save = columns_for(component).find { |c| c.css_class.include?("save-col") }
-        total = columns_for(component).find { |c| c.css_class.include?("total-col") }
+        columns = columns_for(component)
+        classes = columns.map(&:css_class)
+        save = columns.find { |c| c.css_class.include?("save-col") }
+        total = columns.find { |c| c.css_class.include?("total-col") }
 
         expect(classes.index { |c| c.include?("save-col") })
           .to eq(classes.index { |c| c.include?("total-col") } + 1)
