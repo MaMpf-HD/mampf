@@ -111,6 +111,42 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
 
+  vitest:
+    name: Frontend unit tests (Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24' # End of Life (EOL): April 2028
+          # see the ESLint job in linter.yml for why the built-in cache is off
+          package-manager-cache: false
+
+      - name: Enable Corepack
+        run: |
+          corepack enable
+          COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare "$(node -p 'require("./package.json").packageManager')" --activate
+
+      - name: Restore Yarn cache
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            ~/.yarn/berry/cache
+            .yarn/install-state.gz
+            node_modules
+          key: ${{ runner.os }}-node24-yarn4-${{ hashFiles('package.json', 'yarn.lock', '.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node24-yarn4-
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Run Vitest
+        run: yarn run test:unit
+
   # Playwright end-to-end (e2e) tests
   playwright:
     name: "e2e (Playwright)"
