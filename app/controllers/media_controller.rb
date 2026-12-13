@@ -748,7 +748,9 @@ class MediaController < ApplicationController
     def check_for_lecture_media
       return if @lecture.page_available?(params[:project], current_user)
 
-      redirect_to lecture_home_path(@lecture)
+      redirect_to lecture_home_path(@lecture),
+                  alert: LecturePages.unavailable_message(@lecture,
+                                                          params[:project])
     end
 
     def set_teachable

@@ -52,7 +52,7 @@ en:
       short: 'Rem'
     board: 'Board'
     comments: 'Comments'
-    organizational_html: 'General Information'
+    organizational: 'General Information'
     announcements: 'Announcements'
     miscellaneous:
       singular: 'Miscellaneous'
@@ -3944,6 +3944,7 @@ en:
     no_talk: There is no talk with this id.
     no_course: 'There is no course with this id.'
     no_test: 'There is no test for this course.'
+    page_unavailable: '%{lecture} has nothing under "%{page}" yet.'
     no_lecture: 'There is no event series with this id.'
     no_lesson: 'There is no session with this id.'
     no_page: >

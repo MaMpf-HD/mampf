@@ -80,13 +80,22 @@ module LecturePages
     page("announcements", "bi-megaphone", "categories.announcements",
          section: :exchange, project: "announcements",
          path: ->(lecture) { ROUTES.lecture_announcements_path(lecture) }),
-    page("organizational", "bi-info-square", "categories.organizational_html",
+    page("organizational", "bi-info-square", "categories.organizational",
          section: :exchange, project: "organizational",
          path: ->(lecture) { ROUTES.lecture_organizational_path(lecture) }),
     page("course", "bi-hexagon", "categories.course",
          section: :exchange,
          path: ->(lecture) { ROUTES.lecture_course_path(lecture) })
   ].freeze
+
+  # E.g. when a lecture has no script, but the user clicked on the "Script" link
+  # in the command palette (which doesn't check if the lecture has a script, as
+  # that would be expensive).
+  def self.unavailable_message(lecture, project)
+    page = ALL.find { |candidate| candidate.project == project }
+    I18n.t("controllers.page_unavailable", lecture: lecture.short_title,
+                                           page: I18n.t(page.label_key))
+  end
 
   def self.visible(lecture, user, tutor: lecture.tutor?(user),
                    cohort_tutor: lecture.cohort_tutor?(user))

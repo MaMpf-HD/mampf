@@ -515,13 +515,15 @@ class LecturesController < ApplicationController
     def check_for_announcements
       return if @lecture.page_available?("announcements", current_user)
 
-      redirect_to lecture_home_path(@lecture)
+      redirect_to lecture_home_path(@lecture),
+                  alert: LecturePages.unavailable_message(@lecture, "announcements")
     end
 
     def check_for_organizational
       return if @lecture.page_available?("organizational", current_user)
 
-      redirect_to lecture_home_path(@lecture)
+      redirect_to lecture_home_path(@lecture),
+                  alert: LecturePages.unavailable_message(@lecture, "organizational")
     end
 
     # Reads the new editors before the update, which makes them editors already.

@@ -404,18 +404,23 @@ RSpec.describe("Lectures", type: :request) do
       get lecture_lesson_materials_path(lecture)
 
       expect(response).to redirect_to(lecture_home_path(lecture))
+      expect(flash[:alert]).to eq(
+        "#{lecture.short_title} has nothing under \"Lessons\" yet."
+      )
     end
 
     it "send the announcements without any to the lecture home page" do
       get lecture_announcements_path(lecture)
 
       expect(response).to redirect_to(lecture_home_path(lecture))
+      expect(flash[:alert]).to include("\"Announcements\"")
     end
 
     it "send the organizational page without its text to the lecture home page" do
       get lecture_organizational_path(lecture)
 
       expect(response).to redirect_to(lecture_home_path(lecture))
+      expect(flash[:alert]).to include("\"General Information\"")
     end
 
     it "send the self test without enough questions to the lecture home page" do

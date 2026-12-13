@@ -143,14 +143,9 @@ class CommandPaletteUserData
     # "Übungen" even if their locale is English.
     def translation(label_key, keywords_key)
       keywords = I18n.available_locales.flat_map do |locale|
-        [plain_text(I18n.t(label_key, locale: locale)),
+        [I18n.t(label_key, locale: locale),
          *I18n.t(keywords_key, locale: locale, default: [])]
       end
-      { label: plain_text(I18n.t(label_key)), keywords: keywords.uniq }
-    end
-
-    # Sidebar labels may contain HTML, e.g. "Organisa&shy;torisches".
-    def plain_text(label)
-      Nokogiri::HTML5.fragment(label).text.delete("\u00AD")
+      { label: I18n.t(label_key), keywords: keywords.uniq }
     end
 end

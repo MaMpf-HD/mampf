@@ -91,7 +91,7 @@ de:
       short: 'Erl'
     board: 'Forum'
     comments: 'Kommentare'
-    organizational_html: 'Organisa&shy;torisches'
+    organizational: 'Organisatorisches'
     announcements: 'Mitteilungen'
     miscellaneous:
       singular: 'Sonstiges'
@@ -4175,6 +4175,7 @@ de:
     no_talk: Ein Vortrag mit dieser id existiert nicht.
     no_course: 'Ein Modul mit der angeforderten id existiert nicht.'
     no_test: 'Für dieses Modul gibt es keinen Test.'
+    page_unavailable: 'In %{lecture} gibt es unter „%{page}“ noch nichts.'
     no_lecture: 'Eine Veranstaltung mit der angeforderten id existiert nicht.'
     no_lesson: 'Eine Sitzung mit der angeforderten id existiert nicht.'
     no_page: >
