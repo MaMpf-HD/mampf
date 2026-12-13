@@ -7,8 +7,8 @@ test("avatar menu links to profile, annotations and watchlists",
 
     const profile = page.getByRole("link", { name: "Profile", exact: true });
     await expect(profile).toBeVisible();
-    await expect(page.getByRole("link", { name: "My Annotations" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "My Watchlists" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "My annotations" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "My watchlists" })).toBeVisible();
 
     await profile.click();
     await expect(page).toHaveURL(/\/profile\/edit/);

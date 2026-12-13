@@ -132,8 +132,8 @@ en:
     pin_lecture: 'Pin %{title}'
     unpin_lecture: 'Unpin %{title}'
     account_menu: 'Account menu'
-    my_annotations: 'My Annotations'
-    my_watchlists: 'My Watchlists'
+    my_annotations: 'My annotations'
+    my_watchlists: 'My watchlists'
   info: 'Info'
   admin:
     navbar:

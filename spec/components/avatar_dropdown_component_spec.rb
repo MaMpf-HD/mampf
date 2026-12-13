@@ -47,7 +47,7 @@ RSpec.describe(AvatarDropdownComponent, type: :component) do
   it "marks the watchlists link as active on a single watchlist" do
     active = render_menu(build(:user), path: "/watchlists/1").css("a.active")
 
-    expect(active.map { |link| link.text.strip }).to eq(["My Watchlists"])
+    expect(active.map { |link| link.text.strip }).to eq(["My watchlists"])
     expect(active.first["aria-current"]).to eq("page")
   end
 
