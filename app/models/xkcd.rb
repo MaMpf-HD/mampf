@@ -1,3 +1,5 @@
+require "open-uri"
+
 # Xkcd model for getting Xkcd images
 class Xkcd
   IMAGE_HOST = "imgs.xkcd.com".freeze
