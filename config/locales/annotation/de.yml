@@ -1,0 +1,103 @@
+de:
+  admin:
+    annotation:
+      your_annotations: 'Deine Annotationen'
+      students_annotations: 'Annotationen der Studierenden'
+      none_yet: >
+        Du hast noch keine Annotationen erstellt. Du kannst sie im Videoplayer
+        mit dem Annotations-Button anlegen.
+      none_yet_students: >
+        Noch keiner Deiner Studierenden hat eine Annotation erstellt und sie
+        mit Dir geteilt.
+      annotations: 'Annotationen'
+      overview_description: >
+        Hier findest Du eine Liste aller Annotationen, die Du zu verschiedenen
+        Vorlesungen erstellt hast. Klicke auf eine Annotation, um zu ihr zu springen.
+        Annotationen werden entsprechend der von Dir gewählten Farbe eingefärbt.
+      overview_description_students_annotations: >
+        Hier sind alle Annotationen von Studierenden aufgeführt, die sie mit Dir
+        in Vorlesungen geteilt haben, welche Du verwaltest (als Editor/Lehrkraft).
+        Klicke auf eine Annotation, um zu ihr im Feedback-Player zu springen.
+        Annotationen werden entsprechend ihrer Kategorie eingefärbt.
+      annotation_modal_head_create_annotation: 'Annotation anlegen'
+      annotation_modal_head_edit_annotation: 'Annotation bearbeiten'
+      inherit_from_lecture: 'von Vorlesung erben'
+      time: 'Zeit:'
+      comment: 'Kommentar'
+      color: 'Farbe'
+      category: 'Kategorie'
+      category_tooltip: >
+        Verwende "Notiz" für persönliche Notizen, "Inhalt" wenn Du den Inhalt
+        des Videos an dieser Stelle nicht verstehst, "Fehler" wenn Du einen
+        Fehler entdeckt hast, und "Darstellung" wenn Dir die Darstellung im
+        Video Probleme bereitet, z.B. falls Du die Schrift nicht lesen kannst
+        oder der Ton unverständlich ist.
+      note: 'Notiz'
+      note_tooltip: >
+        Wähle diese Kategorie aus, wenn Du Deine Annotation als
+        persönliche Notiz anlegen möchtest.
+      content: 'Inhalt'
+      content_tooltip: >
+        Wähle diese Kategorie aus, wenn Du den Inhalt des Videos an dieser
+        Stelle nicht verstehst.
+      mistake: 'Fehler'
+      mistake_tooltip: >
+        Wähle diese Kategorie aus, wenn Du der Meinung bist, an dieser
+        Stelle im Video wurde ein inhaltlicher Fehler gemacht.
+      presentation: 'Darstellung'
+      presentation_tooltip: >
+        Wähle diese Kategorie aus, wenn Dir die Darstellung im Video
+        an dieser Stelle Probleme bereitet, z.B. falls Du die Schrift
+        nicht lesen kannst oder falls der Ton unverständlich ist.
+      whats_the_problem: >
+        Wo liegt das Problem?
+      definition: 'Definition'
+      definition_tooltip: >
+        Wähle diese Unterkategorie aus, wenn Du Probleme mit einer Definition hast.
+      argument: 'Argument'
+      argument_tooltip: >
+        Wähle diese Unterkategorie aus, wenn Du Probleme mit einem Argument
+        (z.B. in einem Beweis) hast.
+      strategy: 'Beweisstrategie'
+      strategy_tooltip: >
+        Wähle diese Unterkategorie aus, wenn Du Probleme mit der allgemeinen
+        (Beweis-)Strategie hast.
+      previous_annotation: 'vorherige Annotation'
+      annotation_position: 'zur Annotation springen'
+      edit_annotation: 'Annotation editieren'
+      close_annotation_area: 'Feld schließen'
+      next_annotation: 'nächste Annotation'
+      further_help: 'Du brauchst weitere Hilfe? Dann klicke auf:'
+      warning_message:
+        publishing: >
+          Jeder, der diese Vorlesung abonniert hat, wird Deinen Kommentar
+          lesen können, sobald Du auf "Speichern" klickst.
+          Falls Du das nicht möchtest, entferne bitte wieder den Haken
+          bei "Als Kommentar veröffentlichen?".
+        mistake: >
+          Bevor Du diesen Kommentar abschickst, überprüfe außerdem bitte,
+          ob bereits ein Kommentar zu dem von Dir gefundenen Fehler existiert.
+        one_close_annotation: >
+          Beachte: in der Nähe Deiner Annotation gibt es bereits eine veröffentlichte
+          Fehler-Annotation.
+        multiple_close_annotations_1: "Beachte: in der Nähe Deiner Annotation gibt es bereits "
+        multiple_close_annotations_2: " veröffentlichte Fehler-Annotationen."
+        permission: "Dir fehlen die Rechte, um diese Annotation zu bearbeiten."
+        double_posted: >
+          Es wurde bereits eine Annotation mit dem gleichen Inhalt zu diesem Medium
+          veröffentlicht.
+        sure_to_delete: >
+          Diese Annotation wirklich löschen?
+      visible_for_teacher: 'Für DozentIn sichtbar?'
+      visible_for_teacher_helpdesk: >
+        Falls diese Checkbox ausgewählt ist, kann Dein(e) Dozent(in) diese Annotation
+        in ihrem/seinem Thyme-Player (ohne Deinen Namen) sehen.
+      post_as_comment: 'Als Kommentar veröffentlichen?'
+      post_as_comment_helpdesk: >
+        Falls diese Checkbox ausgewählt ist, wird diese Annotation automatisch
+        als Kommentar zu diesem Video veröffentlicht.
+      toggle:
+        note: "Notiz-Annotationen ein-/ausblenden"
+        content: "Inhalt-Annotationen ein-/ausblenden"
+        mistake: "Fehler-Annotationen ein-/ausblenden"
+        presentation: "Darstellung-Annotationen ein-/ausblenden"
