@@ -95,7 +95,7 @@ class CommandPaletteUserData
     end
 
     def enrolled?(lecture)
-      @enrolled_ids ||= Set.new(LectureAudience.lectures_of(@user, bookmarks: false).ids)
+      @enrolled_ids ||= Set.new(board.enrolled_scope.ids)
       @enrolled_ids.include?(lecture.id)
     end
 
