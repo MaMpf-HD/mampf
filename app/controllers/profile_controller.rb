@@ -86,16 +86,11 @@ class ProfileController < ApplicationController
     end
 
     current_user.favorite_lectures << @lecture unless @lecture.in?(current_user.favorite_lectures)
-    # as favorite lectures appear in the navbar which is cached e.g. in
-    # the lecture show action, make sure the cache is invalidated by
-    # touching the user
-    current_user.touch
     respond_to_pin("command_palette.pinned")
   end
 
   def unpin_lecture
     current_user.favorite_lectures.delete(@lecture)
-    current_user.touch
     respond_to_pin("command_palette.unpinned")
   end
 

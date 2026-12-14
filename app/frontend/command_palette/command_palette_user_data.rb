@@ -113,7 +113,6 @@ class CommandPaletteUserData
       paths = lecture_page_paths(lecture)
       return paths unless staff?(lecture)
 
-      # staff has access to all destinations
       CommandPaletteDestinations::ALL.each do |destination|
         paths[destination.key] = destination.path.call(lecture) if destination.offered_for?(lecture)
       end
