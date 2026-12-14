@@ -101,7 +101,7 @@ test("keeps helpdesk popovers working after a rejected account password change",
   await page.getByLabel("Confirm new password", { exact: true }).fill("super-secure-horse-battery-staple");
   await page.getByRole("button", { name: "Save" }).click();
 
-  await expect(page).toHaveURL(/\/users/);
+  await expect(page.locator("#user_current_password")).toHaveClass(/is-invalid/);
 
   await currentPasswordHelpdesk.click();
   await expect(page.locator(".popover")).toContainText("current password");
