@@ -326,20 +326,13 @@ $card-rail-width: 12rem;
     }
 }
 
-@font-face {
-  font-family: "Noto Serif Display";
-  src: url("/fonts/NotoSerifDisplay-Light.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-}
-
 .empty-state {
   margin: 4rem auto;
   padding: 0 1rem;
 }
 
 .empty-state__symbol {
-  font-family: "Noto Serif Display", Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 300;
   font-size: clamp(6rem, 30vh, 12rem);
   line-height: 1;
@@ -351,7 +344,7 @@ $card-rail-width: 12rem;
   margin: 1rem 0 1.25rem;
   font-style: italic;
   font-size: 1.1rem;
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .empty-state__message {
