@@ -161,7 +161,7 @@ test.describe("homework sheets", () => {
       .uncheck();
     await modal.getByRole("checkbox", { name: "I hereby confirm that" }).check();
     // navigating away before the publish request is answered would abort it
-    const published = teacher.page.waitForResponse((response) =>
+    const published = teacher.page.waitForResponse(response =>
       response.url().endsWith(`/media/${medium.id}/publish`)
       && response.request().method() === "POST");
     await modal.getByRole("button", { name: "Save" }).click();
