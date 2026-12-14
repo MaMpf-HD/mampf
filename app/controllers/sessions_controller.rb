@@ -19,6 +19,12 @@ class SessionsController < Devise::SessionsController
     flash[:notice] = t("profile.please_update")
   end
 
+  # Logging out also wipes what the site stored in the browser.
+  def destroy
+    super
+    clear_browser_storage
+  end
+
   # Renders login failure messages as flash messages via Turbo Streams
   #
   # In the future, we might also want to rework other Devise pages, such that

@@ -50,6 +50,7 @@ class RegistrationsController < Devise::RegistrationsController
       return
     end
     Devise.sign_out_all_scopes ? sign_out : sign_out(resource_name)
+    clear_browser_storage
     set_flash_message(:notice, :destroyed)
     yield(resource) if block_given?
     respond_with_navigational(resource) do
