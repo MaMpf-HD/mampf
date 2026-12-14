@@ -1,11 +1,11 @@
 # Toolbar above the neighbourhood graph on the tag page: switches between the
 # tags of the user's lectures and all tags.
 #
-# Each option is a link that only reloads the graph (Turbo Frame), but still
-# updates the URL such that the current view can be shared and the browser
-# history works.
+# Each option is a link that only reloads the tag explorer (Turbo Frame), but
+# still updates the URL such that the current view can be shared and the
+# browser history works.
 class TagGraphToolbarComponent < ViewComponent::Base
-  FRAME_ID = "tag_graph".freeze
+  FRAME_ID = "tag_explorer".freeze
   SCOPES = ["mine", "all"].freeze
 
   def initialize(tag:, scope:)

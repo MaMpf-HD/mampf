@@ -1,23 +1,220 @@
-// Shared styles for the tag neighbourhood graph (tag page and tag edit page).
+@import "~/styles/branding";
+
+// Shared styles for the tag graph (tag page and tag edit page). The graph is
+// an SVG drawn by tag_graph.controller.ts, which only sets these classes:
+// - distance-0/1/2 on tags: distance to the focused tag (2 = two or more)
+// - is-hovering on the SVG, is-hovered and is-highlighted on tags and links
+// - is-foldable and is-folded on links, is-dragging on the SVG
+
+$graph-background: #f5f7fa;
+$graph-ink: #1b2533;
+$graph-muted: #5e6a7b;
+$graph-line: #c3cbd6;
+$graph-ring: #98a3b3;
+$graph-soft: #e7edf5;
+$graph-easing: 0.15s ease;
 
 @mixin tag-graph-canvas-background {
-  background-color: #f5f7fa;
+  background-color: $graph-background;
   background-image: radial-gradient(circle, #d3dae4 1px, transparent 1.3px);
   background-size: 22px 22px;
 }
 
-.tag-graph-canvas {
+.tag-graph-svg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
 
-  // set while hovering a tag, see tag_graph.controller.ts
-  &.is-pointing {
-    cursor: pointer;
+  &.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tags
+// ---------------------------------------------------------------------------
+
+.tag-node,
+.tag-node:hover {
+  text-decoration: none; // Bootstrap underlines links on hover
+}
+
+.tag-node {
+  cursor: pointer;
+  outline: none;
+  animation: tag-node-appear 0.4s ease;
+  transition: opacity $graph-easing;
+
+  .tag-node-hit {
+    r: 26px;
+    fill: transparent;
   }
 
-  // set while dragging a tag
-  &.is-grabbing {
-    cursor: grabbing;
+  .tag-node-dot {
+    r: 10px;
+    fill: #fff;
+    stroke: $graph-ring;
+    stroke-width: 2px;
+    transition: r $graph-easing, fill $graph-easing, stroke $graph-easing,
+      stroke-width $graph-easing;
+  }
+
+  // the label sits below the circle and gets a halo to stay readable
+  // on top of links
+  .tag-node-label {
+    fill: $graph-muted;
+    font-size: 12px;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: $graph-background;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    transform: translateY(24px);
+    transition: fill $graph-easing;
+  }
+
+  // number of tags folded away behind this tag
+  .tag-node-badge {
+    fill: $mampf-blue;
+    font-size: 11px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: $graph-background;
+    stroke-width: 3px;
+    transform: translate(12px, -10px);
+  }
+
+  &.distance-0 {
+    .tag-node-hit {
+      r: 36px;
+    }
+
+    .tag-node-dot {
+      r: 17px;
+      fill: $mampf-blue;
+      stroke: rgba($mampf-blue, 0.15);
+      stroke-width: 16px;
+    }
+
+    .tag-node-label {
+      fill: $mampf-blue;
+      font-size: 16px;
+      font-weight: 700;
+      transform: translateY(42px);
+    }
+  }
+
+  &.distance-1 {
+    .tag-node-dot {
+      r: 10px;
+      stroke: $mampf-blue-focus;
+      stroke-width: 3px;
+    }
+
+    .tag-node-label {
+      fill: $graph-ink;
+      font-size: 13px;
+      font-weight: 500;
+      transform: translateY(28px);
+    }
+  }
+
+  &.distance-2 .tag-node-dot {
+    r: 6px;
+  }
+
+  // keep the font weight on hover, it would change the label width
+  &.is-hovered,
+  &:focus-visible {
+    .tag-node-dot {
+      fill: $graph-soft;
+      stroke: $mampf-blue;
+    }
+
+    .tag-node-label {
+      fill: $mampf-blue;
+    }
+  }
+
+  &.is-hovered.distance-0 .tag-node-dot,
+  &.distance-0:focus-visible .tag-node-dot {
+    fill: $mampf-blue;
+    stroke: rgba($mampf-blue, 0.25);
+    stroke-width: 24px;
+  }
+
+  &:focus-visible .tag-node-dot {
+    stroke-width: 4px;
+  }
+}
+
+@keyframes tag-node-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Links
+// ---------------------------------------------------------------------------
+
+.tag-link {
+  pointer-events: none;
+  outline: none; // focused when clicked, see is-foldable for the focus style
+  transition: opacity $graph-easing;
+
+  .tag-link-line {
+    stroke: $graph-line;
+    stroke-width: 1.5px;
+    transition: stroke $graph-easing, stroke-width $graph-easing;
+  }
+
+  // invisible, wider line that is easier to hit
+  .tag-link-hit {
+    stroke: transparent;
+    stroke-width: 14px;
+  }
+
+  &.is-foldable {
+    pointer-events: stroke;
+    cursor: pointer;
+
+    &:hover .tag-link-line,
+    &:focus-visible .tag-link-line {
+      stroke: $mampf-blue;
+      stroke-width: 3px;
+    }
+  }
+
+  &.is-folded .tag-link-line {
+    stroke: $mampf-blue-focus;
+    stroke-dasharray: 5 4;
+  }
+
+  &.is-highlighted .tag-link-line {
+    stroke: $mampf-blue-focus;
+    stroke-width: 2.5px;
+  }
+}
+
+// while hovering a tag, everything except its neighbourhood fades
+.tag-graph-svg.is-hovering {
+  .tag-node:not(.is-highlighted),
+  .tag-link:not(.is-highlighted) {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-node,
+  .tag-node-dot,
+  .tag-link,
+  .tag-link-line {
+    animation: none;
+    transition: none;
   }
 }
 

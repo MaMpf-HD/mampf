@@ -73,15 +73,25 @@ body:has(.tag-explorer) {
   }
 }
 
+// The Stimulus controller of the graph spans the whole explorer; the details
+// frame (a Turbo Frame) only contains absolutely positioned elements.
+.tag-explorer-body {
+  position: absolute;
+  inset: 0;
+}
+
+.tag-details {
+  display: contents;
+}
+
 // ---------------------------------------------------------------------------
-// Graph area (Turbo Frame)
+// Graph area
 // ---------------------------------------------------------------------------
 
 .tag-graph-area {
   position: absolute;
   inset: 0;
-  display: block;
-  transition: bottom 0.25s ease;
+  transition: bottom 0.25s ease, opacity 0.2s ease;
 
   @include tag-desktop {
     right: calc(var(--tag-panel-width) + 2 * #{$tag-gap});
@@ -100,22 +110,21 @@ body:has(.tag-explorer) {
   }
 }
 
-.tag-graph {
-  position: absolute;
-  inset: 0;
-  transition: opacity 0.2s ease;
-}
-
 // keep the graph clear of the synonyms and the toolbar on phones
-.tag-graph .tag-graph-canvas {
+.tag-graph-area .tag-graph-svg {
   @include tag-mobile {
     top: 56px;
+    height: calc(100% - 56px);
   }
 }
 
-// while Turbo loads another tag or other filters
-turbo-frame[aria-busy="true"] .tag-graph {
+// while Turbo loads other filters or another tag
+.tag-explorer[aria-busy="true"] .tag-graph-area {
   opacity: 0.55;
+}
+
+.tag-details[aria-busy="true"] .tag-media-panel {
+  opacity: 0.7;
 }
 
 .tag-graph-empty {
@@ -125,6 +134,16 @@ turbo-frame[aria-busy="true"] .tag-graph {
   left: 50%;
   transform: translate(-50%, 40px);
   display: grid;
+
+  // centre of the graph area
+  @include tag-desktop {
+    left: calc((100% - var(--tag-panel-width) - 2 * #{$tag-gap}) / 2);
+  }
+
+  @include tag-mobile {
+    top: 25%;
+  }
+
   justify-items: center;
   gap: 8px;
   width: min(340px, calc(100% - 2 * #{$tag-gap}));
@@ -148,6 +167,12 @@ turbo-frame[aria-busy="true"] .tag-graph {
   top: $tag-gap;
   left: $tag-gap;
   right: $tag-gap;
+
+  // above the graph area, i.e. next to the media panel
+  @include tag-desktop {
+    right: calc(var(--tag-panel-width) + 3 * #{$tag-gap});
+  }
+
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -296,6 +321,16 @@ turbo-frame[aria-busy="true"] .tag-graph {
 
   @media (max-width: 575.98px) {
     display: none;
+  }
+}
+
+.tag-legend-hint {
+  padding-left: 14px;
+  border-left: 1px solid $tag-line;
+  color: $tag-faint;
+
+  @media (max-width: 1199.98px) {
+    display: none !important;
   }
 }
 

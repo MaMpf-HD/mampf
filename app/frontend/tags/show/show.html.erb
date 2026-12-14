@@ -1,8 +1,9 @@
 <%= vite_stylesheet_tag "tags/show/show.scss" %>
 
 <%#
-  Opening another tag (in the graph or the list) only replaces this frame,
-  not the whole page. The URL is updated nevertheless.
+  Opening another tag in the graph only replaces the details frame; the graph
+  itself stays and merges the neighbourhood of the new tag. Switching the
+  scope replaces the whole explorer. The URL is updated nevertheless.
 %>
 
 <turbo-frame
@@ -11,18 +12,52 @@
   target="_top"
   data-turbo-action="advance"
 >
-  <h1 class="visually-hidden"><%= @tag.title %></h1>
+  <div
+    class="tag-explorer-body"
+    data-controller="tag-graph"
+    data-tag-graph-frame-value="tag_details"
+    data-tag-graph-params-value="<%= { scope: @scope }.to_json %>"
+  >
+    <%= render partial: "tags/show/graph" %>
 
-  <%= render partial: "tags/show/graph",
-             locals: { tag: @tag,
-                       graph_elements: @graph_elements,
-                       related_tags: @related_tags,
-                       tags_in_neighbourhood: @tags_in_neighbourhood,
-                       filters: { scope: @scope } } %>
+    <turbo-frame
+      id="tag_details"
+      class="tag-details"
+      target="_top"
+      data-turbo-action="advance"
+    >
+      <h1 class="visually-hidden"><%= @tag.title %></h1>
 
-  <%= render TagMediaPanelComponent.new(tag: @tag,
-                                        media: @media,
-                                        references: @references,
-                                        questions: @questions,
-                                        sections: @sections) %>
+      <div class="tag-graph-topbar">
+        <%= render partial: "tags/show/synonyms", locals: { explored_tag: @tag } %>
+
+        <%= render TagGraphToolbarComponent.new(tag: @tag, scope: @scope) %>
+      </div>
+
+      <% if @related_tags.empty? %>
+        <% only_mine = @scope == "mine" %>
+        <div class="tag-graph-empty">
+          <p>
+            <%= only_mine ? t("tag_explorer.no_related_tags_mine") : t("no_related_tags") %>
+          </p>
+
+          <% if only_mine %>
+            <%= link_to t("tag_explorer.show_all_tags"),
+                        tag_path(@tag, scope: "all"),
+                        class: "btn btn-sm btn-outline-primary",
+                        data: { turbo_frame: "tag_explorer" } %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= render partial: "tags/shared/graph_data",
+                 locals: { explored_tag: @tag, graph_data: @graph_data } %>
+
+      <%= render TagMediaPanelComponent.new(tag: @tag,
+                                            media: @media,
+                                            references: @references,
+                                            questions: @questions,
+                                            sections: @sections) %>
+    </turbo-frame>
+  </div>
 </turbo-frame>

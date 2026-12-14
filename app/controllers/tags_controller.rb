@@ -184,7 +184,7 @@ class TagsController < ApplicationController
       redirect_to :root, alert: I18n.t("controllers.no_tag")
     end
 
-    # set up cytoscape graph data for neighborhood subgraph of @tag
+    # set up tag graph data for neighborhood subgraph of @tag
     def set_related_tags_for_user
       @scope = tag_graph_scope
       allowed = @scope == "mine" ? my_lecture_tags : nil
@@ -193,8 +193,7 @@ class TagsController < ApplicationController
       @related_tags = restrict.call(@tag.related_tags.to_a)
       @tags_in_neighbourhood = restrict.call(Tag.related_tags(@related_tags)) -
                                @related_tags - [@tag]
-      @graph_elements = Tag.to_cytoscape([@tag] + @related_tags + @tags_in_neighbourhood,
-                                         @tag)
+      @graph_data = Tag.graph_data([@tag] + @related_tags + @tags_in_neighbourhood)
     end
 
     # "mine" or "all", defaults to "mine" if the user takes part in lectures
@@ -208,12 +207,12 @@ class TagsController < ApplicationController
       LectureAudience.lectures_of(current_user).flat_map(&:tags).uniq
     end
 
-    # set up cytoscape graph data for neighbourhood subgraph of @tag,
+    # set up tag graph data for neighbourhood subgraph of @tag,
     def set_related_tags
       related_tags = @tag.related_tags
       tags_in_neighbourhood = Tag.related_tags(related_tags)
-      @graph_elements = Tag.to_cytoscape([@tag] + related_tags +
-                                         tags_in_neighbourhood, @tag)
+      @graph_data = Tag.graph_data(([@tag] + related_tags +
+                                    tags_in_neighbourhood).uniq)
     end
 
     def set_up_tag

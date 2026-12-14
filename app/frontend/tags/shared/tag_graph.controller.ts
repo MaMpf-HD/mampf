@@ -1,104 +1,148 @@
 import { Controller } from "@hotwired/stimulus";
 import { Turbo } from "@hotwired/turbo-rails";
-import cytoscape, { type Core, type ElementDefinition, type Position } from "cytoscape";
-import graphStyle from "./tag_graph.cycss?raw";
-import TagGraphSprings from "./tag_graph_springs";
+import { drag } from "d3-drag";
+import {
+  forceCollide, forceLink, forceManyBody, forceRadial, forceSimulation, forceX, forceY,
+  type ForceLink, type ForceRadial, type Simulation,
+} from "d3-force";
+import { select, type Selection } from "d3-selection";
+import "d3-transition";
+import { zoom, zoomIdentity, zoomTransform, type D3ZoomEvent, type ZoomBehavior } from "d3-zoom";
+import TagGraphModel, {
+  endId, wrapLabel, type GraphData, type GraphLink, type GraphNode,
+} from "./tag_graph_model";
 
-type NodeData = { id: string; label: string; distance: 0 | 1 | 2 };
-type EdgeData = { id: string; source: string; target: string };
-type GraphElement = { data: NodeData | EdgeData };
+/** Distance between the rings around the focused tag. */
+const RING_GAP = 150;
+const LINK_DISTANCE = 110;
+/** Reheating while dragging, such that the other tags react to it. */
+const DRAG_ALPHA_TARGET = 0.3;
+/** Pull back to where the layout settled, e.g. after dragging a tag. */
+const HOME_STRENGTH = 0.5;
+/** Ticks to compute a layout at once, i.e. without animating it. */
+const SETTLE_TICKS = 300;
+/** Pointer movement (px) after which pressing a tag drags it instead of opening it. */
+const CLICK_DISTANCE = 4;
 
-type Layout = {
-  positions: Record<string, Position>;
-  labelClasses: Record<string, string>;
-};
-
-const MIN_RING_1_RADIUS = 150;
-const MIN_RING_GAP = 140;
-const RING_1_NODE_SPACING = 36;
-const RING_2_NODE_SPACING = 24;
-
+const MIN_ZOOM = 0.25;
+const MAX_ZOOM = 3;
 const MIN_READABLE_ZOOM = 0.7;
 const MAX_FIT_ZOOM = 1.6;
 const ZOOM_STEP = 1.3;
-const WHEEL_ZOOM_SPEED = 0.0015;
-const PINCH_ZOOM_SPEED = 0.01;
-const WHEEL_LINE_HEIGHT = 16;
-const UNFOCUS_DELAY_MS = 120;
+const CAMERA_DURATION = 600;
+/** Delay before a hover highlight ends, see hoverEndsSoon(). */
+const UNHOVER_DELAY = 120;
+
+type NodeSelection = Selection<SVGAElement, GraphNode, SVGGElement, unknown>;
+type LinkSelection = Selection<SVGGElement, GraphLink, SVGGElement, unknown>;
 
 /**
- * Renders the neighbourhood graph of a tag with Cytoscape.
+ * Renders an explorable graph of tags as SVG with D3.
  *
- * The tag itself sits in the centre, directly related tags on an inner ring
- * and tags two steps away on an outer ring, each placed close to the tags
- * they are related to. Clicking (or tapping) a tag opens it, optionally only
- * inside the Turbo Frame given by the `frame` value. Tags can be dragged
- * around and spring back once released, see TagGraphSprings.
+ * The focused tag sits in the centre, the other tags on rings around it
+ * according to their distance (d3-force). Clicking a tag focuses it and loads
+ * its neighbourhood into the details frame given by the `frame` value; once
+ * loaded, the new tags grow out of it (see `dataTargetConnected`). Without a
+ * frame (e.g. on the edit page), tags are plain links.
  *
- * The look is defined in tag_graph.cycss; this controller only sets classes.
+ * Tags can be dragged around and spring back. Clicking a link folds away
+ * everything behind it, clicking it again unfolds it.
+ *
+ * The look is defined in tag_graph.scss; this controller only sets classes.
  */
 export default class TagGraphController extends Controller<HTMLElement> {
-  static targets = ["canvas"];
+  static targets = ["svg", "viewport", "links", "nodes", "data"];
   static values = {
-    elements: Array,
     edit: { type: Boolean, default: false },
     frame: String,
     params: Object,
   };
 
-  declare readonly canvasTarget: HTMLElement;
-  declare readonly hasCanvasTarget: boolean;
-  declare readonly elementsValue: GraphElement[];
+  declare readonly svgTarget: SVGSVGElement;
+  declare readonly hasSvgTarget: boolean;
+  declare readonly viewportTarget: SVGGElement;
+  declare readonly linksTarget: SVGGElement;
+  declare readonly nodesTarget: SVGGElement;
+  declare readonly dataTargets: HTMLElement[];
   declare readonly editValue: boolean;
   declare readonly frameValue: string;
   declare readonly paramsValue: Record<string, string>;
 
-  private cy?: Core;
+  private model = new TagGraphModel();
+  private simulation?: Simulation<GraphNode, GraphLink>;
+  private zoomBehavior?: ZoomBehavior<SVGSVGElement, unknown>;
   private resizeObserver?: ResizeObserver;
-  private springs?: TagGraphSprings;
-  private focusedId: string | null = null;
-  private unfocusTimer?: number;
+  private size?: { width: number; height: number };
+  private unhoverTimer?: number;
+  /** Whether tags are looking for new places, see settle(). */
+  private relayouting = false;
+  private readonly reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   connect(): void {
-    if (!this.hasCanvasTarget) return;
+    if (!this.hasSvgTarget) return;
 
-    // remove stale Cytoscape DOM from a page restored from the Turbo cache
-    this.canvasTarget.replaceChildren();
+    this.model = new TagGraphModel();
+    this.simulation = forceSimulation<GraphNode, GraphLink>()
+      .stop()
+      .force("link", forceLink<GraphNode, GraphLink>().id(n => n.id).distance(LINK_DISTANCE))
+      .force("charge", forceManyBody<GraphNode>().strength(-400).distanceMax(500))
+      .force("collide", forceCollide<GraphNode>(n => n.radius))
+      .force("ring", forceRadial<GraphNode>(n => ringRadius(n.distance))
+        .strength(n => (n.distance === 0 ? 1 : 0.4)))
+      .force("homeX", forceX<GraphNode>(n => n.home?.x ?? 0)
+        .strength(n => (n.home ? HOME_STRENGTH : 0)))
+      .force("homeY", forceY<GraphNode>(n => n.home?.y ?? 0)
+        .strength(n => (n.home ? HOME_STRENGTH : 0)))
+      .on("tick", () => {
+        this.draw();
+      })
+      .on("end", () => {
+        if (this.relayouting) this.settle();
+      });
 
-    const cy = cytoscape({
-      container: this.canvasTarget,
-      elements: buildElements(this.elementsValue),
-      layout: { name: "preset" },
-      minZoom: 0.25,
-      maxZoom: 3,
-      boxSelectionEnabled: false,
-      autounselectify: true,
-    });
-    cy.style(graphStyle);
-    this.cy = cy;
+    this.zoomBehavior = zoom<SVGSVGElement, unknown>()
+      .scaleExtent([MIN_ZOOM, MAX_ZOOM])
+      .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+        this.viewportTarget.setAttribute("transform", event.transform.toString());
+      });
+    select(this.svgTarget).call(this.zoomBehavior).on("dblclick.zoom", null);
 
-    this.fitGraph(false);
-    this.bindEvents(cy);
-    this.springs = new TagGraphSprings(cy);
-
-    // Cytoscape's own wheel zoom is too abrupt, see zoomWithWheel()
-    this.element.addEventListener("wheel", this.zoomWithWheel, { capture: true, passive: false });
+    this.size = undefined;
     this.resizeObserver = new ResizeObserver(() => {
-      cy.resize();
-      this.fitGraph(false);
+      this.keepCentreOnResize();
     });
-    this.resizeObserver.observe(this.canvasTarget);
+    this.resizeObserver.observe(this.svgTarget);
+
+    // target callbacks run before connect(), see dataTargetConnected()
+    this.dataTargets.forEach((element) => {
+      this.dataTargetConnected(element);
+    });
   }
 
   disconnect(): void {
-    this.element.removeEventListener("wheel", this.zoomWithWheel, { capture: true });
+    this.simulation?.stop();
+    this.simulation = undefined;
     this.resizeObserver?.disconnect();
-    window.clearTimeout(this.unfocusTimer);
-    this.focusedId = null;
-    this.springs?.destroy();
-    this.springs = undefined;
-    this.cy?.destroy();
-    this.cy = undefined;
+    if (this.hasSvgTarget) select(this.svgTarget).on(".zoom", null);
+    window.clearTimeout(this.unhoverTimer);
+  }
+
+  /**
+   * Graph data of a focused tag, rendered by the server, e.g. when the details
+   * frame has loaded another tag: merges its neighbourhood and focuses it.
+   */
+  dataTargetConnected(element: HTMLElement): void {
+    if (!this.simulation) return;
+
+    const id = element.dataset.focus ?? "";
+    const data = JSON.parse(element.dataset.graph ?? "{}") as GraphData;
+    const first = this.model.nodes.size === 0;
+    const moved = id !== this.model.focusId;
+    const changed = this.model.merge(data, this.model.nodes.get(id));
+    if (!changed && !moved) return;
+
+    this.focus(id, { animate: !first, centre: moved && !first });
+    if (first) this.fitView(false);
   }
 
   zoomIn(): void {
@@ -110,277 +154,334 @@ export default class TagGraphController extends Controller<HTMLElement> {
   }
 
   fit(): void {
-    this.fitGraph(true);
+    this.fitView(true);
   }
 
-  /**
-   * Label and node are both hoverable, but the gap between them is not.
-   * Hence, leaving a node only removes the highlight after a short delay, such
-   * that moving from the label to the node (or vice versa) does not flicker.
-   */
-  private bindEvents(cy: Core): void {
-    cy.on("mouseover", "node", (event) => {
-      window.clearTimeout(this.unfocusTimer);
-      this.focus(event.target.id());
-      this.canvasTarget.classList.add("is-pointing");
-    });
-    cy.on("mouseout", "node", () => {
-      this.canvasTarget.classList.remove("is-pointing");
-      this.unfocusSoon();
-    });
-    cy.on("grab", "node", () => {
-      this.canvasTarget.classList.add("is-grabbing");
-    });
-    // the tag springs back, away from the pointer
-    cy.on("free", "node", () => {
-      this.canvasTarget.classList.remove("is-grabbing", "is-pointing");
-      this.unfocusSoon();
-    });
-    cy.on("tap", "node", (event) => {
-      this.open(event.target.id());
-    });
+  private focus(id: string, { animate, centre }: { animate: boolean; centre: boolean }): void {
+    this.model.focus(id);
+    this.render();
+    this.simulate(animate);
+    const node = this.model.nodes.get(id);
+    if (centre && node) this.centreOn(node);
   }
 
-  private unfocusSoon(): void {
-    window.clearTimeout(this.unfocusTimer);
-    this.unfocusTimer = window.setTimeout(() => {
-      this.focus(null);
-    }, UNFOCUS_DELAY_MS);
+  private toggleFold(link: GraphLink): void {
+    this.model.toggleFold(link);
+    this.hover(null);
+    this.render();
+    this.simulate(true);
   }
 
-  private open(tagId: string): void {
-    if (this.editValue) {
-      Turbo.visit(Routes.edit_tag_path(tagId));
-      return;
-    }
+  /** Opens a tag: focuses it and loads its details into the frame. */
+  private open(event: MouseEvent, node: GraphNode): void {
+    const modified = event.button !== 0 || event.metaKey || event.ctrlKey
+      || event.shiftKey || event.altKey;
+    // on the edit page or in a new tab, the link works as usual
+    if (this.editValue || !this.frameValue || modified) return;
 
-    const url = Routes.tag_path(tagId, this.paramsValue);
-    if (this.frameValue) {
-      Turbo.visit(url, { frame: this.frameValue, action: "advance" });
-    }
-    else {
-      Turbo.visit(url);
-    }
-  }
-
-  /** Highlights the given node together with its neighbours. */
-  private focus(nodeId: string | null): void {
-    const cy = this.cy;
-    if (!cy || nodeId === this.focusedId) return;
-
-    this.focusedId = nodeId;
-    cy.batch(() => {
-      cy.elements().removeClass("faded highlighted hovered");
-      if (!nodeId) return;
-
-      const node = cy.getElementById(nodeId);
-      const neighbourhood = node.closedNeighborhood();
-      cy.elements().not(neighbourhood).addClass("faded");
-      neighbourhood.addClass("highlighted");
-      node.addClass("hovered");
-    });
-  }
-
-  /**
-   * Zooms proportionally to the scroll distance, such that a mouse wheel zooms
-   * in small steps and a touchpad zooms smoothly. Pinching on a touchpad
-   * fires wheel events with `ctrlKey` and small deltas.
-   */
-  private readonly zoomWithWheel = (event: WheelEvent): void => {
-    const cy = this.cy;
-    if (!cy || !(event.target instanceof Node) || !this.canvasTarget.contains(event.target)) {
-      return;
-    }
     event.preventDefault();
-    event.stopPropagation();
+    if (node.id === this.model.focusId) {
+      this.centreOn(node);
+      return;
+    }
+    this.focus(node.id, { animate: true, centre: true });
+    Turbo.visit(this.urlFor(node.id), { frame: this.frameValue, action: "advance" });
+  }
 
-    const delta = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-      ? event.deltaY * WHEEL_LINE_HEIGHT
-      : event.deltaY;
-    const speed = event.ctrlKey ? PINCH_ZOOM_SPEED : WHEEL_ZOOM_SPEED;
-    const rect = this.canvasTarget.getBoundingClientRect();
-    cy.zoom({
-      level: cy.zoom() * Math.exp(-delta * speed),
-      renderedPosition: { x: event.clientX - rect.left, y: event.clientY - rect.top },
+  /** Binds the visible tags and links to SVG elements (D3 data join). */
+  private render(): void {
+    const foldable = new Map([...this.model.links.values()]
+      .map(l => [l.id, this.model.isFoldable(l)]));
+
+    this.links()
+      .data(this.model.visibleLinks(), l => l.id)
+      .join((enter) => {
+        const group = enter.append("g").attr("class", "tag-link");
+        group.append("line").attr("class", "tag-link-hit");
+        group.append("line").attr("class", "tag-link-line");
+        return group
+          .on("click", (_event: MouseEvent, link) => {
+            this.toggleFold(link);
+          })
+          .on("keydown", (event: KeyboardEvent, link) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            this.toggleFold(link);
+          });
+      })
+      .classed("is-foldable", l => foldable.get(l.id) ?? false)
+      .classed("is-folded", l => this.model.isFolded(l))
+      .attr("role", l => (foldable.get(l.id) ? "button" : null))
+      .attr("tabindex", l => (foldable.get(l.id) ? -1 : null))
+      .attr("aria-expanded", l => (foldable.get(l.id) ? String(!this.model.isFolded(l)) : null))
+      .attr("aria-label", l => (foldable.get(l.id) ? this.foldLabel(l) : null));
+
+    this.nodes()
+      .data(this.model.visibleNodes(), n => n.id)
+      .join((enter) => {
+        const node = enter.append<SVGAElement>("a")
+          .attr("class", "tag-node")
+          .attr("href", n => this.urlFor(n.id))
+          .attr("aria-label", n => n.label)
+          .each(function () {
+            exposeHrefAsString(this);
+          });
+        // invisible, larger circle such that the gap to the label is part of the tag
+        node.append("circle").attr("class", "tag-node-hit");
+        node.append("circle").attr("class", "tag-node-dot");
+        node.append("text").attr("class", "tag-node-label")
+          .selectAll("tspan")
+          .data(n => wrapLabel(n.label))
+          .join("tspan")
+          .attr("x", 0)
+          .attr("dy", (_line, i) => (i === 0 ? 0 : "1.15em"))
+          .text(line => line);
+        node.append("text").attr("class", "tag-node-badge").attr("aria-hidden", "true");
+        return node
+          .call(this.dragBehaviour())
+          .on("click", (event: MouseEvent, n) => {
+            this.open(event, n);
+          })
+          .on("mouseenter focus", (_event, n) => {
+            this.hover(n.id);
+          })
+          .on("mouseleave blur", () => {
+            this.hoverEndsSoon();
+          });
+      })
+      .classed("distance-0", n => n.distance === 0)
+      .classed("distance-1", n => n.distance === 1)
+      .classed("distance-2", n => n.distance >= 2)
+      .attr("aria-current", n => (n.distance === 0 ? "true" : null))
+      .each(function (n) {
+        n.radius = collisionRadius(this);
+      })
+      .select(".tag-node-badge")
+      .text(n => badge(this.model.foldedCount(n.id)));
+  }
+
+  /** Moves the SVG elements to the positions computed by d3-force. */
+  private draw(): void {
+    this.nodes().attr("transform", n => `translate(${n.x ?? 0},${n.y ?? 0})`);
+    this.links().selectAll<SVGLineElement, GraphLink>("line")
+      .attr("x1", l => position(l.source).x)
+      .attr("y1", l => position(l.source).y)
+      .attr("x2", l => position(l.target).x)
+      .attr("y2", l => position(l.target).y);
+  }
+
+  /** (Re)starts d3-force with the visible graph, centred on the focused tag. */
+  private simulate(animate: boolean): void {
+    const simulation = this.simulation;
+    const focus = this.model.focusId === undefined
+      ? undefined
+      : this.model.nodes.get(this.model.focusId);
+    if (!simulation || !focus) return;
+
+    // the layout changes, i.e. tags have to find new places
+    this.model.nodes.forEach((node) => {
+      node.home = undefined;
     });
-  };
+    simulation.nodes(this.model.visibleNodes());
+    (simulation.force("link") as ForceLink<GraphNode, GraphLink>)
+      .links(this.model.visibleLinks());
+    (simulation.force("ring") as ForceRadial<GraphNode>)
+      .x(focus.x ?? 0)
+      .y(focus.y ?? 0);
+
+    if (animate && !this.reducedMotion.matches) {
+      this.relayouting = true;
+      simulation.alpha(0.7).restart();
+      return;
+    }
+    simulation.alpha(1).tick(SETTLE_TICKS);
+    this.draw();
+    this.settle();
+  }
+
+  /**
+   * Remembers where the tags are once the layout has settled after a change,
+   * such that they spring back there (but not after dragging).
+   */
+  private settle(): void {
+    const simulation = this.simulation;
+    if (!simulation) return;
+
+    this.relayouting = false;
+    simulation.nodes().forEach((node) => {
+      node.home = { x: node.x ?? 0, y: node.y ?? 0 };
+    });
+    // forces read the homes when (re)initialised with the nodes
+    simulation.nodes(simulation.nodes());
+  }
+
+  /**
+   * Dragging pins the tag to the pointer and reheats the simulation such that
+   * the others follow; once released, the forces pull it back.
+   */
+  private dragBehaviour() {
+    return drag<SVGAElement, GraphNode>()
+      .clickDistance(CLICK_DISTANCE)
+      .on("start", (event: { active: number }, node) => {
+        if (!event.active) this.simulation?.alphaTarget(DRAG_ALPHA_TARGET).restart();
+        node.fx = node.x;
+        node.fy = node.y;
+        this.svgTarget.classList.add("is-dragging");
+      })
+      .on("drag", (event: { x: number; y: number }, node) => {
+        node.fx = event.x;
+        node.fy = event.y;
+      })
+      .on("end", (event: { active: number }, node) => {
+        if (!event.active) this.simulation?.alphaTarget(0);
+        node.fx = null;
+        node.fy = null;
+        this.svgTarget.classList.remove("is-dragging");
+      });
+  }
+
+  /** Highlights the given tag together with its neighbours. */
+  private hover(id: string | null): void {
+    window.clearTimeout(this.unhoverTimer);
+    const neighbours = id === null ? new Set<string>() : this.model.neighbours(id);
+
+    this.svgTarget.classList.toggle("is-hovering", id !== null);
+    this.nodes()
+      .classed("is-hovered", n => n.id === id)
+      .classed("is-highlighted", n => neighbours.has(n.id));
+    this.links()
+      .classed("is-highlighted", l => endId(l.source) === id || endId(l.target) === id);
+  }
+
+  /**
+   * A tag's circle and its label are separate shapes. Ending the highlight
+   * only after a short delay avoids flickering when moving between them.
+   */
+  private hoverEndsSoon(): void {
+    window.clearTimeout(this.unhoverTimer);
+    this.unhoverTimer = window.setTimeout(() => {
+      this.hover(null);
+    }, UNHOVER_DELAY);
+  }
+
+  private centreOn(node: GraphNode): void {
+    const behaviour = this.zoomBehavior;
+    if (!behaviour) return;
+
+    select(this.svgTarget).transition().duration(this.duration(CAMERA_DURATION))
+      .call((t) => {
+        behaviour.translateTo(t, node.x ?? 0, node.y ?? 0);
+      });
+  }
 
   private zoomBy(factor: number): void {
-    if (!this.cy) return;
+    const behaviour = this.zoomBehavior;
+    if (!behaviour) return;
 
-    this.cy.animate({
-      zoom: {
-        level: this.cy.zoom() * factor,
-        position: centreOf(this.cy.extent()),
-      },
-    }, { duration: 200 });
+    select(this.svgTarget).transition().duration(this.duration(200))
+      .call((t) => {
+        behaviour.scaleBy(t, factor);
+      });
   }
 
   /**
-   * Fits the graph into the canvas. If the labels would become too small to
-   * read (e.g. on phones), the graph is centred on the tag at the smallest
-   * readable zoom instead; the outer ring can then be reached by panning.
+   * Fits the graph into the view. If the labels would become too small to
+   * read (e.g. on phones), the view is centred on the focused tag at the
+   * smallest readable zoom instead.
    */
-  private fitGraph(animate: boolean): void {
-    const cy = this.cy;
-    if (!cy) return;
+  private fitView(animate: boolean): void {
+    const nodes = this.model.visibleNodes();
+    const behaviour = this.zoomBehavior;
+    if (!behaviour || nodes.length === 0) return;
 
-    const padding = Math.min(60, this.canvasTarget.clientWidth / 10);
-    const box = cy.elements().boundingBox();
-    const fittedZoom = this.fitZoom(box, padding);
+    const { width, height } = this.svgTarget.getBoundingClientRect();
+    const padding = Math.min(60, width / 10);
+    const xs = nodes.flatMap(n => [(n.x ?? 0) - n.radius, (n.x ?? 0) + n.radius]);
+    const ys = nodes.flatMap(n => [(n.y ?? 0) - n.radius, (n.y ?? 0) + n.radius]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
 
-    let zoom = Math.min(fittedZoom, MAX_FIT_ZOOM);
-    let centre = centreOf(box);
-    const tag = cy.nodes(".distance-0").first();
-    if (fittedZoom < MIN_READABLE_ZOOM && tag.nonempty()) {
-      const innerBox = cy.nodes(".distance-0, .distance-1").boundingBox();
-      zoom = Math.min(this.fitZoom(innerBox, padding), MIN_READABLE_ZOOM);
-      centre = tag.position();
+    let zoomLevel = Math.min(MAX_FIT_ZOOM,
+      (width - 2 * padding) / Math.max(1, x1 - x0),
+      (height - 2 * padding) / Math.max(1, y1 - y0));
+    let centre = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+    const focus = nodes.find(n => n.distance === 0);
+    if (zoomLevel < MIN_READABLE_ZOOM && focus) {
+      zoomLevel = MIN_READABLE_ZOOM;
+      centre = { x: focus.x ?? 0, y: focus.y ?? 0 };
     }
 
-    const viewport = {
-      zoom,
-      pan: {
-        x: this.canvasTarget.clientWidth / 2 - centre.x * zoom,
-        y: this.canvasTarget.clientHeight / 2 - centre.y * zoom,
-      },
-    };
+    const transform = zoomIdentity
+      .translate(width / 2 - centre.x * zoomLevel, height / 2 - centre.y * zoomLevel)
+      .scale(zoomLevel);
     if (animate) {
-      cy.animate(viewport, { duration: 300 });
+      select(this.svgTarget).transition().duration(this.duration(400))
+        .call((t) => {
+          behaviour.transform(t, transform);
+        });
     }
     else {
-      cy.viewport(viewport);
+      behaviour.transform(select(this.svgTarget), transform);
     }
   }
 
-  /** Zoom level at which the given bounding box fits into the canvas. */
-  private fitZoom(box: { w: number; h: number }, padding: number): number {
-    const width = this.canvasTarget.clientWidth - 2 * padding;
-    const height = this.canvasTarget.clientHeight - 2 * padding;
-    if (box.w <= 0 || box.h <= 0) return MAX_FIT_ZOOM;
+  /** Keeps the centre of the view in place when the graph area is resized. */
+  private keepCentreOnResize(): void {
+    const { width, height } = this.svgTarget.getBoundingClientRect();
+    if (this.size && this.zoomBehavior) {
+      const { k } = zoomTransform(this.svgTarget);
+      this.zoomBehavior.translateBy(select(this.svgTarget),
+        (width - this.size.width) / 2 / k, (height - this.size.height) / 2 / k);
+    }
+    this.size = { width, height };
+  }
 
-    return Math.max(0.01, Math.min(width / box.w, height / box.h));
+  private nodes(): NodeSelection {
+    return select(this.nodesTarget).selectAll<SVGAElement, GraphNode>("a.tag-node");
+  }
+
+  private links(): LinkSelection {
+    return select(this.linksTarget).selectAll<SVGGElement, GraphLink>("g.tag-link");
+  }
+
+  private urlFor(id: string): string {
+    return this.editValue ? Routes.edit_tag_path(id) : Routes.tag_path(id, this.paramsValue);
+  }
+
+  private foldLabel(link: GraphLink): string {
+    const template = this.model.isFolded(link)
+      ? this.svgTarget.dataset.unfoldLabel
+      : this.svgTarget.dataset.foldLabel;
+    return (template ?? "").replace("%{tag}", this.model.foldRoot(link)?.label ?? "");
+  }
+
+  private duration(ms: number): number {
+    return this.reducedMotion.matches ? 0 : ms;
   }
 }
 
-function isNode(data: NodeData | EdgeData): data is NodeData {
-  return !("source" in data);
+function ringRadius(distance: number): number {
+  return (Number.isFinite(distance) ? distance : 4) * RING_GAP;
 }
 
-function centreOf(box: { x1: number; x2: number; y1: number; y2: number }): Position {
-  return { x: (box.x1 + box.x2) / 2, y: (box.y1 + box.y2) / 2 };
+/** Space a tag and its label take up, such that labels do not overlap. */
+function collisionRadius(node: SVGAElement): number {
+  const box = node.getBBox();
+  return Math.max(24, (Math.max(box.width, box.height) / 2) * 0.8);
 }
 
-/** Adds positions and the classes used in tag_graph.cycss to the elements. */
-function buildElements(elements: GraphElement[]): ElementDefinition[] {
-  const { positions, labelClasses } = computeLayout(elements);
-  return elements.map(({ data }) => {
-    if (!isNode(data)) return { group: "edges", data };
-
-    const classes = [`distance-${data.distance}`, labelClasses[data.id]].filter(Boolean);
-    return { group: "nodes", data, position: positions[data.id], classes };
-  });
+function position(end: string | number | GraphNode): { x: number; y: number } {
+  return typeof end === "object" ? { x: end.x ?? 0, y: end.y ?? 0 } : { x: 0, y: 0 };
 }
 
 /**
- * Concentric layout: the tag in the centre, related tags on the inner ring
- * (ordered such that tags related to each other are adjacent) and tags of
- * distance two on the outer ring, each placed close to the angle of its
- * neighbours on the inner ring.
+ * Turbo 8.0.23 reads `link.href` as a string, but SVG links have an
+ * SVGAnimatedString there, so clicking or hovering them throws. Fixed in
+ * Turbo's main branch (hotwired/turbo#1510), remove once released.
  */
-function computeLayout(elements: GraphElement[]): Layout {
-  const nodes = elements.map(e => e.data).filter(isNode);
-  const neighbours = new Map<string, Set<string>>(nodes.map(n => [n.id, new Set()]));
-  elements.map(e => e.data).forEach((data) => {
-    if (isNode(data)) return;
-    neighbours.get(data.source)?.add(data.target);
-    neighbours.get(data.target)?.add(data.source);
-  });
-  const byDistance = (distance: number) =>
-    nodes.filter(n => n.distance === distance).map(n => n.id);
-
-  const positions: Record<string, Position> = {};
-  byDistance(0).forEach((id) => {
-    positions[id] = { x: 0, y: 0 };
-  });
-
-  const ring1 = orderRing(byDistance(1), neighbours);
-  const radius1 = Math.max(MIN_RING_1_RADIUS, (ring1.length * RING_1_NODE_SPACING) / (2 * Math.PI));
-  const angles = new Map<string, number>();
-  ring1.forEach((id, i) => {
-    const angle = -Math.PI / 2 + (2 * Math.PI * i) / ring1.length;
-    angles.set(id, angle);
-    positions[id] = polar(radius1, angle);
-  });
-
-  const ring2 = byDistance(2).map((id) => {
-    const parentAngles = [...(neighbours.get(id) ?? [])]
-      .filter(p => angles.has(p))
-      .map(p => angles.get(p) as number);
-    return { id, target: meanAngle(parentAngles) };
-  }).sort((a, b) => a.target - b.target);
-
-  const labelClasses: Record<string, string> = {};
-  if (ring2.length > 0) {
-    const radius2 = Math.max(radius1 + MIN_RING_GAP,
-      (ring2.length * RING_2_NODE_SPACING) / (2 * Math.PI));
-    const step = (2 * Math.PI) / ring2.length;
-    // rotate the evenly spaced ring such that nodes are close to their targets
-    const offset = meanAngle(ring2.map(({ target }, i) => target - i * step));
-    ring2.forEach(({ id }, i) => {
-      const angle = offset + i * step;
-      positions[id] = polar(radius2, angle);
-      labelClasses[id] = outwardLabelClass(angle);
-    });
-  }
-
-  return { positions, labelClasses };
+function exposeHrefAsString(link: SVGAElement): void {
+  Object.defineProperty(link, "href", { get: () => link.getAttribute("href") ?? "" });
 }
 
-/**
- * Greedily orders the related tags such that tags sharing many neighbours end
- * up next to each other, which reduces edge crossings.
- */
-function orderRing(ids: string[], neighbours: Map<string, Set<string>>): string[] {
-  if (ids.length < 3) return ids;
-
-  const neighboursOf = (id: string) => neighbours.get(id) ?? new Set<string>();
-  const affinity = (a: string, b: string) => {
-    let score = neighboursOf(a).has(b) ? 2 : 0;
-    neighboursOf(a).forEach((n) => {
-      if (neighboursOf(b).has(n)) score += 1;
-    });
-    return score;
-  };
-
-  const start = ids.reduce((best, id) =>
-    neighboursOf(id).size > neighboursOf(best).size ? id : best);
-  const ordered = [start];
-  const remaining = new Set(ids.filter(id => id !== start));
-  while (remaining.size > 0) {
-    const last = ordered[ordered.length - 1];
-    const next = [...remaining].reduce((best, id) =>
-      affinity(last, id) > affinity(last, best) ? id : best);
-    ordered.push(next);
-    remaining.delete(next);
-  }
-  return ordered;
-}
-
-/** Labels on the outer ring point away from the centre. */
-function outwardLabelClass(angle: number): string {
-  const cos = Math.cos(angle);
-  if (cos > 0.35) return "label-right";
-  if (cos < -0.35) return "label-left";
-  return Math.sin(angle) < 0 ? "label-top" : "label-bottom";
-}
-
-function polar(radius: number, angle: number): Position {
-  return { x: radius * Math.cos(angle), y: radius * Math.sin(angle) };
-}
-
-function meanAngle(angles: number[]): number {
-  const x = angles.reduce((sum, a) => sum + Math.cos(a), 0);
-  const y = angles.reduce((sum, a) => sum + Math.sin(a), 0);
-  return Math.atan2(y, x);
+function badge(count: number): string {
+  return count > 0 ? `+${count}` : "";
 }

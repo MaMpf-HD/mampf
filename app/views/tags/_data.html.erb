@@ -24,13 +24,10 @@
           <%= vite_stylesheet_tag "tags/shared/tag_graph.scss" %>
           <div class="tag-graph-embedded"
                data-controller="tag-graph"
-               data-tag-graph-elements-value="<%= @graph_elements.to_json %>"
                data-tag-graph-edit-value="true">
-            <div class="tag-graph-canvas"
-                 data-tag-graph-target="canvas"
-                 role="img"
-                 aria-label="<%= t('tag_explorer.graph_label', tag: tag.title) %>">
-            </div>
+            <%= render partial: 'tags/shared/graph_svg' %>
+            <%= render partial: 'tags/shared/graph_data',
+                       locals: { explored_tag: tag, graph_data: graph_data } %>
           </div>
         </div>
       </div>

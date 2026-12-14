@@ -36,6 +36,30 @@ RSpec.describe(Tag, type: :model) do
     end
   end
 
+  describe ".graph_data" do
+    let(:tag) { FactoryBot.create(:tag) }
+    let(:kernel) { FactoryBot.create(:tag) }
+    let(:linear_map) { FactoryBot.create(:tag) }
+
+    before do
+      FactoryBot.create(:relation, tag: tag, related_tag: kernel)
+      FactoryBot.create(:relation, tag: kernel, related_tag: linear_map)
+    end
+
+    it "has a node for each given tag" do
+      data = Tag.graph_data([tag, kernel])
+      expect(data[:nodes]).to contain_exactly({ id: tag.id.to_s, label: tag.title },
+                                              { id: kernel.id.to_s, label: kernel.title })
+    end
+
+    it "has one link per relation, including those to tags not given" do
+      data = Tag.graph_data([tag, kernel])
+      expect(data[:links].map { |l| [l[:source], l[:target]].sort })
+        .to contain_exactly([tag.id, kernel.id].map(&:to_s).sort,
+                            [kernel.id, linear_map.id].map(&:to_s).sort)
+    end
+  end
+
   describe "with courses" do
     it "has the correct number of courses" do
       tag = FactoryBot.build(:tag, :with_courses, courses_count: 3)

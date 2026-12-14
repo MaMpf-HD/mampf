@@ -1,0 +1,18 @@
+<%#
+  Drawing area of the tag graph, filled by tag_graph.controller.ts with D3.
+  The fold labels are templates for the buttons on the links.
+%>
+
+<svg
+  class="tag-graph-svg"
+  data-tag-graph-target="svg"
+  role="group"
+  aria-label="<%= t("tag_explorer.graph") %>"
+  data-fold-label="<%= t("tag_explorer.fold_branch", tag: "%{tag}") %>"
+  data-unfold-label="<%= t("tag_explorer.unfold_branch", tag: "%{tag}") %>"
+>
+  <g data-tag-graph-target="viewport">
+    <g class="tag-graph-links" data-tag-graph-target="links"></g>
+    <g class="tag-graph-nodes" data-tag-graph-target="nodes"></g>
+  </g>
+</svg>

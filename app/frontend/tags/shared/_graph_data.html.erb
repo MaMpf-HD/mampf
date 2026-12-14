@@ -1,0 +1,12 @@
+<%#
+  Neighbourhood of the focused tag for the tag graph. Whenever this element
+  appears (e.g. in a reloaded Turbo Frame), the graph merges it and focuses
+  the tag, see dataTargetConnected() in tag_graph.controller.ts.
+%>
+
+<div
+  hidden
+  data-tag-graph-target="data"
+  data-focus="<%= explored_tag.id %>"
+  data-graph="<%= graph_data.to_json %>"
+></div>

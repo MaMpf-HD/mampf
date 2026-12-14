@@ -36,6 +36,34 @@ RSpec.describe("Tags", type: :request) do
     end
   end
 
+  describe "GET /tags/:id" do
+    it "renders the tag page" do
+      get tag_path(tag_math)
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "renders the tag page with graph filters" do
+      get tag_path(tag_math), params: { scope: "all" }
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "ignores invalid graph filters" do
+      get tag_path(tag_math), params: { scope: "x" }
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
+  describe "GET /tags/:id/edit" do
+    it "renders the edit page with the graph" do
+      get edit_tag_path(tag_math)
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe "POST /tags/:id/take_random_quiz" do
     let(:quiz) { create(:valid_random_quiz) }
 

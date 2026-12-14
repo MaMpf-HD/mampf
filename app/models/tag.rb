@@ -163,24 +163,14 @@ class Tag < ApplicationRecord
   end
 
   # converts the subgraph of all tags of distance <= 2 to the given marked tag
-  # into a cytoscape array representing this subgraph
-  def self.to_cytoscape(tags, marked_tag)
-    related_ids = marked_tag.related_tags.pluck(:id)
-
-    # add vertices
-    result = tags.map do |t|
-      { data: t.cytoscape_vertex(marked_tag, related_ids) }
-    end
-
-    # add edges
-    edges = []
-    tags.each do |t|
-      (t.related_tags & tags).each do |r|
-        edges.push([t.id, r.id])
-        result.push(data: t.cytoscape_edge(r)) unless [r.id, t.id].in?(edges)
-      end
-    end
-    result
+  # into the data of the tag graph (see tag_graph.controller.ts).
+  # The links also include relations to tags that are not given, such that the
+  # tag graph can connect them to tags it already shows (it drops the others).
+  def self.graph_data(tags)
+    pairs = Relation.where(tag_id: tags.map(&:id))
+                    .pluck(:tag_id, :related_tag_id).map(&:sort).uniq
+    { nodes: tags.map { |t| { id: t.id.to_s, label: t.title } },
+      links: pairs.map { |a, b| { source: a.to_s, target: b.to_s } } }
   end
 
   # returns the ARel of all tags or whose id is among a given array of ids
@@ -247,31 +237,6 @@ class Tag < ApplicationRecord
     return quiz.errors unless quiz.valid?
 
     quiz
-  end
-
-  # Returns the distance (0, 1 or 2) of the tag to the given marked tag in the
-  # neighborhood graph.
-  def distance_to(marked_tag, related_ids = marked_tag.related_tags.pluck(:id))
-    return 0 if self == marked_tag
-    return 1 if id.in?(related_ids)
-
-    2
-  end
-
-  # Returns the cytoscape hash describing the tag's vertex in the neighborhood
-  # graph of the marked tag
-  def cytoscape_vertex(marked_tag, related_ids = marked_tag.related_tags.pluck(:id))
-    { id: id.to_s,
-      label: title,
-      distance: distance_to(marked_tag, related_ids) }
-  end
-
-  # Returns the cytoscape hash describing the edge between the tag and the
-  # related tag.
-  def cytoscape_edge(related_tag)
-    { id: "#{id}-#{related_tag.id}",
-      source: id.to_s,
-      target: related_tag.id.to_s }
   end
 
   # published sections are sections that belong to a published lecture

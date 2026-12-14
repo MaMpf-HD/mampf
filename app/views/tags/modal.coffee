@@ -3,7 +3,7 @@ $('#new-tag-modal-content').empty()
   .append('<%= j render partial: "tags/modal_form",
                         locals: { tag: @tag,
                                   new_tag: true,
-                                  graph_elements: nil,
+                                  graph_data: nil,
                                   from: @from }%>')
 
 # activate popovers and selectize
