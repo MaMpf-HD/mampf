@@ -37,14 +37,11 @@ class AvatarDropdownComponent < ViewComponent::Base
       if @user.deans_office? || @user.admin?
         items << item(deans_office_path, "bi-building", t("deans_office.title"))
       end
-      if @user.admin?
-        items << item(administration_path, "bi-tools", t("navbar.administration"),
-                      active: false)
-      end
+      items << item(administration_path, "bi-tools", t("navbar.administration")) if @user.admin?
       items
     end
 
-    def item(path, icon, label, active: request.path == path)
+    def item(path, icon, label, active: current_page?(path))
       Item.new(path: path, icon: icon, label: label, active: active)
     end
 end

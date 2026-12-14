@@ -1,4 +1,10 @@
-<ul class="navbar-nav" id="avatarDropdown" data-controller="avatar-dropdown">
+<ul
+  class="navbar-nav"
+  id="avatarDropdown"
+  data-controller="impersonate-dropdown"
+  data-action="hide.bs.dropdown->impersonate-dropdown#keepOpen
+               shown.bs.dropdown->impersonate-dropdown#focusSearch"
+>
   <li class="nav-item dropdown">
     <button
       class="btn p-0 border-0 rounded-circle ms-2"
@@ -7,7 +13,7 @@
       aria-expanded="false"
       aria-label="<%= t("navbar.account_menu") %>"
     >
-      <%= render(AvatarComponent.new(user: @user)) %>
+      <%= render(AvatarComponent.new(name: display_name)) %>
     </button>
 
     <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2">
@@ -46,9 +52,8 @@
       <% end %>
 
       <li>
-        <%= link_to logout_path,
-                    class: "dropdown-item rounded-2",
-                    data: { turbo_method: :delete } do %>
+        <%= button_to logout_path, method: :delete,
+                      class: "dropdown-item rounded-2" do %>
           <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
           <%= t("navbar.logout") %>
         <% end %>
