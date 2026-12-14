@@ -3,6 +3,11 @@
   "license": "MIT",
   "private": true,
   "packageManager": "yarn@4.17.0",
+  "scripts": {
+    "lint": "eslint --config ./.config/eslint.mjs --max-warnings 0 --no-warn-ignored",
+    "typecheck": "tsc --noEmit -p tsconfig.frontend.json",
+    "test:unit": "vitest run"
+  },
   "dependencies": {
     "@eonasdan/tempus-dominus": "^6.10.4",
     "@fortawesome/fontawesome-free": "5.12.0",
@@ -55,6 +60,7 @@
     "vite": "^7.3.7",
     "vite-plugin-coffee3": "^1.0.1",
     "vite-plugin-full-reload": "^1.2.0",
-    "vite-plugin-ruby": "^5.2.5"
+    "vite-plugin-ruby": "^5.2.5",
+    "vitest": "^5.1.2"
   }
 }

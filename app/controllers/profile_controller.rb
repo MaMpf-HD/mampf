@@ -66,7 +66,7 @@ class ProfileController < ApplicationController
 
   def subscribe_lecture
     @success = false
-    unless lecture_visible_to_user?
+    unless @lecture.published_or_edited_by?(current_user)
       @unpublished = true
       return
     end
@@ -80,24 +80,18 @@ class ProfileController < ApplicationController
   end
 
   def pin_lecture
-    unless lecture_visible_to_user?
+    unless @lecture.published_or_edited_by?(current_user)
       head :forbidden
       return
     end
 
     current_user.favorite_lectures << @lecture unless @lecture.in?(current_user.favorite_lectures)
-    # as favorite lectures appear in the navbar which is cached e.g. in
-    # the lecture show action, make sure the cache is invalidated by
-    # touching the user
-    current_user.touch
-    @success = true
-    respond_with_quick_access
+    respond_to_pin("command_palette.pinned")
   end
 
   def unpin_lecture
     current_user.favorite_lectures.delete(@lecture)
-    current_user.touch
-    respond_with_quick_access
+    respond_to_pin("command_palette.unpinned")
   end
 
   # Firefox scrolls a newly-opened accordion fold out of view (see
@@ -168,21 +162,11 @@ class ProfileController < ApplicationController
       redirect_to root_path unless @lecture
     end
 
-    # Unpublished lectures are only open to admins and the lecture's editors.
-    def lecture_visible_to_user?
-      @lecture.published? || current_user.admin ||
-        @lecture.edited_by?(current_user)
-    end
-
-    # The pin in the navbar gets its Quick Access menu swapped via Turbo Stream,
-    # the old lecture card (search page) its JS response.
-    def respond_with_quick_access
+    def respond_to_pin(message_key)
       respond_to do |format|
-        format.js
         format.turbo_stream do
-          render turbo_stream: turbo_stream.update("lecturesDropdown",
-                                                   partial: "shared/dropdown_lectures",
-                                                   locals: { lecture: @lecture })
+          flash.now[:success] = t(message_key, title: @lecture.course.short_title)
+          render_flash
         end
       end
     end

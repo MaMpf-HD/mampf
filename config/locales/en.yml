@@ -52,7 +52,7 @@ en:
       short: 'Rem'
     board: 'Board'
     comments: 'Comments'
-    organizational_html: 'General Information'
+    organizational: 'General Information'
     announcements: 'Announcements'
     miscellaneous:
       singular: 'Miscellaneous'
@@ -116,20 +116,12 @@ en:
   disclosure: 'Legal disclosure'
   policy: 'Privacy Policy'
   navbar:
-    home: 'Home'
     search: 'Search'
     profile: 'Profile'
     administration: 'Administration'
     comments: 'Comments'
     logout: 'Logout'
     login: 'Login'
-    favorite_lectures: 'Fast access to favorite lectures'
-    no_favorite_lectures_yet: >
-      You haven't pinned any lectures yet.
-      Open a lecture to pin it here.
-    quick_access: 'Quick Access'
-    pin_lecture: 'Pin %{title}'
-    unpin_lecture: 'Unpin %{title}'
     account_menu: 'Account menu'
     my_annotations: 'My annotations'
     my_watchlists: 'My watchlists'
@@ -1907,8 +1899,6 @@ en:
     lectures_and_courses: Lectures and courses
     submissions: Submission of homework assignments
     tutorials: Tutorials
-    pin_lecture: Pin to Quick Access
-    unpin_lecture: Unpin from Quick Access
     media_search: Media Search
     my_data: What data is stored about me?
     data_explanation: >
@@ -3858,6 +3848,7 @@ en:
     no_talk: There is no talk with this id.
     no_course: 'There is no course with this id.'
     no_test: 'There is no test for this course.'
+    page_unavailable: '%{lecture} has nothing under "%{page}" yet.'
     no_lecture: 'There is no event series with this id.'
     no_lesson: 'There is no session with this id.'
     no_page: >

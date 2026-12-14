@@ -10,6 +10,16 @@ RSpec.describe("Auth sessions", type: :request) do
     )
   end
 
+  describe "DELETE /users/sign_out" do
+    it "has the browser clear its stored site data" do
+      sign_in user
+
+      delete destroy_user_session_path
+
+      expect(response.headers["Clear-Site-Data"]).to eq("\"storage\"")
+    end
+  end
+
   describe "POST /users/sign_in" do
     it "sends a first-time visitor to their profile" do
       post user_session_path, params: {

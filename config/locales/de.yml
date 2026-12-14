@@ -91,7 +91,7 @@ de:
       short: 'Erl'
     board: 'Forum'
     comments: 'Kommentare'
-    organizational_html: 'Organisa&shy;torisches'
+    organizational: 'Organisatorisches'
     announcements: 'Mitteilungen'
     miscellaneous:
       singular: 'Sonstiges'
@@ -161,20 +161,12 @@ de:
   disclosure: 'Impressum'
   policy: 'Datenschutzerklärung'
   navbar:
-    home: 'Home'
     search: 'Suche'
     profile: 'Profil'
     administration: 'Administration'
     comments: 'Kommentare'
     logout: 'Logout'
     login: 'Login'
-    favorite_lectures: 'Schnellzugriff Veranstaltungen'
-    no_favorite_lectures_yet: >
-      Du hast noch keine Veranstaltung angeheftet.
-      Öffne eine Veranstaltung, um sie hier anzuheften.
-    quick_access: 'Schnellzugriff'
-    pin_lecture: '%{title} anheften'
-    unpin_lecture: '%{title} nicht mehr anheften'
     account_menu: 'Kontomenü'
     my_annotations: 'Meine Annotationen'
     my_watchlists: 'Meine Watchlists'
@@ -2086,8 +2078,6 @@ de:
     lectures_and_courses: Veranstaltungen und Module
     submissions: Abgabe von Übungsaufgaben
     tutorials: Tutorien
-    pin_lecture: Im Schnellzugriff anheften
-    unpin_lecture: Aus dem Schnellzugriff lösen
     media_search: Mediensuche
     my_data: Welchen Daten werden über mich gespeichert?
     data_explanation: >
@@ -4085,6 +4075,7 @@ de:
     no_talk: Ein Vortrag mit dieser id existiert nicht.
     no_course: 'Ein Modul mit der angeforderten id existiert nicht.'
     no_test: 'Für dieses Modul gibt es keinen Test.'
+    page_unavailable: 'In %{lecture} gibt es unter „%{page}“ noch nichts.'
     no_lecture: 'Eine Veranstaltung mit der angeforderten id existiert nicht.'
     no_lesson: 'Eine Sitzung mit der angeforderten id existiert nicht.'
     no_page: >

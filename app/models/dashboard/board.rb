@@ -71,8 +71,7 @@ module Dashboard
     # Any lecture that the user sees on their dashboard.
     def lectures_of_any_term
       staff_scope.or(tutored_scope)
-                 .or(Lecture.where(id: seated_lectures.select(:id)))
-                 .or(Lecture.where(id: user.talks.select(:lecture_id)))
+                 .or(enrolled_scope)
                  .or(Lecture.where(id: user.lectures.select(:id)))
     end
 
@@ -80,7 +79,18 @@ module Dashboard
       @lecture_activity ||= Dashboard::LectureActivity.new(user: user, lectures: lectures)
     end
 
+    # Seated lectures + lectures of the user's talks.
+    def enrolled_scope
+      Lecture.where(id: seated_lectures.select(:id))
+             .or(Lecture.where(id: user.talks.select(:lecture_id)))
+    end
+
     private
+
+      # The lectures the user holds a place in or has applied to as a student.
+      def seated_lectures
+        user.roster_lectures.or(user.lectures_with_registration_application)
+      end
 
       def staff_scope
         Lecture.where(id: user.given_lectures.select(:id))
@@ -88,19 +98,9 @@ module Dashboard
       end
 
       def tutored_scope
-        Lecture.where(id: user.given_tutorials.select(:lecture_id))
-               .or(Lecture.where(id: user.given_cohorts.where(context_type: "Lecture")
-                                                   .select(:context_id))
-                          .where.not(id: seated_lectures.select(:id)))
-               .or(Lecture.where(id: user.tutor_appointments.select(:lecture_id)))
-               .or(Lecture.where(id: Voucher.for_tutors
-                                            .where(id: user.redemptions.select(:voucher_id))
-                                            .select(:lecture_id)))
-      end
-
-      # The lectures the user holds a place in or has applied to as a student.
-      def seated_lectures
-        user.roster_lectures.or(user.lectures_with_registration_application)
+        LectureTutors.lectures_of(user)
+                     .or(LectureTutors.cohort_lectures_of(user)
+                                      .where.not(id: seated_lectures.select(:id)))
       end
 
       def lectures_of_term(scope)

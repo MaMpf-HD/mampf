@@ -655,6 +655,11 @@ class Lecture < ApplicationRecord
     false
   end
 
+  # Unpublished lectures are only open to admins and the lecture's editors.
+  def published_or_edited_by?(user)
+    published? || user.admin? || edited_by?(user)
+  end
+
   # Trix leaves wrapper markup ("<div><br></div>") behind for an editor that was
   # emptied again, which a plain #present? would count as content.
   def home_intro_present?
@@ -722,6 +727,12 @@ class Lecture < ApplicationRecord
 
   def forum
     Thredded::Messageboard.find_by(id: forum_id)
+  end
+
+  # Thredded finds a messageboard by its id as well as by its slug, so this
+  # needs no query for the forum.
+  def forum_path
+    "/forum/#{forum_id}" if forum?
   end
 
   # extract how many posts in the lecture's forum have not been read
@@ -861,15 +872,13 @@ class Lecture < ApplicationRecord
   def tutor?(user)
     return false unless user
 
-    TutorTutorialJoin.exists?(tutorial: tutorials, tutor: user) ||
-      tutor_appointments.exists?(user: user) ||
-      Redemption.exists?(voucher: vouchers.for_tutors, user: user)
+    LectureTutors.lectures_of(user).exists?(id)
   end
 
   def cohort_tutor?(user)
     return false unless user
 
-    CohortTutorJoin.exists?(cohort: cohorts, tutor: user)
+    LectureTutors.cohort_lectures_of(user).exists?(id)
   end
 
   def default_submission_deletion_date
