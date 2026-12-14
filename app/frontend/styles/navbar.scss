@@ -109,6 +109,11 @@
             "center center";
         row-gap: 0.5rem;
     }
+
+    // The palette gets a row of its own.
+    .command-palette-trigger {
+        width: 100%;
+    }
 }
 
 // On phones the icons and the search wrap into rows

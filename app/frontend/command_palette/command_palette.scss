@@ -12,13 +12,6 @@
     --bs-btn-active-border-color: rgba(255, 255, 255, 0.25);
 }
 
-// Below the navbar's breakpoint, the palette gets a row of its own.
-@media (max-width: 859.98px) {
-    .command-palette-trigger {
-        width: 100%;
-    }
-}
-
 // Keys like "Ctrl" have no descenders in the DOM and sat too high in their
 // container. Here, we add a bit of padding to the bottom of the key to make it
 // sit visually centered in its container.
