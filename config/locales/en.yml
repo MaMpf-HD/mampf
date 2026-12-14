@@ -122,7 +122,6 @@ en:
     administration: 'Administration'
     comments: 'Comments'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Fast access to favorite lectures'
     no_favorite_lectures_yet: >
@@ -131,6 +130,9 @@ en:
     quick_access: 'Quick Access'
     pin_lecture: 'Pin %{title}'
     unpin_lecture: 'Unpin %{title}'
+    account_menu: 'Account menu'
+    my_annotations: 'My annotations'
+    my_watchlists: 'My watchlists'
   info: 'Info'
   admin:
     navbar:
