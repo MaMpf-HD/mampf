@@ -4,9 +4,9 @@ de:
     placeholder: 'Springe zu einer Veranstaltung, einer Seite darin oder woandershin'
     dialog_label: 'Schnellnavigation'
     disclaimer_html: >
-      Hier springst du nur zu Veranstaltungen, ihren Seiten und anderen Orten
+      Hier springst Du nur zu Veranstaltungen, ihren Seiten und anderen Orten
       in MaMpf. Deren Inhalte werden noch nicht durchsucht. Medien, Tags und
-      mehr findest du über die %{link}.
+      mehr findest Du über die %{link}.
     disclaimer_link: 'Suchseite'
     no_results: 'Nichts gefunden.'
     results:
