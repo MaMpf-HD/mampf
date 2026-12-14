@@ -25,7 +25,7 @@ The verified, term‑independent master data (Stammdaten) of the handbook: `Stud
 ## Solution Architecture
 
 - **`StudyProgram` as plain records** with name, short name, default language and expire date. No degree/share enums: the old data (Lehramt, alt PO, DaCS, MLDS) does not fit them, and nothing uses them.
-- **One `CurriculumModule` per module code.** It holds the identity (code, subject area, notes), not the printed name. The printed name lives on `ModuleEdition`, in that `ModuleEdition`'s language.
+- **One `CurriculumModule` per module code.** It holds the identity (code, subject area, info), not the printed name. The printed name lives on `ModuleEdition`, in that `ModuleEdition`'s language.
 - **`Term` reused from MaMpf**, no new table.
 
 ---
@@ -73,13 +73,14 @@ A verified module code, independent of any term.
 
 | Name/Field | Type/Kind | Description |
 |------------|-----------|-------------|
-| `code` | DB column | Unique module code (e.g., "IAD", "MA4") |
-| `title` | DB column | Internal label for search and lists (e.g., "Algorithmen und Datenstrukturen") |
-| `subject_area` | DB column (Enum) | `math`, `cs`, `general` (old Fachgebiet: Mathematik, Informatik, Allgemeine Module) |
-| `notes` | DB column | Free text (old `Info`: "ab WS 2020/21 im MHB", "Umbenennung von …") |
+| `code` | DB column | Unique module code, printed and used in URLs (old Code `Name`, e.g. "IAD", "MB1") |
+| `sort_key` | DB column | List order (old Code `Kurz`, e.g. "MB01"); defaults to `code` for new modules |
+| `subject_area` | DB column (Enum), nullable | `math`, `cs`, `general` (old Fachgebiet: Mathematik, Informatik, Allgemeine Module). Optional, as in the old Code form |
+| `info` | DB column | Free text, old `Info` as is ("ab WS 2020/21 im MHB", "Umbenennung von …") |
 | `active` | DB column (Boolean) | `false` = no longer offered; hidden in "Add module" |
 | `created_by_id`, `updated_by_id` | DB column, nullable | MaMpf `User` who created / last saved it (old `tst_create` / `tst_change`); set by the app (see [History](18-history.md)) |
 | `module_editions` | Association | All `ModuleEdition`s of this module, one per term |
+| `latest_name` | Method | `name` of the newest `ModuleEdition`, `nil` if none. Shown next to the code in lists (as in the old lists); not stored: the old Code has no name field, only `Info` (→ `info`) |
 | `edition_for(term)` | Method | The `ModuleEdition` in a given term, or `nil` |
 
 ```admonish note "Printed name on `ModuleEdition`"
@@ -116,20 +117,20 @@ A semester, e.g., "WS 2026/27". Existing MaMpf model, no changes.
 ### Behavior Highlights
 
 - The old system's `Start` / `Ende` dates are not needed for handbooks.
-- The old system had future semesters created in advance (up to 2030). In MaMpf, the target `Term` must exist before "Prepare a term". TODO: check who can create terms in MaMpf.
+- Terms are created by MaMpf admins (`/terms`); the Dean of Studies is one. The target `Term` must exist before "Prepare a term".
 - Old "copy to next Semester" is replaced by "Prepare a term" (see [Cloning](16-cloning.md)).
 
 ---
 
 ## Migration from the Old System
 
-- `code` from Name (printed form, e.g. `MB1`); Kurz (`MB01`) only sorts. ⚑ see [To Verify](pending-thing-need-to-verify.md#3-base-data--lookups).
-- `title` from the first part of Info (before the first comma), else from the newest Modul name. Empty Info (placeholders MG*, MH*, …) → empty title, flagged.
-- `subject_area` from Fachgebiet; `select ...` (ITA, SCAP, SCASP, SCMa, SCS, TEST) → flagged.
-- `notes` = Info as is.
+- `code` = Name (printed form, e.g. `MB1`); `sort_key` = Kurz (`MB01`), as is. In the old framework `Kurz` is the short label that also sets the list order (Abfragen → Info: "Dies Feld bestimmt gleichzeitig die Sortierung").
+- `subject_area` from Fachgebiet, as is; empty (`select ...`: ITA, SCAP, SCASP, SCMa, SCS, TEST) stays empty.
+- `info` = Info as is.
+- **Every Code is imported**, including the ~70 empty placeholders (MG*, MH*, …) and `TEST` ("bitte nicht löschen"). They have no description in the newest term, so they come in inactive and are hidden by the "Active only" filter.
 - `active` = has a Modul in the newest semester with modules; flagged when Info says otherwise ("nicht mehr im MHB").
 - `StudyProgram.expires_on`: `2099-01-01` → empty.
-- `Term`: matched by name (`Wintersemester 2026/27`); Start / Ende dropped.
+- `Term`: matched by season + year (old `2026/27 WiSe` → `WS 2026`); Start / Ende dropped.
 
 ## Not Migrated
 
@@ -137,24 +138,18 @@ A semester, e.g., "WS 2026/27". Existing MaMpf model, no changes.
 |-----|-----|
 | Fachgebiet table | Enum `subject_area` on `CurriculumModule` |
 | Course Cycle table | Old values: other, SS, WS, WS/SS. Not referenced by the Modul edit form (Turnus is free text there), so dropped. `cycle` on `ModuleEdition` comes from Turnus |
-| Course Source table | Old values: 01 Admin, 02 Semester‑Copy, 03/04 Dozent, 05 Test. Not in the Modul edit form → the old system set it itself. Derived: Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = not migrated |
+| Course Source table | Old values: 01 Admin, 02 Semester‑Copy, 03/04 Dozent, 05 Test. Not in the Modul edit form → the old system set it itself. Derived: Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = migrated like any other description, listed in the import report ("old source 05 Test") |
 | Fachgebiet on the per‑semester Modul | Belongs to `CurriculumModule`, not to the term |
 
-```admonish warning "⚑ To verify: lookup values move from the UI into code"
-In the old system, everyone with edit access could add or change lookup values directly in the UI (Fachgebiet, Course Cycle, Course Source tables). In the new system:
+```admonish note "Decided: lookup values move from the UI into code"
+In the old system, staff could add or change lookup values in the UI (Fachgebiet, Course Cycle, Course Source tables). In the new system:
 
-- `subject_area` is an **enum** → a new value (e.g., a 4th Fachgebiet) needs a code change and a deploy, done by a developer. Staff can no longer do it themselves in the UI.
+- `subject_area` is an **enum** (3 values, with `position`, DE / EN labels from the old Fachgebiet table) → a new value needs a developer.
 - `cycle` is free text → nothing to maintain.
 - Source is derived → nothing to maintain.
 
-**TODO: ask the staff:**
-1. Has a new Fachgebiet (or Course Cycle / Course Source value) ever been added or renamed, and how often?
-2. Is it acceptable that this now goes through a developer?
+**To do: tell the staff** that a new Fachgebiet now goes through a developer (not a question; the enum stays).
 ```
-
-**Suggestion:** keep the enum if the answer is "never / almost never" (3 values, tied to the faculty's structure). If values do change, use a small table editable in the UI, `handbook_subject_areas` (name DE/EN, position) instead; that costs one model, one list / edit screen and a migration of the 3 values.
-
-
 
 ---
 

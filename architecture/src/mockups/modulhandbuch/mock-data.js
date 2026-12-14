@@ -78,9 +78,11 @@ function buildMockData(raw) {
 
   /* Curriculum modules: terms with a description (first, last, count) */
   const modules = raw.curriculum_modules.map(m => {
-    const ts = editions.filter(e => e.curriculum_module_id === m.id).map(e => e.term)
-      .sort((a, b) => a.order - b.order);
-    return { ...m, editionCount: ts.length, first: ts[0] || null, last: ts[ts.length - 1] || null };
+    const eds = editions.filter(e => e.curriculum_module_id === m.id).sort((a, b) => a.term.order - b.term.order);
+    const ts = eds.map(e => e.term);
+    /* latestName: name of the newest description (old lists showed the Modul name next to the code; Code has no name) */
+    return { ...m, editionCount: ts.length, first: ts[0] || null, last: ts[ts.length - 1] || null,
+      latestName: eds.length ? eds[eds.length - 1].name : '' };
   });
 
   /* Study programs: expired flag, handbooks, latest term */

@@ -655,7 +655,7 @@ $('#grid').addEventListener('click', e => {
 $('#bpGo').onclick = () => { pending.ok.forEach(d => d.status = pending.to); bootstrap.Modal.getInstance('#bulkPub').hide(); grid.clearSelection(); toast(`${pending.ok.length} updated`); };
 /* New description: one per module and term; copy from the latest earlier term if there is one */
 $('#ndModule').innerHTML = D.modules.filter(m => m.active).sort((a, b) => a.code.localeCompare(b.code))
-  .map(m => `<option value="${m.id}">${esc(m.code)} · ${esc(m.title)}</option>`).join('');
+  .map(m => `<option value="${m.id}">${esc(m.code)}${m.latestName ? ' · ' + esc(m.latestName) : ''}</option>`).join('');
 $('#ndTerm').innerHTML = [...D.terms].reverse().map(t => `<option value="${t.id}" ${t === LATEST ? 'selected' : ''}>${esc(t.short)}</option>`).join('');
 function ndState() {
   const mid = +$('#ndModule').value, t = D.term[+$('#ndTerm').value];

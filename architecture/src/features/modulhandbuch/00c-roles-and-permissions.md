@@ -38,7 +38,7 @@ We do not know the people behind the old system. We only know its **tabs**. The 
 - **Course, StudDekanin, Modulhandbuch, Output** all serve one job: maintain the central data, assemble the handbook, and release and output it. They are copies of the same screens for the same people, so they become one role.
 - **Dozent:** the Dozent list shows module descriptions that already exist in the semester. They are created centrally (by semester copy or by the Dean of Studies) and then **show up** in the lecturer's list. The lecturer corrects them; `edit` appears only on some rows. This is a per‑record right, not a tab‑wide one, so it becomes the **assignment** check, not a role. The old Info text also says "create new modules", but in the new system a new description is created by the Dean of Studies (see [Changes against the old system](#changes-against-the-old-system)).
 - **Git, Abfragen:** dropped, so they need no role.
-- **Viewer** (read‑only logged‑in user): dropped. Read access to published content is covered by the public pages. Drafts are seen by the Dean of Studies, and by the assigned lecturer for their own descriptions (Preview / PDF in description edit).
+- **Viewer** (read‑only logged‑in user, e.g. Prüfungsamt, Studienberatung): dropped (decided). Read access to published content is covered by the public pages. Drafts are seen by the Dean of Studies, and by the assigned lecturer for their own descriptions (Preview / PDF in description edit).
 
 One person can hold both roles.
 
@@ -59,8 +59,8 @@ One person can hold both roles.
 | `SectionEntry`: add / remove / order modules (old Zusammenstellung) | Course, Modulhandbuch, Output | ✓ | – |
 | Create a `ModuleEdition` (old Modul `Neu`, incl. "add module" find‑or‑create) | Course, StudDekanin, Dozent | ✓ | – |
 | Assign a lecturer to a `ModuleEdition` (`responsible_user_id`) | none (new) | ✓ | – |
-| Edit `ModuleEdition` text | Course, StudDekanin, Dozent | ✓ all | ✓ if not `published` ⚑ |
-| Set status `created` / `checked` | none visible | ✓ | – ⚑ |
+| Edit `ModuleEdition` text | Course, StudDekanin, Dozent | ✓ all | ✓ if not `published` |
+| Set status `created` / `checked` | none visible | ✓ | – |
 | Set / remove `published` (Freigabe) | StudDekanin | ✓ | – |
 | Delete a `ModuleEdition` (only when in no handbook) | Course, StudDekanin, Dozent | ✓ | – |
 | Descriptions list (all terms, all modules, source filter) | Course, StudDekanin | ✓ | "My descriptions" only |
@@ -71,18 +71,19 @@ One person can hold both roles.
 | Public handbook / module pages (published only) | Output → Html | anyone | anyone |
 
 Outside the handbook:
-- Creating a `Term` (old Semester) is done in the host system, not here ⚑.
+- Creating a `Term` (old Semester) is done in MaMpf's term management by MaMpf admins; the Dean of Studies is one.
 - Granting the `dean_of_studies` role is done by an admin of the host system. Assigning lecturers is done by the Dean of Studies, per description.
 
 Dropped (no role needed): lookup tables Fachgebiet / Course Cycle / Course Source, LSF‑Sortierung, Git Export, Abfragen.
 
-```admonish warning "⚑ Assumption: assigned lecturer edits only unreleased descriptions"
-In the old Dozent list, `edit` appears only on some rows (SoSe 2026: IAML, IFML, MD1, MLC*, MLS*, MM*, SC* …). These look like modules **not released yet**. We assume: a user can edit a description only if it is **assigned to them** (`responsible_user_id`) **and** not `published`. After release, changes go through the Dean of Studies. **TODO: verify** (see [To Verify](pending-thing-need-to-verify.md#1-roles)).
+```admonish note "Decided: assigned lecturer edits only unreleased descriptions"
+In the old Dozent list, `edit` appears only on some rows (SoSe 2026: IAML, IFML, MD1, MLC*, MLS*, MM*, SC* …), which look like modules **not released yet**. So: a user can edit a description only if it is **assigned to them** (`responsible_user_id`) **and** not `published`. After release, changes go through the Dean of Studies. Lecturers do not set the status; the Dean does.
 ```
 
 ## Changes against the old system
 
-- **Lecturers do not create or delete.** The old Dozent tab had `Neu`, `copy` and (on some rows) `delete`. In the new system the Dean of Studies creates every description (or it comes from cloning) and assigns it; the lecturer fills in or corrects the text.
+- **Lecturers do not create or delete** (decided for v1). The old Dozent tab had `Neu`, `copy` and (on some rows) `delete`, and Course Source has "03 erstellt durch Dozent", so lecturers did create descriptions at least sometimes. In the new system the Dean of Studies creates every description (or it comes from cloning) and assigns it; the lecturer fills in or corrects the text. If the staff need it later: lecturers create a description for an existing module and term (they become responsible, status `created`); `created_by_id` already records it.
+- **One responsible per description** (decided): `responsible_user_id` is a single user, as the old `Dozent (intern)`. Set by the Dean in description edit; copied by cloning.
 - **No "delete even when used".** The old StudDekanin list could delete any Modul. In the new system a `ModuleEdition` that a `Handbook` still uses cannot be deleted; remove the entry first.
 - **No draft hole.** Old `draft=1` showed unreleased modules to anyone. Drafts now need a login: the Dean of Studies, or the assigned lecturer for their own description (Preview / PDF in description edit). Draft of a whole handbook: Dean of Studies only.
 - **No per‑tab copies.** One screen per thing; the role decides which actions are shown.
@@ -140,7 +141,7 @@ refer to [Screen mapping](../21-screen-mapping.md)
 |---|---|---|---|
 | **Lecturer:** which descriptions are listed | Dozent CourseListe listed **all** Module of the semester, with `pdf` on every row | only `own` | changed (decided) |
 | **Lecturer:** PDF of other descriptions | `pdf` on every row | only `own`; others via the public page if published | changed (decided) |
-| **Lecturer:** which rows can be edited | `edit` only on some rows | `own·draft` | assumption ⚑ (see the warning above) |
+| **Lecturer:** which rows can be edited | `edit` only on some rows | `own·draft` | decided (see above) |
 | **Lecturer:** fields in the edit form | all fields of the Modul form (form itself not in the PDFs) | all fields incl. remarks; responsible read‑only (assigning is the Dean's job); status not editable (was not in the form either) | same (decided) |
 | **Lecturer:** filters source / program, columns source / responsible / used in | Dozent: Semester, Fachgebiet, Sprache; `[n]` column | shown | changed (decided) |
 | **Lecturer:** `Neu`, `copy`, `delete` | yes (`delete` only on some unused rows) | no | changed (decided, see [Changes](#changes-against-the-old-system)) |
@@ -149,7 +150,7 @@ refer to [Screen mapping](../21-screen-mapping.md)
 | **Dean:** set status / Freigabe | StudDekanin (per Info text), no button visible | status buttons, bulk *Set status* | unknown where ⚑ (To Verify §2) |
 | **Dean:** `copy` of a Code / Modul / Gruppierung | yes | dropped; replaced by *New description* "copy from earlier term" and cloning | changed |
 | **Dean:** lookups, LSF, Git, Abfragen, Semester | Course / StudDekanin / Git / Abfragen | dropped or in the host system | changed (decided) |
-| **Public:** unreleased descriptions | `draft=1`, no login, module and TOC | assumed Dean only | ⚑ (public pages not designed yet) |
+| **Public:** unreleased descriptions | `draft=1`, no login, module and TOC | never public; drafts Dean only (lecturer: own description) | changed (decided) |
 | **Other logged‑in:** anything | the old framework gives access per tab, so no tab = nothing | nothing beyond the public pages | same |
 
 
@@ -161,11 +162,10 @@ Decided:
   * Responsible and source are read‑only, 
   * status is set by the Dean
 5. **New description on the descriptions list**, as the old `Neu`: the Dean picks module + term and starts empty or from an earlier term. The description is in no handbook until added there. *Add module* in the handbook editor and cloning still create descriptions too.
-6. **Drafts:** the draft PDF of a handbook is for the Dean only 
+6. **Drafts:** the draft PDF of a handbook is for the Dean only.
+7. **Public pages** (handbook and module): published content only, for everyone, no login. Drafts are never public (old `draft=1` dropped). The page design itself is still open (see [To Verify](pending-thing-need-to-verify.md) §9).
 
 Still open ⚑:
-
-7. **Public pages** (handbook and module, incl. draft preview): not designed yet. Assumed: published content for everyone, drafts Dean only.
 
 4. **Import report:** Dean of Studies only (migration not designed yet).
 

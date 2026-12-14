@@ -94,7 +94,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 
 | Item | Old |
 |---|---|
-| List: code, title, subject area, active, counts; search; filters subject area, active / inactive | Code list (Kurz, Name, Fachgebiet, Info, `tst_change`) |
+| List: code, name of the newest description, subject area, active, counts; search; filters subject area, active / inactive | Code list (Kurz, Name, Fachgebiet, Info, `tst_change`) |
 | Row: Open | `edit` |
 | Row: Delete (only if no descriptions) | `delete` / `[n]` |
 | CSV | Abfragen |
@@ -105,7 +105,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 
 | Item | Old |
 |---|---|
-| Edit title, subject area, notes; save | Code → Edit: `Name`, `Fachgebiet`, `Info` |
+| Edit sort key, subject area, info; save | Code → Edit: `Kurz`, `Fachgebiet`, `Info` |
 | Code (locked once it has descriptions) | `Kurz` / `Name` |
 | Deactivate / reactivate | new (old: note in `Info`, e.g. "nicht mehr im MHB") |
 | Delete (only if no descriptions) | `delete` / `[n]` |

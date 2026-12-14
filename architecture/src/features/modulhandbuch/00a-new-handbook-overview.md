@@ -47,5 +47,5 @@ Other concerns:
     * what never changes between terms (code, names) lives on `Handbook::CurriculumModule`
     * everything else lives on `Handbook::ModuleEdition`.
 - A `Handbook` reaches `ModuleEdition` memberships exclusively via `Section` then its `SectionEntry`
-- Copies record `cloned_from` instead of overwriting history, should use transactional bulk operations (`CloneService#call` uses find‑or‑create and runs in one transaction), (and Idempotent?? #TODO)
+- Copies record `cloned_from` instead of overwriting history, should use transactional bulk operations (`CloneService#call` runs in one transaction; descriptions are find‑or‑create). A second clone into the same (program, term) is blocked as an action, not repeated (see [Cloning](16-cloning.md) C6).
 - Export format is a template choice, not a data concern.

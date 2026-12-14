@@ -656,7 +656,7 @@ const NOTES = {
 const MODULES = MODULES_RAW.map(([code, name, subject, lng, ects, active, first]) => ({
   id: code, code, title: name, name, subject, lang: lng, ects, active: !!active, first,
   last: active ? 'WS 2026/27' : (code === 'ISWRE' ? 'SoSe 2025' : 'WS 2025/26'),
-  notes: NOTES[code] || '',
+  info: NOTES[code] || '',
 }));
 function termIdx(t) { const m = t.match(/(WS|SoSe) (\d{4})/); return +m[2] * 2 + (m[1] === 'WS' ? 1 : 0); }
 MODULES.forEach(m => { m.terms = termIdx(m.last) - termIdx(m.first) + 1; });

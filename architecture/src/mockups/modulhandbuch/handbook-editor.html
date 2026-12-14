@@ -853,14 +853,14 @@ function addEdition(m, from) {
   if (!e) {
     const id = 'new-' + m.id;
     e = E[id] = { ...(from || {}), id, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
-      name: from ? from.name : (m.title || m.code), language: from ? from.language : H.language, ects: from ? from.ects : null };
+      name: from ? from.name : (m.latestName || m.code), language: from ? from.language : H.language, ects: from ? from.ects : null };
   }
   if (!e.handbooks.some(h => h.id === H.id)) e.handbooks = [...e.handbooks, H];
   curSec.entries.push(e.id);
 }
 function results() {
   const q = $('#amQ').value.trim().toLowerCase(), inHb = new Set(SECTIONS.flatMap(s => s.entries).map(id => E[id].curriculum_module_id));
-  let list = DATA.modules.filter(m => (!q || m.code.toLowerCase().includes(q) || (m.title || '').toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
+  let list = DATA.modules.filter(m => (!q || m.code.toLowerCase().includes(q) || (m.latestName || '').toLowerCase().includes(q) || (m.info || '').toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
   if (!q) list = list.slice(0, 8);
   let h = list.map(m => {
     let state, btns;
@@ -870,7 +870,7 @@ function results() {
     else if (ed) { state = `exists in ${esc(T.short)} · used in ${plural(ed.handbooks.length, 'handbook')}`; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add</button>`; }
     else if (prev) { state = `missing · last: ${esc(prev.term.short)}`; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}" data-from="${prev.id}">Copy from ${esc(prev.term.short)}</button><button class="btn btn-default btn-sm" data-pick="${m.id}">Empty</button>`; }
     else { state = 'new · no earlier description'; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add empty</button>`; }
-    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.title ? esc(m.title) : '<span class="muted">No title</span>'}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
+    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.latestName ? esc(m.latestName) : `<span class="muted">${esc(m.info || 'No description yet')}</span>`}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
   }).join('');
   if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" onclick="toast('Module created and added')"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
   $('#amRes').innerHTML = h;

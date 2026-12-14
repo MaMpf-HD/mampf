@@ -72,7 +72,7 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 - Saving a `Section` or `SectionEntry` touches the `Handbook` (`updated_at`, `updated_by_id`); they have no `*_by` columns of their own (see [History](18-history.md)).
 - A `published` `Handbook` cannot be destroyed; unpublish it first.
 - `Handbook` status and `ModuleEdition` status are independent: publishing the `Handbook` makes it visible to read‑only users and the public; which `ModuleEdition`s are printed is decided by the export filter (see [Export](17-export.md)).
-- Cloning copies `language`, `title`, `latex_layout_id`, `intro`; resets `issue_date`, `status: :draft`, `published_at`.
+- Cloning copies `language`, `title`, `latex_layout_id`, `intro` and all sections and entries as they are (inactive modules included); resets `issue_date`, `status: :draft`, `published_at`; sets `cloned_from` (see [Cloning](16-cloning.md)).
 - An empty new handbook gets a default `intro` from the template (title page, `\tableofcontents`).
 - Studienverlaufspläne are part of `intro` (text + `tabular`). `\label` / `\pageref` work across `intro` and sections (one `.tex` file).
 
@@ -168,7 +168,8 @@ erDiagram
 |-----|-----|
 | Latex Elemente `Header` / `Footer` | Header → `LatexLayout` (picked per handbook); `\end{document}` in the export template |
 | Latex Layout | Same records as Latex Elemente in the old system |
-| Gruppierung `Kurz DE/EN` | Only used for sorting; replaced by `position` |
+| Gruppierung `Kurz DE/EN` | Only used for sorting (number prefix "01 …", with gaps); replaced by `position`. Decided: the import keeps the **order**, not the numbers; they are not printed (DaCS chapters run 1–5 without gaps) |
+| Zusammenstellung position numbers (1, 2, 5, 6, 8, …) | Sort keys with gaps; the import keeps the order as `SectionEntry#position` |
 | Gruppierung `Name EN` / `Kurz EN` | One `title` in the `Handbook`'s language |
 
 ---

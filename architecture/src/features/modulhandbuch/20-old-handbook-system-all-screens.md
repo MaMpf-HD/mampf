@@ -333,8 +333,8 @@ Original: "Im Abfragen-Modul hat man Zugriff auf die Daten der Datenbank. An Han
 In the Abfragen (queries) module you have access to the data of the database. You query the database with prepared SQL queries. These SQL queries can be created, changed and deleted here. The predefined queries can be attached to the menus of [Portfolio_Modulhandbuch].
 ```
 
-```admonish warning "Planned: drop"
-Abfragen is a feature of the generic Portfolio framework, not of the handbook, and the query list is empty. The new system replaces it by list filters + CSV export. See [To Verify](pending-thing-need-to-verify.md#8-dropped-features).
+```admonish note "Decided: drop"
+Abfragen is a feature of the generic Portfolio framework, not of the handbook, and the stored query list is empty, so nothing is lost. Raw SQL would also be a security risk in MaMpf. The new system has list filters + CSV export instead.
 ```
 
 #### Abfragen → Info

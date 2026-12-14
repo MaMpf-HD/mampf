@@ -10,7 +10,7 @@
 
 **F1. Create a module**
 1. Master data → Curriculum modules → **New module**.
-2. Enter `code`, `title`, `subject_area`, `notes`.
+2. Enter `code`, `sort_key`, `subject_area`, `info` (old Code form: Name, Kurz, Fachgebiet, Info).
 3. Save → listed as active, "not used yet".
 - `code` exists already → error on the field, with a link to the existing module.
 - No `ModuleEdition` is created. That happens when the module is added to a `Handbook`.
@@ -21,8 +21,8 @@
 3. Save → module created and added right away ("Add empty").
 
 **F2. Edit a module**
-1. Open the module → edit `title`, `subject_area`, `notes`.
-2. Used in any `Handbook` → banner: "Used in 14 terms. Title and subject area change everywhere; printed names are not affected."
+1. Open the module → edit `sort_key`, `subject_area`, `info`.
+2. Used in any `Handbook` → banner: "Used in 14 terms. Subject area changes everywhere; printed names are not affected."
 - `code` is **not editable** once a `ModuleEdition` exists (public URLs, old handbooks). A real rename = new module (F5).
 
 **F3. Deactivate / reactivate**
@@ -92,9 +92,9 @@ A reusable LaTeX style (everything before `\begin{document}`); each handbook pic
 ```
 Master data   [Curriculum modules] [Study programs] [LaTeX layouts]
 
-Search code / title [________]  Subject area [All ▾]  [✓] Active only      [+ New module]
+Search code / name / info [________]  Subject area [All ▾]  [✓] Active only      [+ New module]
 
-Code     Title                              Subject area  Used in            Status
+Code     Name (newest term)                 Subject area  Used in            Status
 IACO     Applied Combinatorial Optimization Informatik    WS24/25 – WS26/27  active
 IAML     Advanced Machine Learning          Informatik    WS15/16 – WS25/26  inactive
 IARCA    Algorithmic Randomness and …       Informatik    not used yet       active
@@ -102,7 +102,7 @@ MA4      Lineare Algebra I                  Mathematik    WS13/14 – WS26/27  a
 …                                                                    1 2 3 … ›
 ```
 
-- Columns: code, title, subject area, used in (first – last term), status.
+- Columns: code, name of the newest description (not stored), subject area, used in (first – last term), status.
 - Filters: search, subject area, active only (on by default).
 - Row click → S2. Empty search → "No module 'XYZ'. [+ Create module XYZ]".
 
@@ -110,12 +110,11 @@ MA4      Lineare Algebra I                  Mathematik    WS13/14 – WS26/27  a
 
 ```
 IAML · Advanced Machine Learning                    [Deactivate] [Delete (disabled)]
-⚠ Used in 22 terms. Title and subject area change everywhere; printed names not affected.
+⚠ Used in 22 terms. Subject area changes everywhere; printed names not affected.
 
 Code          IAML              (locked: has descriptions)
-Title         [Advanced Machine Learning      ]
 Subject area  [Informatik ▾]
-Notes         [ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB ]
+Info          [ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB ]
                                                          [Cancel] [Save]
 Descriptions per term
   WS 2025/26  Advanced Machine Learning  en  published  BSc 100%, MSc DaCS   → open

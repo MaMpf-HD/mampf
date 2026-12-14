@@ -55,16 +55,16 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 
 | Case | Records |
 |---|---|
-| Clone chain over 4 terms, last one just cloned (`created`, not edited) | IAD editions 1 → 2 → 3 → 4 |
+| Clone chain over 4 terms, last one just cloned (status kept from the source, not edited) | IAD editions 1 → 2 → 3 → 4 |
 | Clone chain, `cycle` says winter but listed every term (as in the old system) | IACO 5 → 23 → 6, MA4 21 → 10 → 22 → 11 |
-| Just cloned, untouched (`created`, source `cloned`) | IAD 4, IRL 24 |
+| Just cloned, untouched (status as its source, source `cloned`) | IAD 4, IRL 24 |
 | Module leaves the handbook (`active: false`) | IAML, MD1, IFML |
 | New module in SoSe 2026 | IARCA, IRL |
 | Language change between terms (de → en) | MA4 10 → 11 |
 | Rename via new code, text copied | ILat 15 → MLat 16 |
 | No lecturer assigned yet | IITS3 17, SCMT 20 |
 | Module never used ("not used yet") | IPK, IFML, MA1, MB1, ME9, SCFA, MG10 |
-| Placeholder code without title / notes | MG10 |
+| Placeholder code without info and without descriptions | MG10 |
 | Each status | `created`, `checked`, `published` |
 | Each subject area | math, cs, general |
 
@@ -86,14 +86,14 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 
 Sections are the same per program (positions 1…n); a cloned handbook's sections point to the source sections via `cloned_from_id`.
 
-Editions follow the clone flow: cloning a handbook find‑or‑creates an edition in the target term for each **active** module it lists (`cloned_from_id` = source edition). Modules added afterwards get a new edition (empty, or copied from an earlier term).
+Editions follow the clone flow: cloning a handbook find‑or‑creates an edition in the target term for **every** module it lists, inactive ones too (`cloned_from_id` = source edition); everything is copied as is, `status` and `internal_remarks` included. Modules added afterwards get a new edition (empty, or copied from an earlier term).
 
 | Case | Records |
 |---|---|
 | Clone chain, handbook ↔ edition lineage match | Handbooks 1 → 2 → 3 → 4 with IAD 1 → 2 → 3 → 4, MA4 21 → 10 → 22 → 11; DaCS 6 → 7 → 8 → 9 |
 | Clone bridging a skipped term (WS → WS) | Handbook 10 → 11 |
 | Clone reuses an existing edition | MA4 11 in 11 (created by cloning handbook 4) |
-| Clone skips inactive module | IAML not in 9, MD1 not in 3 / 11, ILat not in 4 |
+| Inactive module after cloning, handled by "Check the new term" (C8) | ILat swapped for MLat in 4; IAML removed from 9; MD1 removed from 3 / 11 |
 | Module added after cloning | MD1 9 in 2, ILat 15 in 3, IARCA 12 + IRL 14 in 8, IITS3 17 in 9, MLat 16 in 4 / 11 (copied from ILat) |
 | Handbook built without clone (first term in the mock data) | 1, 5, 6, 10 |
 | Draft after clone: `issue_date` empty, `published_at` empty | 4, 9, 11 |
@@ -132,6 +132,6 @@ Outline of handbooks 8 and 9 (as printed; chapters 1–2 come from `Handbook#int
 | 4.5 | section | Modules from the MSc Computer Engineering | – |
 | 5 | chapter | Interdisciplinary competencies | MLat (SoSe 2026: ILat), IInd, IBil, IAus |
 
-WS 2026/27 editions are clones of the SoSe 2026 ones (`created`, untouched), except: `checked` IMS, IMP, IAE, IDS2, IMLE; `published` IMT, IMC, IAF; edited but `created` ICV, IPM; new without source IRMI, IITS3, MLat (from ILat).
+WS 2026/27 editions are clones of the SoSe 2026 ones with the source's status (mostly `published`, untouched), except the ones edited after cloning (status set again by the Dean, e.g. `checked` IMS, IMP, IAE, IDS2, IMLE; `created` ICV, IPM) and new ones without source: IRMI, IITS3, MLat (swapped in for ILat).
 
 Generated once by a script from the printed handbook; edit the JSON by hand from now on.

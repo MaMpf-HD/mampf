@@ -51,7 +51,7 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `lv_number` | DB column (text), nullable | LV-Nr., free text, one number per line (`L 1100222032` / `E 1100222033`, `V …` / `Ü …`); placeholders like `110024XXXX` allowed |
 | `ects` | DB column (string), nullable | Old `Leistungspunkte`, free text as typed: `4`, `3 ÜK`, `1 ÜK pro 30 h`, empty |
 | text fields | DB columns (LaTeX) | See below |
-| `responsible_user_id` | DB column, nullable | MaMpf `User`; owner of the description (see [Roles & Permissions](00c-roles-and-permissions.md)) |
+| `responsible_user_id` | DB column, nullable | MaMpf `User`; owner of the description (see [Roles & Permissions](00c-roles-and-permissions.md)). **Exactly one** (or none): one responsible per description is enough, as the old `Dozent (intern)` field. The printed lecturers (`lecturers`, old `Lehrende`) are free text and may name several |
 | `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 - New and copied `ModuleEdition`s start as `created`.
 - The status is a **manual flag**: nothing changes it automatically; saving keeps the status. The save names every affected `Handbook`.
-- `created` / `checked` can be set by anyone who may edit the description; **setting or removing `published` (Freigabe) needs the release right** (see [Roles & Permissions](00c-roles-and-permissions.md)).
+- The status is set by the Dean of Studies only (all three values); the assigned lecturer only edits the text (see [Roles & Permissions](00c-roles-and-permissions.md)).
 - Official export shows `published` only; draft export shows all (old: PDF vs Draft PDF, `draft=1`).
 
 ```admonish warning "⚑ Open: what does `checked` change?"
@@ -123,13 +123,14 @@ stateDiagram-v2
 
 ### Migration from the Old System
 
-- Take the language whose fields are filled. If both are filled, take the one matching Lehrsprache and flag the record for manual check.
+- **One language per description** (decided, as the printed DaCS handbook: each module in one language, e.g. IT-Sicherheit 2 / 3 German inside the English handbook). Take the language whose fields are filled. If both are filled, take the one matching Lehrsprache and list the record in the import report.
 - `name` from Modulbezeichnung in the chosen language.
 - `ects` from Leistungspunkte, as typed. Values without a leading number are listed in the import report (no fix needed).
 - `lv_number` from LV‑Nr. in the chosen language, as text, line breaks kept (DE and EN differ only by prefix, e.g. `V 110022xxx0` / `L 110022xxx0`).
 - `abbreviation` from `Kürzel`, as typed (e.g. `IMS` in the IMS record of SoSe 2026). The placeholder "info-kürzel" becomes empty.
 - `language` from the filled fields; Lehrsprache is free text ("English") and only used as a tie‑breaker.
-- `responsible_user_id`: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against users; no match → empty, listed in the import report. The text itself goes to `internal_remarks`.
+- `responsible_user_id` is **new**: the old Modul form has no link to a user account. `Lehrende` (printed names) and `Dozent (intern)` are free text; `Erstellt` / `Geändert` name the author, not the lecturer. (How the old Dozent tab decided which rows a lecturer may edit is not visible.)
+  New idea for the import: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against MaMpf users; no match → empty, listed in the import report, and the Dean assigns it. The text itself goes to `internal_remarks`, unchanged.
 - `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") → `created_by_id` / `updated_by_id` if they can be matched, else empty. `[X]` (no user, e.g. after the semester copy) → empty. `2001-01-01 00:00:00` in `Geändert` is a placeholder for "never changed" → `updated_at = created_at`.
 
 ---
@@ -148,7 +149,7 @@ Finds or builds the `ModuleEdition` for a **target term** from a **source `Modul
 ### Behavior Highlights
 
 - Never creates a second `ModuleEdition` for the same (`CurriculumModule`, `Term`); returns the existing one untouched, whatever its status.
-- Copies `language`, `name`, `abbreviation`, `lv_number`, `ects`, all text fields, `responsible_user_id`; sets `status: :created` and `cloned_from: source`. Does not copy `internal_remarks`.
+- Copies everything as it is: `language`, `name`, `abbreviation`, `lv_number`, `ects`, all text fields, `responsible_user_id`, `internal_remarks`, **`status`**; only the term changes, and `cloned_from: source` is set. Inactive curriculum modules are copied too (see [Cloning](16-cloning.md)).
 
 ```admonish warning "Race condition"
 Two admins cloning into the same term at once: both see "missing" and both insert. The unique index rejects the second insert; `EditionCopier` rescues `ActiveRecord::RecordNotUnique` and returns the existing `ModuleEdition` as reused.

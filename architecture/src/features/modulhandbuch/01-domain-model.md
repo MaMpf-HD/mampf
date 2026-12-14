@@ -7,7 +7,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Component | Type | Description |
 |-----------|------|-------------|
 | `Handbook::StudyProgram` | ActiveRecord | Study program variant incl. PO version (e.g., "Informatik BSc 100%", "Informatik BSc 100% alt"); default language, expire date |
-| `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, internal title, subject area, notes, active |
+| `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, sort key, subject area, info, active (old Code: Kurz, Name, Fachgebiet, Info) |
 | `Term` | ActiveRecord (MaMpf, reused) | Semester (e.g., WS 2026/27) |
 | `Handbook::HeadingSuggestion` | ActiveRecord | Suggested section headings with German and English name; picked text is copied into `Section#title` (see [LaTeX](22-latex.md#headings)) |
 
@@ -49,9 +49,9 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Zusammenstellung | `SectionEntry` | |
 | Latex Elemente / Layout | `LatexLayout`, `Handbook#intro`, export template | Header → `LatexLayout`, picked per handbook; Intro → `Handbook#intro` as is; Footer → template. See [LaTeX](22-latex.md) |
 | Course Cycle | — (dropped) | Old values: other, SS, WS, WS/SS. Not used by the Modul edit form; the Turnus text ("every winter semester") becomes `cycle` on `ModuleEdition` |
-| Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = not migrated |
+| Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = migrated like any other description, listed in the import report ("old source 05 Test") |
 | LSF‑Sortierung + LSF fields | — | **TODO: verify if still needed (LSF replaced by heiCO since SoSe 2024). Do not implement.** |
-| Abfragen | — | Dropped; filters + CSV export instead |
+| Abfragen | — | Dropped (decided: framework feature, stored query list empty); filters + CSV export instead |
 | Git Export | Dropped | Header → `LatexLayout`, Footer → export template; see [History](18-history.md) |
 
 ## Linking Concepts

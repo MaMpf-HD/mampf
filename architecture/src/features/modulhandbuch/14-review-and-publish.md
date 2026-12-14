@@ -9,7 +9,7 @@ Publishing is a **status flag**, nothing more. There are two independent flags:
 
 ```admonish info "Release is a separate right"
 The description status is a manual flag; nothing changes it automatically, and saving keeps the status.
-- `created` / `checked`: anyone who may edit the description.
+- `created` / `checked` / `published`: Dean of Studies only. The assigned lecturer only edits the text.
 - `published` (Freigabe), set or remove: only with the **release right**.
 - Any transition is allowed within those rights (e.g., `created` → `published`).
 
@@ -107,7 +107,7 @@ Disabled while there are unsaved changes ("Save first").
 
 ## Small Decisions
 
-1. Three statuses (`created` / `checked` / `published`), set by hand. `created` / `checked` by anyone who may edit; `published` only with the release right.
+1. Three statuses (`created` / `checked` / `published`), set by hand, by the Dean of Studies only.
 2. Saving never changes the status. It sets `updated_by_id` (see [History](18-history.md)).
 3. `issue_date` must be set before publishing a handbook (old: the "Datum muss noch aktualisiert werden!" note was easy to forget).
 4. Unpublished descriptions do not block handbook publishing; they are listed and left out.

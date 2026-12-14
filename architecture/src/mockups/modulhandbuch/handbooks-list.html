@@ -417,7 +417,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="col-6"><label class="form-label">Source term</label><select class="form-select" id="ptSource"></select>
         <div class="form-text">Latest earlier term with handbooks.</div></div>
     </div>
-    <div class="banner banner-info mb-3"><i class="bi bi-info-circle"></i><div><b id="ptSummary"></b><br>Intros, sections and module lists are copied. Module descriptions that already exist in the target term are reused; the others are copied with status <span class="st st-created">created</span>.</div></div>
+    <div class="banner banner-info mb-3"><i class="bi bi-info-circle"></i><div><b id="ptSummary"></b><br>Intros, sections and module lists are copied as they are, inactive modules included. Module descriptions that already exist in the target term are reused; the others are copied with their status. Only the term changes.</div></div>
     <button class="link-btn px-0 mb-2" data-bs-toggle="collapse" data-bs-target="#ptList"><i class="bi bi-chevron-right"></i> Show programs (<span id="ptCount"></span> selected)</button>
     <div class="collapse" id="ptList">
       <div class="grid"><div class="grid-scroll"><table><thead><tr><th class="chk"><input class="form-check-input" type="checkbox" id="ptAll" checked></th><th>Program</th><th>Source</th><th class="num">Modules</th><th>Target</th></tr></thead><tbody id="ptRows"></tbody></table></div></div>
@@ -431,8 +431,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 <div class="modal fade" id="result" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title" id="resTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
-    <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Program</th><th class="num">Created</th><th class="num">Reused</th><th class="num">Skipped</th><th>Result</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div></div>
-    <div class="form-text mt-2">Skipped = inactive curriculum modules (not copied). Update the date on each intro's title page.</div>
+    <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Program</th><th class="num">Created</th><th class="num">Reused</th><th>Result</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div></div>
+    <div class="form-text mt-2">Inactive modules are copied too; <b>Check the new term</b> lists them. Update the date on each intro's title page.</div>
   </div>
   <div class="modal-footer"><a class="btn btn-default" href="descriptions-list.html">Review descriptions (created)</a><button class="btn btn-primary" data-bs-dismiss="modal" id="resGo"></button></div>
 </div></div></div>
@@ -627,7 +627,7 @@ function newHbState() {
 }
 ['#nhProg', '#nhTerm'].forEach(s => $(s).addEventListener('change', newHbState)); newHbState();
 
-/* Prepare a term: find-or-create editions per program, skip inactive modules */
+/* Prepare a term: find-or-create editions per program; everything is copied, inactive modules too */
 $('#ptTarget').innerHTML = newest.map(t => `<option value="${t.id}">${esc(t.short)}</option>`).join('');
 $('#ptExpired').textContent = 'Not offered: expired programs (' + D.programs.filter(p => p.expired).map(p => p.name).join(', ') + ').';
 function ptSources() {
@@ -664,12 +664,12 @@ $('#ptGo').onclick = () => {
   const inTarget = new Set(D.editions.filter(e => e.term === t).map(e => e.curriculum_module_id));
   $('#resRows').innerHTML = $$('.pt:checked').map(c => {
     const p = D.program[+c.dataset.p], eds = editionsOf(find(p.id, s.id));
-    const skipped = eds.filter(e => !e.module.active), r = { created: 0, reused: 0 };
-    eds.filter(e => e.module.active).forEach(e => {
+    const inactive = eds.filter(e => !e.module.active), r = { created: 0, reused: 0 };
+    eds.forEach(e => {
       if (inTarget.has(e.curriculum_module_id)) r.reused++; else { r.created++; inTarget.add(e.curriculum_module_id); }
     });
-    return `<tr><td>${esc(p.name)}</td><td class="num">${r.created}</td><td class="num">${r.reused}</td><td class="num">${skipped.length}</td>
-      <td>${pill('ok', 'cloned')}${skipped.length ? ` <span class="sub">${skipped.map(e => esc(e.module.code)).join(', ')} inactive</span>` : ''}</td>
+    return `<tr><td>${esc(p.name)}</td><td class="num">${r.created}</td><td class="num">${r.reused}</td>
+      <td>${pill('ok', 'cloned')}${inactive.length ? ` <span class="sub">${inactive.length} inactive: ${inactive.map(e => esc(e.module.code)).join(', ')}</span>` : ''}</td>
       <td class="act"><a class="row-btn" href="handbook-editor.html"><i class="bi bi-box-arrow-up-right"></i></a></td></tr>`;
   }).join('');
   $('#resTitle').textContent = `${t.short} prepared`;

@@ -56,7 +56,7 @@ The old Quelle is derived from the four fields and `cloned_from`:
 | 02 Semester‑Copy | `cloned_from` set and `updated_at == created_at` (not edited since cloning) |
 | 03 / 04 durch Dozent | `updated_by_id == responsible_user_id` |
 | 01 Admin | otherwise |
-| 05 Test | not migrated |
+| 05 Test | Not derived. Such Module are migrated like any other and listed in the import report ("old source 05 Test"), so the Dean can delete them |
 
 Descriptions list: filter by Course Source (e.g., "changed by lecturer").
 

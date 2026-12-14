@@ -392,12 +392,10 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
           <div class="fgrid">
             <label>Code <span class="hint" id="codeHint"></span></label>
             <div><input class="form-control" id="fCode" style="max-width:200px"></div>
-            <label>Title <span class="hint">Internal label</span></label>
-            <div><input class="form-control ro-field" id="fTitle"></div>
             <label>Subject area</label>
             <div><select class="form-select ro-field" id="fSubject" style="max-width:260px"></select></div>
-            <label>Notes</label>
-            <div><textarea class="form-control ro-field" id="fNotes" rows="2"></textarea></div>
+            <label>Info</label>
+            <div><textarea class="form-control ro-field" id="fInfo" rows="2"></textarea></div>
           </div>
         </div>
         <div class="d-flex justify-content-end gap-2 px-3 pb-3 admin-only">
@@ -676,7 +674,7 @@ const NOTES = {
 const MODULES = MODULES_RAW.map(([code, name, subject, lng, ects, active, first]) => ({
   id: code, code, title: name, name, subject, lang: lng, ects, active: !!active, first,
   last: active ? 'WS 2026/27' : (code === 'ISWRE' ? 'SoSe 2025' : 'WS 2025/26'),
-  notes: NOTES[code] || '',
+  info: NOTES[code] || '',
 }));
 function termIdx(t) { const m = t.match(/(WS|SoSe) (\d{4})/); return +m[2] * 2 + (m[1] === 'WS' ? 1 : 0); }
 MODULES.forEach(m => { m.terms = termIdx(m.last) - termIdx(m.first) + 1; });
@@ -740,7 +738,7 @@ document.title = `${m.code} · Curriculum module`;
 
 /* Head */
 $('#crCode').textContent = m.code;
-$('#hTitle').textContent = `${m.code} · ${m.title}`;
+$('#hTitle').textContent = m.latestName ? `${m.code} · ${m.latestName}` : m.code;
 $('#hSub').textContent = m.first
   ? `${D.subjectLabel[m.subject_area]} · used in ${m.first.short}${m.last !== m.first ? ` – ${m.last.short}` : ''}`
   : `${D.subjectLabel[m.subject_area]} · no descriptions yet`;
@@ -755,9 +753,8 @@ else { delWrap.removeAttribute('data-bs-toggle'); del.onclick = () => toast(`${m
 $('#fCode').value = m.code;
 $('#fCode').readOnly = m.editionCount > 0;
 $('#codeHint').textContent = m.editionCount ? 'Locked: has descriptions' : '';
-$('#fTitle').value = m.title || '';
 $('#fSubject').innerHTML = D.subjectAreas.map(a => `<option value="${a.key}" ${a.key === m.subject_area ? 'selected' : ''}>${esc(a.label_en)}</option>`).join('');
-$('#fNotes').value = m.notes || '';
+$('#fInfo').value = m.info || '';
 
 /* Details */
 $('#sideFirst').textContent = m.first ? m.first.short : '—';
