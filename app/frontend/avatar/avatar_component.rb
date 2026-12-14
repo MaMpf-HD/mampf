@@ -15,8 +15,8 @@ class AvatarComponent < ViewComponent::Base
     # "(Ada)" => "A", "3rd User" => "U", "123" => "?".
     def initials
       words = @name.to_s.split(/[[:space:]]+/)
-                    .map { |word| word.sub(/\A[^\p{L}\p{N}]+/, "") }
-                    .grep(/\A\p{L}/)
+                   .map { |word| word.sub(/\A[^\p{L}\p{N}]+/, "") }
+                   .grep(/\A\p{L}/)
       return "?" if words.empty?
 
       [words.first, words.last].first(words.size)
