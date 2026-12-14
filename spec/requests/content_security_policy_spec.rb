@@ -29,6 +29,10 @@ RSpec.describe("Content Security Policy", type: :request) do
       expect(directive("style-src")).to include("'unsafe-inline'")
       expect(directive("style-src")).not_to include("nonce-")
     end
+
+    it "loads images from MaMpf only" do
+      expect(directive("img-src").split).to contain_exactly("img-src", "'self'", "blob:", "data:")
+    end
   end
 
   it "gives every page a nonce of its own" do

@@ -170,7 +170,8 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
         expect(assessment.assessment_participations.find_by(user: member))
           .to have_attributes(status: "pending", submitted_at: nil, points_total: nil)
 
-        page = render_inline(component)
+        page = render_inline(described_class.new(assignment: assignment,
+                                                 grading_scope: tutorial))
         row = page.css("tr[id^=points-participation-row-]").first
         expect(row["id"]).not_to include("user-")
         expect(row.css("input[type=number]")).to be_present

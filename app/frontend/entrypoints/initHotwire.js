@@ -268,6 +268,9 @@ window.Stimulus.register("tag-graph", TagGraphController);
 import TagMediaPanelController from "~/tags/show/tag_media_panel.controller.ts";
 window.Stimulus.register("tag-media-panel", TagMediaPanelController);
 
+import ImpersonateListController from "~/dev/impersonate_list.controller.js";
+window.Stimulus.register("impersonate-list", ImpersonateListController);
+
 // Hotwire: Turbo
 import "@hotwired/turbo-rails";
 // These two fixes were originally used with Turbolinks.
