@@ -156,16 +156,20 @@ function appendHighlighted(element: HTMLElement, text: string, tokens: string[])
 
 /**
  * Sorted, non-overlapping [start, end) ranges of the words in the text. The
- * words are searched in the compact folded text, so that "ubungen" highlights
- * "Übungen" and "la2" highlights "LA 2".
+ * words are searched in the compact folded text, so that "ubungen" and
+ * "uebungen" highlight "Übungen" and "la2" highlights "LA 2".
  */
 function highlightRanges(text: string, tokens: string[]): [number, number][] {
-  const { compact, starts, ends } = compactWithOffsets(text);
+  // "uebungen" highlights "Übungen" by also trying umlauts as "ae", "oe", "ue"
+  const foldings = [false, true].map(expand => compactWithOffsets(text, expand));
   const ranges: [number, number][] = [];
   for (const token of tokens) {
-    const start = compact.indexOf(token);
-    if (start !== -1) {
-      ranges.push([starts[start], ends[start + token.length - 1]]);
+    for (const { compact, starts, ends } of foldings) {
+      const start = compact.indexOf(token);
+      if (start !== -1) {
+        ranges.push([starts[start], ends[start + token.length - 1]]);
+        break;
+      }
     }
   }
   ranges.sort((a, b) => a[0] - b[0]);

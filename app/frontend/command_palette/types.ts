@@ -37,15 +37,24 @@ export interface UserPayload {
   lectures: LectureEntry[];
 }
 
-/**
- * A text an item is found by (a lecture's title, a page's label, a keyword),
- * prepared for matching by itemText in normalize.ts.
- */
-export interface ItemText {
+/** One spelling of a text, see ItemText. */
+export interface ItemForm {
   /** Normalized words, e.g. ["lineare", "algebra", "2"]. */
   words: string[];
   /** The words joined without spaces, e.g. "linearealgebra2". */
   compact: string;
+}
+
+/**
+ * A text an item is found by (a lecture's title, a page's label, a keyword),
+ * prepared for matching by itemText in normalize.ts.
+ */
+export interface ItemText extends ItemForm {
+  /**
+   * Only set if the text has umlauts: the same text with "ä", "ö", "ü" as
+   * "ae", "oe", "ue", e.g. "uebungen" for "Übungen" (which is "ubungen" above).
+   */
+  expanded?: ItemForm;
 }
 
 /**

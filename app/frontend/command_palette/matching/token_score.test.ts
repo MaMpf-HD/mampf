@@ -21,6 +21,14 @@ describe("scoreQuery tiers", () => {
     expect(score([token], algebra)).toBe(tier);
   });
 
+  it("finds umlauts written as ae, oe, ue, and ß as ss", () => {
+    expect(score(["uebungen"], "Übungen")).toBe(ScoreTier.EXACT);
+    expect(score(["ubungen"], "Übungen")).toBe(ScoreTier.EXACT);
+    expect(score(["blaetter"], "Übungsblätter")).toBe(ScoreTier.SUBSTRING);
+    expect(score(["groesse"], "Größe")).toBe(ScoreTier.EXACT);
+    expect(score(["strasse"], "Straße")).toBe(ScoreTier.EXACT);
+  });
+
   it("matches a spaced text by its compact form", () => {
     expect(score(["la2"], "LA 2")).toBe(ScoreTier.EXACT);
   });

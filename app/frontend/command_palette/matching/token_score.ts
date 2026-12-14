@@ -1,4 +1,4 @@
-import type { Findable, ItemText } from "../types";
+import type { Findable, ItemForm, ItemText } from "../types";
 
 /** How well one query word matches a text. */
 export const ScoreTier = {
@@ -34,6 +34,11 @@ const KEYWORD_WEIGHT = 0.9;
  * A number only matches a whole word, so that "2" does not find every "24/25".
  */
 function scoreToken(token: string, text: ItemText): number {
+  const score = scoreForm(token, text);
+  return text.expanded ? Math.max(score, scoreForm(token, text.expanded)) : score;
+}
+
+function scoreForm(token: string, text: ItemForm): number {
   if (token === text.compact || text.words.includes(token)) {
     return ScoreTier.EXACT;
   }
@@ -91,7 +96,7 @@ export function scoreQuery(queryWords: string[], item: Findable): number {
 /**
  * The first letter of each word, e.g. "lineare algebra 2" → "la2".
  */
-function acronym(text: ItemText): string {
+function acronym(text: ItemForm): string {
   return text.words.map(word => (/^\d+$/.test(word) ? word : word[0])).join("");
 }
 
@@ -100,7 +105,7 @@ function acronym(text: ItemText): string {
  * order, starting at the beginning of one of its words: "exrc" matches
  * "exercises", but "xrc" does not, as no word starts with "x".
  */
-function isSubsequenceFromWordStart(token: string, text: ItemText): boolean {
+function isSubsequenceFromWordStart(token: string, text: ItemForm): boolean {
   let wordStart = 0;
   for (const word of text.words) {
     if (word.startsWith(token[0]) && isSubsequence(token, text.compact.slice(wordStart))) {
