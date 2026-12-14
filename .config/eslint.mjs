@@ -43,6 +43,7 @@ export default tseslint.config(
       "tmp/",
       "public/packs/",
       "public/packs-test/",
+      "public/vite*/",
       "public/uploads/",
       ...ignoreFilesWithSprocketRequireSyntax,
       "architecture/src/js/mermaid.min.js",
