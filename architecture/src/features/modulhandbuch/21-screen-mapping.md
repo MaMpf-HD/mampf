@@ -19,13 +19,13 @@
 | Item | Old |
 |---|---|
 | Header: program, term, language, status, module counts | Zusammenstellung header ("Informatik BSc 100% - 2026 SoSe - de") |
-| Banners: issue date missing, "published: changes are live" | new |
+| Banner "published: changes are live" | new |
 | Status filter, collapse all | new |
 | Sections: add, insert below, edit (name, heading), delete, reorder | Gruppierung `Neu` / edit / copy / delete‑if‑empty; order by `Kurz` prefix |
 | Entries: reorder (drag), move to section, remove from handbook | position field, `Delete` |
 | Add module (find‑or‑create): add existing description, copy from earlier term, add empty, create curriculum module, show inactive | Zusammenstellung `ADD`; Modul `Neu` / `copy`; Code `Neu` |
 | Side panel: quick edit of the description, save, open full page, module PDF | Modul edit; PDF per module |
-| Link to front matter | LatexElementeListe |
+| Intro block (edit, preview); title / issue date in the header | LatexElementeListe → Intro |
 | Check render | `Check PDF generation of all modules` |
 | Export: Draft PDF, Official PDF, LaTeX (draft / official) | Draft PDF, PDF, Output (Latex) |
 | Publish / unpublish (warns about unpublished descriptions) | new |
@@ -34,14 +34,15 @@
 | Delete handbook | new |
 
 
-### Handbook front matter (Dean only)
+### Handbook intro (Dean only)
+
+Part of the handbook editor (old separate screen: LatexElementeListe).
 
 | Item | Old |
 |---|---|
-| Title, subtitle, issue date, language | Latex Intro (title page); Modulhandbuch `Default Sprache` |
-| Intro (Präambel, Studienverlaufspläne), outro, live preview | Latex Elemente Intro / Footer; Gruppierung Latex Intro / Extro |
-| Copy from previous term | `copy to next Semester` (Latex Elemente) |
-| Save, back to handbook | Speichern |
+| Intro LaTeX (title page, TOC, Präambel, Studienverlaufspläne, opening chapters), preview | Latex Element Intro |
+| Title, issue date (management), language | Modulhandbuch `Name`, `Default Sprache` |
+| LaTeX layout: picked in the editor header; managed in master data | Latex Element Header |
 
 ### Descriptions list
 
@@ -130,6 +131,17 @@
 | Handbooks per term (links to editor) | new |
 | Public URL | Output_Html `id_modulhandbuch` |
 | Created / last changed | `tst_create` / `tst_change` |
+
+### LaTeX layouts (Dean only)
+
+| Item | Old |
+|---|---|
+| List: name (★ default), used by, notes, last changed | LatexElementeListe (Header rows, one per handbook and semester) |
+| Edit name, notes, source; save | Latex Element Header → Edit: `Latex Source`, `Info` |
+| New, Duplicate | `Neu`, `copy` |
+| Set as default | new |
+| Delete (only if unused) | `delete` |
+| Used-by warning, list of handbooks | new |
 
 ### Public handbook
 

@@ -1,6 +1,6 @@
 # Flows & Screens: Handbook Building
 
-Create a `Handbook`, edit its front matter, sections and module list.
+Create a `Handbook`, edit its intro, sections and module list.
 
 ---
 
@@ -20,13 +20,24 @@ Create a `Handbook`, edit its front matter, sections and module list.
 - Handbooks list → ⋯ → **Delete**. Only `draft`. Asks: "Deletes 5 sections and 39 entries. Module descriptions stay."
 - `published` → disabled: "Unpublish first."
 
-### Front Matter
+### Intro
 
-**H4. Edit front matter**
-1. Editor → **Front matter**.
-2. Edit `title`, `subtitle`, `issue_date`, `intro` (Präambel, Studienverlaufspläne), `outro`.
-3. **Preview** shows the text as printed. Save.
-- Cloned handbook: everything is prefilled from the source; `issue_date` is empty and marked "set before publishing".
+**H4. Edit the intro**
+1. Editor → **Intro** block above the first section → ✎.
+2. Edit `intro` (LaTeX, as in the old Latex Element Intro): title page with its date, `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters.
+3. **Preview** shows it as printed. Save.
+- `title` and `issue_date` are management fields in the editor header, not part of the intro.
+- Cloned handbook: `intro` and `title` come from the source; `issue_date` is empty.
+- Empty new handbook: `intro` starts with the template's default title page and `\tableofcontents`.
+
+### LaTeX layout
+
+**L2. Pick a layout**
+1. Editor header → `Layout [Standard ▾]` (next to Language), with an **edit** link to the layout (master data).
+2. After a change: "Run Check render to see the result."
+
+**L3. New handbook / cloning**
+- New handbook: the default layout. Clone: the source's layout.
 
 ### Sections
 
@@ -99,21 +110,26 @@ Mathematik BSc 100%         WS 2026/27  published  52        0 / 0 / 52        �
 ### S2. Handbook editor
 
 ```
-Informatik BSc 100% · WS 2026/27 · draft · de          [Front matter] [Check render]
-39 modules: 12 created · 3 checked · 24 published      [Draft PDF ▾]  [Publish]
+Informatik BSc 100% · WS 2026/27 · draft                [Check render] [Draft PDF ▾] [Publish]
+Title [Modulhandbuch Informatik BSc 100%]  Issue date [__.__.____]
+Language [de ▾]  Layout [Standard ▾] edit
+39 modules: 12 created · 3 checked · 24 published
 
-▾ 1  Pflichtbereich                         (chapter)                    ✎ ⋯
-▾ 1.1 Pflichtmodule Informatik              (section)                    ✎ ⋯
+▸ Intro  title page · contents · Präambel · 1 Studienverlaufspläne     ✎ Preview
+
+▾ 2  Pflichtbereich                         (chapter)                    ✎ ⋯
+▾ 2.1 Pflichtmodule Informatik              (section)                    ✎ ⋯
      "Nachfolgend sind die Pflichtmodule …"
      ⠿ IPI   Einführung in die Praktische Informatik  de  ● published  🔗3   PDF ⋯
      ⠿ IPK   Programmierkurs                          de  ○ created    🔗2   PDF ⋯
      ⠿ IAD   Algorithmen und Datenstrukturen          de  ◐ checked    🔗3   PDF ⋯
      [+ Add module]
-▾ 1.2 Pflichtmodule Mathematik              (section)                    ✎ ⋯
+▾ 2.2 Pflichtmodule Mathematik              (section)                    ✎ ⋯
      …
 [+ Section]
 ```
 
+- Intro block: the chapters found in `intro` are listed as a one-line outline; numbers continue from them (here: one `\chapter` in the intro, so the first section is 2; see [LaTeX → Numbering](22-latex.md#numbering-in-the-editor)).
 - ⠿ = drag handle. Status: ○ created, ◐ checked, ● published. 🔗N = used in N handbooks.
 - ✎ = edit section inline (S4). Row click → description side panel.
 - Collapse / expand all sections for long handbooks.
@@ -140,25 +156,21 @@ Outro          [                                                ]
                                                   [Cancel] [Save]
 ```
 
-### S5. Front matter
+### S5. Intro (expanded in the editor)
 
 ```
-Front matter · Informatik BSc 100% · WS 2026/27            [Edit] [Preview]
-
-Title       [Modulhandbuch Bachelorstudiengang „Informatik"  ]
-Subtitle    [Fassung … zur Prüfungsordnung vom 26.03.2015 …   ]
-Issue date  [__________]   ⚠ set before publishing
-Intro       [1 Qualifikationsziele …                              ]
-            [## Studienverlaufsplan                               ]
-            [| Semester | Module | LP |                           ]
-Outro       [                                                     ]
+▾ Intro                                                    [Source | Preview]  ✎
+  \begin{titlepage} … Modulhandbuch Bachelorstudiengang „Informatik" …
+  Stand: 01.10.2026 … \end{titlepage}
+  \tableofcontents
+  \chapter{Studienverlaufspläne} \label{Studverlplanoption1} …
                                                   [Cancel] [Save]
 ```
 
 ### Read-only view
 For users without edit rights (who: see [Roles & Permissions](00c-roles-and-permissions.md)).
 
-S1, S2, S5 read‑only: no drag handles, no buttons except PDF.
+S1, S2 (incl. intro) read‑only: no drag handles, no buttons except PDF.
 
 ---
 

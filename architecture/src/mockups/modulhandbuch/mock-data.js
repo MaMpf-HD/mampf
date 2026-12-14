@@ -6,7 +6,7 @@
 const MOCK_DATA_DIR = '../../mock_data/modulhandbuch/';
 const MOCK_TODAY = '2026-11-21';
 const MOCK_FILES = ['enums', 'terms', 'users', 'study_programs', 'curriculum_modules',
-  'module_editions', 'handbooks', 'sections', 'section_entries'];
+  'module_editions', 'handbooks', 'sections', 'section_entries', 'latex_layouts'];
 
 async function loadMockData() {
   let raw;
@@ -53,6 +53,14 @@ function buildMockData(raw) {
   }));
   const handbook = byId(handbooks);
 
+  /* LaTeX layouts: handbooks that use them; each handbook gets its layout */
+  const layouts = raw.latex_layouts.map(l => ({
+    ...l, createdBy: users[l.created_by_id] || null, updatedBy: users[l.updated_by_id] || null,
+    handbooks: handbooks.filter(h => h.latex_layout_id === l.id),
+  }));
+  const layout = byId(layouts);
+  handbooks.forEach(h => { h.layout = layout[h.latex_layout_id] || null; });
+
   /* Module editions: module, users, derived source, handbooks that list it */
   const curriculumModule = byId(raw.curriculum_modules);
   const editions = raw.module_editions.map(e => ({
@@ -91,7 +99,7 @@ function buildMockData(raw) {
 
   return {
     raw, terms, term, users, editions, edition, handbooks, handbook, modules, programs,
-    module: byId(modules), program: byId(programs),
+    module: byId(modules), program: byId(programs), layouts, layout,
     subjectLabel: enumLabel('subject_area'),
     subjectAreas: [...raw.enums.subject_area].sort((a, b) => a.position - b.position),
     languageLabel: enumLabel('language'),
@@ -120,7 +128,7 @@ function ectsLabel(e) { const v = String(e.ects ?? '').trim(); return !v ? '–'
 function abbreviationText(e) { return e.abbreviation || e.module.code; }
 
 /**
- * Chapters printed by the front matter intro (`\chapter{…}` in the LaTeX). LaTeX numbers the
+ * Chapters printed by `Handbook#intro` (`\chapter{…}` in the LaTeX). LaTeX numbers the
  * Sections after them, as in the printed handbook (DaCS: intro has 1, 2 → first Section is 3).
  */
 function introChapterCount(intro) { return (String(intro || '').match(/^\s*\\chapter\{/gm) || []).length; }

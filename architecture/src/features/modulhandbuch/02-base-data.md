@@ -47,6 +47,7 @@ The cover page of a handbook: "Modulhandbuch Informatik BSc 100%".
 | `default_language` | DB column (Enum) | `de`, `en`; default language of its handbooks |
 | `expires_on` | DB column, nullable | After this date the program is not offered for new terms (old PO) |
 | `info` | DB column | Free text (PO date, notes) |
+| `created_by_id`, `updated_by_id` | DB column, nullable | MaMpf `User` who created / last saved it (old `tst_create` / `tst_change`); set by the app (see [History](18-history.md)) |
 | `handbooks` | Association | All handbooks of this program, one per term |
 | `active?` | Method | `expires_on` nil or in the future |
 
@@ -77,6 +78,7 @@ A verified module code, independent of any term.
 | `subject_area` | DB column (Enum) | `math`, `cs`, `general` (old Fachgebiet: Mathematik, Informatik, Allgemeine Module) |
 | `notes` | DB column | Free text (old `Info`: "ab WS 2020/21 im MHB", "Umbenennung von …") |
 | `active` | DB column (Boolean) | `false` = no longer offered; hidden in "Add module" |
+| `created_by_id`, `updated_by_id` | DB column, nullable | MaMpf `User` who created / last saved it (old `tst_create` / `tst_change`); set by the app (see [History](18-history.md)) |
 | `module_editions` | Association | All `ModuleEdition`s of this module, one per term |
 | `edition_for(term)` | Method | The `ModuleEdition` in a given term, or `nil` |
 

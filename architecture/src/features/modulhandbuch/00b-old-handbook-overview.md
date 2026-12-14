@@ -73,12 +73,12 @@ A handbook is made of four kinds of records. Only the first is independent of th
 ```
 Modulhandbuch (no semester)                        → StudyProgram
 └── per Semester
-    ├── Latex Elemente: Header, Intro, Footer       → Handbook front matter + export template
+    ├── Latex Elemente: Header, Intro, Footer       → LatexLayout, Handbook#intro, export template
     └── Gruppierungen, ordered by the "01 …" prefix → Section
         └── Zusammenstellung: Module                → SectionEntry → ModuleEdition
 ```
 
-There is no handbook record per semester. "Informatik BSc 100%, SoSe 2026" is only the selector pair `Modulhandbuch → Semester` above each list. In the new model this pair becomes its own record (`Handbook`), which carries the status, language and front matter.
+There is no handbook record per semester. "Informatik BSc 100%, SoSe 2026" is only the selector pair `Modulhandbuch → Semester` above each list. In the new model this pair becomes its own record (`Handbook`), which carries the status, language and intro.
 
 ### 1. Modulhandbuch: the study program
 
@@ -87,11 +87,11 @@ There is no handbook record per semester. "Informatik BSc 100%, SoSe 2026" is on
 - `Info` holds the PO and its validity ("nach der neuen PO vom 05.10.2022, gültig ab WiSe 2021/22").
 - `Expire 2099-01-01` means "no end". Old POs have real dates (2024-01-01 … 2026-01-01), and today 8 of the 16 are expired.
 - `[n]` instead of `delete`: probably the number of Gruppierungen over all semesters (MaM: 1; Informatik BSc 100%, valid since WiSe 2021/22: 64 ≈ 11 semesters × 5–6). So a Modulhandbuch can never be deleted once it was used.
-- `History` is a text log, one block per save: `[2022-11-14 11:14:26] user_id:[42]`, then `[info][new]: <new value>`. It holds the field name and the new value; the user appears only as an id.
+- `History` is a text log, one block per save: `[2022-11-14 11:14:26] user_id:[42]`, then one line per changed field: `[field][new]: <new value>` and, if there was one, `[field][old]: <old value>` (e.g. Modulhandbuch [13]: `[name_kurz][new]` / `[name_kurz][old]`). The user appears only as an id.
 
 → `StudyProgram` (`name`, `short_name`, `default_language`, `expires_on`, `info`). The log is dropped → [History](18-history.md).
 
-### 2. Latex Elemente: front matter and template
+### 2. Latex Elemente: header, intro, footer
 
 Exactly three records per Modulhandbuch and Semester, each with raw LaTeX (`Latex Source`) and a description of it (`Info`):
 
@@ -106,7 +106,9 @@ Exactly three records per Modulhandbuch and Semester, each with raw LaTeX (`Late
 - Header and Footer are technical and the same every time, yet they are stored per handbook and semester: 16 programs × 2 semesters a year.
 - The date on the title page is edited by hand inside the LaTeX each semester.
 
-→ Header / Footer → one export template in code. Intro → `Handbook` front matter: `title`, `subtitle`, `issue_date` (its own field, so it can be checked before publishing), `intro`.
+Details: [Old System: LaTeX Structure](00d-old-latex-structure.md).
+
+→ Header → `LatexLayout` (picked per handbook); Footer → export template; Intro → `Handbook#intro`, as is. `title` / `issue_date` on `Handbook` are management fields, not printed.
 
 ### 3. Gruppierung: the sections
 
@@ -133,7 +135,7 @@ An ordered list per Modulhandbuch and Semester. Informatik BSc 100%, SoSe 2026:
 
 So reordering Gruppierungen can move a chapter heading to the wrong place, and the list does not show the real outline.
 
-→ `Section` (`title`, `position`, `heading_level`, `intro`, `outro`, `cloned_from`). Each chapter becomes its own `Section` with `heading_level: chapter` (see [Handbooks](04-handbooks.md), ⚑ still open there).
+→ `Section` (`title`, `position`, `heading_level`, `intro`, `outro`, `cloned_from`). Gruppierungen printed as chapters get `heading_level: chapter`; chapter headings written inside an Extro are taken over as is and reported by the import (see [LaTeX Migration](23-latex-migration.md)).
 
 ### 4. Zusammenstellung: which module goes where
 

@@ -72,7 +72,7 @@ Contents
   …
 ```
 
-- Front matter (intro, Studienverlaufspläne) above or as a collapsible "About this handbook".
+- Intro (Präambel, Studienverlaufspläne; title page and TOC skipped) above or as a collapsible "About this handbook".
 
 ### S2. Public module page
 

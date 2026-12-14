@@ -377,7 +377,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="header-right">
     <div class="dropdown">
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown">Screens</button>
-      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
+      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="master-data-layouts.html">Master data: LaTeX layouts</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
     <label class="role-switch">Log in as
       <select id="roleSwitch" class="filter" style="min-width:220px"></select>
@@ -391,9 +391,15 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div>
       <h1 class="page-title"><span id="hTitle"></span> <span class="st ms-2" id="hbStatus"></span></h1>
       <div class="page-sub" id="hSub"></div>
+      <div class="d-flex flex-wrap gap-3 align-items-center mt-2 admin-only" id="hMeta">
+        <label class="d-flex align-items-center gap-1 muted">Title <input class="form-control form-control-sm" id="hmTitle" style="width:300px"></label>
+        <label class="d-flex align-items-center gap-1 muted">Issue date <input type="date" class="form-control form-control-sm" id="hmDate" style="width:auto"></label>
+        <label class="d-flex align-items-center gap-1 muted">Language <select class="filter" id="hmLang"><option value="de">German</option><option value="en">English</option></select></label>
+        <label class="d-flex align-items-center gap-1 muted">Layout <select class="filter" id="hmLayout"></select></label>
+        <a href="master-data-layouts.html" id="hmLayoutLink" class="small">edit</a>
+      </div>
     </div>
     <div class="page-actions">
-      <a class="btn btn-default" id="fmLink" href="handbook-front-matter.html"><i class="bi bi-file-earmark-richtext"></i>Front matter</a>
       <button class="btn btn-default admin-only" data-bs-toggle="modal" data-bs-target="#check"><i class="bi bi-clipboard-check"></i>Check render</button>
       <div class="dropdown">
         <button class="btn btn-default" data-bs-toggle="dropdown"><i class="bi bi-file-earmark-pdf"></i>Export<i class="bi bi-chevron-down"></i></button>
@@ -410,7 +416,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <button class="btn btn-default btn-icon" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#publicLink"><i class="bi bi-link-45deg"></i>Public link</a></li>
-          <li class="admin-only"><a class="dropdown-item" href="#" id="langToggle"><i class="bi bi-translate"></i><span id="langLabel"></span></a></li>
           <li class="admin-only"><hr class="dropdown-divider"></li>
           <li class="admin-only"><a class="dropdown-item" href="handbooks-list.html"><i class="bi bi-copy"></i>Clone to another term</a></li>
           <li class="admin-only"><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#delHb"><i class="bi bi-trash"></i>Delete handbook</a></li>
@@ -428,9 +433,9 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     </div>
   </div>
 
-  <div class="banner banner-warn admin-only" id="issueWarn" style="display:none"><i class="bi bi-calendar-event"></i><div>Issue date not set. It is required before publishing.</div><span class="actions"><a class="btn btn-default btn-sm" href="handbook-front-matter.html">Set in front matter</a></span></div>
   <div class="banner banner-ok" id="pubBanner" style="display:none"><i class="bi bi-broadcast"></i><div>Published: changes are visible to viewers and on the public page immediately.</div></div>
 
+  <div id="hbIntro"></div>
   <div id="sections"></div>
   <button class="btn btn-default admin-only" id="addSection"><i class="bi bi-plus-lg"></i>Section</button>
 </main>
@@ -501,7 +506,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 <div class="modal fade" id="publish" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title" id="pubTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
-    <div class="d-flex gap-2 align-items-start mb-3" id="pubDate"></div>
     <div class="d-flex gap-2 align-items-start"><i class="bi bi-exclamation-triangle text-warning"></i><div><span id="pubMissN"></span> descriptions are not published; they will be missing from the official PDF:</div></div>
     <div class="box mt-2" style="max-height:200px;overflow:auto"><div id="pubMiss"></div></div>
   </div>
@@ -674,9 +678,15 @@ $('#crTerm').textContent = T.short; $('#crProg').textContent = P.name;
 $('#hTitle').textContent = `${P.name} · ${T.short}`;
 $('#hbStatus').className = `st ms-2 st-${H.status}`; $('#hbStatus').textContent = H.status;
 $('#hSub').textContent = SRC ? `cloned from ${SRC.term.short}` : '';
-$('#fmLink').href = `handbook-front-matter.html?id=${H.id}`;
-$('#langLabel').textContent = `Language: ${DATA.languageLabel[H.language]}`;
-$('#issueWarn').style.display = H.issue_date ? 'none' : '';
+/* Management fields (not printed) and the LaTeX layout */
+$('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; toast('Language changes the module page labels of this handbook'); };
+$('#hmTitle').value = H.title || ''; $('#hmDate').value = H.issue_date || '';
+$('#hmLayout').innerHTML = DATA.layouts.map(l => `<option value="${l.id}" ${l.id === H.latex_layout_id ? 'selected' : ''}>${esc(l.name)}${l.default ? ' ★' : ''}</option>`).join('');
+const layoutLink = () => { $('#hmLayoutLink').href = `master-data-layouts.html?id=${$('#hmLayout').value}`; };
+layoutLink();
+$('#hmLayout').onchange = () => { H.latex_layout_id = +$('#hmLayout').value; layoutLink(); toast('Layout changed. Run Check render to see the result.'); };
+$('#hmTitle').onchange = () => { H.title = $('#hmTitle').value; toast('Title saved'); };
+$('#hmDate').onchange = () => { H.issue_date = $('#hmDate').value; toast('Issue date saved'); };
 if (H.status === 'published') {
   $('#pubBanner').style.display = '';
   $('#publishBtn').outerHTML = '<button class="btn btn-default admin-only" onclick="toast(\'Unpublished\')"><i class="bi bi-eye-slash"></i>Unpublish</button>';
@@ -699,6 +709,33 @@ function texBrief(src, label) {
   return `<div class="sec-intro"><span class="lbl">${label}</span><span class="sum">${esc(text.length > 140 ? text.slice(0, 140) + '…' : text) || '<span class="muted">—</span>'}</span>${tags.map(t => `<span class="tag">${t}</span>`).join('')}<button class="link-btn" data-src>Source</button>
     <pre class="src">${esc(src)}</pre></div>`;
 }
+/**
+ * Handbook#intro (old Latex Element Intro): title page, contents and opening chapters, LaTeX as typed.
+ * Shown above the sections like a section intro; its \chapter lines are listed, the sections are numbered on from them.
+ */
+function renderIntro() {
+  const chapters = [...String(H.intro || '').matchAll(/^\s*\\chapter\{([^}]*)\}/gm)].map((m, i) => `${i + 1} ${m[1]}`);
+  $('#hbIntro').innerHTML = `<div class="sec chapter" id="introBlock">
+    <div class="sec-head">
+      <span class="num"></span><span class="title">Intro <span class="muted fw-normal">· title page, contents, opening chapters</span></span>
+      <span class="count">${chapters.length ? esc(chapters.join(' · ')) : 'no chapters'}</span>
+      <span class="actions"><button class="btn btn-ghost btn-sm btn-icon admin-only" data-iedit title="Edit intro"><i class="bi bi-pencil"></i></button></span>
+    </div>
+    ${H.intro ? texBrief(H.intro, 'LaTeX') : '<div class="sec-intro"><span class="muted">No intro yet.</span></div>'}
+    <div class="sec-edit">
+      <label class="form-label">Intro <span class="hint">LaTeX, printed as typed between \\begin{document} and the first section</span></label>
+      <textarea class="form-control mono-src" rows="8" data-f="hintro">${esc(H.intro || '')}</textarea>
+      <div class="d-flex justify-content-end gap-2 mt-2"><button class="btn btn-default btn-sm" data-icancel>Cancel</button><button class="btn btn-primary btn-sm" data-isave>Save</button></div>
+    </div>
+  </div>`;
+}
+$('#hbIntro').addEventListener('click', e => {
+  const blk = $('#introBlock');
+  if (e.target.closest('[data-src]')) { const b = e.target.closest('.sec-intro'); b.classList.toggle('open'); e.target.textContent = b.classList.contains('open') ? 'Hide source' : 'Source'; }
+  else if (e.target.closest('[data-iedit]')) { $('.sec-edit', blk).classList.toggle('show'); }
+  else if (e.target.closest('[data-icancel]')) { $('.sec-edit', blk).classList.remove('show'); }
+  else if (e.target.closest('[data-isave]')) { H.intro = $('[data-f=hintro]', blk).value; render(); toast('Intro saved'); }
+});
 function numbers() { let ch = introChapterCount(H.intro), se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
 /** Muted secondary text: language and use count. Always shown when the language differs from the handbook's. */
@@ -723,6 +760,7 @@ function entryRow(id) {
 }
 
 function render() {
+  renderIntro();
   const nums = numbers(), f = $('#fEntry').value;
   $('#sections').innerHTML = SECTIONS.map((s, i) => {
     const entries = s.entries.filter(c => !f || st(c) === f);
@@ -869,12 +907,8 @@ $('#check').addEventListener('show.bs.modal', () => {
 $('#pubTitle').textContent = `Publish ${P.name} · ${T.short}?`;
 $('#publish').addEventListener('show.bs.modal', () => {
   const miss = SECTIONS.flatMap(s => s.entries).filter(c => st(c) !== 'published');
-  $('#pubDate').innerHTML = H.issue_date
-    ? `<i class="bi bi-check-circle text-success"></i><div>Issue date ${day(H.issue_date)}.</div>`
-    : `<i class="bi bi-x-circle text-danger"></i><div>Issue date is not set. <a href="${$('#fmLink').href}">Set it in front matter</a>. Required before publishing.</div>`;
   $('#pubMissN').textContent = miss.length;
   $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${pill(st(c))}</div>`).join('');
-  $('#pubGo').disabled = !H.issue_date; $('#pubGo').title = H.issue_date ? '' : 'Set the issue date first';
   $('#pubGo').textContent = miss.length ? 'Publish anyway' : 'Publish';
 });
 
@@ -895,7 +929,6 @@ $('#delText').innerHTML = H.status === 'published'
   : `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${plural(SECTIONS.length, 'section')}</b> and <b>${plural(nEntries, 'entry', 'entries')}</b>. Module descriptions stay.`;
 $('#delGo').classList.toggle('disabled', H.status === 'published');
 
-$('#langToggle').onclick = e => { e.preventDefault(); toast('Language changes labels and section titles of this handbook only'); };
 document.addEventListener('rolechange', render);
 applyRole(currentRole());
 render();

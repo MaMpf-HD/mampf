@@ -30,7 +30,7 @@ from the data.
 | If you want to… | Read |
 |---|---|
 | understand the new design | [New Handbook](00a-new-handbook-overview.md) → [Domain Model](01-domain-model.md) |
-| know how the old system works | [Old Handbook System](00b-old-handbook-overview.md) |
+| know how the old system works | [Old Handbook System](00b-old-handbook-overview.md), [LaTeX Structure](00d-old-latex-structure.md) |
 | see who can do what | [Roles & Permissions](00c-roles-and-permissions.md) |
 | follow a task step by step | [End-to-End Workflow](10-end-to-end-workflow.md) (11–19) |
 | click through the screens | [Mockups](mockups-index.md) |

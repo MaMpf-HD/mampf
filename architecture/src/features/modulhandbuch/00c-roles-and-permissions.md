@@ -53,7 +53,8 @@ One person can hold both roles.
 | Create / edit `CurriculumModule` (old Code) | Course, StudDekanin | ✓ | – |
 | Create / edit / expire `StudyProgram` (old Modulhandbuch) | Course, Modulhandbuch | ✓ | – |
 | Prepare a term / clone (old "copy to next Semester") | Course, StudDekanin | ✓ | – |
-| `Handbook`: create, edit front matter (old Latex Elemente) | Modulhandbuch | ✓ | – |
+| `Handbook`: create, edit intro and title / issue date (old Latex Element Intro) | Modulhandbuch | ✓ | – |
+| Create / edit / delete `LatexLayout`, pick one per handbook (old Latex Element Header) | Modulhandbuch | ✓ | – |
 | `Section`s (old Gruppierung) | Course, Modulhandbuch | ✓ | – |
 | `SectionEntry`: add / remove / order modules (old Zusammenstellung) | Course, Modulhandbuch, Output | ✓ | – |
 | Create a `ModuleEdition` (old Modul `Neu`, incl. "add module" find‑or‑create) | Course, StudDekanin, Dozent | ✓ | – |
@@ -113,7 +114,8 @@ Most screens are for the Dean of Studies only. For these, the table has only the
 | Navigation (app header) | tab bar | all (differs per role) |
 | [Handbooks list](../../mockups/modulhandbuch/handbooks-list.html) | Modulhandbuch / Course: selector *Modulhandbuch → Semester*; Semester → `copy to next Semester`; Output (Latex) overview | Dean |
 | [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) | ZusammenstellungListe (Course, Modulhandbuch, Output); GruppierungListe → Edit; Output (Latex) | Dean |
-| [Handbook front matter](../../mockups/modulhandbuch/handbook-front-matter.html) | LatexElementeListe / LatexLayoutListe → Edit | Dean |
+| Handbook intro: block in the [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) | LatexElementeListe / LatexLayoutListe → Edit (Intro) | Dean |
+| [LaTeX layouts](../../mockups/modulhandbuch/master-data-layouts.html) (master data) | LatexElementeListe → Edit (Header) | Dean |
 | [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | Course (Liste); StudDekanin → ModulListe; Dozent → CourseListe | Dean, Lecturer |
 | [Description edit](../../mockups/modulhandbuch/description-edit.html) | StudDekanin → ModulListe → Edit; Dozent edit (form not in PDFs) | Dean, Lecturer |
 | [Curriculum modules](../../mockups/modulhandbuch/master-data-modules.html) | Course → Code; StudDekanin → CodeList | Dean |

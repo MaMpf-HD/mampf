@@ -54,6 +54,7 @@
   - [New Handbook](features/modulhandbuch/00a-new-handbook-overview.md)
   - [Old Handbook System](features/modulhandbuch/00b-old-handbook-overview.md)
   - [Old System: All Screens](features/modulhandbuch/20-old-handbook-system-all-screens.md)
+  - [Old System: LaTeX Structure](features/modulhandbuch/00d-old-latex-structure.md)
   - [Roles & Permissions](features/modulhandbuch/00c-roles-and-permissions.md)
 - [Domain Model](features/modulhandbuch/01-domain-model.md)
   - [Base Data](features/modulhandbuch/02-base-data.md)

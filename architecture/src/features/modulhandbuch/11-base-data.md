@@ -63,6 +63,23 @@
 **P5. Delete**
 - Only without any `Handbook`. Otherwise: "Has 12 handbooks. Set an expire date instead."
 
+### LatexLayout
+
+A reusable LaTeX style (everything before `\begin{document}`); each handbook picks one (see [LaTeX](22-latex.md#handbooklatexlayout)).
+
+**L1. Manage layouts**
+1. Master data → **LaTeX layouts** → list.
+2. **New layout**: start empty, or **Duplicate** an existing one (the normal way to try something).
+3. Edit name, notes, source. Save. To see the result: open a handbook that uses it → Check render / Draft PDF.
+4. **Set as default**: preselected for new handbooks; the previous default is turned off.
+5. **Delete**: only when no handbook uses it.
+
+**L4. Edit a layout in use**
+- Warning: "Used by 12 handbooks, 4 of them published. The change applies at their next export."
+- To try without risk: Duplicate first, switch one handbook to the copy.
+
+(L2, L3: picking a layout for a handbook, see [Handbook Building](12-handbook-building.md).)
+
 ### Term
 - Not managed here: MaMpf's term management. If the target term for "Prepare a term" is missing, the dialog says so and links there.
 
@@ -73,7 +90,7 @@
 ### S1. Master data, tab "Curriculum modules"
 
 ```
-Master data   [Curriculum modules] [Study programs]
+Master data   [Curriculum modules] [Study programs] [LaTeX layouts]
 
 Search code / title [________]  Subject area [All ▾]  [✓] Active only      [+ New module]
 
@@ -112,7 +129,7 @@ Last changed 15.10.2026 · P.-Schmid
 ### S3. Master data, tab "Study programs"
 
 ```
-Master data   [Curriculum modules] [Study programs]
+Master data   [Curriculum modules] [Study programs] [LaTeX layouts]
 
 [✓] Hide expired                                                  [+ New program]
 
@@ -143,10 +160,39 @@ Handbooks
 Last changed 15.10.2026 · P.-Schmid
 ```
 
+### S5. Master data, tab "LaTeX layouts"
+
+```
+Master data   [Curriculum modules] [Study programs] [LaTeX layouts]
+                                                              [+ New layout]
+Name                    Used by          Notes                    Last changed
+★ Standard              9 handbooks      KOMA scrreprt, 11pt, A4  21.01.2026 · P.-Schmid
+  Standard (English)    2 handbooks      as Standard, english     21.01.2026 · P.-Schmid
+```
+
+Row click → S6.
+
+### S6. LaTeX layout: edit
+
+```
+Layout: Standard ★                         [Duplicate] [Set as default] [Delete (disabled)]
+⚠ Used by 9 handbooks, 3 published: changes apply at their next export.
+Name    [Standard                    ]
+Notes   [KOMA scrreprt, 11pt, A4     ]
+Source  ┌──────────────────────────────────────────────┐
+        │ \documentclass[fontsize=11pt,ngerman,paper=a4]{scrreprt}
+        │ …                                            │
+        │ \begin{document}                             │
+        └──────────────────────────────────────────────┘
+Used by  Informatik BSc 100% · WS 26/27, Informatik BSc 50% · WS 26/27, …
+Last changed 21.01.2026 · P.-Schmid
+                                                   [Cancel] [Save]
+```
+
 ### Read-only view
 For users without edit rights (who: see [Roles & Permissions](00c-roles-and-permissions.md)).
 
-S1–S4 without buttons, all fields read‑only.
+S1–S6 without buttons, all fields read‑only.
 
 ---
 

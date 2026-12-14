@@ -358,7 +358,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="header-right">
     <div class="dropdown">
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown">Screens</button>
-      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
+      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="master-data-layouts.html">Master data: LaTeX layouts</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
     <label class="role-switch">Log in as
       <select id="roleSwitch" class="filter" style="min-width:220px"></select>
@@ -370,13 +370,14 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="page-head">
     <div>
       <h1 class="page-title">Master data</h1>
-      <div class="page-sub">Term‑independent records: module codes and study programs.</div>
+      <div class="page-sub">Term‑independent records: module codes, study programs and LaTeX layouts.</div>
     </div>
   </div>
 
   <div class="utabs">
     <a href="master-data-modules.html">Curriculum modules <span class="count" id="tabCountM"></span></a>
     <a href="master-data-programs.html" class="active">Study programs <span class="count" id="tabCountP"></span></a>
+    <a href="master-data-layouts.html">LaTeX layouts <span class="count" id="tabCountL"></span></a>
   </div>
 
   <div class="toolbar">
@@ -563,6 +564,7 @@ const grid = Grid({
   onRender: () => { $('#fLang').classList.toggle('is-set', !!$('#fLang').value); $('#fExp').classList.toggle('is-set', $('#fExp').value !== 'active'); },
 });
 $('#tabCountM').textContent = D.modules.length;
+$('#tabCountL').textContent = D.layouts.length;
 $('#tabCountP').textContent = PROGRAMS.length;
 ['#q', '#fLang', '#fExp'].forEach(s => $(s).addEventListener('input', grid.refresh));
 $('#reset').onclick = () => { $('#q').value = ''; $('#fLang').value = ''; $('#fExp').value = 'active'; grid.refresh(); };

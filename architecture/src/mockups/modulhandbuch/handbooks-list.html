@@ -358,7 +358,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="header-right">
     <div class="dropdown">
       <button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown">Screens</button>
-      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="handbook-front-matter.html">Handbook front matter</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
+      <ul class="dropdown-menu dropdown-menu-end"><li class="dropdown-header">Mockup screens</li><li><a class="dropdown-item" href="index.html">All screens</a></li><li><a class="dropdown-item" href="handbooks-list.html">Handbooks list</a></li><li><a class="dropdown-item" href="handbook-editor.html">Handbook editor</a></li><li><a class="dropdown-item" href="descriptions-list.html">Descriptions list</a></li><li><a class="dropdown-item" href="description-edit.html">Description edit</a></li><li><a class="dropdown-item" href="master-data-modules.html">Master data: curriculum modules</a></li><li><a class="dropdown-item" href="curriculum-module-detail.html">Curriculum module detail</a></li><li><a class="dropdown-item" href="master-data-programs.html">Master data: study programs</a></li><li><a class="dropdown-item" href="master-data-layouts.html">Master data: LaTeX layouts</a></li><li><a class="dropdown-item" href="study-program-detail.html">Study program detail</a></li><li><a class="dropdown-item" href="import-report.html">Import report (migration)</a></li><li><a class="dropdown-item" href="public-handbook.html">Public handbook page</a></li><li><a class="dropdown-item" href="public-module.html">Public module page</a></li></ul>
     </div>
     <label class="role-switch">Log in as
       <select id="roleSwitch" class="filter" style="min-width:220px"></select>
@@ -400,7 +400,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div class="banner banner-warn mb-3" id="nhExists" style="display:none"><i class="bi bi-exclamation-triangle"></i><div>A handbook for this program and term exists. <a id="nhOpen" href="handbook-editor.html">Open it</a></div></div>
     <label class="form-label">Start</label>
     <label class="optcard" id="nhCloneCard"><input class="form-check-input" type="radio" name="start" id="nhClone" checked><div><div class="t">Clone from an earlier term</div>
-      <div class="muted">Copies front matter, sections and module list. <select class="filter ms-1" id="nhSrc" style="min-width:140px;height:28px"></select></div></div></label>
+      <div class="muted">Copies intro, sections and module list. <select class="filter ms-1" id="nhSrc" style="min-width:140px;height:28px"></select></div></div></label>
     <label class="optcard"><input class="form-check-input" type="radio" name="start" id="nhEmpty"><div><div class="t">Start empty</div><div class="muted">First handbook of a new program.</div></div></label>
     <div class="form-text mt-2" id="nhLang"></div>
   </div>
@@ -417,7 +417,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="col-6"><label class="form-label">Source term</label><select class="form-select" id="ptSource"></select>
         <div class="form-text">Latest earlier term with handbooks.</div></div>
     </div>
-    <div class="banner banner-info mb-3"><i class="bi bi-info-circle"></i><div><b id="ptSummary"></b><br>Front matter, sections and module lists are copied. Module descriptions that already exist in the target term are reused; the others are copied with status <span class="st st-created">created</span>.</div></div>
+    <div class="banner banner-info mb-3"><i class="bi bi-info-circle"></i><div><b id="ptSummary"></b><br>Intros, sections and module lists are copied. Module descriptions that already exist in the target term are reused; the others are copied with status <span class="st st-created">created</span>.</div></div>
     <button class="link-btn px-0 mb-2" data-bs-toggle="collapse" data-bs-target="#ptList"><i class="bi bi-chevron-right"></i> Show programs (<span id="ptCount"></span> selected)</button>
     <div class="collapse" id="ptList">
       <div class="grid"><div class="grid-scroll"><table><thead><tr><th class="chk"><input class="form-check-input" type="checkbox" id="ptAll" checked></th><th>Program</th><th>Source</th><th class="num">Modules</th><th>Target</th></tr></thead><tbody id="ptRows"></tbody></table></div></div>
@@ -432,7 +432,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-header"><h2 class="modal-title" id="resTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Program</th><th class="num">Created</th><th class="num">Reused</th><th class="num">Skipped</th><th>Result</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div></div>
-    <div class="form-text mt-2">Skipped = inactive curriculum modules (not copied). Set the issue date in each handbook's front matter before publishing.</div>
+    <div class="form-text mt-2">Skipped = inactive curriculum modules (not copied). Update the date on each intro's title page.</div>
   </div>
   <div class="modal-footer"><a class="btn btn-default" href="descriptions-list.html">Review descriptions (created)</a><button class="btn btn-primary" data-bs-dismiss="modal" id="resGo"></button></div>
 </div></div></div>

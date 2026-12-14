@@ -5,7 +5,11 @@
     "title": "Algorithmen und Datenstrukturen",
     "subject_area": "cs",
     "notes": "Algorithmen und Datenstrukturen",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 2,
@@ -13,7 +17,11 @@
     "title": "Programmierkurs",
     "subject_area": "cs",
     "notes": "Programmierkurs mit C++ mit 4 LP für die neue PO im BSc Informatik ab WS 2021/22 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 3,
@@ -21,7 +29,11 @@
     "title": "Applied Combinatorial Optimization",
     "subject_area": "cs",
     "notes": "Applied Combinatorial Optimization, ab WiSe 2024/25 im MHB, ersetzt Optimization for Machine Learning",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 4,
@@ -29,7 +41,11 @@
     "title": "Advanced Machine Learning",
     "subject_area": "cs",
     "notes": "Advanced Machine Learning, ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB",
-    "active": false
+    "active": false,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2026-01-15T09:00:00Z",
+    "created_by_id": 2,
+    "updated_by_id": 1
   },
   {
     "id": 5,
@@ -37,7 +53,11 @@
     "title": "Fundamentals of Machine Learning",
     "subject_area": "cs",
     "notes": "Fundamentals of Machine Learning, ab WS 2015/16 im MHB, ab SS 2026 nicht mehr im MHB",
-    "active": false
+    "active": false,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2026-01-15T09:00:00Z",
+    "created_by_id": 2,
+    "updated_by_id": 1
   },
   {
     "id": 6,
@@ -45,7 +65,11 @@
     "title": "Algorithmic Randomness and Computable Analysis",
     "subject_area": "cs",
     "notes": "Algorithmic Randomness and Computable Analysis, ab SoSe 2026 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 7,
@@ -53,7 +77,11 @@
     "title": "Reinforcement Learning",
     "subject_area": "cs",
     "notes": "Reinforcement Learning, ab SoSe 2026 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 8,
@@ -61,7 +89,11 @@
     "title": "IT-Sicherheit 3",
     "subject_area": "cs",
     "notes": "IT-Sicherheit 3 (für MSc) ab WS 2026/27 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 9,
@@ -69,7 +101,11 @@
     "title": "Einführung in das Textsatzsystem LaTeX",
     "subject_area": "cs",
     "notes": "Einführung in das Textsatzsystem LaTeX, ab WiSe 26/27 nicht mehr im MHB, ersetzt durch MLat",
-    "active": false
+    "active": false,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2026-01-15T09:00:00Z",
+    "created_by_id": 2,
+    "updated_by_id": 1
   },
   {
     "id": 10,
@@ -77,7 +113,11 @@
     "title": "Introduction to LaTeX",
     "subject_area": "math",
     "notes": "Introduction to LaTeX, ab WiSe 26/27 im MHB, ersetzt ILat",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 11,
@@ -85,7 +125,11 @@
     "title": "Analysis 1",
     "subject_area": "math",
     "notes": "Analysis 1",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 12,
@@ -93,7 +137,11 @@
     "title": "Lineare Algebra I",
     "subject_area": "math",
     "notes": "Taught in English as Linear Algebra I from WS 2026/27",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 13,
@@ -101,7 +149,11 @@
     "title": "Algebra 1",
     "subject_area": "math",
     "notes": "Algebra 1",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 14,
@@ -109,7 +161,11 @@
     "title": "Numerik",
     "subject_area": "math",
     "notes": "Numerik, ab SS 2026 nicht mehr im MHB",
-    "active": false
+    "active": false,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2026-01-15T09:00:00Z",
+    "created_by_id": 2,
+    "updated_by_id": 1
   },
   {
     "id": 15,
@@ -117,7 +173,11 @@
     "title": "Logic, Type Theory and Functional Programming",
     "subject_area": "math",
     "notes": "Logic, Type Theory and Functional Programming, ab SoSe 2026 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 16,
@@ -125,7 +185,11 @@
     "title": "Geometric Methods for Machine Learning",
     "subject_area": "math",
     "notes": "Geometric Methods for Machine Learning, Core Module MMLDS",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 17,
@@ -133,7 +197,11 @@
     "title": "Finanz- und Versicherungsmathematik",
     "subject_area": "general",
     "notes": "Finanz- und Versicherungsmathematik",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 18,
@@ -141,7 +209,11 @@
     "title": "Field of Application",
     "subject_area": "general",
     "notes": "Field of Application, ab WiSe 2022/23 in MHB mit 16 LP",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 19,
@@ -149,7 +221,11 @@
     "title": "Master's Thesis (Scientific Computing)",
     "subject_area": "general",
     "notes": "Master's Thesis, ab WiSe 2022/23 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 20,
@@ -157,7 +233,11 @@
     "title": null,
     "subject_area": "math",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 21,
@@ -165,7 +245,11 @@
     "title": "Master's Advanced Seminar",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 22,
@@ -173,7 +257,11 @@
     "title": "Master's Advanced Practical",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 23,
@@ -181,7 +269,11 @@
     "title": "Application Field",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 24,
@@ -189,7 +281,11 @@
     "title": "Master's Thesis",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 25,
@@ -197,7 +293,11 @@
     "title": "Master's Colloquium",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 26,
@@ -205,7 +305,11 @@
     "title": "Advanced Software Engineering",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 27,
@@ -213,7 +317,11 @@
     "title": "Algorithm Engineering",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 28,
@@ -221,7 +329,11 @@
     "title": "Artificial Intelligence for Programming",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 29,
@@ -229,7 +341,11 @@
     "title": "Automated Planning",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 30,
@@ -237,7 +353,11 @@
     "title": "Complex Network Analysis",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 31,
@@ -245,7 +365,11 @@
     "title": "Computational Geometry",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 32,
@@ -253,7 +377,11 @@
     "title": "Computer Games (Game Engine Design)",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 33,
@@ -261,7 +389,11 @@
     "title": "Computer Vision",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 34,
@@ -269,7 +401,11 @@
     "title": "Discrete Structures 2",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 35,
@@ -277,7 +413,11 @@
     "title": "Distributed and Parallel Algorithms",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 36,
@@ -285,7 +425,11 @@
     "title": "Generative Neural Networks for the Sciences",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 37,
@@ -293,7 +437,11 @@
     "title": "Geometric Modeling and Animation",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 38,
@@ -301,7 +449,11 @@
     "title": "Hardware Aware Scientific Computing",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 39,
@@ -309,7 +461,11 @@
     "title": "Inverse Problems",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 40,
@@ -317,7 +473,11 @@
     "title": "IT Project Management",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 41,
@@ -325,7 +485,11 @@
     "title": "IT-Sicherheit 2",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 42,
@@ -333,7 +497,11 @@
     "title": "Knowledge Management and Decision-Making in Software Engineering",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 43,
@@ -341,7 +509,11 @@
     "title": "Machine Learning Essentials",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 44,
@@ -349,7 +521,11 @@
     "title": "Mining Massive Datasets",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 45,
@@ -357,7 +533,11 @@
     "title": "Model-Based Time Series Analysis",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 46,
@@ -365,7 +545,11 @@
     "title": "Model Checking",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 47,
@@ -373,7 +557,11 @@
     "title": "Natural Language Processing with Transformers",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 48,
@@ -381,7 +569,11 @@
     "title": "Practical Geometry",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 49,
@@ -389,7 +581,11 @@
     "title": "Projektseminar Biomedizinische Bildanalyse",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 50,
@@ -397,7 +593,11 @@
     "title": "Robotics and Machine Intelligence",
     "subject_area": "cs",
     "notes": "Robotics and Machine Intelligence, ab WS 2026/27 im MHB",
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 51,
@@ -405,7 +605,11 @@
     "title": "Scientific Visualization",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 52,
@@ -413,7 +617,11 @@
     "title": "Software Economics",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 53,
@@ -421,7 +629,11 @@
     "title": "Software Evolution",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 54,
@@ -429,7 +641,11 @@
     "title": "Volume Visualization",
     "subject_area": "cs",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 55,
@@ -437,7 +653,11 @@
     "title": "Industrial Internship",
     "subject_area": "general",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 56,
@@ -445,7 +665,11 @@
     "title": "Education through Summer School, Holiday Course, or Conference",
     "subject_area": "general",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   },
   {
     "id": 57,
@@ -453,6 +677,10 @@
     "title": "Study Abroad",
     "subject_area": "general",
     "notes": null,
-    "active": true
+    "active": true,
+    "created_at": "2014-01-31T16:46:07Z",
+    "updated_at": "2014-01-31T16:46:07Z",
+    "created_by_id": 2,
+    "updated_by_id": null
   }
 ]

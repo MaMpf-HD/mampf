@@ -32,7 +32,7 @@ Copy handbooks into another term. Who may do it: see [Roles & Permissions](00c-r
 - Prepare a term again → all programs show "exists" → nothing to do.
 
 **C7. After cloning**
-1. Front matter of each new handbook: `issue_date` empty → set before publishing.
+1. Intro of each new handbook: copied from the source; update the date on its title page. `issue_date` (management) is set when publishing.
 2. Update what changed per term (add / remove modules, edit descriptions).
 
 ---

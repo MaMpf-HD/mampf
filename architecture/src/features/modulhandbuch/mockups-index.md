@@ -9,8 +9,7 @@ Start page with all screens: [All screens](../../mockups/modulhandbuch/index.htm
 | Screen | Description |
 |---|---|
 | [Handbooks list](../../mockups/modulhandbuch/handbooks-list.html) | All handbooks (study program × term) with filters and status. Entry point for *New handbook* and *Prepare a term* (clone many programs into the next term). |
-| [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) | Build one handbook: ordered sections and their module entries (drag, move, remove, add via find‑or‑create). Also check render, publish, export and public link. |
-| [Handbook front matter](../../mockups/modulhandbuch/handbook-front-matter.html) | Cover fields, issue date, intro (with Studienverlaufsplan table) and outro of a handbook, with live preview. |
+| [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) | Build one handbook: ordered sections and their module entries (drag, move, remove, add via find‑or‑create). Intro block (old Latex Element Intro, LaTeX source; section numbers continue after its chapters). Also check render, publish, export and public link. |
 
 ## Module descriptions (Module Editions)
 
@@ -27,6 +26,7 @@ Start page with all screens: [All screens](../../mockups/modulhandbuch/index.htm
 | [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | One curriculum module: locked code, deactivate / reactivate, its descriptions per term. |
 | [Study programs](../../mockups/modulhandbuch/master-data-programs.html) | List of study programs (program + PO version) with an expired filter. Create a new one. |
 | [Study program detail](../../mockups/modulhandbuch/study-program-detail.html) | One study program: set expire date, short name warning, its handbooks per term. |
+| [LaTeX layouts](../../mockups/modulhandbuch/master-data-layouts.html) | Reusable LaTeX layouts (old Header): list, edit source, duplicate, set default, delete if unused; warns how many handbooks use it. |
 
 ## Public pages
 

@@ -22,8 +22,9 @@ This chapter summarizes the principal entities; behavioral details live in the r
 
 | Component | Type | Description |
 |-----------|------|-------------|
-| `Handbook::Handbook` | ActiveRecord | One `StudyProgram` in one `Term`: language, front matter (title, LaTeX intro incl. Studienverlaufspläne, optional LaTeX header), ordered sections, status (draft/published) |
+| `Handbook::Handbook` | ActiveRecord | One `StudyProgram` in one `Term`: language, LaTeX intro as typed (title page, TOC, Präambel, Studienverlaufspläne), management title / issue date, ordered sections, status (draft/published) |
 | `Handbook::Section` | ActiveRecord | Ordered, titled group inside one `Handbook`, with optional intro / outro |
+| `Handbook::LatexLayout` | ActiveRecord | Reusable LaTeX style (`\documentclass` … `\begin{document}`); each `Handbook` picks one; one is the default (see [LaTeX](22-latex.md)) |
 | `Handbook::SectionEntry` | ActiveRecord | Ordered link (`Section`, `ModuleEdition`); a `ModuleEdition` appears at most once per `Handbook` |
 
 ## Cloning, Export, Access
@@ -33,7 +34,7 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | `Handbook::CloneService` | Service | Copies a `Handbook` into a target term; find‑or‑create `ModuleEdition`s. "Prepare a term" runs it for many programs at once |
 | `Handbook::Exporter` | Service | Renders a `Handbook` (draft = all, official = published only) through a template; also single `ModuleEdition`s |
 | `HandbookAbility` | Ability (CanCanCan) | Permissions per action; roles see [Roles & Permissions](00c-roles-and-permissions.md) |
-| History | No table | Only the final version per term counts: timestamps, plus `updated_by_id` on `ModuleEdition`; no change log. See [History](18-history.md) |
+| Created / changed | 4 DB columns, no model | Only the final version per term counts; no change log. `created_at/by`, `updated_at/by` (old `tst_create` / `tst_change`) on `ModuleEdition`, `Handbook`, `CurriculumModule`, `StudyProgram`, `LatexLayout`; `Section` / `SectionEntry` touch their `Handbook`. See [History](18-history.md) |
 
 ## Old System → New
 
@@ -46,12 +47,12 @@ This chapter summarizes the principal entities; behavioral details live in the r
 | Modul | `ModuleEdition` | One language instead of DE/EN pairs |
 | Gruppierung | `Section` | `heading_level` chapter / section (old "Überschrift in Tex als") |
 | Zusammenstellung | `SectionEntry` | |
-| Latex Elemente / Layout | `Handbook` front matter + export template | Header → template per language or `latex_header`; Footer → template; Intro → `title`, `subtitle`, `issue_date` + `intro` (LaTeX). See [LaTeX](22-latex.md) |
+| Latex Elemente / Layout | `LatexLayout`, `Handbook#intro`, export template | Header → `LatexLayout`, picked per handbook; Intro → `Handbook#intro` as is; Footer → template. See [LaTeX](22-latex.md) |
 | Course Cycle | — (dropped) | Old values: other, SS, WS, WS/SS. Not used by the Modul edit form; the Turnus text ("every winter semester") becomes `cycle` on `ModuleEdition` |
 | Course Source | derived, no table (not in the old edit form either) | Old values: 01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test. Semester‑Copy = `cloned_from` set and not edited since; Admin / Dozent = `updated_by_id` (see [History](18-history.md)); Test = not migrated |
 | LSF‑Sortierung + LSF fields | — | **TODO: verify if still needed (LSF replaced by heiCO since SoSe 2024). Do not implement.** |
 | Abfragen | — | Dropped; filters + CSV export instead |
-| Git Export | Dropped | Header / Footer in the export template (code); see [History](18-history.md) |
+| Git Export | Dropped | Header → `LatexLayout`, Footer → export template; see [History](18-history.md) |
 
 ## Linking Concepts
 
@@ -69,10 +70,10 @@ These are the points where the handbook touches existing MaMpf models. The handb
 
 **Example Flows:**
 
-1. **Build a handbook:** `StudyProgram` + `Term` → `Handbook` (front matter) → `Section`s → `SectionEntry` linking a `ModuleEdition` (found or created for `CurriculumModule` + `Term`)
+1. **Build a handbook:** `StudyProgram` + `Term` → `Handbook` (intro) → `Section`s → `SectionEntry` linking a `ModuleEdition` (found or created for `CurriculumModule` + `Term`)
 2. **Publish:** `ModuleEdition` status created / checked → published (release right, see [Roles & Permissions](00c-roles-and-permissions.md)); `Handbook` draft → published
 3. **Next term:** "Prepare a term" runs `CloneService` per program: copies `Handbook` + `Section`s, finds or creates `ModuleEdition`s in the target term, rebuilds `SectionEntry`s
-4. **Export:** `Exporter` walks front matter → sections → entries → `ModuleEdition`s in order, filters by status, fills the template
+4. **Export:** `Exporter` walks the handbook's `LatexLayout` → intro → sections → entries → `ModuleEdition`s in order, filters by status, fills the template
 
 ## High-Level ERD (Simplified)
 

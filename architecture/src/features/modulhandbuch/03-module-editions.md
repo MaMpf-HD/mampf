@@ -55,7 +55,7 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
-| `created_by_id` | DB column, nullable | MaMpf `User` who created it (also by cloning) |
+| `created_by_id` | DB column, nullable | MaMpf `User` who created it (also by cloning); old `Erstellt` |
 | `updated_by_id` | DB column, nullable | MaMpf `User` who saved last; not set by cloning (see [History](18-history.md)) |
 | `section_entries` | Association | Where this `ModuleEdition` is listed |
 | `handbooks` | Association | `Handbook`s listing it (through `section_entries`) |
@@ -130,7 +130,7 @@ stateDiagram-v2
 - `abbreviation` from `Kürzel`, as typed (e.g. `IMS` in the IMS record of SoSe 2026). The placeholder "info-kürzel" becomes empty.
 - `language` from the filled fields; Lehrsprache is free text ("English") and only used as a tie‑breaker.
 - `responsible_user_id`: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against users; no match → empty, listed in the import report. The text itself goes to `internal_remarks`.
-- `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") → `created_by_id` / `updated_by_id` if they can be matched, else empty.
+- `created_at` / `updated_at` from Erstellt / Geändert; the user names there ("[Nachname, Vorname]") → `created_by_id` / `updated_by_id` if they can be matched, else empty. `[X]` (no user, e.g. after the semester copy) → empty. `2001-01-01 00:00:00` in `Geändert` is a placeholder for "never changed" → `updated_at = created_at`.
 
 ---
 

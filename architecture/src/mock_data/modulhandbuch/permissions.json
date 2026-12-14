@@ -14,8 +14,8 @@
     ]
   },
   {
-    "screen": "handbook-front-matter",
-    "file": "handbook-front-matter.html",
+    "screen": "latex-layouts",
+    "file": "master-data-layouts.html",
     "applicable_roles": [
       { "role": "dean", "allowed_actions": "all" }
     ]

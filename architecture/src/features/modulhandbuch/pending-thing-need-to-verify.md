@@ -42,11 +42,11 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 
 ## 5. Handbooks & LaTeX
 
-- [x] `heading_level` on `Section`: decided, chapter / section, both can hold modules; text‑only sections allowed; numbering continues after the intro's chapters. Source: printed MHB Informatik MSc DaCS (15.07.2026). → [Handbooks](04-handbooks.md)
+- [x] `heading_level` on `Section`: decided, chapter / section, both can hold modules; text‑only sections allowed; numbering continues after the `\chapter`s in `Handbook#intro`. Source: printed MHB Informatik MSc DaCS (15.07.2026). → [Handbooks](04-handbooks.md)
 - [ ] Is the chapter outline the same in the other handbooks (e.g. Informatik BSc: "Pflichtbereich" → "Pflichtmodule Informatik")? Check one printed BSc handbook.
 - [x] LatexLayoutListe: the same data as LatexElementeListe (record [788] in both) → nothing to migrate. → [LaTeX](22-latex.md)
-- [x] Do the 16 LaTeX Headers differ? Only by language → one template preamble per language. → [LaTeX](22-latex.md)
-- [ ] Confirm the old assembly order (Header + Intro + per Gruppierung Latex Intro / modules / Latex Extro + Footer), as reconstructed in [LaTeX](22-latex.md#old-design).
+- [x] LaTeX Headers → reusable `LatexLayout`s, picked per handbook; the source is never changed for language. Migration copies the Headers as they are; grouping near-duplicates later (or not). → [LaTeX](22-latex.md), [LaTeX Migration](23-latex-migration.md)
+- [ ] Confirm the old assembly order (Header + Intro + per Gruppierung Latex Intro / modules / Latex Extro + Footer), as reconstructed in [Old System: LaTeX Structure](00d-old-latex-structure.md#how-the-pdf-is-built).
 
 - [ ] Section order: old Gruppierungen are ordered by a number prefix in their short name (01, 02, 03, 06, 07, gaps), module positions are sort keys with gaps (1, 2, 5, 6, 8, 12, …). Assumption: drag‑to‑reorder replaces both, and the import keeps only the **order**, not the numbers. Do the numbers mean anything else (e.g., printed chapter numbers)? → [Old system: all screens](20-old-handbook-system-all-screens.md)
 
@@ -62,23 +62,23 @@ Decided: one role `dean_of_studies` (faculty‑wide) plus the per‑description 
 - [x] Source download (E5) wanted → kept, engine **LaTeX**. → [Export](17-export.md#rendering-engine)
 - [x] LaTeX in module texts: a little math, otherwise plain text → kept as LaTeX, as in the old system. → [Export](17-export.md#rendering-engine)
 - [x] **Studienverlaufspläne**: plain text tables → `tabular` in `Handbook#intro`, as before. → [Handbooks](04-handbooks.md)
+- [x] **Intro**: old Latex Element Intro → `Handbook#intro` as is (title page, TOC, opening chapters); `title` / `issue_date` management only; no `subtitle`, `outro`, per-handbook header; Extro headings stay, reported on import; editor numbering counts `\chapter` in the intro. → [LaTeX](22-latex.md), [LaTeX Migration](23-latex-migration.md)
 - [ ] **Old links:** which external websites use Output_Html (html / JSON), and which scripts / parameters do they call? They must keep working or be switched to the new public pages. Links use database ids (`id_modulhandbuch=13`), so we need an old‑id → new‑page mapping or redirects. → [Old system: all screens](20-old-handbook-system-all-screens.md)
 
 ## 8. Dropped features
 
 - [ ] **Abfragen** (raw SQL with Excel export) belongs to the generic "Portfolio" framework (`portfolio.iwr…`), not to the handbook. **Planned: drop it** (replaced by filters + CSV export). Confirm nobody uses stored queries (the list is empty in the PDFs). → [Old system: all screens](20-old-handbook-system-all-screens.md)
-- [x] ~~**Git Export**~~ → dropped: only the final version per term counts; Header / Footer live in the export template. → [History](18-history.md)
+- [x] ~~**Git Export**~~ → dropped: only the final version per term counts; Header → `LatexLayout`, Footer → export template. → [History](18-history.md)
 
 ## 9. History
 
-- [x] ~~Full history or only "created / updated by"?~~ → **Only the final version per term** (staff: changes during a term don't matter). No `versions` table; timestamps + `updated_by_id` on `ModuleEdition`. → [History](18-history.md)
+- [x] ~~Full history or only "created / updated by"?~~ → **Only the final version per term** (staff: changes during a term don't matter). No change log, no extra model; four fields `created_at/by`, `updated_at/by` (old `tst_create` / `tst_change`) on `ModuleEdition`, `Handbook`, `CurriculumModule`, `StudyProgram`, `LatexLayout`. → [History](18-history.md)
 - [x] ~~Mockups: remove the History panels~~ → done; description edit shows created / last changed in Details, mock data already has `created_by_id` / `updated_by_id`.
 
 ## 10. Mockups not yet on mock data
 
 Already on [mock data](../../mock_data/modulhandbuch/README.md): master data (modules, programs, program detail), descriptions list, description edit, handbooks list, handbook editor. The rest still use their own inline data:
 
-- [ ] **[Handbook front matter](../../mockups/modulhandbuch/handbook-front-matter.html):** unclear what this page must cover. Recheck against the old Latex Elemente (Header / Intro / Footer) and [Handbooks](04-handbooks.md) (`title`, `subtitle`, `issue_date`, `intro`, `outro`) before converting.
 - [ ] **[Import report](../../mockups/modulhandbuch/import-report.html):** waits for the migration decisions (see §3 and §4: code clean‑up, placeholder codes, lecturer matching).
 - [ ] **[Index](../../mockups/modulhandbuch/index.html):** works as the start page; recheck its texts and links once the other pages are final.
 - [ ] **[Public handbook](../../mockups/modulhandbuch/public-handbook.html)** (and [Public module](../../mockups/modulhandbuch/public-module.html)): unclear what the public pages should look like; no existing site to compare with yet. Depends on the old‑links question in §7.

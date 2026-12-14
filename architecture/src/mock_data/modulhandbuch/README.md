@@ -2,7 +2,8 @@
 
 For mockups only. Codes and titles come from the old system; people, LV numbers (`99…`) and module texts are fictitious.
 Fields are model fields only (1:1 to old fields); anything derived lives in the mockups (`mock-data.js`) or as a documented model method.
-Stored texts are LaTeX fragments, as in the old system (`Handbook#intro` / `#outro`, `Section#intro` / `#outro`, module text fields); `Handbook#latex_header` is empty everywhere (built‑in preamble). `Section#info` is the old Gruppierung Info (filled for Informatik BSc 100% SoSe 2026).
+Stored texts are LaTeX fragments, as in the old system (`Handbook#intro`, `Section#intro` / `#outro`, module text fields). `Handbook#title` / `#issue_date` are management fields; `intro` holds the opening chapters (shortened: no title page / `\tableofcontents` in the mock data). `latex_layouts.json`: two `LatexLayout`s copied from an old Header, German (default) and English; each handbook points to one via `latex_layout_id`. `Section#info` is the old Gruppierung Info (filled for Informatik BSc 100% SoSe 2026).
+`created_at` / `updated_at` / `created_by_id` / `updated_by_id` on module editions, handbooks, study programs and curriculum modules (old `tst_create` / `tst_change`, `Erstellt` / `Geändert`; see [History](../../features/modulhandbuch/18-history.md)): cloned handbooks are created by user 1, imported records by user 2; `updated_by_id` is empty while unchanged. Sections and entries have timestamps only.
 Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* (version 15.07.2026): outline, intro texts, module list, CP, cycle, format and workload as printed, texts shortened; people and LV numbers still fictitious.
 
 | File | Model | Count |
@@ -14,6 +15,7 @@ Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* 
 | `curriculum_modules.json` | `Handbook::CurriculumModule` | 57 |
 | `module_editions.json` | `Handbook::ModuleEdition` | 97 |
 | `handbooks.json` | `Handbook::Handbook` (old Modulhandbuch + Semester, Latex Elemente) | 11 |
+| `latex_layouts.json` | `Handbook::LatexLayout` (old Latex Element Header) | 2 |
 | `sections.json` | `Handbook::Section` (old Gruppierung) | 53 |
 | `section_entries.json` | `Handbook::SectionEntry` (old Zusammenstellung) | 103 |
 
@@ -117,7 +119,7 @@ Editions follow the clone flow: cloning a handbook find‑or‑creates an editio
 
 ## DaCS mirror
 
-Outline of handbooks 8 and 9 (as printed; intro chapters 1–2 come from the front matter):
+Outline of handbooks 8 and 9 (as printed; chapters 1–2 come from `Handbook#intro`):
 
 | No. | Level | Title | Modules |
 |---|---|---|---|
