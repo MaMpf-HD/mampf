@@ -762,7 +762,6 @@ en:
       organizational_on_top: 'General Information as start page'
       uses_vignettes: 'Event series uses vignettes'
       danger_zone: 'Danger Zone'
-      danger_zone_hint: "These actions are irreversible. Please read carefully before proceeding."
       danger_zone_warning: "The actions below are permanent and cannot be undone."
       delete_title: 'Delete event series'
       students_and_access: 'Students and access'
