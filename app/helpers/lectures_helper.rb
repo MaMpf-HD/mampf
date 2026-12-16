@@ -25,7 +25,7 @@ module LecturesHelper
   # so the confirmation counts both.
   def lecture_destruction_confirmation(lecture)
     campaigns = lecture.registration_campaigns.count
-    return t("confirmation.generic") if campaigns.zero?
+    return t("admin.lecture.confirm_delete") if campaigns.zero?
 
     registrations = Registration::UserRegistration
                     .where(registration_campaign: lecture.registration_campaigns).count

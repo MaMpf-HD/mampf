@@ -494,6 +494,7 @@ en:
         Please type the name of the lecture to confirm deletion.
       delete_modal_input_label: 'Name of the lecture'
       delete_modal_confirm: 'Delete lecture'
+      confirm_delete: 'Are you sure you want to delete this lecture?'
       no_active_voucher: >
         There is no active %{role} for this event series.
       info:

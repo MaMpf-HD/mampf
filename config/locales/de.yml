@@ -558,6 +558,7 @@ de:
         Bitte gib den Namen der Vorlesung ein, um das Löschen zu bestätigen.
       delete_modal_input_label: 'Name der Vorlesung'
       delete_modal_confirm: 'Vorlesung löschen'
+      confirm_delete: 'Bist Du sicher, dass Du diese Vorlesung löschen möchtest?'
       no_active_voucher: >
         Es gibt keinen aktiven %{role} für diese Veranstaltung.
       info:
