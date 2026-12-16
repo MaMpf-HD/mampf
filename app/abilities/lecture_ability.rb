@@ -12,12 +12,16 @@ class LectureAbility
       user.can_edit?(lecture.course)
     end
 
-    can [:edit, :update, :update_teacher, :update_editors, :destroy, :add_forum,
+    can [:edit, :update, :update_teacher, :update_editors, :add_forum,
          :publish, :lock_forum, :unlock_forum, :destroy_forum, :import_media,
          :remove_imported_medium, :show_subscribers, :import_toc,
          :close_comments, :open_comments],
         Lecture do |lecture|
       user.can_edit?(lecture)
+    end
+
+    can :destroy, Lecture do |lecture|
+      user.can_edit?(lecture) && lecture.deletable?
     end
 
     # The same as changing the editors in the lecture's people form.

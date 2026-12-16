@@ -627,6 +627,12 @@ class Lecture < ApplicationRecord
            .map { |l| [l.title_for_viewers, "Lecture-#{l.id}"] }
   end
 
+  # A lecture can only be deleted as long as it has no content of its own,
+  # so that lessons and media are never lost by accident.
+  def deletable?
+    lessons.empty? && media.empty?
+  end
+
   # the next methods provide infos on editors and teacher
 
   def editors_with_inheritance

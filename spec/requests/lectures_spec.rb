@@ -1025,4 +1025,31 @@ RSpec.describe("Lectures", type: :request) do
       end
     end
   end
+
+  describe "DELETE /lectures/:id" do
+    let(:lecture) { create(:lecture) }
+
+    it "deletes a lecture without lessons and media" do
+      delete lecture_path(lecture)
+
+      expect(Lecture.exists?(lecture.id)).to be(false)
+      expect(response).to redirect_to(staff_home_path)
+    end
+
+    it "keeps a lecture that still has lessons" do
+      create(:valid_lesson, lecture: lecture)
+
+      delete lecture_path(lecture)
+
+      expect(Lecture.exists?(lecture.id)).to be(true)
+    end
+
+    it "keeps a lecture that still has media" do
+      create(:lecture_medium, teachable: lecture)
+
+      delete lecture_path(lecture)
+
+      expect(Lecture.exists?(lecture.id)).to be(true)
+    end
+  end
 end

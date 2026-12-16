@@ -39,12 +39,13 @@ module LecturesHelper
   # is the current user allowed to delete the given lecture and is it
   # irrelevant enough to be able to do so?
   def lecture_deletable?(lecture)
-    lecture_deletion_permitted?(lecture) && lecture_deletion_blockers(lecture).empty?
+    LectureAbility.new(current_user).can?(:destroy, lecture)
   end
 
-  # Is the current user allowed to delete the given lecture in principle?
+  # Is the current user allowed to delete the given lecture in principle,
+  # i.e. ignoring whether it still has content?
   def lecture_deletion_permitted?(lecture)
-    current_user.admin? || lecture.editors_with_inheritance.include?(current_user)
+    current_user.can_edit?(lecture)
   end
 
   # Localized descriptions of the content that prevents the lecture from
