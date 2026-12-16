@@ -187,7 +187,8 @@
 <% end %>
 
 
-<% if lecture_deletable?(lecture) %>
+<% if lecture_deletion_permitted?(lecture) %>
+  <% blockers = lecture_deletion_blockers(lecture) %>
   <% lecture_name = lecture.title %> <%# use whatever string is shown as the lecture's name %>
 
   <section class="mt-5 py-3">
@@ -208,16 +209,26 @@
       <div class="flex-grow-1">
         <div class="small fw-semibold"><%= t('admin.lecture.delete_title') %></div>
         <small class="text-body-secondary"><%= t('admin.lecture.info.delete') %></small>
+        <% if blockers.any? %>
+          <div class="small text-warning-emphasis mt-1" id="lecture-delete-blocked">
+            <i class="bi bi-info-circle me-1"></i>
+            <%= t('admin.lecture.delete_blocked',
+                  content: blockers.to_sentence) %>
+          </div>
+        <% end %>
       </div>
       <button type="button"
               class="btn btn-sm btn-danger"
               data-bs-toggle="modal"
-              data-bs-target="#deleteLectureModal">
+              data-bs-target="#deleteLectureModal"
+              <%= "disabled aria-describedby=lecture-delete-blocked" if blockers.any? %>>
         <%= t("buttons.delete") %>
       </button>
     </div>
   </section>
+<% end %>
 
+<% if lecture_deletable?(lecture) %>
   <div class="modal fade" id="deleteLectureModal" tabindex="-1"
        aria-labelledby="deleteLectureModalLabel" aria-hidden="true"
        data-controller="delete-lecture-confirm"

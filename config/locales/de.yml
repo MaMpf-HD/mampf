@@ -865,6 +865,15 @@ de:
       danger_zone: 'Gefahrenzone'
       danger_zone_warning: "Die folgenden Aktionen sind dauerhaft und können nicht rückgängig gemacht werden."
       delete_title: 'Veranstaltung löschen'
+      delete_blocked: >
+        Diese Veranstaltung enthält noch %{content}. Lösche diese zuerst, um
+        die Veranstaltung löschen zu können.
+      delete_blocked_lessons:
+        one: '1 Sitzung'
+        other: '%{count} Sitzungen'
+      delete_blocked_media:
+        one: '1 Medium'
+        other: '%{count} Medien'
       students_and_access: 'Studierende & Zugriffsrechte'
       first_chapter: 'Nummer des ersten Kapitels'
       first_section: 'Nummer des ersten Abschnitts'

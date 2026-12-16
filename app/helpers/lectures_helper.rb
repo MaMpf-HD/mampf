@@ -39,9 +39,20 @@ module LecturesHelper
   # is the current user allowed to delete the given lecture and is it
   # irrelevant enough to be able to do so?
   def lecture_deletable?(lecture)
-    lecture.lessons.empty? && lecture.media.empty? &&
-      (current_user.admin? ||
-        lecture.editors_with_inheritance.include?(current_user))
+    lecture_deletion_permitted?(lecture) && lecture_deletion_blockers(lecture).empty?
+  end
+
+  # Is the current user allowed to delete the given lecture in principle?
+  def lecture_deletion_permitted?(lecture)
+    current_user.admin? || lecture.editors_with_inheritance.include?(current_user)
+  end
+
+  # Localized descriptions of the content that prevents the lecture from
+  # being deleted, e.g. ["2 lessons", "1 medium"]. Empty if nothing blocks.
+  def lecture_deletion_blockers(lecture)
+    { lessons: lecture.lessons.count, media: lecture.media.count }
+      .select { |_kind, count| count.positive? }
+      .map { |kind, count| t("admin.lecture.delete_blocked_#{kind}", count: count) }
   end
 
   # create text for notification about new lecture in notification dropdown menu

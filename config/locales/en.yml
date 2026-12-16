@@ -764,6 +764,15 @@ en:
       danger_zone: 'Danger Zone'
       danger_zone_warning: "The actions below are permanent and cannot be undone."
       delete_title: 'Delete event series'
+      delete_blocked: >
+        This event series still contains %{content}. Delete them first to be
+        able to delete the event series.
+      delete_blocked_lessons:
+        one: '1 lesson'
+        other: '%{count} lessons'
+      delete_blocked_media:
+        one: '1 medium'
+        other: '%{count} media'
       students_and_access: 'Students and access'
       first_chapter: 'Number of the first chapter (talk)'
       first_section: 'Nummer of the first section'
