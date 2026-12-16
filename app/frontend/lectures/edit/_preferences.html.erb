@@ -6,35 +6,37 @@
               html: { id: 'lecture-preferences-form' } do |f| %>
 
   <%# ---------- Preferences ---------- %>
-  <section class="pref-section">
+  <section class="pref-section mb-5">
     <h3 class="lecture-pane-header"><%= t('basics.preferences') %></h3>
 
-    <div class="pref-grid">
+    <div class="row gx-5 gy-3">
       <% unless lecture.course.term_independent %>
-        <div class="pref-field">
-          <%= f.label :term_id, t('basics.term'), class: "form-label" %>
+        <div class="col-sm-6">
+          <%= f.label :term_id, t('basics.term'), class: "form-label small fw-semibold mb-1" %>
           <%= helpdesk(t('admin.lecture.info.term'), false) %>
           <%= f.select :term_id, options_for_select(@terms, lecture.term&.id),
                        {}, { class: 'form-select' } %>
         </div>
 
-        <div class="pref-field">
-          <%= f.label :sort, t('basics.type'), class: "form-label" %>
+        <div class="col-sm-6">
+          <%= f.label :sort, t('basics.type'), class: "form-label small fw-semibold mb-1" %>
           <%= f.select :sort, options_for_select(Lecture.select_sorts, lecture.sort),
                        {}, { class: 'form-select' } %>
         </div>
       <% end %>
 
       <% unless lecture.seminar? %>
-        <div class="pref-field">
-          <%= f.label :start_chapter, t('admin.lecture.first_chapter'), class: "form-label" %>
+        <div class="col-sm-6">
+          <%= f.label :start_chapter, t('admin.lecture.first_chapter'),
+                      class: "form-label small fw-semibold mb-1" %>
           <%= helpdesk(t('admin.lecture.info.first_chapter'), false) %>
           <%= f.number_field :start_chapter, value: lecture.start_chapter || 1,
                              class: 'form-control' %>
         </div>
 
-        <div class="pref-field" id="start-section-input">
-          <%= f.label :start_section, t('admin.lecture.first_section'), class: "form-label" %>
+        <div class="col-sm-6" id="start-section-input">
+          <%= f.label :start_section, t('admin.lecture.first_section'),
+                      class: "form-label small fw-semibold mb-1" %>
           <%= helpdesk(t('admin.lecture.info.first_section'), false) %>
           <%= f.number_field :start_section, value: lecture.start_section || 1,
                              class: 'form-control',
@@ -42,22 +44,22 @@
                              disabled: !lecture.absolute_numbering %>
         </div>
 
-        <div class="pref-field pref-field--switch">
+        <div class="col-12">
           <div class="form-check form-switch">
             <%= f.check_box :absolute_numbering,
                             class: 'form-check-input',
                             role: 'switch',
                             data: { action: "change->lecture-edit#toggleStartSection" } %>
             <%= f.label :absolute_numbering, t('admin.lecture.absolute_numbering'),
-                        class: 'form-check-label' %>
+                        class: 'form-check-label small fw-semibold' %>
             <%= helpdesk(t('admin.lecture.info.absolute_numbering'), false) %>
           </div>
         </div>
       <% end %>
 
-      <div class="pref-field pref-field--full">
-        <fieldset class="pref-field pref-field--full">
-          <legend class="form-label">
+      <div class="col-12">
+        <fieldset>
+          <legend class="form-label small fw-semibold mb-1">
             <%= t('basics.teaching_language') %>
             <%= helpdesk(t('admin.lecture.info.language'), false) %>
           </legend>
@@ -73,8 +75,10 @@
       </div>
 
       <% unless lecture.seminar? %>
-        <div class="pref-field pref-field--full">
-          <span class="form-label"><%= t('admin.lecture.content_mode') %></span>
+        <div class="col-12">
+          <span class="form-label small fw-semibold mb-1">
+            <%= t('admin.lecture.content_mode') %>
+          </span>
           <%= helpdesk(t('admin.lecture.info.variants'), true) %>
           <div>
             <div class="form-check form-check-inline">
@@ -94,18 +98,21 @@
   </section>
 
   <%# ---------- Students & access ---------- %>
-  <section class="pref-section">
+  <section class="pref-section mb-5">
     <h3 class="lecture-pane-header"><%= t('admin.lecture.students_and_access') %></h3>
 
-    <div class="pref-grid">
-      <div class="pref-field pref-field--full">
-        <%= f.label :passphrase, t('admin.lecture.passphrase'), class: "form-label" %>
+    <div class="row gx-5 gy-3">
+      <div class="col-12">
+        <%= f.label :passphrase, t('admin.lecture.passphrase'),
+                    class: "form-label small fw-semibold mb-1" %>
         <%= helpdesk(t('admin.lecture.info.passphrase'), false) %>
         <%= f.text_field :passphrase, class: 'form-control' %>
       </div>
 
-      <div class="pref-field pref-field--full">
-        <span class="form-label"><%= t('admin.lecture.submission_deletion_date') %></span>
+      <div class="col-12">
+        <span class="form-label small fw-semibold mb-1">
+          <%= t('admin.lecture.submission_deletion_date') %>
+        </span>
         <%= helpdesk(t('admin.lecture.info.submission_deletion_date'), false) %>
         <% current = lecture.submission_deletion_date
                             &.strftime(I18n.t("date.formats.concise")) %>
@@ -125,10 +132,11 @@
       </div>
     </div>
 
-    <div class="pref-switches">
+    <div class="d-flex flex-column gap-3 mt-4">
       <div class="form-check form-switch">
         <%= f.check_box :vignettes, class: 'form-check-input', role: 'switch' %>
-        <%= f.label :vignettes, t('admin.lecture.uses_vignettes'), class: 'form-check-label' %>
+        <%= f.label :vignettes, t('admin.lecture.uses_vignettes'),
+                    class: 'form-check-label small fw-semibold' %>
         <%= helpdesk(t('admin.lecture.info.vignettes'), false) %>
       </div>
 
@@ -136,7 +144,7 @@
         <div class="form-check form-switch">
           <%= f.check_box :disable_teacher_display, class: 'form-check-input', role: 'switch' %>
           <%= f.label :disable_teacher_display, t('admin.lecture.disable_teacher_display'),
-                      class: 'form-check-label' %>
+                      class: 'form-check-label small fw-semibold' %>
           <%= helpdesk(t('admin.lecture.info.disable_teacher_display'), false) %>
         </div>
       <% end %>
@@ -145,7 +153,7 @@
         <div class="form-check form-switch">
           <%= f.check_box :uses_exam_eligibility, class: 'form-check-input', role: 'switch' %>
           <%= f.label :uses_exam_eligibility, t('admin.lecture.uses_exam_eligibility'),
-                      class: 'form-check-label' %>
+                      class: 'form-check-label small fw-semibold' %>
           <%= helpdesk(t('admin.lecture.info.uses_exam_eligibility'), false) %>
 
           <% if lecture.uses_exam_eligibility? %>
@@ -182,8 +190,8 @@
 <% if lecture_deletable?(lecture) %>
   <% lecture_name = lecture.title %> <%# use whatever string is shown as the lecture's name %>
 
-  <section class="pref-danger">
-    <h3 class="pref-danger__title">
+  <section class="mt-5 py-3">
+    <h3 class="d-flex align-items-center fs-5 text-danger mb-3">
       <i class="bi bi-exclamation-triangle-fill me-2"></i>
       <%= t('admin.lecture.danger_zone') %>
     </h3>
@@ -193,10 +201,12 @@
       <%= t('admin.lecture.danger_zone_warning') %>
     </div>
 
-    <div class="pref-danger__row">
-      <span class="pref-danger__icon"><i class="bi bi-trash"></i></span>
-      <div class="pref-danger__text">
-        <div class="pref-danger__row-title"><%= t('admin.lecture.delete_title') %></div>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span class="border rounded-3 px-2 py-1 text-body-secondary">
+        <i class="bi bi-trash"></i>
+      </span>
+      <div class="flex-grow-1">
+        <div class="small fw-semibold"><%= t('admin.lecture.delete_title') %></div>
         <small class="text-body-secondary"><%= t('admin.lecture.info.delete') %></small>
       </div>
       <button type="button"
