@@ -381,6 +381,8 @@ de:
       paper_hand_in: 'Abgabe auf Papier oder anderem Weg vermerken'
       paper_hand_in_remove: 'Vermerk „abgegeben“ zurücknehmen'
       paper_hand_in_kept: 'Auf Papier oder anderem Weg abgegeben; mit eingetragenen Punkten bleibt der Vermerk'
+      sort_by_name: 'Nach Nachnamen über alle Tutorien sortieren'
+      sort_by_group: 'Wieder nach Tutorien sortieren'
       upload_hand_in: 'Auf anderem Weg erhaltene Abgabe hochladen'
       hand_in_uploaded: 'Abgabe von %{name} hochgeladen.'
       hand_in_upload_refused: 'Für diese Zeile lässt sich keine Abgabe hochladen.'

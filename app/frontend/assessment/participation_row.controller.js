@@ -9,7 +9,11 @@ export default class extends Controller {
     "totalPoints",
   ];
 
+  // Sorting the table reconnects the row; the original values must stay.
   connect() {
+    if (this.connectedBefore) return;
+    this.connectedBefore = true;
+
     this.originalPoints = this.hasPointInputTarget ? this.pointInputTargets.map(i => i.value) : null;
     this.originalGrade = this.hasGradeInputTarget ? this.gradeInputTarget.value : null;
     this.originalNote = this.hasNoteInputTarget ? this.noteInputTarget.value : null;

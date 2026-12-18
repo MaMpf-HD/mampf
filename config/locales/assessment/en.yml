@@ -381,6 +381,8 @@ en:
       paper_hand_in: 'Record a hand-in on paper or by other means'
       paper_hand_in_remove: 'Take the hand-in record back'
       paper_hand_in_kept: 'Handed in on paper or by other means; with points entered the record stays'
+      sort_by_name: 'Sort by last name across all tutorials'
+      sort_by_group: 'Sort by tutorial again'
       upload_hand_in: 'Upload a hand-in received another way'
       hand_in_uploaded: 'Hand-in of %{name} uploaded.'
       hand_in_upload_refused: 'No hand-in can be uploaded for this row.'

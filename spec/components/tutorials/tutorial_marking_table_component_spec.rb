@@ -715,6 +715,37 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
     end
   end
 
+  describe "the order by name" do
+    let(:component) { described_class.new(assignment: assignment, grading_scope: lecture) }
+    let(:other_tutorial) { create(:tutorial, lecture: lecture) }
+
+    def member(tutorial, first, last)
+      create(:confirmed_user, first_name: first, last_name: last).tap do |user|
+        create(:tutorial_membership, tutorial: tutorial, user: user)
+      end
+    end
+
+    it "ranks everybody by last name, whatever their group" do
+      zoe = member(tutorial, "Zoe", "Zander")
+      ada = member(other_tutorial, "Ada", "Ärger")
+      ben = member(tutorial, "Ben", "Brandt")
+
+      expect(component.name_ranks.values_at(ada.id, ben.id, zoe.id)).to eq([0, 1, 2])
+    end
+
+    it "names the people on the rows and their ranks on the table" do
+      allow(vc_test_controller).to receive(:current_user).and_return(lecture.teacher)
+      ben = member(tutorial, "Ben", "Brandt")
+      render_inline(component)
+
+      expect(rendered_content).to include(%(data-sort-users="#{ben.id}"))
+      expect(rendered_content)
+        .to include(%(data-marking-sort-ranks-value="{&quot;#{ben.id}&quot;:0}"))
+      expect(rendered_content).to include("marking-sort")
+      expect(rendered_content).to include('data-action="marking-sort#toggle"')
+    end
+  end
+
   describe "#preload_participations" do
     let(:component) do
       described_class.new(assignment: assignment, grading_scope: tutorial)
