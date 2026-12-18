@@ -103,6 +103,11 @@ module Assessment
         participation.graded_at || latest_task_point&.updated_at
       end
 
+      # Nil until every task has points.
+      def grader
+        participation&.grader
+      end
+
       def correction_visible?
         submission&.correction.present? || state.in?([:marked, :partially_marked])
       end

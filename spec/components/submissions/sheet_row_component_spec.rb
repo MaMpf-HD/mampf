@@ -32,7 +32,8 @@ RSpec.describe(SheetRowComponent, type: :component) do
                     # its own, so here it only has to stay out of the way.
                     submission: nil, tasks: [], partners: [],
                     points_for: nil, marked_at: nil,
-                    joinable_late?: false, late_join_code: nil)
+                    joinable_late?: false, late_join_code: nil,
+                    correction_visible?: false, grader: nil)
   end
 
   def render_state(state, **)

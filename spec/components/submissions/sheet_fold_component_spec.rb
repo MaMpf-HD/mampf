@@ -21,7 +21,7 @@ RSpec.describe(SheetFoldComponent, type: :component) do
   def sheet_defaults
     { points_by_task: {}, submission: nil, points: nil, max_points: 16,
       partners: [], marked_at: nil, test: false,
-      late_join_code: nil, correction_visible: false }
+      late_join_code: nil, correction_visible: false, grader: nil }
   end
 
   # A sheet has its problems set up as soon as there are any, and where the
@@ -42,6 +42,7 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                              partners: attrs[:partners],
                              marked_at: attrs[:marked_at],
                              correction_visible?: attrs[:correction_visible],
+                             grader: attrs[:grader],
                              joinable_late?: attrs.fetch(:joinable_late, false),
                              late_join_code: attrs[:late_join_code],
                              assignment: instance_double(Assignment, id: 7,
@@ -392,69 +393,67 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                                   tutorial: tutorial)
     end
 
-    def render_marked_in(tutorial, visible: true)
-      render_fold(:marked, points_by_task: { task => 2 },
-                           submission: marked_in(tutorial),
-                           correction_visible: visible)
+    def render_marked(submission:, grader: nil, visible: true)
+      render_fold(:marked, points_by_task: { task => 2 }, submission: submission,
+                           grader: grader, correction_visible: visible)
     end
 
-    def corrector_line
-      I18n.t("submission.hub.fold.correctors", count: 1)
+    def marked_by
+      I18n.t("submission.hub.fold.marked_by")
     end
 
-    it "names a tutor of another group, with the group and the address" do
+    it "names the student's own tutor as well, with the address" do
       reader_rostered(group("Group 1", [ada]))
 
-      content = render_marked_in(group("Group 3", [bob]))
+      content = render_marked(submission: marked_in(group("Group 1", [ada])),
+                              grader: ada)
 
-      expect(content).to include(corrector_line)
-      expect(content).to include("Bob")
-      expect(content).to include('title="Tutorial Group 3"')
-      expect(content).to include("bob@example.com")
+      expect(content).to include(marked_by)
+      expect(content).to include("Ada")
+      expect(content).to include("ada@example.com")
       expect(content).not_to include("mailto:")
     end
 
-    it "says nothing where the student's own tutor marked it" do
-      reader_rostered(group("Group 1", [ada]))
+    it "names no group for the one who marked it" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])),
+                              grader: bob)
 
-      content = render_marked_in(group("Group 1", [ada]))
-
-      expect(content).not_to include(corrector_line)
+      expect(content).not_to include('title="Tutorial Group 2"')
     end
 
-    it "says nothing where the other group has the student's tutor" do
-      reader_rostered(group("Group 1", [ada]))
+    it "names the one who marked it rather than every tutor of the group" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])),
+                              grader: bob)
 
-      content = render_marked_in(group("Group 2", [ada]))
-
-      expect(content).not_to include(corrector_line)
+      expect(content).to include("Bob")
+      expect(content).not_to include("Ada")
     end
 
-    # Either may have marked it, so neither is left out.
-    it "names every tutor of a group that has somebody else on it too" do
-      reader_rostered(group("Group 1", [ada]))
+    it "names the tutors of the group, and the group, where nobody is on record" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])))
 
-      content = render_marked_in(group("Group 2", [ada, bob]))
-
-      expect(content).to include(I18n.t("submission.hub.fold.correctors", count: 2))
+      expect(content).to include('title="Tutorial Group 2"')
+      expect(content).to include(marked_by)
       expect(content).to include("Ada")
       expect(content).to include("Bob")
     end
 
-    it "names the tutor to somebody in no group any more" do
-      reader_rostered(nil)
+    it "names who marked a test, which has no hand-in and so no group" do
+      content = render_marked(submission: nil, grader: ada)
 
-      content = render_marked_in(group("Group 3", [bob]))
+      expect(content).to include("Ada")
+      expect(content).not_to include("title=\"Tutorial")
+    end
 
-      expect(content).to include("Bob")
+    it "says nothing where neither a person nor a hand-in is on record" do
+      expect(render_marked(submission: nil)).not_to include(marked_by)
     end
 
     it "waits until the student can see the marking" do
-      reader_rostered(group("Group 1", [ada]))
+      content = render_marked(submission: marked_in(group("Group 3", [bob])),
+                              grader: bob, visible: false)
 
-      content = render_marked_in(group("Group 3", [bob]), visible: false)
-
-      expect(content).not_to include(corrector_line)
+      expect(content).not_to include(marked_by)
     end
   end
 
