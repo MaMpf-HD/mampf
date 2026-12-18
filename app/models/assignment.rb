@@ -512,8 +512,7 @@ class Assignment < ApplicationRecord
     def reopen_lecture_assignment_list
       return unless lecture&.assignments_complete?
 
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       lecture.update_column(:assignments_complete_at, nil)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 end

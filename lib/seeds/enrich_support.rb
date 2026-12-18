@@ -183,9 +183,8 @@ module Seeds
       def add_home_intros!
         showcase_lectures.each_with_index do |lecture, index|
           text = format(intro_template(lecture, index), title: lecture.course.title)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           lecture.update_columns(home_intro: text)
-          # rubocop:enable Rails/SkipsModelValidations
         end
         attach_program!
       end
@@ -218,9 +217,8 @@ module Seeds
       # Announcements stay, but off the landing page, where they greet every
       # visitor before anything else.
       def add_announcements!
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         Announcement.update_all(banner_active: false)
-        # rubocop:enable Rails/SkipsModelValidations
 
         # An edition is built from the one before it, so what this step wrote
         # last time goes before it is written again -- with its notifications.

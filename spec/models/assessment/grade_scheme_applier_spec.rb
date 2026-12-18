@@ -57,9 +57,8 @@ RSpec.describe(Assessment::GradeSchemeApplier) do
     # would be to hand everyone a 5.0 on a scheme nobody can read.
     it "refuses a config whose bands have neither points nor percentages" do
       participation = create_reviewed_participation(points: 30)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       scheme.update_column(:config, { "bands" => [{ "grade" => "1.0" }] })
-      # rubocop:enable Rails/SkipsModelValidations
 
       expect { described_class.new(scheme.reload).compute_grade_for(participation) }
         .to raise_error(ArgumentError, /no readable bands/)
