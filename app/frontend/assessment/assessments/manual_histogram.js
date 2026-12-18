@@ -10,9 +10,9 @@ export function buildHistogramBars(container, maxPoints, studentPoints, pointsLa
   const bins = Array.from({ length: binCount }, (_, i) => {
     const low = i * binWidth;
     const last = i === binCount - 1;
-    const high = last ? maxPoints : (i + 1) * binWidth - 1;
-    const span = (last ? maxPoints : (i + 1) * binWidth) - low;
-    const label = low === high ? `${low}` : `${low}–${high}`;
+    const upper = last ? maxPoints : (i + 1) * binWidth;
+    const span = upper - low;
+    const label = `[${low}, ${upper}${last ? "]" : ")"}`;
     return { span, label, count: 0 };
   });
 

@@ -124,8 +124,11 @@ RSpec.describe(DistributionAnalysisComponent, type: :component) do
       expect(offset).to be_within(0.001).of(10.0 / 12 * 100)
     end
 
-    it "renders a plain last-bin label" do
-      expect(component.bins.last[:label]).to eq("11–12")
+    # A bin holds everything from its lower end up to the next one, so 10.5
+    # lands in [10, 11); only the last bin holds the full score as well.
+    it "labels each bin with the interval it takes points from" do
+      expect(component.bins.find { |b| b[:low] == 10 }[:label]).to eq("[10, 11)")
+      expect(component.bins.last[:label]).to eq("[11, 12]")
     end
   end
 
