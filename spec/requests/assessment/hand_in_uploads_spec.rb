@@ -45,7 +45,7 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
          params: { submission: { manuscript: manuscript } }, as: :turbo_stream)
   end
 
-  it "makes the file a hand-in of the student, accepted, and redraws the table" do
+  it "makes the file a hand-in of the student, accepted, and redraws the row" do
     upload(cached_file)
 
     submission = Submission.sole
@@ -53,7 +53,10 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
                                           accepted: true, uploaded_by: tutor)
     expect(submission.manuscript).to be_present
     expect(row.reload.submitted_at).to be_present
-    expect(response.body).to include('target="marking-table"')
+    # Only the row and the summary: points typed into other rows stay.
+    expect(response.body).to include(%(target="points-participation-row-#{row.id}"))
+    expect(response.body).to include('target="marking-summary"')
+    expect(response.body).not_to include('target="marking-table"')
     expect(response.body).to include(
       I18n.t("assessment.grading_tutorial.hand_in_uploaded", name: student.tutorial_name,
                                                              locale: :en)
@@ -69,6 +72,17 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
       .with(params: hash_including(recipient: student, user: tutor), args: [])
   end
 
+  # The bulk download names every file by this time.
+  it "dates the file by the upload, so the bulk download can name it" do
+    Timecop.freeze do
+      upload(cached_file)
+
+      submission = Submission.sole
+      expect(submission.last_modification_by_users_at).to be_within(1.second).of(Time.current)
+      expect(submission.filename_for_bulk_download).to include(Time.current.strftime("%F-%H%M"))
+    end
+  end
+
   it "keeps the points entered on a paper record" do
     row.update!(submitted_at: 2.days.ago, status: :reviewed, points_total: 7)
 
@@ -80,6 +94,8 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
   # The team formed with its code; nobody got the file up.
   it "puts the file onto a team that has none, keeping its members" do
     partner = create(:confirmed_user)
+    partner_row = create(:assessment_participation, assessment: sheet.assessment,
+                                                    user: partner, tutorial: tutorial)
     team = Submission.new(assignment: sheet, tutorial: tutorial)
     team.user_submission_joins.build(user: student)
     team.user_submission_joins.build(user: partner)
@@ -90,6 +106,25 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     expect(Submission.sole).to eq(team)
     expect(team.reload.manuscript).to be_present
     expect(team.users).to contain_exactly(student, partner)
+    # The team's row speaks for the partner now.
+    expect(response.body)
+      .to include(%(action="remove" target="points-participation-row-#{partner_row.id}"))
+  end
+
+  # The student moved groups after forming the team in the old one.
+  it "sends the tutor of the new group to the team's group" do
+    old_group = create(:tutorial, lecture: lecture)
+    team = Submission.new(assignment: sheet, tutorial: tutorial)
+    team.user_submission_joins.build(user: student)
+    team.save!
+    # Formed in the old group before the move.
+    team.update_columns(tutorial_id: old_group.id) # rubocop:disable Rails/SkipsModelValidations
+
+    upload(cached_file)
+
+    expect(response.body)
+      .to include(I18n.t("assessment.grading_tutorial.hand_in_team_elsewhere", locale: :en))
+    expect(team.reload.manuscript).to be_nil
   end
 
   it "asks for a file before saving" do
@@ -148,14 +183,15 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
   end
 
   # Another tutor's upload landed between the form and the save.
+  # Another tutor's upload finished while this one waited for the row lock.
   it "refuses a second hand-in that arrives meanwhile" do
     manuscript = cached_file
-    other = Submission.new(assignment: sheet, tutorial: tutorial)
-    allow(Submission).to receive(:new).and_call_original
-    allow(Submission).to receive(:new).with(assignment: sheet, tutorial: tutorial) do
-      Submission.create!(assignment: sheet, tutorial: tutorial,
+    first = cached_file
+    allow(Assessment::Participation).to receive(:find).and_return(row)
+    allow(row).to receive(:lock!) do
+      Submission.create!(assignment: sheet, tutorial: tutorial, manuscript: first,
                          user_submission_joins: [UserSubmissionJoin.new(user: student)])
-      other
+      row
     end
 
     upload(manuscript)

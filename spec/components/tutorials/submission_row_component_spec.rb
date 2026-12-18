@@ -693,8 +693,10 @@ RSpec.describe(SubmissionRowComponent, type: :component) do
   # merely that it came late.
   describe "a hand-in a tutor put up" do
     let(:uploaded) do
+      # Formed as a team before the deadline, the file put up days later.
       create(:submission, assignment: assignment, tutorial: tutorial, users: [student2],
-                          created_at: assignment.deadline + 2.days, accepted: true,
+                          created_at: assignment.deadline - 1.day, accepted: true,
+                          last_modification_by_users_at: assignment.deadline + 2.days,
                           uploaded_by: tutor)
     end
 
@@ -712,7 +714,7 @@ RSpec.describe(SubmissionRowComponent, type: :component) do
       expect(content).to include(
         I18n.t("assessment.grading_tutorial.uploaded_by_tutor",
                tutor: tutor.tutorial_name,
-               time: I18n.l(uploaded.created_at, format: :file_time))
+               time: I18n.l(uploaded.last_modification_by_users_at, format: :file_time))
       )
       expect(content).not_to include("bi-exclamation-triangle-fill")
     end
