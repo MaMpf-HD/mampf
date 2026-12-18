@@ -33,6 +33,14 @@ class SubmissionAbility
       end
     end
 
+    # Lets a tutor upload a hand-in they received by e-mail, for example. Students
+    # can no longer upload it themselves after the grace period.
+    can :upload_for_student, Submission do |submission|
+      tutorial = submission.tutorial
+      submission.manuscript_data.nil? && tutorial.present? &&
+        submission.assignment.totally_expired? && tutorial.correctable_by?(user)
+    end
+
     # Until the grace period is over the hand-in is the students': its file
     # may still change and its team still move. Tutors take it over then.
     can [:add_correction, :delete_correction, :edit_correction,

@@ -155,13 +155,21 @@ class Lecture < ApplicationRecord
                             greater_than: -1 },
             allow_nil: true
 
+  validates :tests_in_points_total, inclusion: { in: [true, false] }
+
   before_save :initialize_submission_deletion_date
   # Saying that the assignments are all there, or taking it back, turns every
   # eligibility proposal in the lecture over. The figures do not move, but the
   # decisions taken before rested on the answer that just changed, so the
   # records are touched and the reconciliation banner picks them up.
+  #
+  # The other trigger does move the figures: taking the tests out of the
+  # points total, or putting them back.
   after_update_commit :recompute_performance_records,
-                      if: :saved_change_to_assignments_complete_at?
+                      if: lambda {
+                        saved_change_to_assignments_complete_at? ||
+                          saved_change_to_tests_in_points_total?
+                      }
   # if the lecture is destroyed, its forum (if existent) should be destroyed
   # as well
   before_destroy :destroy_forum
@@ -301,10 +309,12 @@ class Lecture < ApplicationRecord
 
   # Whether the user may bookmark this lecture without entering its
   # passphrase. A seat on the lecture's roster outranks the passphrase shared
-  # with everyone.
+  # with everyone. Admins and the lecture's editors see its content anyway
+  # and get no passphrase form on its home page, so they need none either.
   def bookmarkable_by?(user)
     return true if bookmarked_by?(user)
-    return false unless published? || user.admin || edited_by?(user)
+    return true if user.admin || edited_by?(user)
+    return false unless published?
 
     passphrase.blank? || lecture_memberships.exists?(user: user)
   end
@@ -365,7 +375,7 @@ class Lecture < ApplicationRecord
   # associated to the lecture
   def tags
     Rails.cache.fetch("#{cache_key_with_version}/tags") do
-      chapters.includes(sections: [tags: [:notions]]).map(&:sections).flatten.collect(&:tags)
+      chapters.includes(sections: [{ tags: [:notions] }]).map(&:sections).flatten.collect(&:tags)
               .flatten.uniq
     end
   end
@@ -420,9 +430,9 @@ class Lecture < ApplicationRecord
   end
 
   def media_with_inheritance_uncached_eagerload_stuff
-    Medium.includes(:tags, teachable: [lecture: [:lessons, :talks]])
+    Medium.includes(:tags, teachable: [{ lecture: [:lessons, :talks] }])
           .proper.where(teachable: self)
-          .or(Medium.includes(:tags, teachable: [lecture: [:lessons, :talks]])
+          .or(Medium.includes(:tags, teachable: [{ lecture: [:lessons, :talks] }])
                     .proper.where(teachable: lessons + talks))
   end
 
@@ -877,7 +887,7 @@ class Lecture < ApplicationRecord
   end
 
   def previous_assignments
-    assignments_by_deadline.reverse.find { |x| x.first < Time.zone.now }&.second.to_a
+    assignments_by_deadline.rfind { |x| x.first < Time.zone.now }&.second.to_a
   end
 
   # What a lecturer has set up for release but not released yet. Not an
@@ -1005,7 +1015,7 @@ class Lecture < ApplicationRecord
     # Rails handles timestamps automatically.
     # We use insert_all to ignore duplicates (DO NOTHING), preventing the reset
     # of created_at/updated_at for existing members.
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     transaction do
       LectureMembership.insert_all(
         attributes,
@@ -1020,7 +1030,6 @@ class Lecture < ApplicationRecord
         unique_by: [:lecture_id, :user_id]
       )
     end
-    # rubocop:enable Rails/SkipsModelValidations
 
     sync_student_performance_for_members!(new_user_ids + readmitted_user_ids)
   end
@@ -1057,6 +1066,18 @@ class Lecture < ApplicationRecord
     return if complete == assignments_complete?
 
     self.assignments_complete_at = complete ? Time.current : nil
+  end
+
+  def assignments_in_points_total
+    tests_in_points_total? ? assignments : assignments.kind_homework
+  end
+
+  def tests_kept_apart?
+    !tests_in_points_total? && assignments.kind_test.exists?
+  end
+
+  def pass_fail_test_ids
+    assignments.with_passing_points.ids
   end
 
   def sync_student_performance_for_members!(user_ids)

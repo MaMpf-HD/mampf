@@ -97,7 +97,6 @@ de:
       singular: 'Sonstiges'
       short: 'Sns'
     course: 'Modul'
-    mampf_news: 'MaMpf-News'
     submissions: 'Abgaben'
     tutorials: 'Tutorien'
     cohorts: 'Flexible Gruppen'
@@ -167,10 +166,7 @@ de:
     profile: 'Profil'
     administration: 'Administration'
     comments: 'Kommentare'
-    news: 'News'
-    blog: 'Blog'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Schnellzugriff Veranstaltungen'
     no_favorite_lectures_yet: >
@@ -179,6 +175,9 @@ de:
     quick_access: 'Schnellzugriff'
     pin_lecture: '%{title} anheften'
     unpin_lecture: '%{title} nicht mehr anheften'
+    account_menu: 'Kontomenü'
+    my_annotations: 'Meine Annotationen'
+    my_watchlists: 'Meine Watchlists'
   info: 'Info'
   admin:
     navbar:
@@ -192,7 +191,7 @@ de:
       tag_search: 'Tagsuche'
       terms: 'Semester'
       classification: 'Systematik'
-      news: 'News'
+      announcements: 'MaMpf-Mitteilungen'
       boards: 'Foren'
       stats: 'Zugriffsstatistik'
       export_stats: 'Statistiken exportieren'
@@ -337,123 +336,18 @@ de:
       title: 'Titel'
       teacher: 'DozentIn'
       editors: 'EditorInnen'
-
-    annotation:
-      your_annotations: 'Deine Annotationen'
-      students_annotations: 'Annotationen der Studierenden'
-      none_yet_html: >
-        Du hast noch keine Annotationen erstellt. Erfahre mehr in unserem
-        <a href="https://mampf.blog/2024/04/02/annotation-tool/">Blog post</a>.
-      none_yet_students: >
-        Noch keiner Deiner Studierenden hat eine Annotation erstellt und sie
-        mit Dir geteilt.
-      annotations: 'Annotationen'
-      overview_description: >
-        Hier findest Du eine Liste aller Annotationen, die Du zu verschiedenen
-        Vorlesungen erstellt hast. Klicke auf eine Annotation, um zu ihr zu springen.
-        Annotationen werden entsprechend der von Dir gewählten Farbe eingefärbt.
-      overview_description_students_annotations: >
-        Hier sind alle Annotationen von Studierenden aufgeführt, die sie mit Dir
-        in Vorlesungen geteilt haben, welche Du verwaltest (als Editor/Lehrkraft).
-        Klicke auf eine Annotation, um zu ihr im Feedback-Player zu springen.
-        Annotationen werden entsprechend ihrer Kategorie eingefärbt.
-      annotation_modal_head_create_annotation: 'Annotation anlegen'
-      annotation_modal_head_edit_annotation: 'Annotation bearbeiten'
-      inherit_from_lecture: 'von Vorlesung erben'
-      time: 'Zeit:'
-      comment: 'Kommentar'
-      color: 'Farbe'
-      category: 'Kategorie'
-      category_tooltip: >
-        Verwende "Notiz" für persönliche Notizen, "Inhalt" wenn Du den Inhalt
-        des Videos an dieser Stelle nicht verstehst, "Fehler" wenn Du einen
-        Fehler entdeckt hast, und "Darstellung" wenn Dir die Darstellung im
-        Video Probleme bereitet, z.B. falls Du die Schrift nicht lesen kannst
-        oder der Ton unverständlich ist.
-      note: 'Notiz'
-      note_tooltip: >
-        Wähle diese Kategorie aus, wenn Du Deine Annotation als
-        persönliche Notiz anlegen möchtest.
-      content: 'Inhalt'
-      content_tooltip: >
-        Wähle diese Kategorie aus, wenn Du den Inhalt des Videos an dieser
-        Stelle nicht verstehst.
-      mistake: 'Fehler'
-      mistake_tooltip: >
-        Wähle diese Kategorie aus, wenn Du der Meinung bist, an dieser
-        Stelle im Video wurde ein inhaltlicher Fehler gemacht.
-      presentation: 'Darstellung'
-      presentation_tooltip: >
-        Wähle diese Kategorie aus, wenn Dir die Darstellung im Video
-        an dieser Stelle Probleme bereitet, z.B. falls Du die Schrift
-        nicht lesen kannst oder falls der Ton unverständlich ist.
-      whats_the_problem: >
-        Wo liegt das Problem?
-      definition: 'Definition'
-      definition_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit einer Definition hast.
-      argument: 'Argument'
-      argument_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit einem Argument
-        (z.B. in einem Beweis) hast.
-      strategy: 'Beweisstrategie'
-      strategy_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit der allgemeinen
-        (Beweis-)Strategie hast.
-      previous_annotation: 'vorherige Annotation'
-      annotation_position: 'zur Annotation springen'
-      edit_annotation: 'Annotation editieren'
-      close_annotation_area: 'Feld schließen'
-      next_annotation: 'nächste Annotation'
-      further_help: 'Du brauchst weitere Hilfe? Dann klicke auf:'
-      warning_message:
-        publishing: >
-          Jeder, der diese Vorlesung abonniert hat, wird Deinen Kommentar
-          lesen können, sobald Du auf "Speichern" klickst.
-          Falls Du das nicht möchtest, entferne bitte wieder den Haken
-          bei "Als Kommentar veröffentlichen?".
-        mistake: >
-          Bevor Du diesen Kommentar abschickst, überprüfe außerdem bitte,
-          ob bereits ein Kommentar zu dem von Dir gefundenen Fehler existiert.
-        one_close_annotation: >
-          Beachte: in der Nähe Deiner Annotation gibt es bereits eine veröffentlichte
-          Fehler-Annotation.
-        multiple_close_annotations_1: "Beachte: in der Nähe Deiner Annotation gibt es bereits "
-        multiple_close_annotations_2: " veröffentlichte Fehler-Annotationen."
-        permission: "Dir fehlen die Rechte, um diese Annotation zu bearbeiten."
-        double_posted: >
-          Es wurde bereits eine Annotation mit dem gleichen Inhalt zu diesem Medium
-          veröffentlicht.
-        sure_to_delete: >
-          Diese Annotation wirklich löschen?
-      visible_for_teacher: 'Für DozentIn sichtbar?'
-      visible_for_teacher_helpdesk: >
-        Falls diese Checkbox ausgewählt ist, kann Dein(e) Dozent(in) diese Annotation
-        in ihrem/seinem Thyme-Player (ohne Deinen Namen) sehen.
-      post_as_comment: 'Als Kommentar veröffentlichen?'
-      post_as_comment_helpdesk: >
-        Falls diese Checkbox ausgewählt ist, wird diese Annotation automatisch
-        als Kommentar zu diesem Video veröffentlicht.
-      toggle:
-        note: "Notiz-Annotationen ein-/ausblenden"
-        content: "Inhalt-Annotationen ein-/ausblenden"
-        mistake: "Fehler-Annotationen ein-/ausblenden"
-        presentation: "Darstellung-Annotationen ein-/ausblenden"
     announcement:
+      title: 'MaMpf-Mitteilungen'
       help: >
         Hier kannst Du den Text eingeben. Du kannst LaTeX benutzen
         (indem Du den Ausdruck in $...$ setzt). Eine Vorschau Deines Textes
         siehst Du unten.
-      on_main_page: >
-        auf Startseite anzeigen
-      main_page: auf Startseite
-      propagate: auf Startseite setzen
-      expel: von Startseite nehmen
-      info:
-        on_main_page: >
-          Wenn Du diesen Haken setzt, wird die Mitteilung auf der
-          MaMpf-Homepage angezeigt. Das bietet sich z.B. an, wenn die Mitteilung
-          eine Ankündigung für Wartungsarbeiten betrifft.
+      active: 'Aktiv'
+      inactive: 'Inaktiv'
+      active_hint: >
+        Aktive Mitteilungen erscheinen als gelbes Banner über der
+        Navigationsleiste auf fast jeder Seite. Mit dem Schalter kannst Du sie
+        einblenden oder wieder ausblenden.
     lecture:
       editors_by_email:
         label: "EditorIn per E-Mail-Adresse hinzufügen"
@@ -1435,11 +1329,6 @@ de:
           bestmöglich ausgenutzt wird, sofern ein 16:9 Monitor verwendet wird.
         manuscript: >
           Das Manuskript sollte im pdf-Format vorliegen.
-        geogebra: >
-          Das Geogebra-Applet sollte im ggb-Format vorliegen. Die Auflösung
-          ist idealerweise 500x700 Pixel, für einen erläuternden Text
-          (einschließlich LaTeX) kann in die Inhaltsbeschreibnung des Mediums
-          verwendet werden.
         manuscript_structure: >
           Das ist die aus dem pdf extrahierte Struktur
           des Manuskripts. Du kannst Kapitel, Abschnitte und Einträge in
@@ -1952,8 +1841,6 @@ de:
       video_info: 'Erklärvideo im THymE-Player'
       manuscript: 'Manuskript'
       manuscript_info: 'Manuskript als pdf'
-      geogebra: 'Geogebra-Applet'
-      geogebra_info: 'Geogebra-Applet in neuem Tab'
       medium_for_remark_html: >
         Es gibt ein %{medium} zu dieser Erläuterung.
       media_for_remark_html: >
@@ -2127,8 +2014,6 @@ de:
       neue Medien in von mir abonnierten Veranstaltungen oder Modulen
     email_for_teachable:
       neue angelegte Veranstaltungen oder Module
-    email_for_news:
-      Neuigkeiten über MaMpf
     email_for_tutorial_change:
       Wechsel von Teilnehmenden in meine Tutorien oder aus ihnen heraus
     update: 'Profil updaten'
@@ -2201,7 +2086,6 @@ de:
     lectures_and_courses: Veranstaltungen und Module
     submissions: Abgabe von Übungsaufgaben
     tutorials: Tutorien
-    miscellaneous: Sonstiges
     pin_lecture: Im Schnellzugriff anheften
     unpin_lecture: Aus dem Schnellzugriff lösen
     media_search: Mediensuche
@@ -2253,10 +2137,6 @@ de:
       Die bisherige DozentIn wird zur EditorIn herabgestuft.
     already_teacher_html: >
       Du bist bereits DozentIn für <strong>%{lecture}</strong>.
-  mampf_news:
-    title: 'MaMpf-News'
-    check_notifications: 'Alle erledigen'
-    no_news: 'Es liegen keine MaMpf-News vor.'
   notifications:
     title: 'Neue Benachrichtigungen'
     check_notifications: 'alle erledigen'
@@ -2270,7 +2150,6 @@ de:
     subscribe_course: 'Seine Veranstaltungen findest Du in der Veranstaltungssuche auf Deinem Dashboard.'
     subscribe_course_html: 'Seine Veranstaltungen findest Du in %{dashboard}.'
     profile: 'Profileinstellungen'
-    mampf_announcement: 'Neue Mitteilung über MaMpf'
     lecture_announcement: 'Neue Mitteilung in %{title}'
     new_lecture: 'Neue Veranstaltung %{title}'
     edit_lecture: 'Veranstaltung bearbeiten'
@@ -2468,6 +2347,7 @@ de:
     length: 'Länge'
     size: 'Größe'
     updated: 'Aktualisiert'
+    as_of: 'Stand'
     pages: 'S'
     destinations: 'Destinations'
     structure: 'Struktur des Manuskripts'
@@ -2540,17 +2420,6 @@ de:
         sind. Es handelt sich hierbei um Items, die an anderen Stellen
         referenziert werden und zu diesem Manuskript gehören, aber in der
         vorliegenden pdf-Datei nicht mehr vorkommen.
-  geogebra:
-    geogebra: Geogebra-Applet
-    download: Applet herunterladen
-    app_name: Applet-Typ
-    view: Geogebra-Applet im Browser ansehen
-    size: Größe
-    invalid_archive: Ungültiges GeoGebra-Archiv.
-    attribution_html: >
-      Dieses Applet wurde mit %{geogebra_link} erstellt, die obige Animation
-      verwendet die GeoGebra JavaScript API.
-      Copyright © International GeoGebra Institute, 2013
   quiz:
     quiz: 'Quiz'
     start: 'Quiz beginnen'
@@ -3022,11 +2891,47 @@ de:
         other: "Du bist im Tutorium %{tutorial} bei %{tutors}."
       heading: Frühere Blätter
       heading_with_tests: Frühere Blätter und Tests
+      achievements:
+        heading: Zusatzkriterien
+        heading_other: Weitere Zusatzkriterien
+        done: erledigt
+        not_done: nicht erledigt
       standing:
         mark_percentage: "%{percentage} %"
         heading: Klausurzulassung
         of_marked: "von %{max} bisher möglichen Punkten"
+        of_marked_sheets: "von %{max} bisher möglichen Punkten aus den Übungsblättern"
+        tests_apart: "Tests: %{points} von %{max} bisher möglichen Punkten"
+        tests_apart_no_max: "Tests: %{points} Punkte"
+        test_points_no_max: "%{points} Punkte"
+        test_points: "%{points} von %{max} bisher möglichen Punkten"
+        tests_passed_so_far:
+          one: "%{passed} von 1 bisherigen Test bestanden"
+          other: "%{passed} von %{count} bisherigen Tests bestanden"
+        tests_with_threshold_passed_so_far:
+          one: "%{passed} von 1 bisherigen Test mit Bestehensgrenze bestanden"
+          other: "%{passed} von %{count} bisherigen Tests mit Bestehensgrenze bestanden"
+        tests_to_come:
+          one: "es folgt noch 1 Test"
+          other: "es folgen noch %{count} Tests"
+        condition_tests:
+          one: "Mindestens 1 Test bestanden"
+          other: "Mindestens %{count} Tests bestanden"
+        tests_excused:
+          one: "1 Test entschuldigt"
+          other: "%{count} Tests entschuldigt"
+        tests_lecturer_decides: >-
+          wegen entschuldigter Tests entscheidet Deine Dozentin oder Dein Dozent
+        you_have_tests: "Du hast %{passed} von bisher %{settled}"
+        tests_out_of_reach:
+          one: >
+            Selbst wenn Du alle noch offenen Tests bestehst, kommst Du auf
+            %{best} bestandene statt des nötigen einen.
+          other: >
+            Selbst wenn Du alle noch offenen Tests bestehst, kommst Du auf
+            %{best} bestandene statt der nötigen %{count}.
         of_needed: "von %{max} nötigen Punkten"
+        of_needed_sheets: "von %{max} nötigen Punkten aus den Übungsblättern"
         no_max: "Punkte, noch nichts korrigiert"
         nothing_marked: Es ist noch nichts korrigiert.
         awaiting_marks:
@@ -3152,6 +3057,9 @@ de:
           Doch mit einem Team abgegeben? Mit dessen Code kommst Du noch dazu,
           solange das Team nicht bewertet ist; danach kann Dich Dein Tutor
           noch aufnehmen.
+        marked_by: "Korrigiert von"
+        corrector_tutorial: "Tutorium %{tutorial}"
+        uploaded_by: "hochgeladen von %{tutor}"
         team_code: >
           Fehlt jemand in Deinem Team? Mit diesem Code kommt die Person noch
           dazu, solange das Team nicht bewertet ist:
@@ -3191,6 +3099,13 @@ de:
         awaiting_record: Noch nicht erfasst
         correction_uploaded: Korrektur da
         exempt: Entschuldigt
+      passing:
+        threshold:
+          one: "Bestehensgrenze: 1 Punkt"
+          other: "Bestehensgrenze: %{points} Punkte"
+        passed: bestanden
+        failed: nicht bestanden
+        excused: entschuldigt
       notes:
         grace_period: die Frist ist um, Du hast noch %{time}
         tutor_decides: nach der Frist abgegeben
@@ -3529,7 +3444,6 @@ de:
     student_message_role:
       staff: "DozentIn oder EditorIn"
       tutor: "TutorIn"
-    mampf_news: 'über MaMpf'
     new_announcement: 'Es gibt eine neue Mitteilung'
     author: 'VerfasserIn'
     text: 'Text'
@@ -3595,6 +3509,12 @@ de:
       %{tutor} hat Dich in das Team von %{team} für %{assignment} in
       %{lecture} aufgenommen. Die Abgabe des Teams zählt jetzt auch für Dich,
       und ebenso die Punkte, die sie bekommt.
+    submission_uploaded_by_tutor_subject: >
+      Deine Abgabe zu %{assignment} in %{lecture} ist jetzt auf MaMpf
+    submission_uploaded_by_tutor_html: >
+      %{tutor} hat die Datei „%{filename}“, die Du auf anderem Weg eingereicht
+      hast, als Deine Abgabe zu %{assignment} in %{lecture} hochgeladen. Sie
+      zählt als abgegeben. Du findest sie unter diesem %{link}.
     submission_removed_subject: >
       Du bist nicht mehr im Team für %{assignment} in %{lecture}
     submission_removed: >
@@ -3663,6 +3583,11 @@ de:
       Zunächst gibt es mit Dir direkt verknüpfte Daten:<br>
 
       Deine Emailadresse: %{email}<br>
+      Vorname: %{first_name}<br>
+      Nachname: %{last_name}<br>
+      Matrikelnummer: %{matriculation_number}<br>
+      Uni-ID: %{uni_id}<br>
+      Studiengang: %{program}<br>
       Account-Erstellung: %{created_at}<br>
       Letzte Account-Änderung: %{updated_at}<br>
       Admin: %{admin}<br>
@@ -3674,7 +3599,6 @@ de:
       Emails für Medien: %{email_for_medium}<br>
       Emails für Ankündigungen: %{email_for_announcement}<br>
       Emails für Vorlesungen: %{email_for_teachable}<br>
-      Emails für Neuigkeiten: %{email_for_news}<br>
       Ungelesene Kommentare: %{unread_comments}<br>
       Emails für Abgaben-Upload: %{email_for_submission_upload}<br>
       Emails für Abgaben-Löschung: %{email_for_submission_removal}<br>
@@ -3705,6 +3629,10 @@ de:
       -Quizzertifikate<br>
       -Forenbeiträge<br>
       -Kommentare<br>
+      -Video-Annotationen<br>
+      -Mitgliedschaften in Vorlesungen, Tutorien und Gruppen<br>
+      -Anmeldungen zu Tutorien, Klausuren und anderen Kampagnen<br>
+      -Punkte, Noten und Prüfungszulassungen<br>
 
       Einige dieser Daten mögen nicht auf Dich zutreffen.<br>
 
@@ -3838,7 +3766,6 @@ de:
     number: 'Nummer'
     hide: 'verstecken'
     link: 'Link'
-    news: 'News'
     time: 'Zeit'
     author: 'Autor'
     mark_as_read: 'als gelesen markieren'
@@ -4180,7 +4107,6 @@ de:
       MaMpf-Homepage umgeleitet.
     no_video: 'Zu diesem Medium existiert kein Video.'
     no_manuscript: 'Zu diesem Medium existiert kein Manuskript.'
-    no_geogebra: 'Zu diesem Medium existiert kein Geogebra-Applet.'
     invalid_download: 'Der angeforderte Download ist ungültig.'
     no_medium: 'Ein Medium mit der angeforderten id existiert nicht.'
     contradiction: 'Widersprüchliche Suchanfrage.'
@@ -4267,8 +4193,6 @@ de:
     no_certificate: 'Ein Zertifikat mit der angeforderten id existiert nicht.'
     certificate_already_claimed: >
       Das Zertifikat wurde bereits auf eine andere NutzerIn ausgestellt.
-    no_announcement: >
-      Eine Mitteilung mit dieser id existiert nicht.
     no_watchlist: 'Watchlist existiert nicht oder ist privat.'
     created_lecture_success: >
       Die Veranstaltung %{lecture} wurde erfolgreich angelegt.
@@ -4538,6 +4462,13 @@ de:
               does_not_match_tutorial: stimmt nicht mit der Veranstaltung des Tutoriums überein.
         user:
           admin_rights_lost: 'Du bist nicht mehr Admin, deshalb wurde nichts gespeichert.'
+          already_banned: 'Das Konto ist bereits gesperrt.'
+          admin_not_banned: >-
+            Das Konto eines Admins kann nicht gesperrt werden. Entziehe zuerst
+            die Admin-Rechte.
+          banned_gets_no_admin_rights: >-
+            Ein gesperrtes Konto kann keine Admin-Rechte bekommen. Hebe zuerst
+            die Sperre auf.
           attributes:
             consents:
               accepted: 'Du musst der Datenschutzerklärung zustimmen, um ein Konto anzulegen.'

@@ -1,4 +1,4 @@
-# rubocop:disable Rails
+# rubocop:disable-next Rails
 class AddLegacySeminarToLecture < ActiveRecord::Migration[6.1]
   def up
     add_column :lectures, :legacy_seminar, :boolean, default: false
@@ -9,4 +9,3 @@ class AddLegacySeminarToLecture < ActiveRecord::Migration[6.1]
     remove_column :lectures, :legacy_seminar, :boolean, default: false
   end
 end
-# rubocop:enable Rails

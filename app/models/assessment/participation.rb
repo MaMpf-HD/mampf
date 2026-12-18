@@ -202,9 +202,10 @@ module Assessment
         errors.add(:status, :handed_in)
       end
 
+      # A team without a file has not handed anything in.
       def handed_in?
         submitted_at_was.present? ||
-          Submission.joins(:user_submission_joins)
+          Submission.with_uploads.joins(:user_submission_joins)
                     .where(assignment_id: assessment.assessable_id,
                            user_submission_joins: { user_id: user_id })
                     .exists?(accepted: [nil, true])

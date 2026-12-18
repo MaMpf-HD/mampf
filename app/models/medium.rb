@@ -50,6 +50,8 @@ class Medium < ApplicationRecord
   has_many :links, dependent: :destroy
   has_many :linked_media, through: :links
 
+  has_many :annotations, dependent: :delete_all
+
   # an editor is a user that is responsible for this medium and has the right to
   # change its content.
   # other users may have editing rights by inheritance (e.g., a course editor
@@ -99,7 +101,6 @@ class Medium < ApplicationRecord
   include VideoUploader[:video]
   include ScreenshotUploader[:screenshot]
   include PdfUploader[:manuscript]
-  include GeogebraUploader[:geogebra]
   include TranscriptUploader[:transcript]
 
   # if an external reference is given, check if it is (at least syntactically)
@@ -466,31 +467,6 @@ class Medium < ApplicationRecord
     Digest::SHA256.hexdigest("#{video.id}:#{video.size}")
   end
 
-  def geogebra_filename
-    return if geogebra.blank?
-
-    geogebra.metadata["filename"]
-  end
-
-  def geogebra_size
-    return if geogebra.blank?
-
-    geogebra.metadata["size"]
-  end
-
-  def geogebra_screenshot_file
-    return if geogebra.blank?
-
-    geogebra(:screenshot)
-  end
-
-  def geogebra_screenshot_url
-    return "" if geogebra_screenshot_file.blank?
-
-    Rails.application.routes.url_helpers.screenshot_medium_path(id,
-                                                                sort: "geogebra")
-  end
-
   def manuscript_filename
     return if manuscript.blank?
 
@@ -507,6 +483,13 @@ class Medium < ApplicationRecord
     return if manuscript.blank?
 
     manuscript.metadata["pages"]
+  end
+
+  # Since when students have had the manuscript in its current version.
+  def manuscript_updated_at
+    return if manuscript.blank? || !published?
+
+    [file_last_edited, released_at].compact.max
   end
 
   def manuscript_screenshot_file
@@ -1175,27 +1158,27 @@ class Medium < ApplicationRecord
     def purge_from_mampfsearch
       return if video_data.blank?
 
-      MampfsearchDeleteJob.perform_later(id)
+      MampfsearchDeleteJob.perform_async(id)
     end
 
     def purge_from_mampfsearch_if_video_detached
       return unless @video_detached_to_purge
 
       @video_detached_to_purge = nil
-      MampfsearchDeleteJob.perform_later(id)
+      MampfsearchDeleteJob.perform_async(id)
     end
 
     def trigger_transcription_if_video_attached_or_changed
       return unless saved_change_to_video_data? && transcribable?
       return unless not_transcribed?
 
-      MampfsearchIngestJob.perform_later(id)
+      MampfsearchIngestJob.perform_async(id)
     end
 
     def sync_mampfsearch_hierarchy_if_changed
       return unless saved_change_to_teachable_id? || saved_change_to_teachable_type?
       return unless transcribable? && completed?
 
-      MampfsearchMetadataSyncJob.perform_later(id)
+      MampfsearchMetadataSyncJob.perform_async(id)
     end
 end

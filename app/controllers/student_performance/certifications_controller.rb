@@ -38,6 +38,7 @@ module StudentPerformance
         Achievement.none
       end
       @achievement_headings = Achievement.short_titles(@achievements)
+      @pass_fail_test_ids = pass_fail_test_ids
       load_filtered_records
     end
 
@@ -183,11 +184,10 @@ module StudentPerformance
     end
 
     def bulk_confirm_manual
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       confirmed = @lecture.current_certifications
                           .stale_manual
                           .update_all(certified_at: Time.current)
-      # rubocop:enable Rails/SkipsModelValidations
 
       redirect_to lecture_student_performance_certifications_path(@lecture),
                   notice: I18n.t(

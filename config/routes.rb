@@ -76,6 +76,8 @@ Rails.application.routes.draw do
         patch :unlock
         post :password_reset
         post :confirmation
+        patch :ban
+        patch :unban
       end
     end
   end
@@ -99,15 +101,9 @@ Rails.application.routes.draw do
 
   # announcements routes
 
-  post "announcements/:id/propagate",
-       to: "announcements#propagate",
-       as: "propagate_announcement"
+  resources :announcements, only: [:new, :create]
 
-  post "announcements/:id/expel",
-       to: "announcements#expel",
-       as: "expel_announcement"
-
-  resources :announcements, only: [:index, :new, :create]
+  resources :site_announcements, only: [:index, :new, :create, :update]
 
   # answers routes
   get "answers/:id/cancel_edit",
@@ -137,6 +133,7 @@ Rails.application.routes.draw do
     resources :assessments, only: [:index, :show, :update] do
       collection do
         patch :assignments_complete
+        patch :tests_in_points_total
       end
       resources :tasks, except: [:index] do
         member do
@@ -265,21 +262,21 @@ Rails.application.routes.draw do
       to: "lectures#update_editors",
       as: "update_editors"
 
-  get "lectures/:id/add_forum",
-      to: "lectures#add_forum",
-      as: "add_forum"
+  patch "lectures/:id/add_forum",
+        to: "lectures#add_forum",
+        as: "add_forum"
 
-  get "lectures/:id/lock_forum",
-      to: "lectures#lock_forum",
-      as: "lock_forum"
+  patch "lectures/:id/lock_forum",
+        to: "lectures#lock_forum",
+        as: "lock_forum"
 
-  get "lectures/:id/unlock_forum",
-      to: "lectures#unlock_forum",
-      as: "unlock_forum"
+  patch "lectures/:id/unlock_forum",
+        to: "lectures#unlock_forum",
+        as: "unlock_forum"
 
-  get "lectures/:id/destroy_forum",
-      to: "lectures#destroy_forum",
-      as: "destroy_forum"
+  delete "lectures/:id/destroy_forum",
+         to: "lectures#destroy_forum",
+         as: "destroy_forum"
 
   get "lectures/:id/announcements",
       to: "lectures#show_announcements",
@@ -317,13 +314,13 @@ Rails.application.routes.draw do
          to: "lectures#remove_imported_medium",
          as: "lecture_remove_imported_medium"
 
-  get "lectures/:id/close_comments",
-      to: "lectures#close_comments",
-      as: "lecture_close_comments"
+  patch "lectures/:id/close_comments",
+        to: "lectures#close_comments",
+        as: "lecture_close_comments"
 
-  get "lectures/:id/open_comments",
-      to: "lectures#open_comments",
-      as: "lecture_open_comments"
+  patch "lectures/:id/open_comments",
+        to: "lectures#open_comments",
+        as: "lecture_open_comments"
 
   get "lectures/:id/submissions",
       to: "submissions#index",
@@ -563,14 +560,6 @@ Rails.application.routes.draw do
       to: "media#inline_manuscript",
       as: "inline_manuscript_medium"
 
-  get "media/:id/geogebra",
-      to: "media#geogebra",
-      as: "geogebra_medium"
-
-  get "media/:id/geogebra/inline",
-      to: "media#inline_geogebra",
-      as: "inline_geogebra_medium"
-
   get "media/:id/download/:sort",
       to: "media#download",
       as: "download_medium"
@@ -583,9 +572,9 @@ Rails.application.routes.draw do
       to: "media#add_reference",
       as: "add_reference"
 
-  get "media/:id/import_script_items",
-      to: "media#import_script_items",
-      as: "import_script_items"
+  post "media/:id/import_script_items",
+       to: "media#import_script_items",
+       as: "import_script_items"
 
   patch "media/:id/remove_screenshot",
         to: "media#remove_screenshot",
@@ -688,10 +677,6 @@ Rails.application.routes.draw do
   post "notifications/destroy_lecture_media_notifications",
        to: "notifications#destroy_lecture_media_notifications",
        as: "destroy_lecture_media_notifications"
-
-  post "notifications/destroy_news_notifications",
-       to: "notifications#destroy_news_notifications",
-       as: "destroy_news_notifications"
 
   resources :notifications, only: [:index, :destroy]
 
@@ -1022,6 +1007,18 @@ Rails.application.routes.draw do
         to: "assessment/task_points#remove_absent",
         as: "remove_absent"
 
+  get "participations/:participation_id/hand_in_upload/new",
+      to: "assessment/hand_in_uploads#new",
+      as: "new_hand_in_upload"
+
+  get "participations/:participation_id/hand_in_upload/cancel",
+      to: "assessment/hand_in_uploads#cancel",
+      as: "cancel_hand_in_upload"
+
+  post "participations/:participation_id/hand_in_upload",
+       to: "assessment/hand_in_uploads#create",
+       as: "hand_in_upload"
+
   patch "participations/:participation_id/mark_as_exempt",
         to: "assessment/task_points#mark_as_exempt",
         as: "mark_as_exempt"
@@ -1069,9 +1066,9 @@ Rails.application.routes.draw do
       to: "tags#search",
       as: "search_tags"
 
-  get "tags/:id/take_random_quiz",
-      to: "tags#take_random_quiz",
-      as: "tag_random_quiz"
+  post "tags/:id/take_random_quiz",
+       to: "tags#take_random_quiz",
+       as: "tag_random_quiz"
 
   post "tags/postprocess",
        to: "tags#postprocess",
@@ -1344,10 +1341,6 @@ Rails.application.routes.draw do
   get "error",
       to: "main#error"
 
-  get "main/news",
-      to: "main#news",
-      as: "news"
-
   get "main/comments",
       to: "main#comments",
       as: "comments"
@@ -1382,10 +1375,6 @@ Rails.application.routes.draw do
       :cache,
       upload: MalwareScanGate.endpoint_upload(PdfUploader, :cache)
     ) => "/pdfs/upload"
-    mount GeogebraUploader.upload_endpoint(
-      :cache,
-      upload: MalwareScanGate.endpoint_upload(GeogebraUploader, :cache)
-    ) => "/ggbs/upload"
     mount SubmissionUploader.upload_endpoint(
       :submission_cache,
       upload: MalwareScanGate.endpoint_upload(SubmissionUploader, :submission_cache)

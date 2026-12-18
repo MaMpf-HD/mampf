@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -89,9 +89,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.text "details"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.boolean "on_main_page", default: false
+    t.boolean "banner_active", default: false, null: false
     t.index ["announcer_id"], name: "index_announcements_on_announcer_id"
     t.index ["lecture_id"], name: "index_announcements_on_lecture_id"
+    t.check_constraint "lecture_id IS NULL OR NOT banner_active", name: "banner_only_for_site_announcements"
   end
 
   create_table "answers", force: :cascade do |t|
@@ -211,10 +212,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.date "deletion_date", default: "2200-01-01", null: false
     t.integer "kind", default: 0, null: false
     t.integer "test_week_count", default: 1, null: false
+    t.decimal "passing_points", precision: 10, scale: 2
     t.index ["deadline", "deletion_date"], name: "index_assignments_on_deadline_and_deletion_date"
     t.index ["lecture_id"], name: "index_assignments_on_lecture_id"
     t.index ["medium_id"], name: "index_assignments_on_medium_id"
+    t.check_constraint "kind = 1 OR passing_points IS NULL", name: "passing_points_only_for_tests"
     t.check_constraint "kind = 1 OR test_week_count = 1", name: "test_week_count_only_for_tests"
+    t.check_constraint "passing_points > 0::numeric", name: "passing_points_positive"
     t.check_constraint "test_week_count >= 1", name: "test_week_count_positive"
   end
 
@@ -553,6 +557,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.boolean "uses_exam_eligibility", default: true, null: false
     t.datetime "assignments_complete_at"
     t.boolean "cross_tutorial_teams", default: false, null: false
+    t.boolean "tests_in_points_total", default: true, null: false
     t.index ["released"], name: "index_lectures_on_released"
     t.index ["sort"], name: "index_lectures_on_sort"
     t.index ["submission_deletion_date"], name: "index_lectures_on_submission_deletion_date"
@@ -623,8 +628,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.text "solution"
     t.text "question_sort"
     t.text "content"
-    t.text "geogebra_data"
-    t.text "geogebra_app_name"
     t.integer "position"
     t.boolean "text_input", default: false
     t.datetime "released_at", precision: nil
@@ -698,7 +701,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.bigint "subject_id"
     t.string "degree"
     t.index ["subject_id"], name: "index_programs_on_subject_id"
-    t.check_constraint "degree::text = ANY (ARRAY['bsc100'::character varying, 'bsc50'::character varying, 'msc'::character varying, 'med'::character varying, 'med_extension'::character varying, 'phd'::character varying]::text[])", name: "programs_degree_check"
+    t.check_constraint "degree::text = ANY (ARRAY['bsc100'::character varying::text, 'bsc50'::character varying::text, 'msc'::character varying::text, 'med'::character varying::text, 'med_extension'::character varying::text, 'phd'::character varying::text])", name: "programs_degree_check"
   end
 
   create_table "quiz_certificates", id: :uuid, default: -> { "public.gen_random_uuid()" }, force: :cascade do |t|
@@ -898,12 +901,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.bigint "user_id", null: false
     t.decimal "points_total_materialized", precision: 10, scale: 2
     t.decimal "points_max_materialized", precision: 10, scale: 2
-    t.decimal "percentage_materialized", precision: 5, scale: 2
+    t.decimal "percentage_materialized"
     t.jsonb "achievements_met_ids", default: [], null: false
     t.jsonb "achievements_ungraded_ids", default: [], null: false
     t.datetime "computed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "tests_passed_ids", default: [], null: false
+    t.jsonb "tests_failed_ids", default: [], null: false
+    t.jsonb "tests_excused_ids", default: [], null: false
     t.index ["lecture_id", "user_id"], name: "index_performance_records_on_lecture_and_user", unique: true
     t.index ["user_id"], name: "index_student_performance_records_on_user_id"
   end
@@ -926,8 +932,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.boolean "active", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "min_tests_passed"
     t.index ["lecture_id"], name: "index_sp_rules_one_active_per_lecture", unique: true, where: "(active = true)"
     t.index ["lecture_id"], name: "index_student_performance_rules_on_lecture_id"
+    t.check_constraint "min_tests_passed > 0", name: "min_tests_passed_positive"
   end
 
   create_table "subject_translations", force: :cascade do |t|
@@ -960,10 +968,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.boolean "accepted"
     t.datetime "corrected_at"
     t.bigint "handed_over_to_id"
+    t.bigint "uploaded_by_id"
     t.index ["assignment_id"], name: "index_submissions_on_assignment_id"
     t.index ["handed_over_to_id"], name: "index_submissions_on_handed_over_to_id"
     t.index ["token"], name: "index_submissions_on_token", unique: true
     t.index ["tutorial_id"], name: "index_submissions_on_tutorial_id"
+    t.index ["uploaded_by_id"], name: "index_submissions_on_uploaded_by_id"
   end
 
   create_table "tags", force: :cascade do |t|
@@ -1326,7 +1336,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.boolean "email_for_medium"
     t.boolean "email_for_announcement"
     t.boolean "email_for_teachable"
-    t.boolean "email_for_news"
     t.integer "current_lecture_id"
     t.string "confirmation_token"
     t.datetime "confirmed_at", precision: nil
@@ -1363,6 +1372,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.boolean "support", default: false, null: false
     t.boolean "deans_office", default: false, null: false
     t.boolean "email_for_tutorial_change", default: true, null: false
+    t.datetime "banned_at"
+    t.bigint "banned_by_id"
+    t.text "ban_reason"
+    t.index ["banned_by_id"], name: "index_users_on_banned_by_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["matriculation_number"], name: "index_users_on_matriculation_number", unique: true, where: "(matriculation_number IS NOT NULL)"
@@ -1370,6 +1383,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["uni_id"], name: "index_users_on_uni_id", unique: true, where: "(uni_id IS NOT NULL)"
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
+    t.check_constraint "(banned_at IS NULL) = (ban_reason IS NULL)", name: "users_ban_has_reason"
+    t.check_constraint "banned_by_id IS NULL OR banned_at IS NOT NULL", name: "users_banned_by_only_with_ban"
   end
 
   create_table "vignettes_answers", force: :cascade do |t|
@@ -1547,7 +1562,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
   add_foreign_key "assessment_participations", "users", column: "grader_id"
   add_foreign_key "assessment_task_points", "assessment_participations"
   add_foreign_key "assessment_task_points", "assessment_tasks", column: "task_id"
-  add_foreign_key "assessment_task_points", "submissions"
+  add_foreign_key "assessment_task_points", "submissions", on_delete: :nullify
   add_foreign_key "assessment_task_points", "users", column: "grader_id"
   add_foreign_key "assessment_tasks", "assessment_assessments", column: "assessment_id"
   add_foreign_key "assignment_sightings", "assignments"
@@ -1613,6 +1628,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
   add_foreign_key "submissions", "assignments"
   add_foreign_key "submissions", "tutorials"
   add_foreign_key "submissions", "tutorials", column: "handed_over_to_id", on_delete: :nullify
+  add_foreign_key "submissions", "users", column: "uploaded_by_id", on_delete: :nullify
   add_foreign_key "talk_tag_joins", "tags"
   add_foreign_key "talk_tag_joins", "talks"
   add_foreign_key "talks", "lectures"
@@ -1634,6 +1650,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_30_000002) do
   add_foreign_key "user_submission_joins", "users"
   add_foreign_key "user_submission_joins", "users", column: "added_by_id", on_delete: :nullify
   add_foreign_key "users", "programs", on_delete: :nullify
+  add_foreign_key "users", "users", column: "banned_by_id", on_delete: :nullify
   add_foreign_key "vignettes_answers", "vignettes_questions"
   add_foreign_key "vignettes_answers", "vignettes_slides"
   add_foreign_key "vignettes_answers", "vignettes_user_answers"

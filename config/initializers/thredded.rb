@@ -25,10 +25,10 @@ Thredded.user_path = lambda { |_user|
 # This method is used by Thredded controllers and views to fetch the currently signed-in user
 Thredded.current_user_method = :"current_#{Thredded.user_class_name.demodulize.underscore}"
 
-# User avatar URL. rb-gravatar gem is used by default. RailsGravatar.src returns a
-# protocol-relative URL (//www.gravatar.com/...); force https so it is never
-# rendered as http on an http page (dev), which would trip the CSP img-src.
-Thredded.avatar_url = ->(user) { "https:#{RailsGravatar.src(user.email, 156, "mm")}" }
+# User avatar URL. rb-gravatar gem is used by default. We show the same local
+# image for everybody instead, so that no address hash leaves MaMpf and no
+# reader's browser contacts a third party.
+Thredded.avatar_url = ->(_user) { "/images/forum-avatar.svg" }
 
 # ==> Permissions Configuration
 # By default, thredded uses a simple permission model, where all the users can
@@ -121,19 +121,19 @@ Thredded.messageboard_name_length_range = (1..120)
 # Change the HTML sanitization settings used by Thredded.
 # See the Sanitize docs for more information on the underlying library: https://github.com/rgrove/sanitize/#readme
 # E.g. to allow a custom element <custom-element>:
-# Thredded::ContentFormatter.whitelist[:elements] += %w(custom-element)
+# Thredded::ContentFormatter.allowlist[:elements] += %w(custom-element)
 
-# ==> Server-side link previews (onebox) — DISABLED for SSRF safety.
-# OneboxFilter fetches user-supplied URLs server-side from the app host, which sits
-# inside the WireGuard overlay / Uninetz — a request-forgery perimeter bypass. Removing
-# it keeps autolinking (plain, sanitized <a> tags); only the server-side fetch is gone.
-Thredded::ContentFormatter.after_sanitization_filters =
-  Thredded::ContentFormatter.after_sanitization_filters -
-  [Thredded::HtmlPipeline::OneboxFilter]
-
-# ==> Patches
-Rails.application.config.to_prepare do
-  Thredded::TopicForm.prepend(Extensions::Thredded::TopicFormPatch)
+# ==> Link attributes in posts
+# thredded-markdown_katex adds SVG and MathML to the allowlist. Only `a[href]`
+# has a protocol check there, so every other attribute that can hold a link is
+# dropped. Formulas don't use them. `to`, `from`, `by` and `values` are what an
+# SVG animation writes into an attribute, `xml:base` is the base for relative
+# links.
+link_attributes = ["href", "xlink:href", "xml:base", "to", "from", "by", "values"]
+allowlist = Thredded::ContentFormatter.allowlist
+allowlist[:attributes] = allowlist[:attributes].to_h do |tag, attributes|
+  checked = allowlist[:protocols].fetch(tag, {}).keys
+  [tag, attributes - (link_attributes - checked)]
 end
 
 # ==> User autocompletion (Private messages and @-mentions)

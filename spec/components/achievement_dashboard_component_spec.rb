@@ -31,7 +31,7 @@ RSpec.describe(AchievementDashboardComponent, type: :component) do
       achievement.update!(value_type: :percentage,
                           threshold: BigDecimal("0.8e2"))
 
-      render_inline(component)
+      render_inline(described_class.new(achievement: achievement, lecture: lecture))
 
       expect(rendered_content).to include(
         %(data-achievement-form-original-threshold-value="80.0")

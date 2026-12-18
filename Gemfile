@@ -2,7 +2,7 @@ source "https://rubygems.org"
 # We only pin versions to specific Git commits when they are "problem childs"
 # and we want to review each commit before updating to the latest version.
 
-ruby "3.4.12"
+ruby "4.0.10"
 
 gem "active_model_serializers", "~> 0.10"
 gem "activerecord-import", "~> 2.0"
@@ -11,6 +11,7 @@ gem "active_storage_validations", "~> 2.0.2"
 gem "acts_as_list", "~> 1.2"
 gem "acts_as_tree", "~> 2.9"
 gem "acts_as_votable", "~> 0.14"
+gem "addressable", "~> 2.10"
 gem "altcha-rails", "~> 0.1"
 gem "barby", "~> 0.6"
 gem "bootsnap", "~> 1.18", require: false # reduces boot times through caching
@@ -31,13 +32,14 @@ gem "filesize", "~> 0.2"
 gem "flipper", "~> 1.4"
 gem "flipper-active_record", "~> 1.4"
 gem "http", "~> 6.0", ">= 6.0.1"
-gem "image_processing", "~> 1.13"
+gem "image_processing", "~> 2.2"
 gem "jbuilder", "~> 2.12" # build JSON APIs easily
 gem "js-routes", "~> 2.3"
 gem "kramdown-parser-gfm", "~> 1.1"
 gem "mobility", "~> 1.2"
 gem "net-smtp", "~> 0.5"
 gem "or-tools", "~> 0.17"
+gem "ostruct", "~> 0.6" # sprockets-es6 (via thredded) loads it, no default gem since Ruby 4.0
 gem "pagy", "~> 43.2"
 gem "pdf-reader", "~> 2.12"
 gem "pg", "~> 1.5"
@@ -51,6 +53,7 @@ gem "rails-i18n", "~> 8.0"
 gem "responders", "~> 3.1"
 gem "rgl", "~> 0.6"
 gem "rqrcode", "~> 2.2"
+gem "ruby-vips", "~> 2.3"
 gem "rubyzip", "~> 3.4"
 gem "sass-rails", "~> 6.0"
 gem "shrine", "~> 3.6"
@@ -59,8 +62,7 @@ gem "sidekiq-cron", "~> 2.3"
 gem "sprockets-rails", "~>3.5"
 gem "streamio-ffmpeg", "~> 3.0"
 gem "terser", "~> 1.2" # Ruby wrapper for UglifyJS JavaScript compressor
-gem "thredded", git: "https://github.com/thredded/thredded.git",
-                ref: "566100f6a020ccc390aa60689d58b007a55506d2"
+gem "thredded", "~> 2.1"
 gem "thredded-markdown_katex",
     git: "https://github.com/thredded/thredded-markdown_katex.git",
     ref: "e2830bdb40880018a0e59d2b82c94b0a9f237365"
@@ -68,8 +70,7 @@ gem "thruster", "~> 0.1"
 gem "turbo-rails", "~> 2.0"
 gem "view_component", "~> 4.0"
 gem "vite_rails", "~> 3.0", ">= 3.0.17"
-# for now, pin vite_ruby, see https://github.com/ElMassimo/vite_ruby/issues/592
-gem "vite_ruby", "3.9.2"
+gem "vite_ruby", "~> 3.11"
 gem "zxcvbn-ruby", "~> 1.4"
 
 group :development do
@@ -77,9 +78,9 @@ group :development do
   gem "marcel", "~> 1.0"
   gem "pgreset", "~> 0.4"
   gem "rails-erd", "~> 1.7"
-  gem "rubocop", "1.81.7", require: false
+  gem "rubocop", "~> 1.93", require: false
   gem "rubocop-performance", "~> 1.21", require: false
-  gem "rubocop-rails", "2.34.3", require: false
+  gem "rubocop-rails", "~> 2.38", require: false
   gem "spring", "~> 4.3" # app preloader, keeps app running in background for development
   gem "spring-watcher-listen", "~> 2.0"
   gem "strong_migrations", ">= 2.8", "< 3.0", require: false

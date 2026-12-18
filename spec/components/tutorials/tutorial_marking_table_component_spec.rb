@@ -170,13 +170,80 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
         expect(assessment.assessment_participations.find_by(user: member))
           .to have_attributes(status: "pending", submitted_at: nil, points_total: nil)
 
-        page = render_inline(component)
+        page = render_inline(described_class.new(assignment: assignment,
+                                                 grading_scope: tutorial))
         row = page.css("tr[id^=points-participation-row-]").first
         expect(row["id"]).not_to include("user-")
         expect(row.css("input[type=number]")).to be_present
         expect(row.text).not_to include(I18n.t("assessment.grading_tutorial.record_first"))
         expect(assessment.assessment_participations.find_by(user: member).tutorial)
           .to eq(tutorial)
+      end
+
+      context "with a passing threshold" do
+        let(:other) { create(:confirmed_user, name: "Bea") }
+        let(:summary_scope) { "assessment.grading_tutorial.summary" }
+
+        before do
+          assignment.update!(test_week: Time.zone.today.beginning_of_week.iso8601,
+                             passing_points: 5)
+          create(:tutorial_membership, tutorial: tutorial, user: other)
+          { member => 6, other => 4 }.each do |user, points|
+            create(:assessment_participation, :reviewed, assessment: assessment, user: user,
+                                                         tutorial: tutorial, points_total: points)
+          end
+        end
+
+        def render_table
+          render_inline(described_class.new(assignment: assignment.reload,
+                                            grading_scope: tutorial))
+        end
+
+        it "names the threshold above the table and counts passed and failed" do
+          summary = render_table.css("#marking-summary").text
+
+          expect(summary).to include(I18n.t("#{summary_scope}.passing_points", points: "5"))
+          expect(summary).to include(I18n.t("#{summary_scope}.passed", count: 1))
+          expect(summary).to include(I18n.t("#{summary_scope}.failed", count: 1))
+        end
+
+        it "says in each row whether the test is passed, apart from the status" do
+          page = render_table
+          verdict_of = lambda do |name|
+            row = page.css("tr[id^=points-participation-row-]")
+                      .find { |tr| tr.text.include?(name) }
+            [row.at_css("td.passed-col").text.squish, row.at_css("td.status-col").text.squish]
+          end
+
+          passed, status = verdict_of.call("Ada")
+          expect(passed).to eq(I18n.t("assessment.test.verdict.passed"))
+          expect(status).not_to include(I18n.t("assessment.test.verdict.passed"))
+          expect(verdict_of.call("Bea").first)
+            .to eq(I18n.t("assessment.test.verdict.failed"))
+          expect(page.css("thead th.passed-col").text)
+            .to include(I18n.t("assessment.test.passed_column"))
+        end
+
+        it "marks heading and rows with the threshold they were drawn with" do
+          page = render_table
+
+          expect(page.at_css("thead th.passed-col")["data-passing-points"]).to eq("5.0")
+          expect(page.css("td.passed-col").pluck("data-passing-points").uniq).to eq(["5.0"])
+          notice = page.at_css("[data-marking-table-target='outdated']")
+          expect(notice["hidden"]).not_to be_nil
+          expect(notice.text)
+            .to include(I18n.t("assessment.grading_tutorial.passing_points_changed"))
+        end
+
+        it "says nothing about passing once the threshold is taken off" do
+          assignment.update!(passing_points: nil)
+
+          page = render_table
+
+          expect(page.css("#marking-summary").text)
+            .not_to include(I18n.t("#{summary_scope}.passed", count: 1))
+          expect(page.text).not_to include(I18n.t("assessment.test.verdict.failed"))
+        end
       end
 
       # Three hundred rows made one by one would be three hundred commits,
@@ -241,9 +308,8 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
       # away and left a blank row; the row goes to the group they are in now,
       # and the old group's tutor finds it held there.
       it "hands a blank row on to the new group from the old group's page too" do
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         assignment.update_column(:deadline, 1.week.ago.end_of_week)
-        # rubocop:enable Rails/SkipsModelValidations
         new_group = create(:tutorial, lecture: lecture, title: "New group")
         row = create(:assessment_participation, assessment: assessment, user: member,
                                                 tutorial: tutorial)
@@ -646,6 +712,37 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
         expect(rows.find { |row| row.text.include?("Lina Berg") }&.text)
           .to include(I18n.t("assessment.grading_tutorial.left_lecture"))
       end
+    end
+  end
+
+  describe "the order by name" do
+    let(:component) { described_class.new(assignment: assignment, grading_scope: lecture) }
+    let(:other_tutorial) { create(:tutorial, lecture: lecture) }
+
+    def member(tutorial, first, last)
+      create(:confirmed_user, first_name: first, last_name: last).tap do |user|
+        create(:tutorial_membership, tutorial: tutorial, user: user)
+      end
+    end
+
+    it "ranks everybody by last name, whatever their group" do
+      zoe = member(tutorial, "Zoe", "Zander")
+      ada = member(other_tutorial, "Ada", "Ärger")
+      ben = member(tutorial, "Ben", "Brandt")
+
+      expect(component.name_ranks.values_at(ada.id, ben.id, zoe.id)).to eq([0, 1, 2])
+    end
+
+    it "names the people on the rows and their ranks on the table" do
+      allow(vc_test_controller).to receive(:current_user).and_return(lecture.teacher)
+      ben = member(tutorial, "Ben", "Brandt")
+      render_inline(component)
+
+      expect(rendered_content).to include(%(data-sort-users="#{ben.id}"))
+      expect(rendered_content)
+        .to include(%(data-marking-sort-ranks-value="{&quot;#{ben.id}&quot;:0}"))
+      expect(rendered_content).to include("marking-sort")
+      expect(rendered_content).to include('data-action="marking-sort#toggle"')
     end
   end
 

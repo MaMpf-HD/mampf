@@ -60,6 +60,9 @@
               <% if handed_in_at %>
                 <span class="text-muted">&middot; <%= handed_in_at %></span>
               <% end %>
+              <% if uploaded_by_line %>
+                <span class="text-muted">&middot; <%= uploaded_by_line %></span>
+              <% end %>
             <% else %>
               <span class="text-muted">
                 <%= t("submission.hub.fold.no_file") %>
@@ -90,6 +93,20 @@
 
   <% if team_line %>
     <p class="hub-aside text-muted mb-0 mt-3"><%= team_line %></p>
+  <% end %>
+
+  <% if correctors.any? %>
+    <p class="hub-aside text-muted mb-0 mt-3">
+      <%= t("submission.hub.fold.marked_by") %>
+
+      <% correctors.each_with_index do |tutor, index| %>
+        <span class="d-inline-flex align-items-center gap-1 text-nowrap">
+          <%= tag.span(tutor.tutorial_name, title: corrector_tutorial) %>
+
+          <%= render "shared/copy_email_button", email: tutor.email %>
+        </span><%= "," if index < correctors.size - 1 %>
+      <% end %>
+    </p>
   <% end %>
 
   <% if late_join_code %>

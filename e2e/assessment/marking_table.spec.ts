@@ -1,4 +1,5 @@
 import { expect, test } from "../_support/fixtures";
+import { AssessmentDashboardPage } from "../page-objects/assessment_dashboard_page";
 import {
   addTask, createAssessedAssignment, createLegacyAssignment, scoreTask,
 } from "./helpers";
@@ -427,11 +428,13 @@ test.describe("marking table", () => {
 
     await tutor.page.getByLabel("Assignment").selectOption({ label: "Problem Set 2" });
     await expect(tutor.page).toHaveURL(new RegExp(`assignment=${second.id}`));
-    await expect(tutor.page.getByLabel("Assignment")).toHaveValue("Problem Set 2");
+    await expect(tutor.page.getByLabel("Assignment").getByRole("option", { selected: true }))
+      .toHaveText("Problem Set 2");
 
     await tutor.page.getByLabel("Tutorial").selectOption({ label: "Friday group" });
     await expect(tutor.page).toHaveURL(new RegExp(`tutorial=${friday.id}`));
-    await expect(tutor.page.getByLabel("Tutorial")).toHaveValue("Friday group");
+    await expect(tutor.page.getByLabel("Tutorial").getByRole("option", { selected: true }))
+      .toHaveText("Friday group");
   });
 
   test("narrows a sheet from before there were points by name", async ({
@@ -512,6 +515,145 @@ test.describe("marking table", () => {
     await expect(note).toHaveText("The email address has been copied to the clipboard.");
     // hover fails when another element would take the pointer instead
     await note.hover();
+  });
+
+  test("sorts the lecture's table by last name and keeps it so", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture } = await createAssessedAssignment(
+      factory, teacher.user.id, "Test 1", ["expired"],
+    );
+    const people: [string, string, string][] = [
+      ["Monday group", "Zoe", "Zander"],
+      ["Tuesday group", "Ada", "Adler"],
+      ["Monday group", "Ben", "Brandt"],
+    ];
+    const groups: Record<string, number> = {};
+    for (const [group, first, last] of people) {
+      groups[group] ??= (await factory.create("tutorial", [], {
+        lecture_id: lecture.id, title: group,
+      })).id;
+      const student = await factory.create("confirmed_user", [], {
+        first_name: first, last_name: last, name_in_tutorials: `${first} ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: groups[group], user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    const openPoints = async () => {
+      await dashboard.open("Test 1");
+      await dashboard.tab("Points").click();
+    };
+    const names = dashboard.pane.getByRole("row").filter({ hasText: /Zander|Adler|Brandt/ });
+    const nameSwitch = dashboard.pane.getByRole("button", { name: "Team" });
+
+    await openPoints();
+    await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
+
+    await nameSwitch.click();
+    await expect(names).toHaveText([/Adler/, /Brandt/, /Zander/]);
+
+    await openPoints();
+    await expect(names).toHaveText([/Adler/, /Brandt/, /Zander/]);
+
+    await nameSwitch.click();
+    await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
+  });
+
+  test("keeps typed points and a redrawn row's place when sorting", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture, assessmentId } = await createAssessedAssignment(
+      factory, teacher.user.id, "Problem Set 1", ["expired"],
+    );
+    await addTask(factory, assessmentId, "Warm-up", 10);
+    const people: [string, string][] = [["Zoe", "Zander"], ["Ben", "Brandt"]];
+    const tutorial = await factory.create("tutorial", [], {
+      lecture_id: lecture.id, title: "Monday group",
+    });
+    for (const [first, last] of people) {
+      const student = await factory.create("confirmed_user", [], {
+        first_name: first, last_name: last, name_in_tutorials: `${first} ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: tutorial.id, user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    await dashboard.open("Problem Set 1");
+    await dashboard.tab("Points").click();
+    const pane = dashboard.pane;
+    const names = pane.getByRole("row").filter({ hasText: /Zander|Brandt/ });
+    const ben = pane.getByRole("row", { name: /Ben Brandt/ });
+
+    // This replaces the row by one with another id.
+    await ben.getByRole("link", { name: "Record a hand-in on paper or by other means" }).click();
+    await expect(ben.getByText("Pending Grading")).toBeVisible();
+
+    await ben.getByRole("spinbutton").fill("7");
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(names).toHaveText([/Brandt/, /Zander/]);
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(names).toHaveText([/Brandt/, /Zander/]);
+
+    await expect(ben.getByRole("spinbutton")).toHaveValue("7");
+    await ben.getByRole("button", { name: "Save this row's points" }).click();
+    await expect(ben.getByText("Reviewed")).toBeVisible();
+  });
+
+  test("cuts the lecture's table into pages in the order it is sorted", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture } = await createAssessedAssignment(
+      factory, teacher.user.id, "Test 1", ["expired"],
+    );
+    // The second tutorial has the names from the start of the alphabet.
+    const lastNames = ["Moll", "Nagel", "Ott", "Pohl", "Quast", "Rau",
+      "Abel", "Berg", "Cramer", "Dorn", "Eck", "Fink"];
+    const groups: number[] = [];
+    for (const title of ["Monday group", "Tuesday group"]) {
+      groups.push((await factory.create("tutorial", [], { lecture_id: lecture.id, title })).id);
+    }
+    for (const [index, last] of lastNames.entries()) {
+      const student = await factory.create("confirmed_user", [], {
+        first_name: "Kim", last_name: last, name_in_tutorials: `Kim ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: groups[index < 6 ? 0 : 1], user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    await dashboard.open("Test 1");
+    await dashboard.tab("Points").click();
+    const pane = dashboard.pane;
+    await pane.getByLabel("Per page").selectOption("10");
+    const shown = pane.getByRole("row").filter({ hasText: /Kim / });
+
+    await expect(pane.getByText("Rows 1–10 of 12").first()).toBeVisible();
+    await expect(shown.first()).toHaveText(/Moll/);
+
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(shown.first()).toHaveText(/Abel/);
+    await expect(shown).toHaveCount(10);
+
+    await pane.getByRole("button", { name: "Next" }).first().click();
+    await expect(shown).toHaveText([/Quast/, /Rau/]);
   });
 
   test("lets the lecture's teacher upload corrections for a group", async ({

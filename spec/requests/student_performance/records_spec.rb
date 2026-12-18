@@ -65,9 +65,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def sheet(deadline:, points:)
           assignment = FactoryBot.create(:assignment, lecture: lecture,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, deadline)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task,
                             assessment: assignment.assessment,
                             max_points: points)
@@ -145,12 +144,11 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
           FactoryBot.create(:assessment_participation, assessment: waiting,
                                                        user: member,
                                                        submitted_at: 1.day.ago)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: member)
             .update_all(points_total_materialized: 20,
                         points_max_materialized: 40)
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
 
@@ -165,13 +163,12 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
           sheet(deadline: 2.days.ago, points: 20)
           sheet(deadline: 3.days.from_now, points: 20)
           FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: member)
             .update_all(points_total_materialized: 20,
                         points_max_materialized: 40,
                         percentage_materialized: 50)
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
 
@@ -263,9 +260,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def test(deadline:, points:)
           assignment = FactoryBot.create(:assignment, lecture: lecture, kind: :test,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, deadline)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task, assessment: assignment.assessment,
                                               max_points: points)
           assignment.assessment.reload
@@ -298,6 +294,32 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
             .to include(ApplicationController.helpers.number_to_percentage(80, precision: 0))
         end
 
+        it "counts the passed tests of those that carry a passing threshold" do
+          with_threshold = test(deadline: 1.week.ago.end_of_week, points: 10)
+          with_threshold.assessable.update!(passing_points: 5)
+          test(deadline: 1.week.ago.end_of_week, points: 10)
+          FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
+          FactoryBot.create(:assessment_participation, :reviewed, assessment: with_threshold,
+                                                                  user: member, points_total: 6)
+
+          get lecture_student_performance_records_path(lecture)
+
+          page = Nokogiri::HTML(response.body)
+          expect(page.css("thead th").map { |th| th.text.squish })
+            .to include(I18n.t("student_performance.records.columns.tests_passed"))
+          expect(page.css("tbody td").map { |td| td.text.squish }).to include("1 / 1")
+        end
+
+        it "has no column for passed tests while no test carries a threshold" do
+          test(deadline: 1.week.ago.end_of_week, points: 10)
+          FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
+
+          get lecture_student_performance_records_path(lecture)
+
+          expect(Nokogiri::HTML(response.body).css("thead th").map { |th| th.text.squish })
+            .not_to include(I18n.t("student_performance.records.columns.tests_passed"))
+        end
+
         it "says that the marked-so-far figures take sheets and tests together" do
           test(deadline: 2.weeks.from_now.end_of_week, points: 10)
           FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
@@ -309,6 +331,24 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
           )
           expect(response.body).to include(
             I18n.t("student_performance.records.columns.due_so_far_hint_with_tests")
+          )
+        end
+
+        it "says that the marked-so-far figures are the sheets' alone once tests are kept out" do
+          lecture.update!(tests_in_points_total: false)
+          test(deadline: 2.weeks.from_now.end_of_week, points: 10)
+          FactoryBot.create(:lecture_membership, lecture: lecture, user: member)
+
+          get lecture_student_performance_records_path(lecture)
+
+          expect(groups.join).to include(
+            I18n.t("student_performance.records.columns.sheets_only")
+          )
+          expect(groups.join).not_to include(
+            I18n.t("student_performance.records.columns.sheets_and_tests")
+          )
+          expect(response.body).to include(
+            CGI.escapeHTML(I18n.t("student_performance.records.columns.tests_hint_apart"))
           )
         end
 
@@ -330,11 +370,10 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(achievements_met_ids: [achievement.id])
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           heading = Nokogiri::HTML(response.body).css("thead abbr").first
@@ -352,14 +391,13 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(
               achievements_met_ids: [],
               achievements_ungraded_ids: []
             )
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           expect(response.body).to include(achievement.title)
@@ -375,14 +413,13 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
                             lecture: lecture, user: user)
           achievement = FactoryBot.create(:achievement, :boolean,
                                           lecture: lecture)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           StudentPerformance::Record
             .where(lecture: lecture, user: user)
             .update_all(
               achievements_met_ids: [],
               achievements_ungraded_ids: [achievement.id]
             )
-          # rubocop:enable Rails/SkipsModelValidations
 
           get lecture_student_performance_records_path(lecture)
           expect(response.body).to include(achievement.title)
@@ -526,9 +563,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         def sheet(points)
           assignment = FactoryBot.create(:assignment, lecture: lecture,
                                                       deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, 2.days.ago)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task,
                             assessment: assignment.assessment,
                             max_points: points)
@@ -636,9 +672,8 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         it "orders by the tests' share, largest first" do
           test = FactoryBot.create(:assignment, lecture: lecture, kind: :test,
                                                 deadline: 1.year.from_now)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           test.update_column(:deadline, 1.week.ago.end_of_week)
-          # rubocop:enable Rails/SkipsModelValidations
           FactoryBot.create(:assessment_task, assessment: test.assessment, max_points: 10)
           FactoryBot.create(:assessment_participation, :reviewed, assessment: test.assessment,
                                                                   user: nina, points_total: 9)
@@ -940,6 +975,40 @@ RSpec.describe("StudentPerformance::Records", type: :request) do
         )
         expect(response.body).not_to include(
           I18n.t("student_performance.records.columns.not_submitted")
+        )
+      end
+
+      it "says of a marked test whether it is passed" do
+        written_test = FactoryBot.create(:assignment, :expired, lecture: lecture,
+                                                                kind: :test, passing_points: 5)
+        task = FactoryBot.create(:assessment_task, assessment: written_test.assessment,
+                                                   max_points: 10)
+        participation = FactoryBot.create(:assessment_participation, :reviewed,
+                                          assessment: written_test.assessment,
+                                          user: record.user)
+        FactoryBot.create(:assessment_task_point, task: task, points: 4,
+                                                  assessment_participation: participation)
+
+        get lecture_student_performance_record_path(lecture, record)
+
+        expect(response.body)
+          .to include(I18n.t("student_performance.records.show.test_failed"))
+      end
+
+      it "says that the total leaves the tests out once the lecture keeps them apart" do
+        lecture.update!(tests_in_points_total: false)
+        written_test = FactoryBot.create(:assignment, :expired, lecture: lecture,
+                                                                kind: :test)
+        FactoryBot.create(:assessment_task, assessment: written_test.assessment,
+                                            max_points: 10)
+
+        get lecture_student_performance_record_path(lecture, record)
+
+        expect(response.body).to include(
+          I18n.t("student_performance.records.show.total_row_hint_without_tests")
+        )
+        expect(response.body).not_to include(
+          I18n.t("student_performance.records.columns.not_due")
         )
       end
 

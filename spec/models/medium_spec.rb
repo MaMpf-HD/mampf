@@ -372,6 +372,41 @@ RSpec.describe(Medium, type: :model) do
   #   end
   # end
 
+  describe "#manuscript_updated_at" do
+    let(:released_at) { Time.zone.local(2026, 10, 1) }
+    let(:medium) do
+      FactoryBot.build(:lecture_medium, :with_manuscript, released: "all",
+                                                          released_at: released_at)
+    end
+
+    it "is nil without a manuscript" do
+      medium = FactoryBot.build(:lecture_medium, released: "all", released_at: released_at)
+      expect(medium.manuscript_updated_at).to be_nil
+    end
+
+    it "is the release date while the manuscript has not been replaced" do
+      expect(medium.manuscript_updated_at).to eq(released_at)
+    end
+
+    it "is the date the manuscript was last replaced" do
+      medium.file_last_edited = Time.zone.local(2026, 11, 3)
+      expect(medium.manuscript_updated_at).to eq(Time.zone.local(2026, 11, 3))
+    end
+
+    it "is the release date where the manuscript was last replaced before it" do
+      medium.file_last_edited = Time.zone.local(2026, 9, 1)
+      expect(medium.manuscript_updated_at).to eq(released_at)
+    end
+
+    # A medium moved to an unpublished lecture is unpublished again but keeps
+    # both dates.
+    it "is nil while the medium is not published" do
+      medium.released = nil
+      medium.file_last_edited = Time.zone.local(2026, 11, 3)
+      expect(medium.manuscript_updated_at).to be_nil
+    end
+  end
+
   describe "#editors_with_inheritance" do
     it "returns [] for a medium without a teachable instead of raising" do
       expect(FactoryBot.build(:medium).editors_with_inheritance).to eq([])
@@ -431,7 +466,7 @@ RSpec.describe(Medium, type: :model) do
     end
 
     it "enqueues MampfsearchIngestJob when video is attached or updated" do
-      expect(MampfsearchIngestJob).to receive(:perform_later).at_least(:once)
+      expect(MampfsearchIngestJob).to receive(:perform_async).at_least(:once)
       FactoryBot.create(:valid_medium, :with_video)
     end
   end
@@ -469,10 +504,9 @@ RSpec.describe(Medium, type: :model) do
                                  transcription_error: "Previous error",
                                  transcription_requested_at: 1.hour.ago)
 
-      expect(MampfsearchDeleteJob).to receive(:perform_later).with(medium.id)
-
       medium.update!(video: nil)
 
+      expect(MampfsearchDeleteJob.jobs.pluck("args")).to eq([[medium.id]])
       expect(medium.transcription_status).to eq("not_transcribed")
       expect(medium.transcription_attempts).to eq(0)
       expect(medium.transcription_error).to be_nil
@@ -499,7 +533,7 @@ RSpec.describe(Medium, type: :model) do
                                  transcription_error: "Previous error",
                                  transcription_requested_at: 10.minutes.ago)
 
-      expect(MampfsearchIngestJob).to receive(:perform_later).with(medium.id)
+      expect(MampfsearchIngestJob).to receive(:perform_async).with(medium.id)
 
       medium.update!(video: File.open(File.join(SPEC_FILES, "talk.mp4"), "rb"))
 

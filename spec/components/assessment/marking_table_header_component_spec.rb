@@ -120,9 +120,10 @@ RSpec.describe(MarkingTableHeaderComponent, type: :component) do
       # Two icons need no heading over them, but a screen reader still gets
       # one.
       it "puts the save column beside the total, with a heading only for readers" do
-        classes = classes_for(component)
-        save = columns_for(component).find { |c| c.css_class.include?("save-col") }
-        total = columns_for(component).find { |c| c.css_class.include?("total-col") }
+        columns = columns_for(component)
+        classes = columns.map(&:css_class)
+        save = columns.find { |c| c.css_class.include?("save-col") }
+        total = columns.find { |c| c.css_class.include?("total-col") }
 
         expect(classes.index { |c| c.include?("save-col") })
           .to eq(classes.index { |c| c.include?("total-col") } + 1)
@@ -137,6 +138,30 @@ RSpec.describe(MarkingTableHeaderComponent, type: :component) do
 
         expect(total.sublabel).to include("0")
       end
+    end
+  end
+
+  describe "a test with a passing threshold" do
+    let(:test) do
+      create(:assignment, :with_lecture, kind: :test, passing_points: 4.5)
+    end
+
+    it "has a column for who has passed, headed with the threshold" do
+      passed = columns_for(header(test)).find { |c| c.css_class.include?("passed-col") }
+
+      expect(passed.label).to eq(I18n.t("assessment.test.passed_column"))
+      expect(passed.sublabel).to eq(
+        "(#{I18n.t("assessment.test.passed_from",
+                   points: ActiveSupport::NumberHelper.number_to_rounded(
+                     4.5, precision: 2, strip_insignificant_zeros: true
+                   ))})"
+      )
+    end
+
+    it "has no such column once the threshold is taken off" do
+      test.update!(passing_points: nil)
+
+      expect(classes_for(header(test))).not_to include(a_string_including("passed-col"))
     end
   end
 
