@@ -37,6 +37,7 @@ module Assessment
                                   status: :unprocessable_content)
       end
 
+      tell_students
       flash.now[:notice] = t("assessment.grading_tutorial.hand_in_uploaded",
                              name: @participation.user.tutorial_name)
       render turbo_stream: [turbo_stream.replace("marking-table", html: render_to_string(table)),
@@ -105,6 +106,14 @@ module Assessment
         true
       rescue ActiveRecord::RecordInvalid
         false
+      end
+
+      def tell_students
+        @submission.users.each do |user|
+          NotificationMailer.with(recipient: user, locale: user.locale, submission: @submission,
+                                  user: current_user, filename: @submission.manuscript_filename)
+                            .submission_uploaded_by_tutor_email.deliver_later
+        end
       end
 
       def cell_stream(editing:, errors: [])

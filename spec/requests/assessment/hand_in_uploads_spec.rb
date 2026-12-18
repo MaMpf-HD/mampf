@@ -57,6 +57,15 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     )
   end
 
+  # Whatever their e-mail settings: they did not do it themselves.
+  it "tells every student on the hand-in by e-mail" do
+    student.update!(email_for_submission_upload: false)
+
+    expect { upload(cached_file) }
+      .to have_enqueued_mail(NotificationMailer, :submission_uploaded_by_tutor_email)
+      .with(params: hash_including(recipient: student, user: tutor), args: [])
+  end
+
   it "keeps the points entered on a paper record" do
     row.update!(submitted_at: 2.days.ago, status: :reviewed, points_total: 7)
 

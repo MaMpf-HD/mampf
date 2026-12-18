@@ -14,16 +14,19 @@ class NotificationMailer < ApplicationMailer
                        :submission_join_email,
                        :submission_added_email,
                        :submission_removed_email,
+                       :submission_uploaded_by_tutor_email,
                        :submission_leave_email,
                        :correction_upload_email,
                        :submission_acceptance_email,
                        :submission_rejection_email]
   before_action :set_filename,
                 only: [:submission_upload_email,
-                       :submission_upload_removal_email]
+                       :submission_upload_removal_email,
+                       :submission_uploaded_by_tutor_email]
   before_action :set_user,
                 only: [:submission_join_email,
                        :submission_added_email,
+                       :submission_uploaded_by_tutor_email,
                        :submission_removed_email,
                        :submission_leave_email]
 
@@ -96,6 +99,17 @@ class NotificationMailer < ApplicationMailer
     mail(from: @sender,
          to: @recipient.email,
          subject: t("mailer.submission_added_subject",
+                    assignment: @assignment.title,
+                    lecture: @assignment.lecture.short_title))
+  end
+
+  # To everybody on a hand-in a tutor uploaded for them, a file that came
+  # another way; `@user` is the tutor. Sent whatever the e-mail settings say,
+  # as the student did not do it themselves.
+  def submission_uploaded_by_tutor_email
+    mail(from: @sender,
+         to: @recipient.email,
+         subject: t("mailer.submission_uploaded_by_tutor_subject",
                     assignment: @assignment.title,
                     lecture: @assignment.lecture.short_title))
   end

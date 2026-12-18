@@ -3276,6 +3276,12 @@ en:
       %{tutor} has put you on the team of %{team} for %{assignment} in
       %{lecture}. Their hand-in counts for you now, and so do the points it
       gets.
+    submission_uploaded_by_tutor_subject: >
+      Your hand-in for %{assignment} in %{lecture} is on MaMpf now
+    submission_uploaded_by_tutor_html: >
+      %{tutor} has uploaded the file "%{filename}", which you handed in another
+      way, as your hand-in for %{assignment} in %{lecture}. It counts as handed
+      in. You can view it via this %{link}.
     submission_removed_subject: >
       You are no longer on the team for %{assignment} in %{lecture}
     submission_removed: >
