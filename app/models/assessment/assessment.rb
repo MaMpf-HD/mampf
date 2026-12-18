@@ -158,12 +158,11 @@ module Assessment
         }
       end
 
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       Participation.insert_all(
         participations_data,
         unique_by: [:assessment_id, :user_id]
       )
-      # rubocop:enable Rails/SkipsModelValidations
 
       recompute_all_performance_records if recompute
     end

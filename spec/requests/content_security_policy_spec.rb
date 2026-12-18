@@ -26,8 +26,20 @@ RSpec.describe("Content Security Policy", type: :request) do
     end
 
     it "still allows inline styles, which cannot carry a nonce" do
+      expect(directive("style-src-attr")).to include("'unsafe-inline'")
       expect(directive("style-src")).to include("'unsafe-inline'")
       expect(directive("style-src")).not_to include("nonce-")
+    end
+
+    it "lets a style element apply only with the nonce of the page" do
+      expect(directive("style-src-elem")).to include("'nonce-#{script_nonce}'")
+      expect(directive("style-src-elem")).not_to include("unsafe-inline")
+    end
+
+    it "gives Trix the nonce for its style elements" do
+      trix_nonce = Nokogiri::HTML(response.body)
+                           .at_css("meta[name=trix-csp-nonce]")["content"]
+      expect(trix_nonce).to eq(script_nonce)
     end
 
     it "loads images from MaMpf only" do

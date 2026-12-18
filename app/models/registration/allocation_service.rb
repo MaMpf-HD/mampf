@@ -80,9 +80,8 @@ module Registration
       def prepare_for_allocation!
         @campaign.reset_registrations_for_allocation!
 
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         @campaign.update_columns(allocation_decided_at: nil)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def active_registrations
@@ -108,11 +107,10 @@ module Registration
 
       def update_existing_registrations(item_id, user_ids)
         # Update existing registrations
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         @campaign.user_registrations
                  .where(registration_item_id: item_id, user_id: user_ids)
                  .update_all(status: :confirmed, updated_at: Time.current)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def create_forced_assignments(item_id, user_ids)
@@ -136,9 +134,8 @@ module Registration
           }
         end
 
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         Registration::UserRegistration.insert_all(records)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def update_item_counts
@@ -146,9 +143,8 @@ module Registration
         # This is necessary because we used update_all/delete_all/insert_all which skip callbacks
         @campaign.registration_items.each do |item|
           count = item.user_registrations.confirmed.count
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           item.update_columns(confirmed_registrations_count: count)
-          # rubocop:enable Rails/SkipsModelValidations
         end
       end
 

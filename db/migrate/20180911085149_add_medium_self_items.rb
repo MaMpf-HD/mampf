@@ -1,4 +1,4 @@
-# rubocop:disable Rails
+# rubocop:disable-next Rails
 class AddMediumSelfItems < ActiveRecord::Migration[5.2]
   def change
     Medium.all.each do |m|
@@ -6,4 +6,3 @@ class AddMediumSelfItems < ActiveRecord::Migration[5.2]
     end
   end
 end
-# rubocop:enable Rails

@@ -281,9 +281,7 @@ class Manuscript
   # pdf destinations together with their multiplicity
   # (something is wrong if a pdf destination has a multiplicity higher than one)
   def destinations_with_multiplicities
-    destinations.each_with_object(Hash.new(0)) do |word, counts|
-      counts[word] += 1
-    end
+    destinations.tally
   end
 
   def destinations_with_higher_multiplicities

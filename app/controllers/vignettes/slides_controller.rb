@@ -86,10 +86,9 @@ module Vignettes
         ActiveRecord::Base.transaction do
           @slide.destroy
 
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           @questionnaire.slides.where("position > ?",
                                       position).update_all("position = position - 1")
-          # rubocop:enable Rails/SkipsModelValidations
         end
 
         render turbo_stream: turbo_stream.remove(@slide)

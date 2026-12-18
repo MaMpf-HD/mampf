@@ -38,8 +38,8 @@ module DeviseHelper
       )
     end
 
-    if devise_mapping.lockable? \
-        && resource_class.unlock_strategy_enabled?(:email) \
+    if devise_mapping.lockable?
+        && resource_class.unlock_strategy_enabled?(:email)
         && controller_name != "unlocks"
       links << link_to(t("devise.shared.links.didn_t_receive_unlock_instructions"),
                        new_unlock_path(resource_name))
