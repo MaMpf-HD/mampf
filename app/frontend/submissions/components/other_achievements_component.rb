@@ -25,8 +25,8 @@ class OtherAchievementsComponent < ViewComponent::Base
 
   # "Other" only once there are required achievements above to be other than.
   def heading
-    key = standing.required_achievements.any? ? "heading_other" : "heading"
-    t("submission.hub.achievements.#{key}")
+    above = standing.conditions? && standing.required_achievements.any?
+    t("submission.hub.achievements.#{above ? "heading_other" : "heading"}")
   end
 
   def achievement_standing(achievement)

@@ -1100,6 +1100,17 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       expect(result.standing.other_achievements).to eq([attendance])
     end
 
+    it "keeps the required achievements among the other ones while the lecture " \
+       "does not use exam eligibility" do
+      lecture.update!(uses_exam_eligibility: false)
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      rule = create(:student_performance_rule, :active, lecture: lecture)
+      rule.required_achievements << talk
+
+      expect(result.standing.other_achievements).to eq([attendance, talk])
+    end
+
     describe "the standing of one achievement" do
       let(:achievement) { create(:achievement, lecture: lecture) }
 

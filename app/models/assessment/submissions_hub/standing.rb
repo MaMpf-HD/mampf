@@ -23,13 +23,22 @@ module Assessment
                           :pass_fail_tests, :tests_passed, :tests_failed,
                           :past_tests_without_threshold,
                           keyword_init: true) do
+      # The exam-admission block lists the rule's conditions only while the
+      # lecture uses exam eligibility.
+      def conditions?
+        uses_exam_eligibility && rule.present?
+      end
+
       def required_achievements
         rule ? rule.required_achievements.to_a : []
       end
 
-      # What the rule does not ask for - every achievement while there is no
-      # rule yet, which in many lectures lasts until near the end of term.
+      # What the exam-admission block does not list as a condition - every
+      # achievement while there is no rule yet, which in many lectures lasts
+      # until near the end of term.
       def other_achievements
+        return achievements.to_a unless conditions?
+
         required_ids = required_achievements.map(&:id)
         achievements.to_a.reject { |achievement| achievement.id.in?(required_ids) }
       end

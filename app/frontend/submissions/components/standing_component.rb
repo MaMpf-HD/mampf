@@ -21,7 +21,8 @@ class StandingComponent < ViewComponent::Base
            :required_points_at_end, :reachable_points, :points_out_of_reach?,
            :required_achievements, :tests_apart, :test_points_total,
            :test_points_marked_so_far, :tests_passed, :tests_settled,
-           :tests_to_come, :tests_needed, :tests_out_of_reach?, to: :standing
+           :tests_to_come, :tests_needed, :tests_out_of_reach?, :conditions?,
+           to: :standing
 
   def initialize(standing:, compact: false)
     super()
@@ -144,10 +145,6 @@ class StandingComponent < ViewComponent::Base
 
     t("submission.hub.standing.awaiting_marks",
       count: sheets_awaiting_marks, points: number(points_awaiting_marks))
-  end
-
-  def conditions?
-    standing.uses_exam_eligibility && rule.present?
   end
 
   # What the lecture asks, in its own words. The absolute one names its number

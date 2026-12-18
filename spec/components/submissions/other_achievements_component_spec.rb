@@ -22,12 +22,14 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
                                                 achievements_ungraded_ids: ungraded)
   end
 
-  def standing(achievements:, required: [], record: nil, values: {})
-    built = Assessment::SubmissionsHub::Standing.new(
-      record: record, achievements: achievements, achievement_values: values
+  def standing(achievements:, required: nil, record: nil, values: {},
+               eligibility: true)
+    rule = required && instance_double(StudentPerformance::Rule,
+                                       required_achievements: required)
+    Assessment::SubmissionsHub::Standing.new(
+      record: record, rule: rule, uses_exam_eligibility: eligibility,
+      achievements: achievements, achievement_values: values
     )
-    allow(built).to receive(:required_achievements).and_return(required)
-    built
   end
 
   def render_list(built)
@@ -53,6 +55,17 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     expect(content).to include(I18n.t("submission.hub.achievements.heading_other"))
     expect(content).to include("Attendance Rate")
     expect(content).not_to include("Blackboard Talk")
+  end
+
+  # The exam-admission block hides its conditions then, so the required ones
+  # would otherwise show up nowhere.
+  it "lists the required ones too while the lecture does not use exam eligibility" do
+    content = render_list(standing(achievements: [talk, attendance],
+                                   required: [talk], eligibility: false))
+
+    expect(content).to include(I18n.t("submission.hub.achievements.heading"))
+    expect(content).to include("Blackboard Talk")
+    expect(content).to include("Attendance Rate")
   end
 
   it "renders nothing when the rule asks for every achievement" do
