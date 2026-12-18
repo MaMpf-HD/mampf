@@ -105,4 +105,16 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     )
     expect(content).to include("67.3")
   end
+
+  it "names the value recorded for one with a number that reaches its threshold" do
+    content = render_list(standing(achievements: [attendance],
+                                   record: record(met: [2]),
+                                   values: { 2 => "85" }))
+
+    expect(content).to include(
+      I18n.t("submission.hub.standing.you_have_value", value: "85", unit: "%")
+        .squish
+    )
+    expect(content).not_to include(I18n.t("submission.hub.achievements.done"))
+  end
 end

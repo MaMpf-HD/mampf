@@ -31,19 +31,21 @@ class OtherAchievementsComponent < ViewComponent::Base
 
   def achievement_standing(achievement)
     case standing.achievement_status(achievement)
-    when :met then t("submission.hub.achievements.done")
     when :ungraded, :unknown then t("submission.hub.standing.not_recorded")
-    else recorded_or_not_done(achievement)
+    else recorded_or_done(achievement)
     end
   end
 
   private
 
-    def recorded_or_not_done(achievement)
+    # A number reads as what was recorded, whether it reaches the threshold or
+    # not; only an achievement without one says done or not done.
+    def recorded_or_done(achievement)
       value = standing.achievement_value(achievement)
-      return t("submission.hub.achievements.not_done") if achievement.boolean? ||
-                                                          value.blank?
+      return recorded_value(achievement, value) unless achievement.boolean? ||
+                                                       value.blank?
 
-      recorded_value(achievement, value)
+      met = standing.achievement_status(achievement) == :met
+      t("submission.hub.achievements.#{met ? "done" : "not_done"}")
     end
 end
