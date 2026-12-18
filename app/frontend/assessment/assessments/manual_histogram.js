@@ -26,11 +26,15 @@ export function buildHistogramBars(container, maxPoints, studentPoints, pointsLa
   container.innerHTML = bins.map((bin) => {
     const pct = Math.round((bin.count / maxCount) * 100);
     const minH = bin.count > 0 ? 4 : 0;
-    return `<div class="rounded-top"
-      style="flex: ${bin.span} 1 0; height: ${pct}%; min-height: ${minH}px;
-             background-color: #0d6efd;"
-      title="${bin.label} ${pointsLabel}: ${bin.count}"
-      data-bs-toggle="tooltip"></div>`;
+    const widthPct = (bin.span / maxPoints) * 100;
+    return `<div class="d-flex align-items-end h-100"
+      style="flex: 0 0 ${widthPct}%; padding: 0 2px;">
+      <div class="rounded-top w-100"
+        style="height: ${pct}%; min-height: ${minH}px;
+               background-color: #0d6efd;"
+        title="${bin.label} ${pointsLabel}: ${bin.count}"
+        data-bs-toggle="tooltip"></div>
+    </div>`;
   }).join("");
 }
 

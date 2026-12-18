@@ -71,7 +71,8 @@ class DistributionAnalysisComponent < ViewComponent::Base
         high = last ? mp : ((i + 1) * width) - 1
         span = (last ? mp : (i + 1) * width) - low
         label = low == high ? low.to_s : "#{low}–#{plain_number(high)}"
-        { low: low, high: high, span: span.to_f, label: label, count: 0 }
+        { low: low, high: high, span: span.to_f, width_pct: (span.to_f / mp * 100).round(4),
+          label: label, count: 0 }
       end
 
       reviewed_points.each do |pts|

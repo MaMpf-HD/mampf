@@ -115,6 +115,15 @@ RSpec.describe(DistributionAnalysisComponent, type: :component) do
       expect(component.bins.last[:count]).to eq(2)
     end
 
+    # The axis and the grade markers are placed by percentage, so a bin sits
+    # under its points only when its width is its share of the total.
+    it "sizes each bin by its share of the axis" do
+      expect(component.bins.sum { |b| b[:width_pct] }).to be_within(0.001).of(100)
+      bin = component.bins.find { |b| b[:low] == 10 }
+      offset = component.bins.take_while { |b| !b.equal?(bin) }.sum { |b| b[:width_pct] }
+      expect(offset).to be_within(0.001).of(10.0 / 12 * 100)
+    end
+
     it "renders a plain last-bin label" do
       expect(component.bins.last[:label]).to eq("11–12")
     end
