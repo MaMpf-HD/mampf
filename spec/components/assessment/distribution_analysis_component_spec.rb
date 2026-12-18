@@ -126,6 +126,13 @@ RSpec.describe(DistributionAnalysisComponent, type: :component) do
       expect(component.bins.find { |b| b[:low] == 10 }[:label]).to eq("[10, 11)")
       expect(component.bins.last[:label]).to eq("[11, 12]")
     end
+
+    it "includes bonus points beyond the maximum in the last label" do
+      create_reviewed(points: 13.5)
+
+      expect(component.bins.last).to include(label: "[11, 13.5]", count: 3)
+      expect(component.bins.sum { |b| b[:span] }).to eq(12)
+    end
   end
 
   describe "#max_possible" do

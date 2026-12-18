@@ -71,7 +71,8 @@ class DistributionAnalysisComponent < ViewComponent::Base
         upper = last ? mp : (i + 1) * width
         high = last ? mp : upper - 1
         span = upper - low
-        label = "[#{low}, #{plain_number(upper)}#{last ? "]" : ")"}"
+        label_end = last ? [mp, *reviewed_points].max : upper
+        label = "[#{low}, #{plain_number(label_end)}#{last ? "]" : ")"}"
         { low: low, high: high, span: span.to_f, width_pct: (span.to_f / mp * 100).round(4),
           label: label, count: 0 }
       end
