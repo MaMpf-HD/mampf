@@ -68,6 +68,7 @@ test.describe("forum topics", () => {
 
     page.once("dialog", accepted => accepted.accept());
     await page.getByRole("button", { name: "Delete Topic" }).click();
+    await expect(page.getByText("Topic deleted")).toBeVisible();
     await expect(page.getByRole("link", { name: "Pythagoras" })).toHaveCount(0);
   });
 });
