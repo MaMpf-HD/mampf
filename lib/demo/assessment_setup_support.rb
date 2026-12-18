@@ -103,9 +103,8 @@ module Demo
             accepted_file_type: ".pdf",
             requires_submission: attrs[:requires_submission]
           )
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           assignment.update_column(:deadline, attrs[:deadline])
-          # rubocop:enable Rails/SkipsModelValidations
           created += 1
         end
 

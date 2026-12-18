@@ -41,11 +41,10 @@ module Assessment
         points = self.class.where(assessment_participation_id: assessment_participation_id)
         sum = points.exists? ? points.sum(:points) : nil
         # points_total mirrors committed task points and must stay in sync
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         ::Assessment::Participation
           .where(id: assessment_participation_id)
           .update_all(points_total: sum, updated_at: Time.current)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def recompute_performance_record

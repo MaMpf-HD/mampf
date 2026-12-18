@@ -62,7 +62,7 @@ module Registration
 
     def allowed_domains=(value)
       self.config ||= {}
-      self.config["allowed_domains"] = value
+      config["allowed_domains"] = value
     end
 
     def prerequisite_campaign_id
@@ -71,7 +71,7 @@ module Registration
 
     def prerequisite_campaign_id=(value)
       self.config ||= {}
-      self.config["prerequisite_campaign_id"] = value
+      config["prerequisite_campaign_id"] = value
     end
 
     def lecture_id
@@ -94,11 +94,11 @@ module Registration
 
     def lecture_ids=(values)
       self.config ||= {}
-      self.config.delete("lecture_id")
-      self.config["lecture_ids"] = Array(values)
-                                   .filter_map(&:presence)
-                                   .map(&:to_s)
-                                   .uniq
+      config.delete("lecture_id")
+      config["lecture_ids"] = Array(values)
+                              .filter_map(&:presence)
+                              .map(&:to_s)
+                              .uniq
     end
 
     def config_summary
