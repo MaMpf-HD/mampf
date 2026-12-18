@@ -21,8 +21,8 @@ class StandingComponent < ViewComponent::Base
            :required_points_at_end, :reachable_points, :points_out_of_reach?,
            :required_achievements, :tests_apart, :test_points_total,
            :test_points_marked_so_far, :tests_passed, :tests_settled,
-           :tests_to_come, :tests_needed, :tests_out_of_reach?, :conditions?,
-           to: :standing
+           :tests_to_come, :tests_needed, :tests_out_of_reach?, :tests_up_to_lecturer?,
+           :tests_excused, :conditions?, to: :standing
 
   def initialize(standing:, compact: false)
     super()
@@ -62,7 +62,7 @@ class StandingComponent < ViewComponent::Base
   def tests_line
     return if compact
 
-    parts = [tests_passed_part, test_points_part].compact
+    parts = [tests_passed_part, tests_excused_part, test_points_part].compact
     return if parts.empty?
 
     (parts + [tests_to_come_part].compact).join(" · ")
@@ -183,8 +183,11 @@ class StandingComponent < ViewComponent::Base
   end
 
   def tests_standing
-    t("submission.hub.standing.you_have_tests",
-      passed: tests_passed.to_i, settled: tests_settled)
+    have = t("submission.hub.standing.you_have_tests",
+             passed: tests_passed.to_i, settled: tests_settled)
+    return have unless tests_up_to_lecturer?
+
+    "#{have} · #{t("submission.hub.standing.tests_lecturer_decides")}"
   end
 
   # `:unknown` is "there is no record for this reader at all" - a different thing
@@ -271,6 +274,12 @@ class StandingComponent < ViewComponent::Base
       end
 
       t("#{key}_no_max", points: number(test_points_total)) if test_points_total.to_f.positive?
+    end
+
+    def tests_excused_part
+      return unless tests_excused.to_i.positive?
+
+      t("submission.hub.standing.tests_excused", count: tests_excused.to_i)
     end
 
     def tests_to_come_part

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_000006) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -909,6 +909,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000006) do
     t.datetime "updated_at", null: false
     t.jsonb "tests_passed_ids", default: [], null: false
     t.jsonb "tests_failed_ids", default: [], null: false
+    t.jsonb "tests_excused_ids", default: [], null: false
     t.index ["lecture_id", "user_id"], name: "index_performance_records_on_lecture_and_user", unique: true
     t.index ["user_id"], name: "index_student_performance_records_on_user_id"
   end

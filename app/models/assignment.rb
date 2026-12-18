@@ -194,7 +194,7 @@ class Assignment < ApplicationRecord
     return if passing_points.nil?
 
     case status.to_s
-    when "exempt" then :passed
+    when "exempt" then :excused
     when "absent" then :failed
     when "reviewed"
       return if points_total.nil?

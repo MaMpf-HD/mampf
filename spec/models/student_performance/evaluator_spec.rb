@@ -701,7 +701,7 @@ RSpec.describe(StudentPerformance::Evaluator) do
       expected_keys = [:assignments_incomplete, :meets_points, :points_not_due,
                        :points_pending, :points_not_measurable,
                        :points_outstanding, :meets_tests, :tests_open,
-                       :meets_achievements, :achievements_ungraded,
+                       :tests_excused, :meets_achievements, :achievements_ungraded,
                        :not_due_sheets, :not_due_tests, :pending_sheets]
       expect(result.details.keys).to match_array(expected_keys)
     end
@@ -713,10 +713,11 @@ RSpec.describe(StudentPerformance::Evaluator) do
       end
       let(:pass_fail) { [11, 12, 13] }
 
-      def evaluate(passed: [], failed: [], complete: true, pass_fail_test_ids: pass_fail)
+      def evaluate(passed: [], failed: [], excused: [], complete: true,
+                   pass_fail_test_ids: pass_fail)
         record = FactoryBot.create(:student_performance_record,
                                    lecture: lecture, tests_passed_ids: passed,
-                                   tests_failed_ids: failed)
+                                   tests_failed_ids: failed, tests_excused_ids: excused)
         described_class.new(rule, assignments_complete: complete, due_points: due_points,
                                   pass_fail_test_ids: pass_fail_test_ids).evaluate(record)
       end
@@ -741,6 +742,37 @@ RSpec.describe(StudentPerformance::Evaluator) do
 
         expect(result.proposed_status).to eq(:failed)
         expect(result.missed_criteria).to eq([:tests])
+      end
+
+      # The rule asks for 2 of 3 tests.
+      describe "with excused tests" do
+        it "proposes :passed where the count is reached all the same" do
+          expect(evaluate(passed: [11, 13], excused: [12]).proposed_status).to eq(:passed)
+        end
+
+        it "defers while an open test can still make up the count" do
+          result = evaluate(passed: [11], excused: [12])
+
+          expect(result.verdict_deferral_reasons).to eq([:tests_open])
+          expect(result.details).to include(tests_still_open: 1, tests_excused_count: 1)
+        end
+
+        it "leaves it to the lecturer where only the excused tests are missing" do
+          [{ passed: [11], excused: [12], failed: [13] },
+           { passed: [13], excused: [11, 12] }].each do |tests|
+            result = evaluate(**tests)
+
+            expect(result.proposed_status).to eq(:inconclusive)
+            expect(result.verdict_deferral_reasons).to eq([:tests_excused])
+          end
+        end
+
+        it "proposes :failed where the count is missed even with the excused ones" do
+          result = evaluate(failed: [11, 12], excused: [13])
+
+          expect(result.proposed_status).to eq(:failed)
+          expect(result.missed_criteria).to eq([:tests])
+        end
       end
 
       it "counts only tests that carry a passing threshold today" do
