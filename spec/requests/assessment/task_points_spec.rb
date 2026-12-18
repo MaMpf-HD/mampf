@@ -1811,6 +1811,17 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
         expect(row.reload).to have_attributes(status: "pending", note: nil)
       end
 
+      # The team formed with its code; nobody uploaded a file.
+      it "excuses somebody whose team has no file" do
+        team = Submission.new(assignment: assignment, tutorial: tutorial)
+        team.user_submission_joins.build(user: student)
+        team.save!
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to be_exempt
+      end
+
       it "refuses to excuse somebody who handed in" do
         row.update!(submitted_at: 1.day.ago)
 
