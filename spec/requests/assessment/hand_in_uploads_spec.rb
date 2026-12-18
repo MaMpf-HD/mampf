@@ -5,7 +5,10 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
   let(:teacher) { create(:confirmed_user) }
   let(:tutor) { create(:confirmed_user, locale: "en") }
   let(:student) { create(:confirmed_user) }
-  let(:lecture) { create(:lecture, teacher: teacher, submission_grace_period: 0) }
+  # A team size makes the join ask for the team while the hand-in is new.
+  let(:lecture) do
+    create(:lecture, teacher: teacher, submission_grace_period: 0, submission_max_team_size: 2)
+  end
   let(:tutorial) { create(:tutorial, :with_tutor_by_id, tutor_id: tutor.id, lecture: lecture) }
   let(:sheet) { create(:assignment, :expired, lecture: lecture) }
   let!(:row) do

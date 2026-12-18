@@ -98,7 +98,9 @@ module Assessment
                                                     added_by: current_user)
           end
           @submission.save!
-          @submission.users.each do |user|
+          # Read again: the team-size check asked while the hand-in was new
+          # and left the association holding nobody.
+          @submission.users.reload.each do |user|
             SubmissionGraderService.init_participation(@participation.assessment, user,
                                                        @submission.tutorial)
           end
