@@ -567,6 +567,51 @@ test.describe("marking table", () => {
     await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
   });
 
+  // Sorting starts the pages over, so the first page is the start of the pile.
+  test("cuts the lecture's table into pages in the order it is sorted", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture } = await createAssessedAssignment(
+      factory, teacher.user.id, "Test 1", ["expired"],
+    );
+    // Twelve people; the second group holds the start of the alphabet.
+    const lastNames = ["Moll", "Nagel", "Ott", "Pohl", "Quast", "Rau",
+      "Abel", "Berg", "Cramer", "Dorn", "Eck", "Fink"];
+    const groups: number[] = [];
+    for (const title of ["Monday group", "Tuesday group"]) {
+      groups.push((await factory.create("tutorial", [], { lecture_id: lecture.id, title })).id);
+    }
+    for (const [index, last] of lastNames.entries()) {
+      const student = await factory.create("confirmed_user", [], {
+        first_name: "Kim", last_name: last, name_in_tutorials: `Kim ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: groups[index < 6 ? 0 : 1], user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    await dashboard.open("Test 1");
+    await dashboard.tab("Points").click();
+    const pane = dashboard.pane;
+    await pane.getByLabel("Per page").selectOption("10");
+    const shown = pane.getByRole("row").filter({ hasText: /Kim / });
+
+    await expect(pane.getByText("Rows 1–10 of 12").first()).toBeVisible();
+    await expect(shown.first()).toHaveText(/Moll/);
+
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(shown.first()).toHaveText(/Abel/);
+    await expect(shown).toHaveCount(10);
+
+    await pane.getByRole("button", { name: "Next" }).first().click();
+    await expect(shown).toHaveText([/Quast/, /Rau/]);
+  });
+
   test("lets the lecture's teacher upload corrections for a group", async ({
     factory,
     teacher,

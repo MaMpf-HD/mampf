@@ -23,9 +23,11 @@ export default class extends Controller {
     this.apply(this.stored());
   }
 
+  // The pages are cut anew from the first one, in the new order.
   toggle() {
     this.apply(!this.byName);
     this.store(this.byName);
+    this.dispatch("sorted");
   }
 
   apply(byName) {

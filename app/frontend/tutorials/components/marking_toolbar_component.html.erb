@@ -1,6 +1,12 @@
-<% if grading_enabled? %>
-  <%= render summary %>
-<% end %>
+<%# The pager shares the summary's line: both say how many rows there are. %>
+<div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+  <% if grading_enabled? %>
+    <%= render summary %>
+  <% end %>
+
+  <%= render partial: "assessment/participations/pager",
+             locals: { id: "marking-#{@assignment.id}", with_size: true } %>
+</div>
 
 <%= render MarkingFilterComponent.new(
   id: @assignment.id,

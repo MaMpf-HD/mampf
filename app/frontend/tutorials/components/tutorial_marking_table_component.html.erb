@@ -3,6 +3,11 @@
     <div
       data-controller="marking-table status-filter marking-sort"
       data-marking-sort-key-value="<%= sort_key %>"
+      data-status-filter-page-size-value="20"
+      data-action="
+        status-filter:page-size@window->status-filter#adoptPageSize
+        marking-sort:sorted->status-filter#apply
+      "
     >
       <div class="my-3">
         <%= render toolbar %>
@@ -119,6 +124,11 @@
       <p class="text-muted my-3" hidden data-status-filter-target="empty">
         <%= t("assessment.grading_tutorial.filter_no_match") %>
       </p>
+
+      <div class="d-flex justify-content-end my-3">
+        <%= render partial: "assessment/participations/pager",
+                   locals: { id: "marking-#{@assignment.id}", with_size: false } %>
+      </div>
     </div>
   <% else %>
     <div class="jumbotron mt-3">
