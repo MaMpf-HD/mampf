@@ -160,7 +160,12 @@ test.describe("homework sheets", () => {
     await modal.getByRole("checkbox", { name: "Digital submission via MaMpf" })
       .uncheck();
     await modal.getByRole("checkbox", { name: "I hereby confirm that" }).check();
+    // navigating away before the publish request is answered would abort it
+    const published = teacher.page.waitForResponse(response =>
+      response.url().endsWith(`/media/${medium.id}/publish`)
+      && response.request().method() === "POST");
     await modal.getByRole("button", { name: "Save" }).click();
+    await published;
 
     const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
     await dashboard.open("Sheet from the medium");

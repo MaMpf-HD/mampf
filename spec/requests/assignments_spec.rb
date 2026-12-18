@@ -144,7 +144,7 @@ RSpec.describe("Assignments", type: :request) do
                params: { assignment: test_attributes.merge(test_week_count: "2") },
                as: :turbo_stream)
 
-          test = Assignment.order(:created_at).last
+          test = Assignment.find_by!(title: "Test 1")
           expect(test.test_week).to eq(monday)
           expect(test.deadline).to be_within(1.second).of((monday + 13).end_of_day)
         end
@@ -181,7 +181,7 @@ RSpec.describe("Assignments", type: :request) do
                  as: :turbo_stream)
           end.to change(Assignment, :count).by(1)
 
-          test = Assignment.order(:created_at).last
+          test = Assignment.find_by!(title: "Test 1")
           expect(test.deadline).to be_within(1.second).of(last_monday.end_of_week.end_of_day)
         end
 
@@ -205,7 +205,7 @@ RSpec.describe("Assignments", type: :request) do
             post(assignments_path, params: { assignment: test_attributes }, as: :turbo_stream)
           end.to change(Assignment, :count).by(1)
 
-          test = Assignment.order(:created_at).last
+          test = Assignment.find_by!(title: "Test 1")
           expect(test).to be_kind_test
           expect(test.deadline).to be_within(1.second).of(monday.end_of_week.end_of_day)
           expect(test.assessment.requires_submission).to be(false)
@@ -217,7 +217,7 @@ RSpec.describe("Assignments", type: :request) do
                params: { assignment: test_attributes.merge(passing_points: "4.5") },
                as: :turbo_stream)
 
-          expect(Assignment.order(:created_at).last.passing_points).to eq(4.5)
+          expect(Assignment.find_by!(title: "Test 1").passing_points).to eq(4.5)
         end
 
         it "takes a kind it does not know for homework" do

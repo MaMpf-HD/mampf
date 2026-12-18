@@ -8,7 +8,7 @@ FROM node:24.22.2-trixie-slim AS node
 
 # Now build the actual MaMpf application
 # https://hub.docker.com/_/ruby/
-FROM ruby:3.4.13-trixie
+FROM ruby:4.0.10-trixie
 
 ARG RAILS_DEVELOPMENT_HOSTS=".githubpreview.dev,.app.github.dev"
 ARG BUNDLER_VERSION=4.0.15
@@ -108,7 +108,6 @@ RUN bundle config set --global build.or-tools --with-or-tools-dir=/opt/or-tools
 RUN which node && node --version && which yarn && yarn --version
 
 COPY --chown=$USERNAME Gemfile Gemfile.lock package.json yarn.lock .yarnrc.yml /workspaces/mampf/
-COPY --chown=$USERNAME vendor/gems /workspaces/mampf/vendor/gems
 
 ARG CI_BUILD
 RUN if [ "$CI_BUILD" = "true" ]; then \

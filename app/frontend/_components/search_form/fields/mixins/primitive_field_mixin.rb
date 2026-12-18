@@ -43,7 +43,7 @@ module SearchForm
         # @param form_state [FormState] The form state object for context and ID generation
         # @param default_classes [Array<String>] CSS classes specific to this field type
         # @param options [Hash] Additional options passed through to FieldData
-        # rubocop:disable Metrics/ParameterLists
+        # rubocop:disable-next Metrics/ParameterLists
         def initialize_field_data(name:, label:, form_state:, default_classes: [],
                                   value: nil, use_value_in_id: false, **options)
           @field_data = Services::FieldData.new(
@@ -60,7 +60,6 @@ module SearchForm
           field_data.define_singleton_method(:default_field_classes) { default_classes }
           field_data.extract_and_update_field_classes!(options)
         end
-        # rubocop:enable Metrics/ParameterLists
 
         # Sets the form state for this field component.
         # This is part of the SearchForm's auto-injection interface.

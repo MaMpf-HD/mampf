@@ -8,7 +8,7 @@ ARG BUNDLE_WITHOUT="development:test"
 
 FROM node:24.22.2-trixie-slim AS node
 
-FROM ruby:3.4.13-slim-trixie AS build
+FROM ruby:4.0.10-slim-trixie AS build
 
 ARG BUNDLER_VERSION
 ARG BUNDLE_PATH
@@ -63,7 +63,6 @@ WORKDIR /usr/src/app
 RUN groupadd -g 501 app && useradd -g 501 -u 501 -m -d /usr/src/app app
 
 COPY ./Gemfile ./Gemfile.lock ./yarn.lock ./package.json ./.yarnrc.yml /usr/src/app/
-COPY ./vendor/gems /usr/src/app/vendor/gems
 RUN bundle config set --local build.or-tools --with-or-tools-dir=/opt/or-tools
 RUN bundle install
 RUN yarn install --immutable
@@ -115,7 +114,7 @@ RUN cp -r $(bundle info --path sidekiq)/web/assets /usr/src/app/public/sidekiq &
     rm -rf /usr/local/bundle/cache /usr/local/bundle/ruby/*/cache && \
     find /usr/local/bundle -name "*.gem" -delete
 
-FROM ruby:3.4.13-slim-trixie
+FROM ruby:4.0.10-slim-trixie
 
 ARG BUNDLER_VERSION
 ARG BUNDLE_PATH

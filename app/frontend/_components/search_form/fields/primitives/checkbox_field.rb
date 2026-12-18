@@ -33,7 +33,7 @@ module SearchForm
         # @param checked [Boolean] Whether the checkbox should be initially checked
         # @param stimulus [Hash] Stimulus.js configuration for dynamic behavior
         # @param options [Hash] Additional HTML attributes and configuration
-        # rubocop:disable Metrics/ParameterLists
+        # rubocop:disable-next Metrics/ParameterLists
         def initialize(name:, label:, form_state:, checked: false, stimulus: {}, **)
           super()
           @checked = checked
@@ -47,7 +47,6 @@ module SearchForm
             **
           )
         end
-        # rubocop:enable Metrics/ParameterLists
 
         delegate :html, to: :field_data
 

@@ -25,8 +25,23 @@ Rails.application.configure do
     # to script-src, which does not allow blob:. Allow it for workers only.
     policy.worker_src(:self, :blob)
     policy.script_src(:self)
+    # Browsers that know neither of the two directives below fall back to this.
     policy.style_src(:self,
                      :unsafe_inline)
+    # A <style> element applies only with a nonce, since one injected into a
+    # page could restyle all of it. Two libraries add one of fixed content
+    # without a usable nonce, so these are allowed by their hash. An update
+    # that changes one makes the browser tests fail on the policy.
+    policy.style_src_elem(:self,
+                          # Turbo, for its progress bar. It gives the <style> the
+                          # nonce of the meta tag, which is withheld on purpose
+                          # (see layouts/_head).
+                          "'sha256-WAyOw4V+FqDc35lQPyRADLBWbuNK8ahvYEaQIYF1+Ps='",
+                          # Cytoscape, for the container of a graph.
+                          "'sha256-pgvDUBa4IjFA2yuSJ2cqcyxmNYJMborsd0ORcRv9vw8='")
+    # `style` attributes stay allowed: they cannot carry a nonce, and the same
+    # effect is in reach through the utility classes of Bootstrap anyway.
+    policy.style_src_attr(:unsafe_inline)
     policy.connect_src(:self)
     policy.form_action(:self)
 
@@ -53,6 +68,8 @@ Rails.application.configure do
                      *vite_http_sources)
       policy.style_src(*policy.style_src,
                        *vite_http_sources)
+      policy.style_src_elem(*policy.style_src_elem,
+                            *vite_http_sources)
       policy.connect_src(*policy.connect_src,
                          *vite_http_sources,
                          *vite_ws_sources)
@@ -83,7 +100,8 @@ Rails.application.configure do
     nonce = request.headers["X-CSP-Nonce"].to_s
     nonce.match?(%r{\A[A-Za-z0-9+/]{22}==\z}) ? nonce : SecureRandom.base64(16)
   end
-  # Only for scripts. A `style` attribute cannot carry a nonce, and a nonce in
-  # `style-src` would switch `unsafe-inline` off for the attributes too.
-  config.content_security_policy_nonce_directives = ["script-src"]
+  # Only for scripts and <style> elements. A `style` attribute cannot carry a
+  # nonce, and a nonce in `style-src` would switch `unsafe-inline` off for the
+  # attributes too.
+  config.content_security_policy_nonce_directives = ["script-src", "style-src-elem"]
 end
