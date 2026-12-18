@@ -44,6 +44,23 @@ RSpec.describe(NotificationMailer, type: :mailer) do
     end
   end
 
+  describe "submission_uploaded_by_tutor_email" do
+    let(:student) { create(:confirmed_user, name_in_tutorials: "Grace Hopper") }
+    let(:tutor) { create(:confirmed_user, name_in_tutorials: "Alan Turing") }
+
+    it "names the tutor, the file and the sheet" do
+      submission = create(:valid_submission, users: [student])
+      mail = NotificationMailer.with(recipient: student, locale: :en, submission: submission,
+                                     user: tutor, filename: "sheet3.pdf")
+                               .submission_uploaded_by_tutor_email
+      body = mail.html_part.body.decoded
+
+      expect(mail.to).to eq([student.email])
+      expect(mail.subject).to include(submission.assignment.title)
+      expect(body).to include('Alan Turing has uploaded the file "sheet3.pdf"')
+    end
+  end
+
   describe "submission_removed_email" do
     let(:removed) { create(:confirmed_user, name_in_tutorials: "Grace Hopper") }
     let(:tutor) { create(:confirmed_user, name_in_tutorials: "Alan Turing") }

@@ -18,7 +18,7 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @mode = "tutor"
     @stack = @assignment.submissions.where(tutorial: @tutorial).proper
                         .order(:last_modification_by_users_at)
-                        .includes(:users, { user_submission_joins: :added_by },
+                        .includes(:users, :uploaded_by, { user_submission_joins: :added_by },
                                   tutorial: [:tutors, { lecture: :editors }])
     @non_submitters = @assignment.non_submitters_in_tutorial(@tutorial).by_last_name
     @elsewhere = elsewhere_teams
@@ -34,7 +34,7 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @assignment.submissions.proper.where.not(tutorial: @tutorial)
                .where(id: member_joins.select(:submission_id))
                .order(:last_modification_by_users_at)
-               .includes(:users, { user_submission_joins: :added_by },
+               .includes(:users, :uploaded_by, { user_submission_joins: :added_by },
                          tutorial: [:tutors, { lecture: :editors }]).to_a
   end
 
@@ -43,7 +43,7 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @tutorials = @lecture.tutorials
     @stack = @assignment.submissions.proper
                         .order(:last_modification_by_users_at)
-                        .includes(:users, { user_submission_joins: :added_by },
+                        .includes(:users, :uploaded_by, { user_submission_joins: :added_by },
                                   tutorial: [:tutors, { lecture: :editors }])
     @submissions_by_tutorial = @stack.group_by(&:tutorial)
 
