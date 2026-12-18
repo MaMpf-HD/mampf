@@ -744,8 +744,7 @@ RSpec.describe(StudentPerformance::Evaluator) do
         expect(result.missed_criteria).to eq([:tests])
       end
 
-      # 2 of 3 asked for. A certificate is no pass; where it alone stands
-      # between the student and the count, the lecturer decides.
+      # The rule asks for 2 of 3 tests.
       describe "with excused tests" do
         it "proposes :passed where the count is reached all the same" do
           expect(evaluate(passed: [11, 13], excused: [12]).proposed_status).to eq(:passed)

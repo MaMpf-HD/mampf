@@ -9,7 +9,7 @@ module Assessment
     #
     # `pass_fail_tests` counts the tests with a passing threshold, `tests_passed`
     # and `tests_failed` those of them the student can see a result for, and
-    # `tests_excused` those a certificate excused.
+    # `tests_excused` those the student was excused from.
     # `past_tests_without_threshold` counts the tests whose week is over and
     # that can be neither passed nor failed.
     Standing = Struct.new(:record, :rule, :achievement_values,
@@ -58,8 +58,7 @@ module Assessment
         tests_short? && !excused_tests_decide?
       end
 
-      # Short of the count only for the excused tests: the lecturer decides,
-      # and nothing on the page is to say it is lost.
+      # Too few tests are passed, but only because of the excused ones.
       def tests_up_to_lecturer?
         tests_short? && excused_tests_decide?
       end

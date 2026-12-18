@@ -334,8 +334,6 @@ class ParticipationRowComponent < ViewComponent::Base
     end
   end
 
-  # A sheet or a test is excused only once it is due and while nothing came
-  # in: until then a hand-in may still arrive, and one that did is marked.
   def exemption_offered?
     return true if achievement?
     return @participation.pending? || @participation.absent? unless sheet_or_test?

@@ -202,7 +202,7 @@ module Assessment
         errors.add(:status, :handed_in)
       end
 
-      # A team formed with its code but without a file has handed nothing in.
+      # A team without a file has not handed anything in.
       def handed_in?
         submitted_at_was.present? ||
           Submission.with_uploads.joins(:user_submission_joins)

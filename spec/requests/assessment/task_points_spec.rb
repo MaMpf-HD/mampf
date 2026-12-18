@@ -1783,8 +1783,6 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
     end
   end
 
-  # A certificate for a sheet or a test is entered from the lecture's
-  # table, where the row answers in the table's shape.
   describe "exemption on a sheet or a test" do
     let!(:row) do
       create(:assessment_participation, assessment: assessment, user: student,
@@ -1811,7 +1809,6 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
         expect(row.reload).to have_attributes(status: "pending", note: nil)
       end
 
-      # The team formed with its code; nobody uploaded a file.
       it "excuses somebody whose team has no file" do
         team = Submission.new(assignment: assignment, tutorial: tutorial)
         team.user_submission_joins.build(user: student)
@@ -1841,7 +1838,6 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
         expect(test_row.reload).to be_exempt
       end
 
-      # A certificate is no pass: the record keeps the test apart.
       it "records an excused test with a passing threshold as excused, not passed" do
         test = create(:assignment, lecture: lecture, kind: :test, passing_points: 5,
                                    deadline: Time.zone.now.end_of_week)
@@ -1856,7 +1852,6 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
         expect(response.body).to include(I18n.t("assessment.test.verdict.excused"))
       end
 
-      # A dialog opened before the deadline moved can still be sent.
       it "refuses while the hand-in for the sheet is still open" do
         assignment.update!(deadline: 1.day.from_now)
 

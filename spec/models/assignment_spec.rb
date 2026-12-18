@@ -291,7 +291,6 @@ RSpec.describe(Assignment, type: :model) do
       expect(verdict(:reviewed, 4.5)).to eq(:failed)
     end
 
-    # A certificate is not a pass: the lecturer decides where it matters.
     it "counts an excused student as excused and an absent one as failed" do
       expect(verdict(:exempt)).to eq(:excused)
       expect(verdict(:absent)).to eq(:failed)

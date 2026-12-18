@@ -189,8 +189,7 @@ class Assignment < ApplicationRecord
 
   # Whether the test is passed, for the performance record and every page.
   # Nil while nothing is settled for the student, and for a test without a
-  # passing threshold. A certificate excuses the test: it counts neither as
-  # passed nor as failed.
+  # passing threshold.
   def test_verdict(status:, points_total:)
     return if passing_points.nil?
 

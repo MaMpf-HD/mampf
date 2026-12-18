@@ -1,8 +1,7 @@
 module StudentPerformance
   class Evaluator
     # Criteria that are open rather than missed: nobody can be judged on them yet.
-    # `:excused` is a test count missed only for the certificates: that is for
-    # the lecturer to decide, not for the rule.
+    # `:excused`: too few tests are passed, but only because of the excused ones.
     UNDECIDED = [:pending, :ungraded, :not_measurable, :excused].freeze
 
     POINTS_DEFERRALS = [:points_not_due, :points_pending,

@@ -295,8 +295,6 @@ RSpec.describe(StandingComponent, type: :component) do
       )
     end
 
-    # 2 of 3 asked for, one passed, one excused, one failed: only the
-    # certificate stands between the student and the count.
     it "leaves it to the lecturer, not in red, where only excused tests are missing" do
       content = render_standing(standing(rule: rule(:none, tests: 2), pass_fail_tests: 3,
                                          tests_passed: 1, tests_failed: 1, tests_excused: 1))

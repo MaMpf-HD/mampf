@@ -335,9 +335,7 @@ module Assessment
         unsupported_assessable
       end
 
-      # An exam's candidate, somebody on an achievement, or somebody who
-      # handed nothing in for a sheet or a test can be excused with a
-      # certificate; the participation refuses it once something came in.
+      # Seminar talks cannot be excused.
       def refuse_unless_excusable
         return if [Exam, Achievement, Assignment].any? { |kind| @assessable.is_a?(kind) }
 
@@ -351,11 +349,9 @@ module Assessment
         unsupported_assessable
       end
 
-      # Absence does not change task points, so it bypasses the point-entry
-      # validation that checks whether grading is open. Taking an absence back
-      # is not gated: a test moved to a later week must not leave it standing.
-      # An exemption from a sheet or a test waits the same way, since a
-      # hand-in may still come.
+      # Absence and exemption do not change task points, so they bypass the
+      # point-entry validation that checks whether grading is open. Taking them
+      # back is not gated: a test moved to a later week must not leave them standing.
       def refuse_before_grading_opens
         return unless @assessable.is_a?(Assignment) && !@assessable.grading_open?
 

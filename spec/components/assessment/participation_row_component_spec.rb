@@ -640,8 +640,6 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
     end
   end
 
-  # A certificate is the lecturer's to enter, once the sheet is due and
-  # while nothing came in for it.
   describe "the exemption button" do
     let(:offer) { I18n.t("assessment.grading_exam.mark_exempt") }
     let(:take_back) { I18n.t("assessment.grading_exam.remove_exempt") }
@@ -684,7 +682,6 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
       expect(rendered_content).to include(take_back)
     end
 
-    # Undoing it would take them off the summary while the row stays drawn.
     it "offers nothing once the student has left the lecture" do
       participation.update!(status: :exempt)
       create(:lecture_membership, user: student, lecture: lecture).exclude!(by: student)
