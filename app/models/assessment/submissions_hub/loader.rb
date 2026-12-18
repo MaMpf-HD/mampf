@@ -83,7 +83,7 @@ module Assessment
             else
               Participation
                 .where(assessment_id: assessment_ids, user_id: user.id)
-                .includes(:task_points)
+                .includes(:task_points, :grader)
                 .index_by(&:assessment_id)
             end
         end
@@ -126,6 +126,7 @@ module Assessment
                        pass_fail_tests: pass_fail_test_sheets.size,
                        tests_passed: test_verdicts.fetch(:passed, 0),
                        tests_failed: test_verdicts.fetch(:failed, 0),
+                       tests_excused: test_verdicts.fetch(:excused, 0),
                        past_tests_without_threshold: past_tests_without_threshold,
                        assignments_complete: lecture.assignments_complete?,
                        uses_exam_eligibility: lecture.uses_exam_eligibility?)

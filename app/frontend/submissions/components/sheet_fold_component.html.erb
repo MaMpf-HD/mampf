@@ -97,13 +97,11 @@
 
   <% if correctors.any? %>
     <p class="hub-aside text-muted mb-0 mt-3">
-      <%= t("submission.hub.fold.correctors", count: correctors.size) %>
+      <%= t("submission.hub.fold.marked_by") %>
 
       <% correctors.each_with_index do |tutor, index| %>
         <span class="d-inline-flex align-items-center gap-1 text-nowrap">
-          <span title="<%= corrector_tutorial %>">
-            <%= tutor.tutorial_name %>
-          </span>
+          <%= tag.span(tutor.tutorial_name, title: corrector_tutorial) %>
 
           <%= render "shared/copy_email_button", email: tutor.email %>
         </span><%= "," if index < correctors.size - 1 %>

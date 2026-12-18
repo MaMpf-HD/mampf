@@ -34,12 +34,13 @@ module Assessment
     before_action :refuse_unless_sheet, only: [:mark_as_participated, :remove_participated]
     before_action :refuse_unless_attended, only: [:mark_as_absent, :remove_absent]
     before_action :refuse_unless_excusable, only: [:mark_as_exempt, :remove_exempt]
-    before_action :refuse_before_test_week, only: :mark_as_absent
+    before_action :refuse_before_grading_opens, only: [:mark_as_absent, :mark_as_exempt]
     before_action :refuse_unless_candidate, only: [:update_participation, :mark_as_absent,
                                                    :remove_absent, :mark_as_exempt,
                                                    :remove_exempt]
     before_action :refuse_after_leaving, only: [:remove_participated, :mark_as_absent,
-                                                :remove_absent]
+                                                :remove_absent, :mark_as_exempt,
+                                                :remove_exempt]
 
     rescue_from ActiveRecord::RecordNotFound,
                 ActiveRecord::RecordInvalid do |_e|
@@ -334,10 +335,9 @@ module Assessment
         unsupported_assessable
       end
 
-      # An exam's candidate or somebody on an achievement can be excused with a
-      # certificate; a sheet's exemption is recorded on the student's record.
+      # Seminar talks cannot be excused.
       def refuse_unless_excusable
-        return if @assessable.is_a?(Exam) || @assessable.is_a?(Achievement)
+        return if [Exam, Achievement, Assignment].any? { |kind| @assessable.is_a?(kind) }
 
         unsupported_assessable
       end
@@ -349,13 +349,14 @@ module Assessment
         unsupported_assessable
       end
 
-      # Absence does not change task points, so it bypasses the point-entry
-      # validation that checks whether grading is open. Taking an absence back
-      # is not gated: a test moved to a later week must not leave it standing.
-      def refuse_before_test_week
+      # Absence and exemption do not change task points, so they bypass the
+      # point-entry validation that checks whether grading is open. Taking them
+      # back is not gated: a test moved to a later week must not leave them standing.
+      def refuse_before_grading_opens
         return unless @assessable.is_a?(Assignment) && !@assessable.grading_open?
 
-        respond_with_flash(:alert, t("assessment.grading_tutorial.test_not_yet_open"),
+        key = @assessable.kind_test? ? "test_not_yet_open" : "sheet_not_yet_closed"
+        respond_with_flash(:alert, t("assessment.grading_tutorial.#{key}"),
                            status: :unprocessable_content)
       end
 

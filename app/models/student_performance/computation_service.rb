@@ -122,8 +122,8 @@ module StudentPerformance
                                     .index_by { |test| test.assessment.id }
       end
 
-      # Per user, the ids of the tests passed and of the tests failed. A
-      # pass/fail test in neither list is still open for that student.
+      # Per user, the ids of the tests passed, failed and excused. A pass/fail
+      # test in none of the lists is still open for that student.
       def test_verdicts(user_ids)
         return {} if pass_fail_tests.empty?
 
@@ -230,6 +230,7 @@ module StudentPerformance
           achievements_ungraded_ids: achievements_ungraded_ids,
           tests_passed_ids: tests.fetch(:passed, []),
           tests_failed_ids: tests.fetch(:failed, []),
+          tests_excused_ids: tests.fetch(:excused, []),
           computed_at: now
         }
       end

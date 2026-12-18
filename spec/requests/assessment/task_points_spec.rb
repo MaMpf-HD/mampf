@@ -1783,6 +1783,123 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
     end
   end
 
+  describe "exemption on a sheet or a test" do
+    let!(:row) do
+      create(:assessment_participation, assessment: assessment, user: student,
+                                        tutorial: tutorial)
+    end
+
+    before { Timecop.travel(3.hours.from_now) }
+
+    after { Timecop.return }
+
+    context "as the teacher" do
+      before { sign_in teacher }
+
+      it "excuses somebody who handed nothing in, and takes that back" do
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"),
+              params: { note: "certificate" }, as: :turbo_stream
+
+        expect(row.reload).to have_attributes(status: "exempt", note: "certificate")
+        expect(response.body).to include("points-participation-row-#{row.id}")
+        expect(response.body).to include(I18n.t("assessment.grading_exam.remove_exempt"))
+
+        patch remove_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to have_attributes(status: "pending", note: nil)
+      end
+
+      it "excuses somebody whose team has no file" do
+        team = Submission.new(assignment: assignment, tutorial: tutorial)
+        team.user_submission_joins.build(user: student)
+        team.save!
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to be_exempt
+      end
+
+      it "refuses to excuse somebody who handed in" do
+        row.update!(submitted_at: 1.day.ago)
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(row.reload).to be_pending
+      end
+
+      it "excuses somebody from a test" do
+        test = create(:assignment, lecture: lecture, kind: :test,
+                                   deadline: Time.zone.now.end_of_week)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(test_row.reload).to be_exempt
+      end
+
+      it "records an excused test with a passing threshold as excused, not passed" do
+        test = create(:assignment, lecture: lecture, kind: :test, passing_points: 5,
+                                   deadline: Time.zone.now.end_of_week)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        record = StudentPerformance::Record.find_by(lecture: lecture, user: student)
+        expect(record.tests_excused_ids).to eq([test.id])
+        expect(record.tests_passed_ids).to eq([])
+        expect(response.body).to include(I18n.t("assessment.test.verdict.excused"))
+      end
+
+      it "refuses while the hand-in for the sheet is still open" do
+        assignment.update!(deadline: 1.day.from_now)
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.sheet_not_yet_closed"))
+        expect(row.reload).to be_pending
+      end
+
+      it "refuses before the test week has begun" do
+        test = create(:assignment, lecture: lecture, kind: :test,
+                                   deadline: Time.zone.now.end_of_week)
+        test.update!(test_week: 2.weeks.from_now.to_date.beginning_of_week.iso8601)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.test_not_yet_open"))
+        expect(test_row.reload).to be_pending
+      end
+
+      it "leaves the exemption of somebody who has left the course as it was" do
+        row.update!(status: :exempt)
+        lecture_membership.exclude!(by: student)
+
+        patch remove_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.left_lecture_frozen"))
+        expect(row.reload).to be_exempt
+      end
+    end
+
+    it "keeps a tutor from excusing" do
+      tutorial.tutors << tutor
+      sign_in tutor
+
+      patch mark_as_exempt_path(row, grading_scope_type: "tutorial"), as: :turbo_stream
+
+      expect(response).to redirect_to(root_path)
+      expect(row.reload).to be_pending
+    end
+  end
+
   describe "absence and exemption on an exam" do
     let(:exam) { create(:exam, lecture: lecture) }
     let(:exam_assessment) { create(:assessment, :with_points, assessable: exam) }
