@@ -861,12 +861,13 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       expect(result.standing.past_tests_without_threshold).to eq(1)
     end
 
-    it "counts an absence as failed and an excused test as passed" do
+    it "counts an absence as failed and an excused test as excused" do
       participate(create_test(passing_points: 5), status: :absent)
       participate(create_test(passing_points: 5, title: "Test 2"), status: :exempt)
 
       expect(result.standing.tests_failed).to eq(1)
-      expect(result.standing.tests_passed).to eq(1)
+      expect(result.standing.tests_excused).to eq(1)
+      expect(result.standing.tests_passed).to eq(0)
     end
 
     it "counts no result the reader cannot see yet" do

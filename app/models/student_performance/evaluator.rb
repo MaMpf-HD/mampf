@@ -1,13 +1,14 @@
 module StudentPerformance
   class Evaluator
     # Criteria that are open rather than missed: nobody can be judged on them yet.
-    UNDECIDED = [:pending, :ungraded, :not_measurable].freeze
+    # `:excused`: too few tests are passed, but only because of the excused ones.
+    UNDECIDED = [:pending, :ungraded, :not_measurable, :excused].freeze
 
     POINTS_DEFERRALS = [:points_not_due, :points_pending,
                         :points_not_measurable].freeze
 
     DEFERRAL_REASONS = ([:assignments_incomplete] + POINTS_DEFERRALS +
-                        [:tests_open, :achievements_ungraded]).freeze
+                        [:tests_open, :tests_excused, :achievements_ungraded]).freeze
 
     Result = Struct.new(:proposed_status, :details, keyword_init: true) do
       def verdict_deferral_reasons
@@ -29,7 +30,8 @@ module StudentPerformance
         missed = []
         missed << points_criterion if !details[:meets_points] &&
                                       points_criterion_deferral.nil?
-        missed << :tests if !details[:meets_tests] && !details[:tests_open]
+        missed << :tests if !details[:meets_tests] && !details[:tests_open] &&
+                            !details[:tests_excused]
         missed << :achievements if !details[:meets_achievements] && !details[:achievements_ungraded]
         missed
       end
@@ -78,6 +80,7 @@ module StudentPerformance
           points_outstanding: outstanding_points(record).positive?,
           meets_tests: tests == :met,
           tests_open: tests == :pending,
+          tests_excused: tests == :excused,
           meets_achievements: achievements == :met,
           achievements_ungraded: achievements == :ungraded
         }.merge(deferral_amounts(record)).merge(test_amounts(record))
@@ -131,8 +134,12 @@ module StudentPerformance
         return :met unless rule.tests_criterion?
 
         passed = tests_passed(record)
-        return :met if passed >= rule.min_tests_passed
-        return :pending if passed + tests_open(record) >= rule.min_tests_passed
+        needed = rule.min_tests_passed
+        return :met if passed >= needed
+
+        reachable = passed + tests_open(record)
+        return :pending if reachable >= needed
+        return :excused if reachable + tests_excused(record) >= needed
 
         :not_met
       end
@@ -140,16 +147,21 @@ module StudentPerformance
       def test_amounts(record)
         return {} unless rule.tests_criterion?
 
-        { tests_passed: tests_passed(record), tests_still_open: tests_open(record) }
+        { tests_passed: tests_passed(record), tests_still_open: tests_open(record),
+          tests_excused_count: tests_excused(record) }
       end
 
       def tests_passed(record)
         record.tests_passed_among(pass_fail_test_ids)
       end
 
+      def tests_excused(record)
+        record.tests_excused_among(pass_fail_test_ids)
+      end
+
       def tests_open(record)
         pass_fail_test_ids.size - tests_passed(record) -
-          record.tests_failed_among(pass_fail_test_ids)
+          record.tests_failed_among(pass_fail_test_ids) - tests_excused(record)
       end
 
       # Raises instead of counting no tests, which would make every student

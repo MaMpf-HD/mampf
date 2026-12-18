@@ -65,9 +65,9 @@ RSpec.describe(SheetRowComponent, type: :component) do
       expect(failed).to include(passing(:failed))
     end
 
-    it "says that an excused test counts as passed" do
+    it "says that a test was excused" do
       content = render_state(:exempt, kind_test?: true, passing_points: 5,
-                                      test_verdict: :passed)
+                                      test_verdict: :excused)
 
       expect(content).to include(I18n.t("submission.hub.passing.excused"))
     end

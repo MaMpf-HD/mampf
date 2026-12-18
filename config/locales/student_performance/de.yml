@@ -45,7 +45,7 @@ de:
         tests_hint_apart: 'Testpunkte zählen in dieser Veranstaltung nicht zu den Zahlen unter „Bisher korrigiert“. Der Prozentwert in dieser Gruppe ist der Anteil in den Tests allein, gleich gerechnet.'
         test_share: "Anteil in den Tests"
         tests_passed: "best."
-        tests_passed_hint: "Bestandene Tests, von denen mit Bestehensgrenze. Mit Attest befreit zählt als bestanden."
+        tests_passed_hint: "Bestandene Tests, von denen mit Bestehensgrenze. Mit Attest entschuldigte zählen weder als bestanden noch als nicht bestanden."
         not_due_count: "%{count} noch nicht fällig"
         achievements: "Zusatzkriterien"
         assessments: "Bewertungen"
@@ -89,6 +89,7 @@ de:
         total_row: "Gesamt"
         test_passed: "bestanden"
         test_failed: "nicht bestanden"
+        test_excused: "entschuldigt"
         total_row_hint: "über alle Blätter des Semesters"
         total_row_hint_without_tests: "über alle Blätter des Semesters, ohne die Tests"
         last_computed: "Zuletzt berechnet vor %{time}."
@@ -139,7 +140,7 @@ de:
         tests_of:
           one: "von 1 Test mit Bestehensgrenze"
           other: "von %{count} Tests mit Bestehensgrenze"
-        tests_hint: "Leer lassen, wenn keine bestandenen Tests verlangt werden. Mit Attest befreit zählt als bestanden, abwesend als nicht bestanden."
+        tests_hint: "Leer lassen, wenn keine bestandenen Tests verlangt werden. Abwesend zählt als nicht bestanden. Mit Attest entschuldigt zählt weder so noch so; fehlen nur wegen entschuldigter Tests welche, entscheidest Du."
         tests_without_threshold:
           one: "1 Test hat keine Bestehensgrenze und zählt nicht mit."
           other: "%{count} Tests haben keine Bestehensgrenze und zählen nicht mit."
@@ -194,6 +195,7 @@ de:
           other: "%{count} noch nicht bewertet"
         points_not_measurable: "Keine Punkte zu messen"
         tests_open: "Tests: %{passed} bestanden, %{open} noch offen"
+        tests_excused: "Tests: %{passed} bestanden, %{excused} entschuldigt - Deine Entscheidung"
         achievements_ungraded: "Zusatzkriterium noch nicht bewertet"
       missed:
         points: "Schwelle nicht erreicht"
@@ -214,6 +216,7 @@ de:
         tests_check: "Test-Prüfung"
         tests_passed: "Bestandene Tests"
         tests_still_open: "Noch offene Tests"
+        tests_excused: "Entschuldigte Tests"
         no_achievements_required: "Die aktuelle Regel erfordert keine Zusatzkriterien."
         info: "Dieser Vorschlag ist nur eine Ansicht; entschieden wird unter Prüfungszulassungen."
     certifications:

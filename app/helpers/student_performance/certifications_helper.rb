@@ -55,6 +55,10 @@ module StudentPerformance
         t("student_performance.evaluator.deferral.tests_open",
           passed: proposal.details[:tests_passed],
           open: proposal.details[:tests_still_open])
+      when :tests_excused
+        t("student_performance.evaluator.deferral.tests_excused",
+          passed: proposal.details[:tests_passed],
+          excused: proposal.details[:tests_excused_count])
       else
         t("student_performance.evaluator.deferral.#{reason}")
       end
