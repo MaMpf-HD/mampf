@@ -62,8 +62,7 @@ gem "sidekiq-cron", "~> 2.3"
 gem "sprockets-rails", "~>3.5"
 gem "streamio-ffmpeg", "~> 3.0"
 gem "terser", "~> 1.2" # Ruby wrapper for UglifyJS JavaScript compressor
-gem "thredded", git: "https://github.com/thredded/thredded.git",
-                ref: "483dc61262f94a1eac2bfee63d096e7ccbc40076"
+gem "thredded", "~> 2.1"
 gem "thredded-markdown_katex",
     git: "https://github.com/thredded/thredded-markdown_katex.git",
     ref: "e2830bdb40880018a0e59d2b82c94b0a9f237365"
