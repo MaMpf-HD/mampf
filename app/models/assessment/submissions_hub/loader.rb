@@ -97,7 +97,7 @@ module Assessment
               Submission.joins(:user_submission_joins)
                         .where(user_submission_joins: { user_id: user.id },
                                assignment_id: assignments.map(&:id))
-                        .includes(:users, tutorial: :tutors)
+                        .includes(:users, :uploaded_by, tutorial: :tutors)
                         .index_by(&:assignment_id)
             end
         end

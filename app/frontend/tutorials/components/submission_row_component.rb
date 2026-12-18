@@ -279,6 +279,12 @@ class SubmissionRowComponent < ViewComponent::Base
     end
   end
 
+  def uploaded_by_info
+    t("assessment.grading_tutorial.uploaded_by_tutor",
+      tutor: @submission.uploaded_by.tutorial_name,
+      time: l(@submission.created_at, format: :file_time))
+  end
+
   def late_submission_info(submission, tutorial)
     uploaded_at = submission.last_modification_by_users_at || submission.created_at
     text = t("assessment.task_points.late_submission",

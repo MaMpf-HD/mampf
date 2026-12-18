@@ -93,6 +93,7 @@ module Assessment
       def save_hand_in!
         ActiveRecord::Base.transaction do
           @submission.accepted = true
+          @submission.uploaded_by = current_user
           if @submission.new_record?
             @submission.user_submission_joins.build(user: @participation.user,
                                                     added_by: current_user)

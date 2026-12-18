@@ -1,6 +1,8 @@
 class Submission < ApplicationRecord
   belongs_to :tutorial
   belongs_to :assignment
+  # The tutor who put the file up for the team; nil where the team did.
+  belongs_to :uploaded_by, class_name: "User", optional: true, inverse_of: false
 
   has_many :user_submission_joins, dependent: :destroy
   has_many :users, through: :user_submission_joins

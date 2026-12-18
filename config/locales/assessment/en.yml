@@ -382,6 +382,7 @@ en:
       hand_in_uploaded: 'Hand-in of %{name} uploaded.'
       hand_in_upload_refused: 'No hand-in can be uploaded for this row.'
       hand_in_exists: 'There already is a hand-in for this sheet.'
+      uploaded_by_tutor: 'Uploaded by %{tutor} on %{time}, received another way.'
       held_by: 'Hand-in held by %{tutorial}'
       test_not_yet_open: 'The test week has not begun yet.'
       record_first: 'Record the hand-in first'

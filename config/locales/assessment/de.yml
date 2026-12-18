@@ -382,6 +382,7 @@ de:
       hand_in_uploaded: 'Abgabe von %{name} hochgeladen.'
       hand_in_upload_refused: 'Für diese Zeile lässt sich keine Abgabe hochladen.'
       hand_in_exists: 'Für dieses Blatt gibt es schon eine Abgabe.'
+      uploaded_by_tutor: 'Am %{time} von %{tutor} hochgeladen, auf anderem Weg erhalten.'
       held_by: 'Abgabe bei %{tutorial}'
       test_not_yet_open: 'Die Testwoche hat noch nicht begonnen.'
       record_first: 'Vermerke zuerst die Abgabe'

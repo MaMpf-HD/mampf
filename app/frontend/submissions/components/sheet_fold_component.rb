@@ -126,6 +126,14 @@ class SheetFoldComponent < ViewComponent::Base
     l(at, format: :file_time)
   end
 
+  # A file a tutor put up for the team, having received it another way.
+  def uploaded_by_line
+    tutor = submission&.uploaded_by
+    return unless tutor
+
+    t("submission.hub.fold.uploaded_by", tutor: tutor.tutorial_name)
+  end
+
   # Two links, often the same filename: what tells them apart is the word in
   # front, and that word has to be in the link's own name as well.
   def manuscript_reader_label

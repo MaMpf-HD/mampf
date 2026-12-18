@@ -3051,6 +3051,7 @@ de:
           one: "Deine KorrektorIn:"
           other: "Deine KorrektorInnen:"
         corrector_tutorial: "Tutorium %{tutorial}"
+        uploaded_by: "hochgeladen von %{tutor}"
         team_code: >
           Fehlt jemand in Deinem Team? Mit diesem Code kommt die Person noch
           dazu, solange das Team nicht bewertet ist:

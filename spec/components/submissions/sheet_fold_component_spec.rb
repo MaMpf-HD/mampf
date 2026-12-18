@@ -11,11 +11,12 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                                       max_points: max_points)
   end
 
-  def handed_in_file(manuscript: nil, correction: nil, at: nil)
+  def handed_in_file(manuscript: nil, correction: nil, at: nil, uploaded_by: nil)
     instance_double(Submission, manuscript_filename: manuscript,
                                 correction_filename: correction,
                                 last_modification_by_users_at: at,
-                                created_at: at, to_param: "a-submission")
+                                created_at: at, to_param: "a-submission",
+                                uploaded_by: uploaded_by)
   end
 
   def sheet_defaults
@@ -376,6 +377,21 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     end
   end
 
+  # The mail said so; the page says it too.
+  it "names the tutor who put the file up for the student" do
+    tutor = instance_double(User, tutorial_name: "Alan Turing")
+    content = render_fold(:awaiting_marks,
+                          submission: handed_in_file(manuscript: "h.pdf", uploaded_by: tutor))
+
+    expect(content).to include(I18n.t("submission.hub.fold.uploaded_by", tutor: "Alan Turing"))
+  end
+
+  it "names nobody where the student uploaded it" do
+    content = render_fold(:awaiting_marks, submission: handed_in_file(manuscript: "h.pdf"))
+
+    expect(content).not_to include("uploaded by")
+  end
+
   describe "who marked it" do
     let(:ada) { instance_double(User, tutorial_name: "Ada", email: "ada@example.com") }
     let(:bob) { instance_double(User, tutorial_name: "Bob", email: "bob@example.com") }
@@ -389,7 +405,7 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                                   correction_filename: "c.pdf",
                                   last_modification_by_users_at: nil,
                                   created_at: nil, to_param: "a-submission",
-                                  tutorial: tutorial)
+                                  tutorial: tutorial, uploaded_by: nil)
     end
 
     def render_marked_in(tutorial, visible: true)

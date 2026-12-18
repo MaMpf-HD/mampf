@@ -50,7 +50,7 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
 
     submission = Submission.sole
     expect(submission).to have_attributes(users: [student], tutorial: tutorial,
-                                          accepted: true)
+                                          accepted: true, uploaded_by: tutor)
     expect(submission.manuscript).to be_present
     expect(row.reload.submitted_at).to be_present
     expect(response.body).to include('target="marking-table"')
