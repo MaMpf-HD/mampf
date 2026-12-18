@@ -9,9 +9,7 @@ export default class extends Controller {
     "totalPoints",
   ];
 
-  // Sorting the table moves the row, which disconnects and reconnects it;
-  // what was saved and what is typed stay as they were. A row the server
-  // draws anew is a new element and starts from here.
+  // Sorting the table reconnects the row; the original values must stay.
   connect() {
     if (this.connectedBefore) return;
     this.connectedBefore = true;

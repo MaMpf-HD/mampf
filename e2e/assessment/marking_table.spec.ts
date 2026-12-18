@@ -517,7 +517,6 @@ test.describe("marking table", () => {
     await note.hover();
   });
 
-  // Tests written in the lecture come back as one alphabetical pile.
   test("sorts the lecture's table by last name and keeps it so", async ({
     factory,
     teacher,
@@ -567,8 +566,6 @@ test.describe("marking table", () => {
     await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
   });
 
-  // Sorting moves the rows; what was typed and not saved must survive it, and
-  // a row drawn anew under another id must keep its place.
   test("keeps typed points and a redrawn row's place when sorting", async ({
     factory,
     teacher,
@@ -600,7 +597,7 @@ test.describe("marking table", () => {
     const names = pane.getByRole("row").filter({ hasText: /Zander|Brandt/ });
     const ben = pane.getByRole("row", { name: /Ben Brandt/ });
 
-    // The first paper hand-in draws the row anew, under the participation's id.
+    // This replaces the row by one with another id.
     await ben.getByRole("link", { name: "Record a hand-in on paper or by other means" }).click();
     await expect(ben.getByText("Pending Grading")).toBeVisible();
 
@@ -615,7 +612,6 @@ test.describe("marking table", () => {
     await expect(ben.getByText("Reviewed")).toBeVisible();
   });
 
-  // Sorting starts the pages over, so the first page is the start of the pile.
   test("cuts the lecture's table into pages in the order it is sorted", async ({
     factory,
     teacher,
@@ -623,7 +619,7 @@ test.describe("marking table", () => {
     const { lecture } = await createAssessedAssignment(
       factory, teacher.user.id, "Test 1", ["expired"],
     );
-    // Twelve people; the second group holds the start of the alphabet.
+    // The second tutorial has the names from the start of the alphabet.
     const lastNames = ["Moll", "Nagel", "Ott", "Pohl", "Quast", "Rau",
       "Abel", "Berg", "Cramer", "Dorn", "Eck", "Fink"];
     const groups: number[] = [];

@@ -715,8 +715,6 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
     end
   end
 
-  # Tests written in the lecture come back as one alphabetical pile; the
-  # table can be sorted to match it, across all groups.
   describe "the order by name" do
     let(:component) { described_class.new(assignment: assignment, grading_scope: lecture) }
     let(:other_tutorial) { create(:tutorial, lecture: lecture) }
@@ -735,8 +733,6 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
       expect(component.name_ranks.values_at(ada.id, ben.id, zoe.id)).to eq([0, 1, 2])
     end
 
-    # The rows name their people and the table holds the ranks, so a row
-    # the server draws anew later still finds its place.
     it "names the people on the rows and their ranks on the table" do
       allow(vc_test_controller).to receive(:current_user).and_return(lecture.teacher)
       ben = member(tutorial, "Ben", "Brandt")

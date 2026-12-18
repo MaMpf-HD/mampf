@@ -3,16 +3,8 @@ import { Controller } from "@hotwired/stimulus";
 const LAST = Number.MAX_SAFE_INTEGER;
 
 /**
- * Switches the marking table between its own order, group by group, and one
- * by last name across all groups - for tests written in the lecture, whose
- * sheets come back as one alphabetical pile.
- *
- * A row names its people in `data-sort-users`; the table knows where each of
- * them stands by name. A team stands where its first member by name does.
- * The table's own order is read when it arrives, by the row's first person,
- * so a row the server draws anew - under another id after a paper hand-in,
- * or with another member - keeps its place. The choice is kept per table,
- * so a redrawn table comes back the way it was left.
+ * Sorts the marking table by tutorial or by last name. Positions are looked up
+ * by user id, because a Turbo Stream can replace a row by one with another id.
  */
 export default class extends Controller {
   static targets = ["body", "toggle"];
@@ -29,7 +21,6 @@ export default class extends Controller {
     document.removeEventListener("turbo:before-cache", this.beforeCache);
   }
 
-  // The pages are cut anew from the first one, in the new order.
   toggle() {
     this.apply(!this.byName);
     this.store(this.byName);
@@ -42,8 +33,8 @@ export default class extends Controller {
     this.updateToggle();
   }
 
-  // A page Turbo keeps for the back button is kept in the table's own order,
-  // which is what the next visit reads as that order.
+  // Turbo must cache the page sorted by tutorial, as connect() reads that order
+  // from the rows.
   arrange(byName) {
     const place = byName ? row => this.nameRank(row) : row => this.groupRank(row);
     this.rows()
@@ -96,7 +87,7 @@ export default class extends Controller {
       window.localStorage.setItem(this.keyValue, byName ? "name" : "group");
     }
     catch {
-      // Private windows may refuse storage; the order then lasts for the page.
+      // Without storage the order is not remembered.
     }
   }
 }

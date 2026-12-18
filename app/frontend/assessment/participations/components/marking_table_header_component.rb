@@ -9,9 +9,7 @@ class MarkingTableHeaderComponent < ViewComponent::Base
   # About two lines of a task column's heading.
   TASK_LABEL_LENGTH = 20
 
-  # `sortable_names` turns the name heading into a switch between the
-  # table's own order and an alphabetical one; marking_sort.controller.js
-  # does the sorting.
+  # `sortable_names` adds the button that marking_sort.controller.js needs.
   def initialize(assessable:, layout:, sortable_names: false)
     @assessable = assessable
     @layout = layout

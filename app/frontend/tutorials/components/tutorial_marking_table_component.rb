@@ -188,16 +188,13 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @assignment&.assessment&.persisted_tasks || []
   end
 
-  # Where everybody in the table stands alphabetically, by last name as the
-  # database sorts it - Ruby folds accents differently. One query for the
-  # table; the rows name their people, and the browser looks them up here,
-  # so a row the server draws anew later still finds its place.
+  # Maps user ids to their position by last name. The database sorts them,
+  # because Ruby treats accents differently.
   def name_ranks
     @name_ranks ||= User.where(id: listed_user_ids).by_last_name.ids
                         .each_with_index.to_h
   end
 
-  # The order is remembered per sheet and per table.
   def sort_key
     scope = @tutorial ? "tutorial-#{@tutorial.id}" : "lecture"
     "marking-order-#{@assignment.id}-#{scope}"
