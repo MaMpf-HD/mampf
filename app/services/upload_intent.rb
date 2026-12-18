@@ -8,7 +8,10 @@ class UploadIntent
   HEADER = "HTTP_X_UPLOAD_INTENT".freeze
   # Every SubmissionUploader intent asks :upload_manuscript, whatever action
   # the minting form names, so the upload needs the hand-in's tutorial seat.
-  UPLOADER_ACTIONS = { "SubmissionUploader" => :upload_manuscript }.freeze
+  # The one exception is a tutor's upload on a student's behalf, which a form
+  # has to name and which asks an ability of its own.
+  UPLOADER_ACTIONS = { "SubmissionUploader" => [:upload_manuscript,
+                                                :upload_for_student] }.freeze
 
   attr_reader :user_id, :uploader, :target_type, :target_id, :attributes, :action
 
@@ -20,8 +23,16 @@ class UploadIntent
           id: target&.id,
           attributes: authorizing_attributes(target)
         },
-        action: UPLOADER_ACTIONS[uploader_class.name] || action ||
+        action: fixed_action(uploader_class, action) || action ||
                 default_action(target)).token
+  end
+
+  # The first action an uploader allows, unless the form named another of them.
+  def self.fixed_action(uploader_class, action)
+    allowed = UPLOADER_ACTIONS[uploader_class.name]
+    return unless allowed
+
+    allowed.include?(action&.to_sym) ? action.to_sym : allowed.first
   end
 
   def self.parse(token)

@@ -640,6 +640,46 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
     end
   end
 
+  # A hand-in that reached the tutor by e-mail goes up from the row, once the
+  # students can no longer upload it themselves.
+  describe "the upload on a student's behalf" do
+    let(:offer) { I18n.t("assessment.grading_tutorial.upload_hand_in") }
+
+    before do
+      participation.update!(submitted_at: nil)
+      allow(vc_test_controller).to receive(:current_user).and_return(tutor)
+    end
+
+    it "is offered to the group's tutor once the grace period is over" do
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).to include(offer)
+    end
+
+    it "is not offered while the students can still upload" do
+      render_inline(component_tutor)
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered on a test" do
+      test = create(:assignment, :expired, lecture: lecture, kind: :test)
+      row = create(:assessment_participation, assessment: test.assessment, user: student,
+                                              tutorial: tutorial)
+      render_inline(described_class.new(participation: row, assessment: test.assessment,
+                                        grading_scope: tutorial))
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered for somebody who has left the lecture" do
+      create(:lecture_membership, user: student, lecture: lecture).exclude!(by: student)
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+  end
+
   def helpers_time_ago(time)
     ActionController::Base.helpers.time_ago_in_words(time)
   end

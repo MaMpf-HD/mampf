@@ -75,6 +75,21 @@ RSpec.describe(UploadIntent) do
                                                assignment_id: assignment.id)
     end
 
+    # Any other action a form names would ask a weaker question.
+    it "keeps a hand-in upload to the two actions that ask for a seat or a group" do
+      assignment = create(:assignment, :with_lecture)
+      mint = lambda do |action|
+        described_class.parse(
+          described_class.mint(user: user, uploader_class: SubmissionUploader,
+                               target: Submission.new(assignment: assignment),
+                               action: action)
+        ).action
+      end
+
+      expect(mint.call(:upload_for_student)).to eq(:upload_for_student)
+      expect(mint.call(:update)).to eq(:upload_manuscript)
+    end
+
     it "is nothing at all once the schema has moved on" do
       intent = described_class.parse(
         described_class.mint(user: user, uploader_class: SubmissionUploader,

@@ -103,6 +103,26 @@ const CONFIG = {
       return true;
     },
   },
+  // A tutor's upload on a student's behalf takes what the sheet takes, which
+  // the form names.
+  "hand-in": {
+    autoProceed: true,
+    onFileAdded(controller) {
+      controller.disableSubmitButton();
+    },
+    onSuccess(controller, response) {
+      if (Number(response.metadata.size) === 0) {
+        controller.showError(controller.emptyFileMessageValue);
+        return false;
+      }
+
+      controller.metadataTarget.textContent
+        = `${response.metadata.filename} (${formatBytes(response.metadata.size)})`;
+      controller.show(controller.metadataTarget, "inline");
+      controller.enableSubmitButton();
+      return true;
+    },
+  },
   "bulk-correction": {
     autoProceed: true,
     allowMultipleFiles: true,
@@ -147,6 +167,7 @@ export default class extends Controller {
     pagesLabel: String,
     maxFileSize: Number,
     intent: String,
+    fileTypes: Array,
   };
 
   connect() {
@@ -167,7 +188,9 @@ export default class extends Controller {
       autoProceed: false,
       hideUploadButton: this.autoUpload,
       allowMultipleFiles: this.config.allowMultipleFiles,
-      allowedFileTypes: this.config.allowedFileTypes,
+      allowedFileTypes: this.fileTypesValue.length
+        ? this.fileTypesValue
+        : this.config.allowedFileTypes,
       maxFileSize: this.maxFileSizeValue,
       intent: this.intentValue,
       note: this.noteValue || null,

@@ -145,6 +145,29 @@ RSpec.describe(UploadEndpointAuthorization) do
                                                 user: user)).to be(true)
     end
 
+    # A tutor has no seat as a student, so only the action named for them
+    # lets the file through - and only after the grace period.
+    it "lets a tutor upload for a student of their group after the grace period" do
+      tutorial = create(:tutorial, :with_tutor_by_id, tutor_id: user.id)
+      sheet = create(:assignment, lecture: tutorial.lecture, deadline: 1.day.from_now)
+      upload = lambda do |action|
+        intent(uploader_class: SubmissionUploader, action: action,
+               target: Submission.new(assignment: sheet, tutorial: tutorial))
+      end
+      allowed = lambda do |action|
+        described_class.intent_authorized?(intent: upload.call(action),
+                                           uploader_class: SubmissionUploader,
+                                           user: user.reload)
+      end
+
+      expect(allowed.call(:upload_for_student)).to be(false)
+
+      sheet.update_columns(deadline: 3.days.ago) # rubocop:disable Rails/SkipsModelValidations
+
+      expect(allowed.call(:upload_for_student)).to be(true)
+      expect(allowed.call(nil)).to be(false)
+    end
+
     it "asks the target whether the user may still do what the form offered" do
       aimed = intent(target: medium)
 

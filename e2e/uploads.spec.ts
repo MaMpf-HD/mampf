@@ -183,6 +183,44 @@ test.describe("uploading through Uppy", () => {
       await expect(page.getByText('Please press "Upload" and then "Save"')).toBeHidden();
     });
 
+  // A hand-in that reached the tutor by e-mail, put up for the student.
+  test("a hand-in on a student's behalf, once the grace period is over",
+    async ({ factory, student, tutor: { page, user } }) => {
+      const lecture = await factory.create("lecture", ["released_for_all"]);
+      const assignment = await factory.create("assignment", ["expired"], {
+        lecture_id: lecture.id,
+      });
+      const tutorial = await factory.create("tutorial", ["with_tutor_by_id"], {
+        lecture_id: lecture.id, tutor_id: user.id, title: "Mo 10",
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.user.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: tutorial.id, user_id: student.user.id,
+      });
+      // The backfill worker would seed the row a minute after the grace
+      // period; it does not run here.
+      const assessment = await assignment.__call("assessment");
+      await factory.create("assessment_participation", [], {
+        assessment_id: assessment.id, user_id: student.user.id, tutorial_id: tutorial.id,
+      });
+
+      await page.goto(`/lectures/${lecture.id}/tutorials`);
+      await page.getByRole("link", { name: "Upload a hand-in received another way" }).click();
+
+      const form = "form[action*='hand_in_upload']";
+      await attachToUploadArea(page, form, "e2e/files/manuscript.pdf");
+      await expect(page.locator(`${form} [data-uppy-upload-target='metadata']`))
+        .toContainText("manuscript.pdf");
+
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+
+      await expect(page.getByText(/Hand-in of .* uploaded\./)).toBeVisible();
+      await expect(page.getByRole("link", { name: "Download hand-in" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Upload correction" })).toBeVisible();
+    });
+
   test("a correction, once the deadline has passed",
     async ({ factory, student, tutor: { page, user } }) => {
       const lecture = await factory.create("lecture", ["released_for_all"]);
