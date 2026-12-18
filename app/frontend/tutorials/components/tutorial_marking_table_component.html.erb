@@ -124,6 +124,11 @@
         <%= render partial: "assessment/participations/pager",
                    locals: { id: "marking-#{@assignment.id}", with_size: false } %>
       </div>
+
+      <% if grading_enabled? %>
+        <%= render partial: "assessment/participations/exempt_modal",
+                   locals: { title: exempt_modal_title } %>
+      <% end %>
     </div>
   <% else %>
     <div class="jumbotron mt-3">

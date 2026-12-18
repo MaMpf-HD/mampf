@@ -8,58 +8,64 @@
     <h5 class="mb-3"><%= t("assessment.distribution.title") %></h5>
     <div class="card mb-3">
       <div class="card-body pb-2">
-        <div class="position-relative" style="height: 160px; padding: 0 10px;">
-          <div class="d-flex align-items-end gap-1 h-100">
-            <% bins.each do |bin| %>
+        <div style="height: 160px; padding: 0 10px;">
+          <div class="position-relative h-100">
+            <div class="d-flex align-items-end h-100">
+              <% bins.each do |bin| %>
+                <div
+                  class="d-flex align-items-end h-100"
+                  style="flex: 0 0 <%= bin[:width_pct] %>%; padding: 0 2px;"
+                >
+                  <div
+                    class="rounded-top w-100"
+                    style="height: <%= bin[:height_pct] %>%;
+                              min-height: <%= bin[:min_height_px] %>px;
+                              background-color: #0d6efd;
+                              opacity: <%= bin[:count].zero? ? 0.25 : 1 %>;"
+                    title="<%= bin[:label] %> <%= t('assessment.distribution.points') %>: <%= bin[:count] %>"
+                    data-bs-toggle="tooltip"
+                  ></div>
+                </div>
+              <% end %>
+            </div>
+
+            <% threshold_markers.each do |marker| %>
               <div
-                class="flex-fill rounded-top"
-                style="height: <%= bin[:height_pct] %>%;
-                          min-height: <%= bin[:min_height_px] %>px;
-                          background-color: #0d6efd;
-                          opacity: <%= bin[:count].zero? ? 0.25 : 1 %>;"
-                title="<%= bin[:low] %>&ndash;<%= bin[:high] %> <%= t('assessment.distribution.points') %>: <%= bin[:count] %>"
-                data-bs-toggle="tooltip"
+                class="position-absolute"
+                style="left: <%= marker[:pct] %>%;
+                       top: 0; bottom: 0; width: 2px;
+                       background-color: <%= marker[:color] %>;
+                       opacity: 0.8;
+                       pointer-events: none;"
               ></div>
+
+              <span
+                class="position-absolute fw-bold small"
+                style="left: <%= marker[:pct] %>%;
+                       top: -2px;
+                       transform: translateX(-50%);
+                       color: <%= marker[:color] %>;
+                       font-size: 0.7rem;"
+                title="<%= marker[:points] %> <%= t('assessment.distribution.points') %>"
+              >
+                <%= marker[:label] %>
+              </span>
             <% end %>
           </div>
-
-          <% threshold_markers.each do |marker| %>
-            <div
-              class="position-absolute"
-              style="left: <%= marker[:pct] %>%;
-                     top: 0; bottom: 0; width: 2px;
-                     background-color: <%= marker[:color] %>;
-                     opacity: 0.8;
-                     pointer-events: none;"
-            ></div>
-
-            <span
-              class="position-absolute fw-bold small"
-              style="left: <%= marker[:pct] %>%;
-                     top: -2px;
-                     transform: translateX(-50%);
-                     color: <%= marker[:color] %>;
-                     font-size: 0.7rem;"
-              title="<%= marker[:points] %> <%= t('assessment.distribution.points') %>"
-            >
-              <%= marker[:label] %>
-            </span>
-          <% end %>
         </div>
 
-        <div
-          class="position-relative mt-1 mb-2"
-          style="height: 18px; padding: 0 10px;"
-        >
-          <% axis_tick_items.each do |tick| %>
-            <small
-              class="text-muted position-absolute"
-              style="font-size: 0.7rem;
-                     <%= tick[:style] %>"
-            >
-              <%= tick[:value] %>
-            </small>
-          <% end %>
+        <div class="mt-1 mb-2" style="padding: 0 10px;">
+          <div class="position-relative" style="height: 18px;">
+            <% axis_tick_items.each do |tick| %>
+              <small
+                class="text-muted position-absolute"
+                style="font-size: 0.7rem;
+                       <%= tick[:style] %>"
+              >
+                <%= tick[:value] %>
+              </small>
+            <% end %>
+          </div>
         </div>
 
         <div class="d-flex flex-wrap gap-3 text-muted small border-top pt-2">

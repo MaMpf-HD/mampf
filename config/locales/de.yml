@@ -2912,6 +2912,11 @@ de:
         condition_tests:
           one: "Mindestens 1 Test bestanden"
           other: "Mindestens %{count} Tests bestanden"
+        tests_excused:
+          one: "1 Test entschuldigt"
+          other: "%{count} Tests entschuldigt"
+        tests_lecturer_decides: >-
+          wegen entschuldigter Tests entscheidet Deine Dozentin oder Dein Dozent
         you_have_tests: "Du hast %{passed} von bisher %{settled}"
         tests_out_of_reach:
           one: >
@@ -3047,9 +3052,7 @@ de:
           Doch mit einem Team abgegeben? Mit dessen Code kommst Du noch dazu,
           solange das Team nicht bewertet ist; danach kann Dich Dein Tutor
           noch aufnehmen.
-        correctors:
-          one: "Deine KorrektorIn:"
-          other: "Deine KorrektorInnen:"
+        marked_by: "Korrigiert von"
         corrector_tutorial: "Tutorium %{tutorial}"
         team_code: >
           Fehlt jemand in Deinem Team? Mit diesem Code kommt die Person noch
@@ -3096,7 +3099,7 @@ de:
           other: "Bestehensgrenze: %{points} Punkte"
         passed: bestanden
         failed: nicht bestanden
-        excused: zählt als bestanden
+        excused: entschuldigt
       notes:
         grace_period: die Frist ist um, Du hast noch %{time}
         tutor_decides: nach der Frist abgegeben

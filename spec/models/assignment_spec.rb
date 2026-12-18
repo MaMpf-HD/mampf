@@ -291,8 +291,8 @@ RSpec.describe(Assignment, type: :model) do
       expect(verdict(:reviewed, 4.5)).to eq(:failed)
     end
 
-    it "counts an excused student as passed and an absent one as failed" do
-      expect(verdict(:exempt)).to eq(:passed)
+    it "counts an excused student as excused and an absent one as failed" do
+      expect(verdict(:exempt)).to eq(:excused)
       expect(verdict(:absent)).to eq(:failed)
     end
 
