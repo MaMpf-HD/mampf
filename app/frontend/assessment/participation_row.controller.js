@@ -9,7 +9,13 @@ export default class extends Controller {
     "totalPoints",
   ];
 
+  // Sorting the table moves the row, which disconnects and reconnects it;
+  // what was saved and what is typed stay as they were. A row the server
+  // draws anew is a new element and starts from here.
   connect() {
+    if (this.connectedBefore) return;
+    this.connectedBefore = true;
+
     this.originalPoints = this.hasPointInputTarget ? this.pointInputTargets.map(i => i.value) : null;
     this.originalGrade = this.hasGradeInputTarget ? this.gradeInputTarget.value : null;
     this.originalNote = this.hasNoteInputTarget ? this.noteInputTarget.value : null;

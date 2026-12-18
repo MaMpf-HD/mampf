@@ -190,15 +190,11 @@ class TutorialMarkingTableComponent < ViewComponent::Base
 
   # Where everybody in the table stands alphabetically, by last name as the
   # database sorts it - Ruby folds accents differently. One query for the
-  # table; the rows carry the number and the browser sorts by it.
+  # table; the rows name their people, and the browser looks them up here,
+  # so a row the server draws anew later still finds its place.
   def name_ranks
     @name_ranks ||= User.where(id: listed_user_ids).by_last_name.ids
                         .each_with_index.to_h
-  end
-
-  # A team stands where its first member by name does.
-  def team_rank(submission)
-    submission.users.filter_map { |user| name_ranks[user.id] }.min
   end
 
   # The order is remembered per sheet and per table.

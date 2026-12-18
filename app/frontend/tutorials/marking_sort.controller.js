@@ -7,20 +7,26 @@ const LAST = Number.MAX_SAFE_INTEGER;
  * by last name across all groups - for tests written in the lecture, whose
  * sheets come back as one alphabetical pile.
  *
- * The rows carry their place by name in `data-name-rank`. Both orders are read
- * once, when the table arrives: a row a stream redraws later keeps its id but
- * not its place. The choice is kept per table, so a redrawn table comes back
- * the way it was left.
+ * A row names its people in `data-sort-users`; the table knows where each of
+ * them stands by name. A team stands where its first member by name does.
+ * The table's own order is read when it arrives, by the row's first person,
+ * so a row the server draws anew - under another id after a paper hand-in,
+ * or with another member - keeps its place. The choice is kept per table,
+ * so a redrawn table comes back the way it was left.
  */
 export default class extends Controller {
   static targets = ["body", "toggle"];
-  static values = { key: String };
+  static values = { key: String, ranks: Object };
 
   connect() {
-    const rows = this.rows();
-    this.groupOrder = new Map(rows.map((row, index) => [row.id, index]));
-    this.nameOrder = new Map(rows.map(row => [row.id, Number.parseInt(row.dataset.nameRank, 10)]));
+    this.groupOrder = new Map(this.rows().map((row, index) => [this.firstUser(row), index]));
+    this.beforeCache = () => this.arrange(false);
+    document.addEventListener("turbo:before-cache", this.beforeCache);
     this.apply(this.stored());
+  }
+
+  disconnect() {
+    document.removeEventListener("turbo:before-cache", this.beforeCache);
   }
 
   // The pages are cut anew from the first one, in the new order.
@@ -32,12 +38,36 @@ export default class extends Controller {
 
   apply(byName) {
     this.byName = byName;
-    const order = byName ? this.nameOrder : this.groupOrder;
-    const place = row => (Number.isInteger(order.get(row.id)) ? order.get(row.id) : LAST);
+    this.arrange(byName);
+    this.updateToggle();
+  }
+
+  // A page Turbo keeps for the back button is kept in the table's own order,
+  // which is what the next visit reads as that order.
+  arrange(byName) {
+    const place = byName ? row => this.nameRank(row) : row => this.groupRank(row);
     this.rows()
       .sort((a, b) => place(a) - place(b))
       .forEach(row => this.bodyTarget.appendChild(row));
-    this.updateToggle();
+  }
+
+  nameRank(row) {
+    const ranks = this.users(row)
+      .map(user => this.ranksValue[user])
+      .filter(rank => Number.isInteger(rank));
+    return ranks.length ? Math.min(...ranks) : LAST;
+  }
+
+  groupRank(row) {
+    return this.groupOrder.get(this.firstUser(row)) ?? LAST;
+  }
+
+  users(row) {
+    return (row.dataset.sortUsers || "").split(" ").filter(Boolean);
+  }
+
+  firstUser(row) {
+    return this.users(row)[0];
   }
 
   updateToggle() {

@@ -5,7 +5,7 @@
   data-controller="participation-row"
   data-row-id="<%= @participation.id %>"
   data-row-target-type="participation"
-  data-name-rank="<%= @name_rank %>"
+  data-sort-users="<%= @user.id %>"
   <% if tasks? %>
     data-action="dirty->marking-table#rowDirty clean->marking-table#rowClean"
     data-marking-table-target="row"

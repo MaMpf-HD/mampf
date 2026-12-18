@@ -736,12 +736,16 @@ RSpec.describe(TutorialMarkingTableComponent, type: :component) do
       expect(component.name_ranks.values_at(ada.id, ben.id, zoe.id)).to eq([0, 1, 2])
     end
 
-    it "puts the rank on the rows and the switch in the heading" do
+    # The rows name their people and the table holds the ranks, so a row
+    # the server draws anew later still finds its place.
+    it "names the people on the rows and their ranks on the table" do
       allow(vc_test_controller).to receive(:current_user).and_return(lecture.teacher)
-      member(tutorial, "Ben", "Brandt")
+      ben = member(tutorial, "Ben", "Brandt")
       render_inline(component)
 
-      expect(rendered_content).to include('data-name-rank="0"')
+      expect(rendered_content).to include(%(data-sort-users="#{ben.id}"))
+      expect(rendered_content)
+        .to include(%(data-marking-sort-ranks-value="{&quot;#{ben.id}&quot;:0}"))
       expect(rendered_content).to include("marking-sort")
       expect(rendered_content).to include('data-action="marking-sort#toggle"')
     end

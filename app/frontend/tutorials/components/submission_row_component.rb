@@ -3,11 +3,9 @@ class SubmissionRowComponent < ViewComponent::Base
   # non-submitters, read once for the whole page; a row rendered on its own
   # reads them itself.
   # rubocop:disable Metrics/ParameterLists
-  # `name_rank` places the row when the table is sorted by name.
   def initialize(submission:, assignment:, grading_scope:, participations: nil,
-                 addable_members: nil, member_tutorials: nil, name_rank: nil)
+                 addable_members: nil, member_tutorials: nil)
     super()
-    @name_rank = name_rank
     @submission = submission
     @tutorial = @submission.tutorial
     @assessment = assignment&.assessment

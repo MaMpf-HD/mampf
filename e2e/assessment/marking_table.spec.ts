@@ -567,6 +567,54 @@ test.describe("marking table", () => {
     await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
   });
 
+  // Sorting moves the rows; what was typed and not saved must survive it, and
+  // a row drawn anew under another id must keep its place.
+  test("keeps typed points and a redrawn row's place when sorting", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture, assessmentId } = await createAssessedAssignment(
+      factory, teacher.user.id, "Problem Set 1", ["expired"],
+    );
+    await addTask(factory, assessmentId, "Warm-up", 10);
+    const people: [string, string][] = [["Zoe", "Zander"], ["Ben", "Brandt"]];
+    const tutorial = await factory.create("tutorial", [], {
+      lecture_id: lecture.id, title: "Monday group",
+    });
+    for (const [first, last] of people) {
+      const student = await factory.create("confirmed_user", [], {
+        first_name: first, last_name: last, name_in_tutorials: `${first} ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: tutorial.id, user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    await dashboard.open("Problem Set 1");
+    await dashboard.tab("Points").click();
+    const pane = dashboard.pane;
+    const names = pane.getByRole("row").filter({ hasText: /Zander|Brandt/ });
+    const ben = pane.getByRole("row", { name: /Ben Brandt/ });
+
+    // The first paper hand-in draws the row anew, under the participation's id.
+    await ben.getByRole("link", { name: "Record a hand-in on paper or by other means" }).click();
+    await expect(ben.getByText("Pending Grading")).toBeVisible();
+
+    await ben.getByRole("spinbutton").fill("7");
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(names).toHaveText([/Brandt/, /Zander/]);
+    await pane.getByRole("button", { name: "Team" }).click();
+    await expect(names).toHaveText([/Brandt/, /Zander/]);
+
+    await expect(ben.getByRole("spinbutton")).toHaveValue("7");
+    await ben.getByRole("button", { name: "Save this row's points" }).click();
+    await expect(ben.getByText("Reviewed")).toBeVisible();
+  });
+
   // Sorting starts the pages over, so the first page is the start of the pile.
   test("cuts the lecture's table into pages in the order it is sorted", async ({
     factory,
