@@ -1,0 +1,15 @@
+<aside class="standing-panel" aria-labelledby="other-achievements-heading">
+  <h2 class="eyebrow mb-2" id="other-achievements-heading">
+    <%= heading %>
+  </h2>
+
+  <% achievements.each do |achievement| %>
+    <div class="requirement">
+      <span><%= achievement_label(achievement) %></span>
+
+      <span class="hub-aside req-settled">
+        <%= achievement_standing(achievement) %>
+      </span>
+    </div>
+  <% end %>
+</aside>

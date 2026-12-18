@@ -7,6 +7,7 @@
 # read from the same sheets the card is, and the two must not drift apart.
 class StandingComponent < ViewComponent::Base
   include ActiveSupport::NumberHelper
+  include AchievementWording
 
   # Named here rather than spelled out at each end: a stream target that stops
   # matching updates nothing and reports nothing.
@@ -21,7 +22,7 @@ class StandingComponent < ViewComponent::Base
            :required_achievements, :tests_apart, :test_points_total,
            :test_points_marked_so_far, :tests_passed, :tests_settled,
            :tests_to_come, :tests_needed, :tests_out_of_reach?, :tests_up_to_lecturer?,
-           :tests_excused, to: :standing
+           :tests_excused, :conditions?, to: :standing
 
   def initialize(standing:, compact: false)
     super()
@@ -146,10 +147,6 @@ class StandingComponent < ViewComponent::Base
       count: sheets_awaiting_marks, points: number(points_awaiting_marks))
   end
 
-  def conditions?
-    standing.uses_exam_eligibility && rule.present?
-  end
-
   # What the lecture asks, in its own words. The absolute one names its number
   # alone: putting it over the term's total would bring back the very figure
   # this block stopped measuring by.
@@ -191,15 +188,6 @@ class StandingComponent < ViewComponent::Base
     return have unless tests_up_to_lecturer?
 
     "#{have} · #{t("submission.hub.standing.tests_lecturer_decides")}"
-  end
-
-  def achievement_label(achievement)
-    return achievement.title if achievement.boolean?
-
-    t("submission.hub.standing.achievement_threshold",
-      title: achievement.title, threshold: number(achievement.threshold),
-      unit: achievement.percentage? ? "%" : "")
-      .squish
   end
 
   # `:unknown` is "there is no record for this reader at all" - a different thing
@@ -317,9 +305,7 @@ class StandingComponent < ViewComponent::Base
       return t("submission.hub.standing.not_passed") if achievement.boolean? ||
                                                         value.blank?
 
-      t("submission.hub.standing.you_have_value", value: value,
-                                                  unit: achievement.percentage? ? "%" : "")
-        .squish
+      recorded_value(achievement, value)
     end
 
     def number(value)
