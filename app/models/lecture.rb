@@ -887,7 +887,7 @@ class Lecture < ApplicationRecord
   end
 
   def previous_assignments
-    assignments_by_deadline.reverse.find { |x| x.first < Time.zone.now }&.second.to_a
+    assignments_by_deadline.rfind { |x| x.first < Time.zone.now }&.second.to_a
   end
 
   # What a lecturer has set up for release but not released yet. Not an
