@@ -39,7 +39,8 @@ module Assessment
                                                    :remove_absent, :mark_as_exempt,
                                                    :remove_exempt]
     before_action :refuse_after_leaving, only: [:remove_participated, :mark_as_absent,
-                                                :remove_absent]
+                                                :remove_absent, :mark_as_exempt,
+                                                :remove_exempt]
 
     rescue_from ActiveRecord::RecordNotFound,
                 ActiveRecord::RecordInvalid do |_e|

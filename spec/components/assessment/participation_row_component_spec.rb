@@ -684,6 +684,15 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
       expect(rendered_content).to include(take_back)
     end
 
+    # Undoing it would take them off the summary while the row stays drawn.
+    it "offers nothing once the student has left the lecture" do
+      participation.update!(status: :exempt)
+      create(:lecture_membership, user: student, lecture: lecture).exclude!(by: student)
+      render_inline(component_teacher)
+
+      expect(rendered_content).not_to include(take_back)
+    end
+
     it "is offered on a test somebody missed" do
       test = create(:assignment, :expired, lecture: lecture, kind: :test)
       row = create(:assessment_participation, assessment: test.assessment, user: student,

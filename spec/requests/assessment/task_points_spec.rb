@@ -1855,6 +1855,17 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
           .to include(I18n.t("assessment.grading_tutorial.test_not_yet_open"))
         expect(test_row.reload).to be_pending
       end
+
+      it "leaves the exemption of somebody who has left the course as it was" do
+        row.update!(status: :exempt)
+        lecture_membership.exclude!(by: student)
+
+        patch remove_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.left_lecture_frozen"))
+        expect(row.reload).to be_exempt
+      end
     end
 
     it "keeps a tutor from excusing" do

@@ -315,6 +315,7 @@ class ParticipationRowComponent < ViewComponent::Base
   def exemption_button
     return unless helpers.current_user.can_edit?(@assessable.lecture)
     return unless @participation.persisted?
+    return if left_lecture?
 
     if @participation.exempt?
       row_action_link(remove_exempt_path(@participation, grading_scope_type: grading_scope_type),
@@ -339,7 +340,7 @@ class ParticipationRowComponent < ViewComponent::Base
   def exemption_offered?
     return true if achievement?
     return @participation.pending? || @participation.absent? unless sheet_or_test?
-    return false if elsewhere? || left_lecture? || !allow_grading?
+    return false if elsewhere? || !allow_grading?
 
     @participation.absent? || (@participation.pending? && !paper_hand_in?)
   end
