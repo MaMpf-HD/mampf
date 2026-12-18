@@ -20,9 +20,8 @@ class ReplaceSortValuesForMedia < ActiveRecord::Migration[7.2]
       # Note that we want to skip model validations here
       # because with the renaming of the values of sort in the codebase,
       # all the existing records suddenly become invalid.
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       Medium.where(sort: old_value).update_all(sort: new_value)
-      # rubocop:enable Rails/SkipsModelValidations
     end
   end
 
@@ -44,9 +43,8 @@ class ReplaceSortValuesForMedia < ActiveRecord::Migration[7.2]
       # Note that we want to skip model validations here
       # because with the renaming of the values of sort in the codebase,
       # all the existing records suddenly become invalid.
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       Medium.where(sort: new_value).update_all(sort: old_value)
-      # rubocop:enable Rails/SkipsModelValidations
     end
   end
 end

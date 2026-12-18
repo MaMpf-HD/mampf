@@ -170,7 +170,7 @@ class GradeSchemeSummaryComponent < ViewComponent::Base
 
     def apply_bands(rows, points)
       sorted_desc = rows.sort_by { |b| -b["min_points"].to_f }
-      result = rows.each_with_object({}) { |b, h| h[b["grade"]] = 0 }
+      result = rows.to_h { |b| [b["grade"], 0] }
 
       points.each do |pts|
         band = sorted_desc.find { |b| pts >= b["min_points"].to_f }

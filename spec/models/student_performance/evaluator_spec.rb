@@ -432,9 +432,8 @@ RSpec.describe(StudentPerformance::Evaluator) do
 
       def sheet(deadline:, points:)
         assignment = FactoryBot.create(:assignment, lecture: lecture)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         assignment.update_column(:deadline, deadline)
-        # rubocop:enable Rails/SkipsModelValidations
         assessment = assignment.assessment
         FactoryBot.create(:assessment_task, assessment: assessment,
                                             max_points: points)

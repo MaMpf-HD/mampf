@@ -5,10 +5,9 @@ RSpec.describe(ExamCampaignUiState) do
 
   def label_for(campaign_status)
     campaign = exam.registration_campaign
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     campaign.update_column(:status,
                            Registration::Campaign.statuses[campaign_status])
-    # rubocop:enable Rails/SkipsModelValidations
     described_class.new(exam: exam).status_label
   end
 

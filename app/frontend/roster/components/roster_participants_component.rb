@@ -28,7 +28,7 @@ class RosterParticipantsComponent < ViewComponent::Base
     SECTION_PARTIALS
   end
 
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(lecture:, group_type:, participants: nil, pagy: nil, view: "enrolled",
                  campaign: nil, search_string: nil, counts: {}, section: :full)
     super()
@@ -42,7 +42,6 @@ class RosterParticipantsComponent < ViewComponent::Base
     @counts = counts
     @section = section
   end
-  # rubocop:enable Metrics/ParameterLists
 
   attr_reader :lecture, :group_type, :pagy, :view, :campaign, :search_string, :counts,
               :section

@@ -34,9 +34,8 @@ RSpec.describe(StudentPerformance::RuleChangePreview) do
   # are all due keeps the calendar out of that comparison.
   before do
     assignment = FactoryBot.create(:assignment, lecture: lecture)
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     assignment.update_column(:deadline, 2.days.ago)
-    # rubocop:enable Rails/SkipsModelValidations
     FactoryBot.create(:assessment_task, assessment: assignment.assessment,
                                         max_points: 100)
   end

@@ -27,9 +27,8 @@ RSpec.describe("Personal data", type: :request) do
     end
 
     it "asks for a due password change first" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
 
       get root_path
 
