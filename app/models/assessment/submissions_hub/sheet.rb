@@ -103,6 +103,12 @@ module Assessment
         participation.graded_at || latest_task_point&.updated_at
       end
 
+      # Who entered the points. The participation names them once every
+      # problem is marked; a half-marked sheet has nobody yet.
+      def grader
+        participation&.grader
+      end
+
       def correction_visible?
         submission&.correction.present? || state.in?([:marked, :partially_marked])
       end

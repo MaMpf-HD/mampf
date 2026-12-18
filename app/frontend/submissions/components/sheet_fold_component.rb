@@ -150,23 +150,25 @@ class SheetFoldComponent < ViewComponent::Base
     end
   end
 
+  # The person who entered the points, on every marked sheet - a line shown
+  # only now and then reads as chance. Without one on record, for older
+  # marking or a correction file alone, the tutors of the group that has the
+  # hand-in stand in.
   def correctors
-    @correctors ||= begin
-      tutors = submission && sheet.correction_visible? ? submission.tutorial.tutors.to_a : []
-      tutors.any? && (tutors - own_tutors).any? ? tutors : []
-    end
+    return [] unless sheet.correction_visible?
+    return [sheet.grader] if sheet.grader
+
+    submission ? submission.tutorial.tutors.to_a : []
   end
 
+  # A test comes in without a hand-in, and so without a group to name.
   def corrector_tutorial
+    return unless submission
+
     t("submission.hub.fold.corrector_tutorial", tutorial: submission.tutorial.title)
   end
 
   private
-
-    def own_tutors
-      tutorial = helpers.rostered_tutorial_for(sheet.assignment.lecture)
-      tutorial ? tutorial.tutors.to_a : []
-    end
 
     def marked_reader_label(task)
       if task_scale?(task)

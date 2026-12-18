@@ -466,6 +466,23 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
     end
   end
 
+  describe "who marked a sheet" do
+    let(:assignment) { create_assignment(deadline: 1.week.ago) }
+
+    it "is the grader the participation names" do
+      mark(assignment, [1.5, 2])
+
+      expect(sheet_for(assignment).grader).to eq(tutor)
+    end
+
+    it "is nil where nobody is on record" do
+      participation = mark(assignment, [1.5, 2], grader: nil)
+      participation.update!(grader: nil)
+
+      expect(sheet_for(assignment).grader).to be_nil
+    end
+  end
+
   describe "whether the student can see the marking" do
     let(:assignment) { create_assignment(deadline: 1.week.ago) }
 
@@ -1222,7 +1239,7 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
     end
 
     it "stays in the low teens" do
-      expect(queries_for(12)).to be <= 16
+      expect(queries_for(12)).to be <= 17
     end
   end
 end

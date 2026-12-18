@@ -83,7 +83,7 @@ module Assessment
             else
               Participation
                 .where(assessment_id: assessment_ids, user_id: user.id)
-                .includes(:task_points)
+                .includes(:task_points, :grader)
                 .index_by(&:assessment_id)
             end
         end
