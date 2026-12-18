@@ -150,10 +150,7 @@ class SheetFoldComponent < ViewComponent::Base
     end
   end
 
-  # The person who entered the points, on every marked sheet - a line shown
-  # only now and then reads as chance. Without one on record, for older
-  # marking or a correction file alone, the tutors of the group that has the
-  # hand-in stand in.
+  # The grader, or the tutorial's tutors if no grader is recorded.
   def correctors
     return [] unless sheet.correction_visible?
     return [sheet.grader] if sheet.grader
@@ -161,9 +158,7 @@ class SheetFoldComponent < ViewComponent::Base
     submission ? submission.tutorial.tutors.to_a : []
   end
 
-  # The group is named only for its tutors standing in: the person who marked
-  # it may be the lecturer, of no group at all. A test comes in without a
-  # hand-in, and so without a group to name.
+  # Nil for the grader, who may not belong to the submission's tutorial.
   def corrector_tutorial
     return if sheet.grader || !submission
 

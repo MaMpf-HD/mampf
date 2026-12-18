@@ -103,8 +103,7 @@ module Assessment
         participation.graded_at || latest_task_point&.updated_at
       end
 
-      # Who entered the points. The participation names them once every
-      # problem is marked; a half-marked sheet has nobody yet.
+      # Nil until every task has points.
       def grader
         participation&.grader
       end
