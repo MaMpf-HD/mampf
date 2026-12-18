@@ -66,17 +66,15 @@ module Demo
 
     private
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       def ensure_non_production!
         abort("Cannot run in production!") if Rails.env.production?
       end
-      # rubocop:enable Rails/Exit
 
       def lecture!
         lecture = Lecture.find_by(id: 1)
-        # rubocop:disable Rails/Exit
+        # rubocop:disable-next Rails/Exit
         abort("Lecture 1 not found. Run just seed first.") unless lecture
-        # rubocop:enable Rails/Exit
 
         teacher = teacher!
         lecture.update!(teacher: teacher) if lecture.teacher != teacher
@@ -85,9 +83,8 @@ module Demo
 
       def teacher!
         teacher = User.find_by(email: "teacher@mampf.edu")
-        # rubocop:disable Rails/Exit
+        # rubocop:disable-next Rails/Exit
         abort("User teacher@mampf.edu not found. Run just seed first.") unless teacher
-        # rubocop:enable Rails/Exit
 
         teacher
       end

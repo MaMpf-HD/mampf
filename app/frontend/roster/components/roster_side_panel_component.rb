@@ -4,7 +4,7 @@ class RosterSidePanelComponent < ViewComponent::Base
   attr_reader :registerable, :students, :campaign, :item, :members
 
   # members: who is in the group already while a registration for it runs.
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(registerable: nil, students: [], read_only: false,
                  panel_kind: nil, campaign: nil, item: nil,
                  allocated: false, preference_ranks: {}, members: [])
@@ -21,7 +21,6 @@ class RosterSidePanelComponent < ViewComponent::Base
     @allocated = allocated
     @preference_ranks = preference_ranks
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def read_only?
     @read_only

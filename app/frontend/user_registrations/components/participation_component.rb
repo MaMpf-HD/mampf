@@ -207,7 +207,7 @@ class ParticipationComponent < ViewComponent::Base
 
     def excluded_exam_rows
       exams = @lecture.exams.where(id: ExamRosterEntry.excluded.where(user_id: @user.id)
-                                                              .select(:exam_id))
+                                                      .select(:exam_id))
       exams.map do |exam|
         Row.new(label: helpers.roster_type_text(exam),
                 title: exam.title,

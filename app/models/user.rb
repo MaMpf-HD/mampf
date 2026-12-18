@@ -642,7 +642,7 @@ class User < ApplicationRecord
                             .or(Thredded::Messageboard.where.not(id: Lecture.all.map(&:forum_id)))
     if teacher? || edited_courses.any? || edited_lectures.any?
       return Thredded::Messageboard.where(id: teaching_related_lectures
-                                                  .map(&:forum_id))
+                                              .map(&:forum_id))
                                    .or(unlocked_forums)
     end
     unlocked_forums
@@ -658,7 +658,7 @@ class User < ApplicationRecord
       Thredded::Messageboard.where(id: unlocked_lectures.pluck(:forum_id))
     if teacher? || edited_courses.any? || edited_lectures.any?
       return Thredded::Messageboard.where(id: teaching_related_lectures
-                                                  .map(&:forum_id))
+                                              .map(&:forum_id))
                                    .or(unlocked_forums)
     end
     unlocked_forums
@@ -674,7 +674,7 @@ class User < ApplicationRecord
 
     if teacher? || edited_courses.any? || edited_lectures.any?
       return Thredded::Messageboard.where(id: teaching_related_lectures
-                                                .map(&:forum_id))
+                                              .map(&:forum_id))
     end
     Thredded::Messageboard.none
   end

@@ -106,16 +106,13 @@ RSpec.describe(PdfUploader) do
 
   describe "screenshot derivative" do
     it "renders the first page within the preview bounds" do
-      original = File.open("#{SPEC_FILES}/manuscript.pdf", "rb")
-
-      derivatives = described_class::Attacher.derivatives_processor(:default)
-                                             .call(original)
+      derivatives = File.open("#{SPEC_FILES}/manuscript.pdf", "rb") do |original|
+        described_class::Attacher.derivatives_processor(:default).call(original)
+      end
       image = Vips::Image.new_from_file(derivatives[:screenshot].path)
 
       expect(image.width).to be <= ManuscriptPageRenderer::PREVIEW_WIDTH
       expect(image.height).to be <= ManuscriptPageRenderer::PREVIEW_HEIGHT
-    ensure
-      original.close
     end
   end
 end

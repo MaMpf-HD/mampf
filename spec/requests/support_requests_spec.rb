@@ -96,9 +96,8 @@ RSpec.describe("SupportRequests", type: :request) do
     end
 
     it "mails the message of a user who must change the password" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       expect { send_request }

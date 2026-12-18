@@ -367,12 +367,11 @@ RSpec.describe("StudentPerformance::Certifications", type: :request) do
             FactoryBot.create(:student_performance_rule, :active,
                               :with_percentage,
                               lecture: lecture, min_percentage: 50)
-            # rubocop:disable Rails/SkipsModelValidations
+            # rubocop:disable-next Rails/SkipsModelValidations
             StudentPerformance::Record.where(lecture: lecture)
                                       .update_all(percentage_materialized: 40,
                                                   points_total_materialized: 40,
                                                   points_max_materialized: 100)
-            # rubocop:enable Rails/SkipsModelValidations
 
             get lecture_student_performance_certifications_path(
               lecture, status: "flagged"
@@ -1815,12 +1814,11 @@ RSpec.describe("StudentPerformance::Certifications", type: :request) do
           record = StudentPerformance::Record.find_by(
             lecture: lecture, user: user_a
           )
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           record.update_columns(
             achievements_ungraded_ids: [achievement.id],
             computed_at: 1.hour.ago
           )
-          # rubocop:enable Rails/SkipsModelValidations
         end
 
         it "resets the certification to pending+computed" do
