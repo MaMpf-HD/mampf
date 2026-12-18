@@ -1830,6 +1830,21 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
         expect(test_row.reload).to be_exempt
       end
 
+      # A certificate is no pass: the record keeps the test apart.
+      it "records an excused test with a passing threshold as excused, not passed" do
+        test = create(:assignment, lecture: lecture, kind: :test, passing_points: 5,
+                                   deadline: Time.zone.now.end_of_week)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        record = StudentPerformance::Record.find_by(lecture: lecture, user: student)
+        expect(record.tests_excused_ids).to eq([test.id])
+        expect(record.tests_passed_ids).to eq([])
+        expect(response.body).to include(I18n.t("assessment.test.verdict.excused"))
+      end
+
       # A dialog opened before the deadline moved can still be sent.
       it "refuses while the hand-in for the sheet is still open" do
         assignment.update!(deadline: 1.day.from_now)

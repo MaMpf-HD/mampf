@@ -45,7 +45,7 @@ en:
         tests_hint_apart: "In this lecture test points are not in the figures under \"Marked so far\". The percentage in this group is the tests on their own, worked out the same way."
         test_share: "Test percentage"
         tests_passed: "passed"
-        tests_passed_hint: "Tests passed, of those with a passing threshold. Excused counts as passed."
+        tests_passed_hint: "Tests passed, of those with a passing threshold. Excused tests count neither way."
         not_due_count: "%{count} not due yet"
         achievements: "Achievements"
         assessments: "Assessments"
@@ -89,6 +89,7 @@ en:
         total_row: "Total"
         test_passed: "passed"
         test_failed: "not passed"
+        test_excused: "excused"
         total_row_hint: "over every assignment of the term"
         total_row_hint_without_tests: "over every sheet of the term, without the tests"
         last_computed: "Last computed %{time} ago."
@@ -139,7 +140,7 @@ en:
         tests_of:
           one: "of 1 test with a passing threshold"
           other: "of %{count} tests with a passing threshold"
-        tests_hint: "Leave empty if no passed tests are asked for. Excused counts as passed, absent as failed."
+        tests_hint: "Leave empty if no passed tests are asked for. Absent counts as failed. Excused counts neither way; where only the excused tests stand between a student and the count, you decide."
         tests_without_threshold:
           one: "1 test has no passing threshold and is not counted."
           other: "%{count} tests have no passing threshold and are not counted."
@@ -194,6 +195,7 @@ en:
           other: "%{count} still to be marked"
         points_not_measurable: "No points to measure"
         tests_open: "Tests: %{passed} passed, %{open} still open"
+        tests_excused: "Tests: %{passed} passed, %{excused} excused - your decision"
         achievements_ungraded: "Achievement not graded yet"
       missed:
         points: "Threshold not reached"
@@ -214,6 +216,7 @@ en:
         tests_check: "Tests check"
         tests_passed: "Tests passed"
         tests_still_open: "Tests still open"
+        tests_excused: "Tests excused"
         no_achievements_required: "No achievements are required by the current rule."
         info: "This proposal is a preview only; decisions are made under Exam Eligibility."
     certifications:

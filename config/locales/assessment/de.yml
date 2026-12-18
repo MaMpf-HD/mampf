@@ -34,7 +34,7 @@ de:
       verdict:
         passed: 'bestanden'
         failed: 'nicht bestanden'
-        excused: 'zählt als bestanden'
+        excused: 'entschuldigt'
       passing_points: 'Bestehensgrenze'
       passing_points_hint: 'Optional. Ab dieser Punktzahl gilt der Test als bestanden; ohne Angabe wird er nicht nach bestanden und nicht bestanden gewertet.'
       passing_points_out_of_reach: 'Die Bestehensgrenze liegt über der Punktzahl des Tests.'

@@ -221,7 +221,7 @@ RSpec.describe(StudentPerformance::ComputationService) do
         expect(record.tests_failed_ids).to eq([written_test.id])
       end
 
-      it "counts a test the student was excused from as passed, and an absence as failed" do
+      it "keeps a test the student was excused from apart, and counts an absence as failed" do
         excused, missed = [:exempt, :absent].map do |status|
           test = FactoryBot.create(:assignment, :expired, :with_lecture,
                                    lecture: lecture, kind: :test, passing_points: 5)
@@ -232,7 +232,8 @@ RSpec.describe(StudentPerformance::ComputationService) do
 
         compute
         record = StudentPerformance::Record.find_by(lecture: lecture, user: user)
-        expect(record.tests_passed_ids).to eq([excused.id])
+        expect(record.tests_passed_ids).to eq([])
+        expect(record.tests_excused_ids).to eq([excused.id])
         expect(record.tests_failed_ids).to eq([missed.id])
       end
 

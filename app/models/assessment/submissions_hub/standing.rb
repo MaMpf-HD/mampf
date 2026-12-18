@@ -8,7 +8,8 @@ module Assessment
     # `test_points_*` figures hold the tests'.
     #
     # `pass_fail_tests` counts the tests with a passing threshold, `tests_passed`
-    # and `tests_failed` those of them the student can see a result for.
+    # and `tests_failed` those of them the student can see a result for, and
+    # `tests_excused` those a certificate excused.
     # `past_tests_without_threshold` counts the tests whose week is over and
     # that can be neither passed nor failed.
     Standing = Struct.new(:record, :rule, :achievement_values,
@@ -18,7 +19,7 @@ module Assessment
                           :tests_apart, :test_points_total,
                           :test_points_marked_so_far,
                           :pass_fail_tests, :tests_passed, :tests_failed,
-                          :past_tests_without_threshold,
+                          :tests_excused, :past_tests_without_threshold,
                           keyword_init: true) do
       def required_achievements
         rule ? rule.required_achievements.to_a : []
@@ -46,7 +47,7 @@ module Assessment
       end
 
       def tests_to_come
-        pass_fail_tests.to_i - tests_settled
+        pass_fail_tests.to_i - tests_settled - tests_excused.to_i
       end
 
       def tests_needed
@@ -54,9 +55,23 @@ module Assessment
       end
 
       def tests_out_of_reach?
+        tests_short? && !excused_tests_decide?
+      end
+
+      # Short of the count only for the excused tests: the lecturer decides,
+      # and nothing on the page is to say it is lost.
+      def tests_up_to_lecturer?
+        tests_short? && excused_tests_decide?
+      end
+
+      def tests_short?
         return false unless assignments_complete && tests_needed
 
         tests_passed.to_i + tests_to_come < tests_needed
+      end
+
+      def excused_tests_decide?
+        tests_passed.to_i + tests_to_come + tests_excused.to_i >= tests_needed
       end
 
       # Two maxima live here, and they answer different questions.

@@ -920,6 +920,10 @@ RSpec.describe("StudentPerformance::Certifications", type: :request) do
             return I18n.t("student_performance.evaluator.deferral.tests_open",
                           passed: 0, open: count)
           end
+          if reason == :tests_excused
+            return I18n.t("student_performance.evaluator.deferral.tests_excused",
+                          passed: 0, excused: count)
+          end
 
           I18n.t("student_performance.evaluator.deferral.#{reason}", count: count)
         end

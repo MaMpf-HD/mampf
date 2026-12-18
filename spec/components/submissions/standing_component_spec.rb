@@ -36,7 +36,7 @@ RSpec.describe(StandingComponent, type: :component) do
     { rule: nil, achievements: [], values: {}, eligibility: true,
       still_open: 0, due: 176, awaiting: 16, awaiting_sheets: 2,
       complete: true, tests_apart: false, test_total: nil, test_due: nil,
-      pass_fail_tests: 0, tests_passed: 0, tests_failed: 0,
+      pass_fail_tests: 0, tests_passed: 0, tests_failed: 0, tests_excused: 0,
       without_threshold: 0 }
   end
 
@@ -53,7 +53,7 @@ RSpec.describe(StandingComponent, type: :component) do
       tests_apart: attrs[:tests_apart], test_points_total: attrs[:test_total],
       test_points_marked_so_far: attrs[:test_due],
       pass_fail_tests: attrs[:pass_fail_tests], tests_passed: attrs[:tests_passed],
-      tests_failed: attrs[:tests_failed],
+      tests_failed: attrs[:tests_failed], tests_excused: attrs[:tests_excused],
       past_tests_without_threshold: attrs[:without_threshold]
     ).tap do |built|
       allow(built).to receive(:required_achievements)
@@ -293,6 +293,25 @@ RSpec.describe(StandingComponent, type: :component) do
       expect(content).to include(
         I18n.t("submission.hub.standing.tests_out_of_reach", best: 2, count: 3).squish
       )
+    end
+
+    # 2 of 3 asked for, one passed, one excused, one failed: only the
+    # certificate stands between the student and the count.
+    it "leaves it to the lecturer, not in red, where only excused tests are missing" do
+      content = render_standing(standing(rule: rule(:none, tests: 2), pass_fail_tests: 3,
+                                         tests_passed: 1, tests_failed: 1, tests_excused: 1))
+
+      expect(content).not_to include("req-lost")
+      expect(content).to include(I18n.t("submission.hub.standing.tests_lecturer_decides"))
+      expect(content).to include(I18n.t("submission.hub.standing.tests_excused", count: 1))
+    end
+
+    it "does not count an excused test among those still to come" do
+      content = render_standing(standing(rule: rule(:none, tests: 2), pass_fail_tests: 3,
+                                         tests_passed: 1, tests_excused: 1))
+
+      expect(content).to include(I18n.t("submission.hub.standing.tests_to_come", count: 1))
+      expect(content).not_to include(I18n.t("submission.hub.standing.tests_lecturer_decides"))
     end
 
     it "passes no such judgement while the list is open" do
