@@ -161,9 +161,11 @@ class SheetFoldComponent < ViewComponent::Base
     submission ? submission.tutorial.tutors.to_a : []
   end
 
-  # A test comes in without a hand-in, and so without a group to name.
+  # The group is named only for its tutors standing in: the person who marked
+  # it may be the lecturer, of no group at all. A test comes in without a
+  # hand-in, and so without a group to name.
   def corrector_tutorial
-    return unless submission
+    return if sheet.grader || !submission
 
     t("submission.hub.fold.corrector_tutorial", tutorial: submission.tutorial.title)
   end

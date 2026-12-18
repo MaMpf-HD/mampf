@@ -403,7 +403,7 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     end
 
     # Shown on some sheets and not on others, the line read as chance.
-    it "names the student's own tutor as well, with the group and the address" do
+    it "names the student's own tutor as well, with the address" do
       reader_rostered(group("Group 1", [ada]))
 
       content = render_marked(submission: marked_in(group("Group 1", [ada])),
@@ -411,9 +411,16 @@ RSpec.describe(SheetFoldComponent, type: :component) do
 
       expect(content).to include(marked_by)
       expect(content).to include("Ada")
-      expect(content).to include('title="Tutorial Group 1"')
       expect(content).to include("ada@example.com")
       expect(content).not_to include("mailto:")
+    end
+
+    # The lecturer may have marked it; they belong to no group.
+    it "names no group for the one who marked it" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])),
+                              grader: bob)
+
+      expect(content).not_to include('title="Tutorial Group 2"')
     end
 
     it "names the one who marked it rather than every tutor of the group" do
@@ -425,9 +432,10 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     end
 
     # Older marking, or a correction file alone, has nobody on record.
-    it "names the tutors of the group where nobody is on record" do
+    it "names the tutors of the group, and the group, where nobody is on record" do
       content = render_marked(submission: marked_in(group("Group 2", [ada, bob])))
 
+      expect(content).to include('title="Tutorial Group 2"')
       expect(content).to include(marked_by)
       expect(content).to include("Ada")
       expect(content).to include("Bob")
