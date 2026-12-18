@@ -1,6 +1,9 @@
 <%= helpers.turbo_frame_tag "marking-table" do %>
   <% if rows? %>
-    <div data-controller="marking-table status-filter">
+    <div
+      data-controller="marking-table status-filter marking-sort"
+      data-marking-sort-key-value="<%= sort_key %>"
+    >
       <div class="my-3">
         <%= render toolbar %>
       </div>
@@ -40,11 +43,12 @@
             <thead>
               <%= render(MarkingTableHeaderComponent.new(
                 assessable: @assignment,
-                layout: layout
+                layout: layout,
+                sortable_names: true
               )) %>
             </thead>
 
-            <tbody>
+            <tbody data-marking-sort-target="body">
               <% if @mode == "tutor" %>
                 <% @stack.each do |submission| %>
                   <%= render(SubmissionRowComponent.new(
@@ -53,7 +57,8 @@
                       grading_scope: @tutorial,
                       participations: team_participations(submission),
                       addable_members: @addable_members,
-                      member_tutorials: membership_tutorials)) %>
+                      member_tutorials: membership_tutorials,
+                      name_rank: team_rank(submission))) %>
                 <% end %>
                 <% @elsewhere.each do |submission| %>
                   <%= render(SubmissionRowComponent.new(
@@ -61,14 +66,16 @@
                       assignment: @assignment,
                       grading_scope: @tutorial,
                       participations: team_participations(submission),
-                      member_tutorials: membership_tutorials)) %>
+                      member_tutorials: membership_tutorials,
+                      name_rank: team_rank(submission))) %>
                 <% end %>
                 <% if grading_enabled? %>
                   <% @non_submitters.each do |user| %>
                     <%= render(ParticipationRowComponent.new(
                         participation: participation_for(user, @tutorial),
                         assessment: @assignment.assessment,
-                        grading_scope: @tutorial)) %>
+                        grading_scope: @tutorial,
+                        name_rank: name_ranks[user.id])) %>
                   <% end %>
                 <% end %>
               <% else %>
@@ -80,7 +87,8 @@
                         grading_scope: @lecture,
                         participations: team_participations(submission),
                         addable_members: @addable_by_tutorial[tutorial] || [],
-                        member_tutorials: membership_tutorials)) %>
+                        member_tutorials: membership_tutorials,
+                        name_rank: team_rank(submission))) %>
                   <% end %>
 
                   <% if grading_enabled? %>
@@ -88,7 +96,8 @@
                       <%= render(ParticipationRowComponent.new(
                           participation: participation_for(user, tutorial),
                           assessment: @assignment.assessment,
-                          grading_scope: @lecture)) %>
+                          grading_scope: @lecture,
+                          name_rank: name_ranks[user.id])) %>
                     <% end %>
                   <% end %>
                 <% end %>
@@ -97,7 +106,8 @@
                     <%= render(ParticipationRowComponent.new(
                         participation: participation_for(user, nil),
                         assessment: @assignment.assessment,
-                        grading_scope: @lecture)) %>
+                        grading_scope: @lecture,
+                        name_rank: name_ranks[user.id])) %>
                   <% end %>
                 <% end %>
               <% end %>

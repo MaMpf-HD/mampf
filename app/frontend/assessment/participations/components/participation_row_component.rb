@@ -11,9 +11,11 @@ class ParticipationRowComponent < ViewComponent::Base
   Proposal = Struct.new(:grade, :tooltip, keyword_init: true)
 
   # rubocop:disable Metrics/ParameterLists
+  # `name_rank` places the row when the table is sorted by name.
   def initialize(participation:, assessment:, grading_scope:, table_option: :points,
-                 proposal: nil, filter_tutorial_id: nil)
+                 proposal: nil, filter_tutorial_id: nil, name_rank: nil)
     super()
+    @name_rank = name_rank
     @participation = participation
     @assessment = assessment
     @assessable = assessment.assessable

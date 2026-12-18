@@ -188,6 +188,25 @@ class TutorialMarkingTableComponent < ViewComponent::Base
     @assignment&.assessment&.persisted_tasks || []
   end
 
+  # Where everybody in the table stands alphabetically, by last name as the
+  # database sorts it - Ruby folds accents differently. One query for the
+  # table; the rows carry the number and the browser sorts by it.
+  def name_ranks
+    @name_ranks ||= User.where(id: listed_user_ids).by_last_name.ids
+                        .each_with_index.to_h
+  end
+
+  # A team stands where its first member by name does.
+  def team_rank(submission)
+    submission.users.filter_map { |user| name_ranks[user.id] }.min
+  end
+
+  # The order is remembered per sheet and per table.
+  def sort_key
+    scope = @tutorial ? "tutorial-#{@tutorial.id}" : "lecture"
+    "marking-order-#{@assignment.id}-#{scope}"
+  end
+
   # A sheet from before there were points has file rows only.
   def rows?
     @stack.any? || @elsewhere.present? ||
@@ -207,6 +226,12 @@ class TutorialMarkingTableComponent < ViewComponent::Base
         @non_submitters_by_tutorial.flat_map { |tutorial, users| users.map { |u| [u, tutorial] } } +
           @non_tutorial_participants.map { |user| [user, nil] }
       end
+    end
+
+    def listed_user_ids
+      submissions = @stack.to_a + @elsewhere.to_a
+      submissions.flat_map { |submission| submission.users.map(&:id) } +
+        @non_submitters.map(&:id) + @non_tutorial_participants.to_a.map(&:id)
     end
 
     def membership_tutorials

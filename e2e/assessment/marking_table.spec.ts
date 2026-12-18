@@ -1,4 +1,5 @@
 import { expect, test } from "../_support/fixtures";
+import { AssessmentDashboardPage } from "../page-objects/assessment_dashboard_page";
 import {
   addTask, createAssessedAssignment, createLegacyAssignment, scoreTask,
 } from "./helpers";
@@ -514,6 +515,56 @@ test.describe("marking table", () => {
     await expect(note).toHaveText("The email address has been copied to the clipboard.");
     // hover fails when another element would take the pointer instead
     await note.hover();
+  });
+
+  // Tests written in the lecture come back as one alphabetical pile.
+  test("sorts the lecture's table by last name and keeps it so", async ({
+    factory,
+    teacher,
+  }) => {
+    const { lecture } = await createAssessedAssignment(
+      factory, teacher.user.id, "Test 1", ["expired"],
+    );
+    const people: [string, string, string][] = [
+      ["Monday group", "Zoe", "Zander"],
+      ["Tuesday group", "Ada", "Adler"],
+      ["Monday group", "Ben", "Brandt"],
+    ];
+    const groups: Record<string, number> = {};
+    for (const [group, first, last] of people) {
+      groups[group] ??= (await factory.create("tutorial", [], {
+        lecture_id: lecture.id, title: group,
+      })).id;
+      const student = await factory.create("confirmed_user", [], {
+        first_name: first, last_name: last, name_in_tutorials: `${first} ${last}`,
+      });
+      await factory.create("lecture_membership", [], {
+        lecture_id: lecture.id, user_id: student.id,
+      });
+      await factory.create("tutorial_membership", [], {
+        tutorial_id: groups[group], user_id: student.id,
+      });
+    }
+
+    const dashboard = new AssessmentDashboardPage(teacher.page, lecture.id);
+    const openPoints = async () => {
+      await dashboard.open("Test 1");
+      await dashboard.tab("Points").click();
+    };
+    const names = dashboard.pane.getByRole("row").filter({ hasText: /Zander|Adler|Brandt/ });
+    const nameSwitch = dashboard.pane.getByRole("button", { name: "Team" });
+
+    await openPoints();
+    await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
+
+    await nameSwitch.click();
+    await expect(names).toHaveText([/Adler/, /Brandt/, /Zander/]);
+
+    await openPoints();
+    await expect(names).toHaveText([/Adler/, /Brandt/, /Zander/]);
+
+    await nameSwitch.click();
+    await expect(names).toHaveText([/Brandt/, /Zander/, /Adler/]);
   });
 
   test("lets the lecture's teacher upload corrections for a group", async ({

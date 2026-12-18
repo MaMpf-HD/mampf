@@ -1,6 +1,6 @@
 class MarkingTableHeaderComponent < ViewComponent::Base
   Column = Struct.new(:css_class, :label, :sublabel, :label_hidden, :title, :data,
-                      keyword_init: true)
+                      :sort_toggle, keyword_init: true)
 
   # A heading sits the way its column's content does: text starts at the
   # left, a badge, a select or an icon stands in the middle.
@@ -9,9 +9,13 @@ class MarkingTableHeaderComponent < ViewComponent::Base
   # About two lines of a task column's heading.
   TASK_LABEL_LENGTH = 20
 
-  def initialize(assessable:, layout:)
+  # `sortable_names` turns the name heading into a switch between the
+  # table's own order and an alphabetical one; marking_sort.controller.js
+  # does the sorting.
+  def initialize(assessable:, layout:, sortable_names: false)
     @assessable = assessable
     @layout = layout
+    @sortable_names = sortable_names
     @assessment = assessable.assessment
     super()
   end
@@ -41,7 +45,8 @@ class MarkingTableHeaderComponent < ViewComponent::Base
       Column.new(css_class: classes.compact.join(" "),
                  label: label_for(column),
                  sublabel: sublabel_for(column),
-                 data: data_for(column))
+                 data: data_for(column),
+                 sort_toggle: @sortable_names && column == :team)
     end
 
     # Read by marking_table.controller.js, which notices when a row carries

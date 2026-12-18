@@ -378,6 +378,8 @@ en:
       paper_hand_in: 'Record a hand-in on paper or by other means'
       paper_hand_in_remove: 'Take the hand-in record back'
       paper_hand_in_kept: 'Handed in on paper or by other means; with points entered the record stays'
+      sort_by_name: 'Sort by last name across all tutorials'
+      sort_by_group: 'Sort by tutorial again'
       held_by: 'Hand-in held by %{tutorial}'
       test_not_yet_open: 'The test week has not begun yet.'
       record_first: 'Record the hand-in first'
