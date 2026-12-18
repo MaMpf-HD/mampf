@@ -1829,6 +1829,32 @@ RSpec.describe("Assessment::TaskPoints", type: :request) do
 
         expect(test_row.reload).to be_exempt
       end
+
+      # A dialog opened before the deadline moved can still be sent.
+      it "refuses while the hand-in for the sheet is still open" do
+        assignment.update!(deadline: 1.day.from_now)
+
+        patch mark_as_exempt_path(row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.sheet_not_yet_closed"))
+        expect(row.reload).to be_pending
+      end
+
+      it "refuses before the test week has begun" do
+        test = create(:assignment, lecture: lecture, kind: :test,
+                                   deadline: Time.zone.now.end_of_week)
+        test.update!(test_week: 2.weeks.from_now.to_date.beginning_of_week.iso8601)
+        test_row = create(:assessment_participation, assessment: test.assessment,
+                                                     user: student, tutorial: tutorial)
+
+        patch mark_as_exempt_path(test_row, grading_scope_type: "lecture"), as: :turbo_stream
+
+        expect(response.body)
+          .to include(I18n.t("assessment.grading_tutorial.test_not_yet_open"))
+        expect(test_row.reload).to be_pending
+      end
     end
 
     it "keeps a tutor from excusing" do

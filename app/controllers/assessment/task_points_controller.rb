@@ -34,7 +34,7 @@ module Assessment
     before_action :refuse_unless_sheet, only: [:mark_as_participated, :remove_participated]
     before_action :refuse_unless_attended, only: [:mark_as_absent, :remove_absent]
     before_action :refuse_unless_excusable, only: [:mark_as_exempt, :remove_exempt]
-    before_action :refuse_before_test_week, only: :mark_as_absent
+    before_action :refuse_before_grading_opens, only: [:mark_as_absent, :mark_as_exempt]
     before_action :refuse_unless_candidate, only: [:update_participation, :mark_as_absent,
                                                    :remove_absent, :mark_as_exempt,
                                                    :remove_exempt]
@@ -353,10 +353,13 @@ module Assessment
       # Absence does not change task points, so it bypasses the point-entry
       # validation that checks whether grading is open. Taking an absence back
       # is not gated: a test moved to a later week must not leave it standing.
-      def refuse_before_test_week
+      # An exemption from a sheet or a test waits the same way, since a
+      # hand-in may still come.
+      def refuse_before_grading_opens
         return unless @assessable.is_a?(Assignment) && !@assessable.grading_open?
 
-        respond_with_flash(:alert, t("assessment.grading_tutorial.test_not_yet_open"),
+        key = @assessable.kind_test? ? "test_not_yet_open" : "sheet_not_yet_closed"
+        respond_with_flash(:alert, t("assessment.grading_tutorial.#{key}"),
                            status: :unprocessable_content)
       end
 
