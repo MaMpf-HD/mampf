@@ -40,9 +40,7 @@
   }
 }
 
-/* The standing and, below it, the achievements the rule does not ask for. The
-   last panel takes up what the card beside them leaves, so that the grey ends
-   where the card does. */
+/* The last panel fills the height of the card next to the column. */
 .standing-column {
   display: flex;
   flex-direction: column;

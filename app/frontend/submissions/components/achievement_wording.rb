@@ -1,7 +1,5 @@
-# How an achievement is named to the student it is about, and how a value
-# recorded for it reads. Shared by the exam-admission block and the list of the
-# achievements the rule does not ask for, so that one achievement does not get
-# two names when it moves from the one to the other.
+# Texts for an achievement on the student's submissions page, shared by
+# StandingComponent and OtherAchievementsComponent.
 module AchievementWording
   include ActiveSupport::NumberHelper
 

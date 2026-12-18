@@ -108,8 +108,6 @@ test.describe("the standing beside the card", () => {
     await expect(standing.getByText("still with your tutor")).toHaveCount(0);
   });
 
-  // Many lectures write their rule near the end of term. Until then, what the
-  // tutor ticks has to be visible all the same.
   test("lists the achievements while there is no rule yet", async ({
     factory,
     teacher,
@@ -128,8 +126,8 @@ test.describe("the standing beside the card", () => {
     await factory.create("assessment_participation", [], {
       assessment_id: talkBook.id, user_id: student.user.id, grade_text: "pass",
     });
-    // Joining last: a new achievement seeds a row for every member already in,
-    // and joining computes the record from the rows that are there.
+    // The membership comes last: joining computes the performance record from
+    // the participations that already exist.
     await factory.create("lecture_membership", [], {
       lecture_id: lecture.id, user_id: student.user.id,
     });

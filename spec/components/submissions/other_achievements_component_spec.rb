@@ -37,8 +37,6 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     rendered_content
   end
 
-  # Most lectures write their rule near the end of term; until then the tutor
-  # ticks achievements nobody else could see.
   it "lists every achievement while there is no rule" do
     content = render_list(standing(achievements: [talk, attendance]))
 
@@ -47,7 +45,6 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     expect(content).to include("Attendance Rate")
   end
 
-  # The required ones are conditions and stand in the exam-admission block.
   it "leaves out what the rule asks for and calls the rest other" do
     content = render_list(standing(achievements: [talk, attendance],
                                    required: [talk]))
@@ -57,8 +54,6 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     expect(content).not_to include("Blackboard Talk")
   end
 
-  # The exam-admission block hides its conditions then, so the required ones
-  # would otherwise show up nowhere.
   it "lists the required ones too while the lecture does not use exam eligibility" do
     content = render_list(standing(achievements: [talk, attendance],
                                    required: [talk], eligibility: false))
@@ -98,7 +93,6 @@ RSpec.describe(OtherAchievementsComponent, type: :component) do
     expect(content).to include(I18n.t("submission.hub.standing.not_recorded"))
   end
 
-  # Not a condition, so no verdict: neither "not passed" nor red.
   it "says not done, in grey, for one that was recorded as not done" do
     content = render_list(standing(achievements: [talk], record: record))
 

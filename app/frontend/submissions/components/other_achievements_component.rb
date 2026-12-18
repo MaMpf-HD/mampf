@@ -1,10 +1,5 @@
-# The achievements the exam-admission rule does not ask for, below the
-# exam-admission block. While a lecture has no rule yet - many write theirs near
-# the end of term - that is all of them, and without this list a ticked
-# blackboard talk would be visible to the tutor only.
-#
-# None of them is a condition, so nothing here is said as a verdict: "done"
-# rather than "passed", and no red.
+# Lists the achievements that are no conditions for exam admission. They read
+# "done" and "not done" instead of "passed" and "not passed".
 class OtherAchievementsComponent < ViewComponent::Base
   include AchievementWording
 
@@ -23,7 +18,6 @@ class OtherAchievementsComponent < ViewComponent::Base
     @achievements ||= standing.other_achievements
   end
 
-  # "Other" only once there are required achievements above to be other than.
   def heading
     above = standing.conditions? && standing.required_achievements.any?
     t("submission.hub.achievements.#{above ? "heading_other" : "heading"}")
@@ -38,8 +32,6 @@ class OtherAchievementsComponent < ViewComponent::Base
 
   private
 
-    # A number reads as what was recorded, whether it reaches the threshold or
-    # not; only an achievement without one says done or not done.
     def recorded_or_done(achievement)
       value = standing.achievement_value(achievement)
       return recorded_value(achievement, value) unless achievement.boolean? ||
