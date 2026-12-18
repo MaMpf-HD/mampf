@@ -103,8 +103,7 @@ const CONFIG = {
       return true;
     },
   },
-  // A tutor's upload on a student's behalf takes what the sheet takes, which
-  // the form names.
+  // The form sets the allowed file types, because they depend on the assignment.
   "hand-in": {
     autoProceed: true,
     onFileAdded(controller) {

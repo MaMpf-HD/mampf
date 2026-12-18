@@ -1,6 +1,5 @@
-# The tutor's upload of a hand-in that reached them another way, in the
-# hand-in cell of a row nothing was uploaded for: an icon, or the form it
-# opens in its place.
+# The upload icon in the hand-in column of a student without a hand-in, and
+# the form that replaces it on click.
 class HandInUploadComponent < ViewComponent::Base
   attr_reader :participation, :submission, :errors
 
@@ -14,7 +13,6 @@ class HandInUploadComponent < ViewComponent::Base
     @errors = errors
   end
 
-  # Once the grace period is over, and only for a sheet that takes files.
   def render?
     return true if @editing
 

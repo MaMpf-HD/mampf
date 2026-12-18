@@ -689,11 +689,8 @@ RSpec.describe(SubmissionRowComponent, type: :component) do
     end
   end
 
-  # The tutor received it another way; that is what the row should say, not
-  # merely that it came late.
   describe "a hand-in a tutor put up" do
     let(:uploaded) do
-      # Formed as a team before the deadline, the file put up days later.
       create(:submission, assignment: assignment, tutorial: tutorial, users: [student2],
                           created_at: assignment.deadline - 1.day, accepted: true,
                           last_modification_by_users_at: assignment.deadline + 2.days,

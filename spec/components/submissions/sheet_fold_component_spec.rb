@@ -377,7 +377,6 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     end
   end
 
-  # The mail said so; the page says it too.
   it "names the tutor who put the file up for the student" do
     tutor = instance_double(User, tutorial_name: "Alan Turing")
     content = render_fold(:awaiting_marks,

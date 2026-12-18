@@ -75,7 +75,6 @@ RSpec.describe(UploadIntent) do
                                                assignment_id: assignment.id)
     end
 
-    # Any other action a form names would ask a weaker question.
     it "keeps a hand-in upload to the two actions that ask for a seat or a group" do
       assignment = create(:assignment, :with_lecture)
       mint = lambda do |action|

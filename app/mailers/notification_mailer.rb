@@ -103,9 +103,7 @@ class NotificationMailer < ApplicationMailer
                     lecture: @assignment.lecture.short_title))
   end
 
-  # To everybody on a hand-in a tutor uploaded for them, a file that came
-  # another way; `@user` is the tutor. Sent whatever the e-mail settings say,
-  # as the student did not do it themselves.
+  # To the students a tutor uploaded a hand-in for; `@user` is the tutor.
   def submission_uploaded_by_tutor_email
     mail(from: @sender,
          to: @recipient.email,

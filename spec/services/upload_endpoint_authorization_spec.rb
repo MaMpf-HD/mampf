@@ -145,8 +145,6 @@ RSpec.describe(UploadEndpointAuthorization) do
                                                 user: user)).to be(true)
     end
 
-    # A tutor has no seat as a student, so only the action named for them
-    # lets the file through - and only after the grace period.
     it "lets a tutor upload for a student of their group after the grace period" do
       tutorial = create(:tutorial, :with_tutor_by_id, tutor_id: user.id)
       sheet = create(:assignment, lecture: tutorial.lecture, deadline: 1.day.from_now)

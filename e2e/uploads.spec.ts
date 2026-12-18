@@ -183,7 +183,6 @@ test.describe("uploading through Uppy", () => {
       await expect(page.getByText('Please press "Upload" and then "Save"')).toBeHidden();
     });
 
-  // A hand-in that reached the tutor by e-mail, put up for the student.
   test("a hand-in on a student's behalf, once the grace period is over",
     async ({ factory, student, tutor: { page, user } }) => {
       const lecture = await factory.create("lecture", ["released_for_all"]);
@@ -199,8 +198,7 @@ test.describe("uploading through Uppy", () => {
       await factory.create("tutorial_membership", [], {
         tutorial_id: tutorial.id, user_id: student.user.id,
       });
-      // The backfill worker would seed the row a minute after the grace
-      // period; it does not run here.
+      // AssessmentBackfillWorker, which creates this row, does not run here.
       const assessment = await assignment.__call("assessment");
       await factory.create("assessment_participation", [], {
         assessment_id: assessment.id, user_id: student.user.id, tutorial_id: tutorial.id,

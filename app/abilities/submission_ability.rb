@@ -33,8 +33,8 @@ class SubmissionAbility
       end
     end
 
-    # A file that reached the tutor another way, by e-mail say, after the grace
-    # period: onto a team that has none yet, or as a hand-in of its own.
+    # Lets a tutor upload a hand-in they received by e-mail, for example. Students
+    # can no longer upload it themselves after the grace period.
     can :upload_for_student, Submission do |submission|
       tutorial = submission.tutorial
       submission.manuscript_data.nil? && tutorial.present? &&

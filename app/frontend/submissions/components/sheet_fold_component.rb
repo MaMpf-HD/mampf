@@ -126,7 +126,6 @@ class SheetFoldComponent < ViewComponent::Base
     l(at, format: :file_time)
   end
 
-  # A file a tutor put up for the team, having received it another way.
   def uploaded_by_line
     tutor = submission&.uploaded_by
     return unless tutor

@@ -640,8 +640,6 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
     end
   end
 
-  # A hand-in that reached the tutor by e-mail goes up from the row, once the
-  # students can no longer upload it themselves.
   describe "the upload on a student's behalf" do
     let(:offer) { I18n.t("assessment.grading_tutorial.upload_hand_in") }
 

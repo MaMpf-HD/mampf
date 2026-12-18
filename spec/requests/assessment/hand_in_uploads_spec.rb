@@ -1,11 +1,10 @@
 require "rails_helper"
 
-# A hand-in that reached the tutor by e-mail, put onto MaMpf for the student.
 RSpec.describe("Assessment::HandInUploads", type: :request) do
   let(:teacher) { create(:confirmed_user) }
   let(:tutor) { create(:confirmed_user, locale: "en") }
   let(:student) { create(:confirmed_user) }
-  # A team size makes the join ask for the team while the hand-in is new.
+  # Only a lecture with a maximum team size loads `users` during validation.
   let(:lecture) do
     create(:lecture, teacher: teacher, submission_grace_period: 0, submission_max_team_size: 2)
   end
@@ -29,8 +28,6 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     sign_in tutor
   end
 
-  # What the form's Uppy sends first: the file, through the upload endpoint,
-  # under the intent the form was given.
   def cached_file(target: Submission.new(assignment: sheet, tutorial: tutorial))
     post("/submissions/upload",
          params: { file: pdf },
@@ -53,7 +50,6 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
                                           accepted: true, uploaded_by: tutor)
     expect(submission.manuscript).to be_present
     expect(row.reload.submitted_at).to be_present
-    # Only the row and the summary: points typed into other rows stay.
     expect(response.body).to include(%(target="points-participation-row-#{row.id}"))
     expect(response.body).to include('target="marking-summary"')
     expect(response.body).not_to include('target="marking-table"')
@@ -63,7 +59,6 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     )
   end
 
-  # Whatever their e-mail settings: they did not do it themselves.
   it "tells every student on the hand-in by e-mail" do
     student.update!(email_for_submission_upload: false)
 
@@ -72,7 +67,6 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
       .with(params: hash_including(recipient: student, user: tutor), args: [])
   end
 
-  # The bulk download names every file by this time.
   it "dates the file by the upload, so the bulk download can name it" do
     Timecop.freeze do
       upload(cached_file)
@@ -91,7 +85,6 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     expect(row.reload).to have_attributes(status: "reviewed", points_total: 7)
   end
 
-  # The team formed with its code; nobody got the file up.
   it "puts the file onto a team that has none, keeping its members" do
     partner = create(:confirmed_user)
     partner_row = create(:assessment_participation, assessment: sheet.assessment,
@@ -106,18 +99,15 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     expect(Submission.sole).to eq(team)
     expect(team.reload.manuscript).to be_present
     expect(team.users).to contain_exactly(student, partner)
-    # The team's row speaks for the partner now.
     expect(response.body)
       .to include(%(action="remove" target="points-participation-row-#{partner_row.id}"))
   end
 
-  # The student moved groups after forming the team in the old one.
   it "sends the tutor of the new group to the team's group" do
     old_group = create(:tutorial, lecture: lecture)
     team = Submission.new(assignment: sheet, tutorial: tutorial)
     team.user_submission_joins.build(user: student)
     team.save!
-    # Formed in the old group before the move.
     team.update_columns(tutorial_id: old_group.id) # rubocop:disable Rails/SkipsModelValidations
 
     upload(cached_file)
@@ -182,8 +172,7 @@ RSpec.describe("Assessment::HandInUploads", type: :request) do
     expect(Submission.count).to eq(1)
   end
 
-  # Another tutor's upload landed between the form and the save.
-  # Another tutor's upload finished while this one waited for the row lock.
+  # Another tutor uploads while this request waits for the lock.
   it "refuses a second hand-in that arrives meanwhile" do
     manuscript = cached_file
     first = cached_file
