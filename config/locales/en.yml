@@ -121,9 +121,7 @@ en:
     profile: 'Profile'
     administration: 'Administration'
     comments: 'Comments'
-    blog: 'Blog'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Fast access to favorite lectures'
     no_favorite_lectures_yet: >
@@ -132,6 +130,9 @@ en:
     quick_access: 'Quick Access'
     pin_lecture: 'Pin %{title}'
     unpin_lecture: 'Unpin %{title}'
+    account_menu: 'Account menu'
+    my_annotations: 'My annotations'
+    my_watchlists: 'My watchlists'
   info: 'Info'
   admin:
     navbar:
@@ -275,104 +276,6 @@ en:
       title: 'Title'
       teacher: 'Teacher'
       editors: 'Editors'
-    annotation:
-      your_annotations: 'Your annotations'
-      students_annotations: 'Students annotations'
-      none_yet_html: >
-        You have not created any annotations yet. Learn how to do so in our
-        <a href="https://mampf.blog/2024/04/02/annotation-tool/">blog post</a>.
-      none_yet_students: >
-        None of your students has created an annotation yet and shared it
-        with you.
-      annotations: 'Annotations'
-      overview_description: >
-        This list comprises all annotations you have created across various
-        lectures. Click on an annotation to view it.
-        Annotations are colored according to the color you have chosen.
-      overview_description_students_annotations: >
-        Here you find all annotations from students that they have shared with you
-        in lectures that you manage (as an editor/teacher).
-        Click on an annotation to jump to it in the feedback player.
-        Annotations are colored according to their category.
-      annotation_modal_head_create_annotation: 'Create annotation'
-      annotation_modal_head_edit_annotation: 'Edit annotation'
-      inherit_from_lecture: 'inherit from lecture'
-      time: 'Time:'
-      comment: 'Comment'
-      color: 'Color'
-      category: 'Category'
-      category_tooltip: >
-        Use "note" for personal notes, "content" if you don't understand the
-        content of the video at this position, "mistake" if you've spot a mistake,
-        and "presentation" if you have problems with the presentation,
-        e.g. you cannot read the handwriting or cannot understand the audio.
-      note: 'note'
-      note_tooltip: >
-        Select this category if you want to create your annotation
-        as a personal note.
-      content: 'content'
-      content_tooltip: >
-        Select this category if you don't understand the content
-        of the video at this position.
-      mistake: 'mistake'
-      mistake_tooltip: >
-        Select this category if you think there has been made a mistake
-        in the content of the video at this position.
-      presentation: 'presentation'
-      presentation_tooltip: >
-        Select this category if you have problems with the presentation
-        in the video at this position, e.g. if you cannot read the
-        handwriting or if you cannot understand the audio.
-      whats_the_problem: >
-        What's the problem?
-      definition: 'definition'
-      definition_tooltip: >
-        Select this subcategory if you have problems with a definition.
-      argument: 'argument'
-      argument_tooltip: >
-        Select this subcategory if you have problems with an argument
-        (e.g. in a proof).
-      strategy: 'proof strategy'
-      strategy_tooltip: >
-        Select this subcategory if you have problems with the general
-        (proof) strategy.
-      previous_annotation: 'previous annotation'
-      annotation_position: 'go to annotation'
-      edit_annotation: 'edit annotation'
-      close_annotation_area: 'close area'
-      next_annotation: 'next annotation'
-      further_help: 'You need further help? Then click on:'
-      warning_message:
-        publishing: >
-          Everyone who subscribed this lecture will be able to read
-          your comment once you click "Save".
-          If this is not what you intended to do,
-          please unselect "Post as comment?".
-        mistake: >
-          Before submitting, please also check, if someone already posted
-          a comment concerning this mistake.
-        one_close_annotation: >
-          Note there is already a mistake annotation around this timestamp.
-        multiple_close_annotations_1: "Note there are already "
-        multiple_close_annotations_2: " mistake annotations close to yours."
-        permission: "You don't have the permission to edit this annotation."
-        double_posted: >
-          An annotation with the same content has already been published.
-        sure_to_delete: >
-          Really delete this annotation?
-      visible_for_teacher: 'Visible for teacher?'
-      visible_for_teacher_helpdesk: >
-        If this checkbox is selected your teacher can see this annotation
-        (without your name!) in their own thyme player.
-      post_as_comment: 'Post as comment?'
-      post_as_comment_helpdesk: >
-        If this checkbox is selected, this annotation will be published as
-        comment for this video.
-      toggle:
-        note: "toggle note annotations"
-        content: "toggle content annotations"
-        mistake: "toggle mistake annotations"
-        presentation: "toggle presentation annotations"
     announcement:
       title: 'MaMpf announcements'
       help: >
@@ -2778,6 +2681,11 @@ en:
         other: "You are in the tutorial %{tutorial} with %{tutors}."
       heading: Earlier sheets
       heading_with_tests: Earlier sheets and tests
+      achievements:
+        heading: Achievements
+        heading_other: Other achievements
+        done: done
+        not_done: not done
       standing:
         mark_percentage: "%{percentage} %"
         heading: Exam admission
@@ -2799,6 +2707,10 @@ en:
         condition_tests:
           one: "At least 1 test passed"
           other: "At least %{count} tests passed"
+        tests_excused:
+          one: "1 test excused"
+          other: "%{count} tests excused"
+        tests_lecturer_decides: your lecturer decides, as tests were excused
         you_have_tests: "you have %{passed} of %{settled} so far"
         tests_out_of_reach:
           one: >
@@ -2932,10 +2844,9 @@ en:
         join_late: >
           Handed in with a team after all? Its code still gets you on it, until
           the team has been marked; after that your tutor can still add you.
-        correctors:
-          one: "Your marker:"
-          other: "Your markers:"
+        marked_by: "Marked by"
         corrector_tutorial: "Tutorial %{tutorial}"
+        uploaded_by: "uploaded by %{tutor}"
         team_code: >
           Somebody missing from your team? With this code they still get on it,
           until the team has been marked:
@@ -2981,7 +2892,7 @@ en:
           other: "%{points} points needed to pass"
         passed: passed
         failed: not passed
-        excused: counts as passed
+        excused: excused
       notes:
         grace_period: the deadline has passed, you have %{time}
         tutor_decides: handed in after the deadline
@@ -3373,6 +3284,12 @@ en:
       %{tutor} has put you on the team of %{team} for %{assignment} in
       %{lecture}. Their hand-in counts for you now, and so do the points it
       gets.
+    submission_uploaded_by_tutor_subject: >
+      Your hand-in for %{assignment} in %{lecture} is on MaMpf now
+    submission_uploaded_by_tutor_html: >
+      %{tutor} has uploaded the file "%{filename}", which you handed in another
+      way, as your hand-in for %{assignment} in %{lecture}. It counts as handed
+      in. You can view it via this %{link}.
     submission_removed_subject: >
       You are no longer on the team for %{assignment} in %{lecture}
     submission_removed: >

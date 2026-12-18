@@ -10,9 +10,8 @@ class RenameOnMainPageToBannerActive < ActiveRecord::Migration[8.1]
     rename_column :announcements, :on_main_page, :banner_active
     Announcement.reset_column_information
     # admins could formerly set the flag on lecture announcements, too
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     Announcement.where.not(lecture_id: nil).update_all(banner_active: false)
-    # rubocop:enable Rails/SkipsModelValidations
     change_column_null :announcements, :banner_active, false, false
     add_check_constraint :announcements, "lecture_id IS NULL OR NOT banner_active",
                          name: "banner_only_for_site_announcements"

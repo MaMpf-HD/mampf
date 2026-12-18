@@ -153,9 +153,8 @@ RSpec.describe(User, type: :model) do
 
   it "marks users as compliant and records when their password changes" do
     user = FactoryBot.create(:confirmed_user)
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     user.update_columns(password_policy_version: 0, password_changed_at: nil)
-    # rubocop:enable Rails/SkipsModelValidations
     before_update = Time.zone.now
     user.update!(password: "updated-super-secure-passphrase",
                  password_confirmation: "updated-super-secure-passphrase")
@@ -575,7 +574,7 @@ RSpec.describe(User, type: :model) do
       expect(user.reload).to have_attributes(banned?: true, banned_by_id: nil)
     end
 
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     it "cannot be stored without a reason, nor a reason or author without a ban" do
       expect { user.update_columns(banned_at: Time.current) }
         .to raise_error(ActiveRecord::StatementInvalid, /users_ban_has_reason/)
@@ -584,6 +583,5 @@ RSpec.describe(User, type: :model) do
       expect { user.update_columns(banned_by_id: admin.id) }
         .to raise_error(ActiveRecord::StatementInvalid, /users_banned_by_only_with_ban/)
     end
-    # rubocop:enable Rails/SkipsModelValidations
   end
 end

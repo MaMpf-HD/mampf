@@ -6,7 +6,7 @@ module E2e
       recipient = params[:recipient].to_s
       raise(ArgumentError, "recipient must be present") if recipient.blank?
 
-      mail = ActionMailer::Base.deliveries.reverse.find do |delivery|
+      mail = ActionMailer::Base.deliveries.rfind do |delivery|
         delivery.to&.include?(recipient)
       end
 

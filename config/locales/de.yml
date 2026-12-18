@@ -166,9 +166,7 @@ de:
     profile: 'Profil'
     administration: 'Administration'
     comments: 'Kommentare'
-    blog: 'Blog'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Schnellzugriff Veranstaltungen'
     no_favorite_lectures_yet: >
@@ -177,6 +175,9 @@ de:
     quick_access: 'Schnellzugriff'
     pin_lecture: '%{title} anheften'
     unpin_lecture: '%{title} nicht mehr anheften'
+    account_menu: 'Kontomenü'
+    my_annotations: 'Meine Annotationen'
+    my_watchlists: 'Meine Watchlists'
   info: 'Info'
   admin:
     navbar:
@@ -335,108 +336,6 @@ de:
       title: 'Titel'
       teacher: 'DozentIn'
       editors: 'EditorInnen'
-
-    annotation:
-      your_annotations: 'Deine Annotationen'
-      students_annotations: 'Annotationen der Studierenden'
-      none_yet_html: >
-        Du hast noch keine Annotationen erstellt. Erfahre mehr in unserem
-        <a href="https://mampf.blog/2024/04/02/annotation-tool/">Blog post</a>.
-      none_yet_students: >
-        Noch keiner Deiner Studierenden hat eine Annotation erstellt und sie
-        mit Dir geteilt.
-      annotations: 'Annotationen'
-      overview_description: >
-        Hier findest Du eine Liste aller Annotationen, die Du zu verschiedenen
-        Vorlesungen erstellt hast. Klicke auf eine Annotation, um zu ihr zu springen.
-        Annotationen werden entsprechend der von Dir gewählten Farbe eingefärbt.
-      overview_description_students_annotations: >
-        Hier sind alle Annotationen von Studierenden aufgeführt, die sie mit Dir
-        in Vorlesungen geteilt haben, welche Du verwaltest (als Editor/Lehrkraft).
-        Klicke auf eine Annotation, um zu ihr im Feedback-Player zu springen.
-        Annotationen werden entsprechend ihrer Kategorie eingefärbt.
-      annotation_modal_head_create_annotation: 'Annotation anlegen'
-      annotation_modal_head_edit_annotation: 'Annotation bearbeiten'
-      inherit_from_lecture: 'von Vorlesung erben'
-      time: 'Zeit:'
-      comment: 'Kommentar'
-      color: 'Farbe'
-      category: 'Kategorie'
-      category_tooltip: >
-        Verwende "Notiz" für persönliche Notizen, "Inhalt" wenn Du den Inhalt
-        des Videos an dieser Stelle nicht verstehst, "Fehler" wenn Du einen
-        Fehler entdeckt hast, und "Darstellung" wenn Dir die Darstellung im
-        Video Probleme bereitet, z.B. falls Du die Schrift nicht lesen kannst
-        oder der Ton unverständlich ist.
-      note: 'Notiz'
-      note_tooltip: >
-        Wähle diese Kategorie aus, wenn Du Deine Annotation als
-        persönliche Notiz anlegen möchtest.
-      content: 'Inhalt'
-      content_tooltip: >
-        Wähle diese Kategorie aus, wenn Du den Inhalt des Videos an dieser
-        Stelle nicht verstehst.
-      mistake: 'Fehler'
-      mistake_tooltip: >
-        Wähle diese Kategorie aus, wenn Du der Meinung bist, an dieser
-        Stelle im Video wurde ein inhaltlicher Fehler gemacht.
-      presentation: 'Darstellung'
-      presentation_tooltip: >
-        Wähle diese Kategorie aus, wenn Dir die Darstellung im Video
-        an dieser Stelle Probleme bereitet, z.B. falls Du die Schrift
-        nicht lesen kannst oder falls der Ton unverständlich ist.
-      whats_the_problem: >
-        Wo liegt das Problem?
-      definition: 'Definition'
-      definition_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit einer Definition hast.
-      argument: 'Argument'
-      argument_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit einem Argument
-        (z.B. in einem Beweis) hast.
-      strategy: 'Beweisstrategie'
-      strategy_tooltip: >
-        Wähle diese Unterkategorie aus, wenn Du Probleme mit der allgemeinen
-        (Beweis-)Strategie hast.
-      previous_annotation: 'vorherige Annotation'
-      annotation_position: 'zur Annotation springen'
-      edit_annotation: 'Annotation editieren'
-      close_annotation_area: 'Feld schließen'
-      next_annotation: 'nächste Annotation'
-      further_help: 'Du brauchst weitere Hilfe? Dann klicke auf:'
-      warning_message:
-        publishing: >
-          Jeder, der diese Vorlesung abonniert hat, wird Deinen Kommentar
-          lesen können, sobald Du auf "Speichern" klickst.
-          Falls Du das nicht möchtest, entferne bitte wieder den Haken
-          bei "Als Kommentar veröffentlichen?".
-        mistake: >
-          Bevor Du diesen Kommentar abschickst, überprüfe außerdem bitte,
-          ob bereits ein Kommentar zu dem von Dir gefundenen Fehler existiert.
-        one_close_annotation: >
-          Beachte: in der Nähe Deiner Annotation gibt es bereits eine veröffentlichte
-          Fehler-Annotation.
-        multiple_close_annotations_1: "Beachte: in der Nähe Deiner Annotation gibt es bereits "
-        multiple_close_annotations_2: " veröffentlichte Fehler-Annotationen."
-        permission: "Dir fehlen die Rechte, um diese Annotation zu bearbeiten."
-        double_posted: >
-          Es wurde bereits eine Annotation mit dem gleichen Inhalt zu diesem Medium
-          veröffentlicht.
-        sure_to_delete: >
-          Diese Annotation wirklich löschen?
-      visible_for_teacher: 'Für DozentIn sichtbar?'
-      visible_for_teacher_helpdesk: >
-        Falls diese Checkbox ausgewählt ist, kann Dein(e) Dozent(in) diese Annotation
-        in ihrem/seinem Thyme-Player (ohne Deinen Namen) sehen.
-      post_as_comment: 'Als Kommentar veröffentlichen?'
-      post_as_comment_helpdesk: >
-        Falls diese Checkbox ausgewählt ist, wird diese Annotation automatisch
-        als Kommentar zu diesem Video veröffentlicht.
-      toggle:
-        note: "Notiz-Annotationen ein-/ausblenden"
-        content: "Inhalt-Annotationen ein-/ausblenden"
-        mistake: "Fehler-Annotationen ein-/ausblenden"
-        presentation: "Darstellung-Annotationen ein-/ausblenden"
     announcement:
       title: 'MaMpf-Mitteilungen'
       help: >
@@ -2992,6 +2891,11 @@ de:
         other: "Du bist im Tutorium %{tutorial} bei %{tutors}."
       heading: Frühere Blätter
       heading_with_tests: Frühere Blätter und Tests
+      achievements:
+        heading: Zusatzkriterien
+        heading_other: Weitere Zusatzkriterien
+        done: erledigt
+        not_done: nicht erledigt
       standing:
         mark_percentage: "%{percentage} %"
         heading: Klausurzulassung
@@ -3013,6 +2917,11 @@ de:
         condition_tests:
           one: "Mindestens 1 Test bestanden"
           other: "Mindestens %{count} Tests bestanden"
+        tests_excused:
+          one: "1 Test entschuldigt"
+          other: "%{count} Tests entschuldigt"
+        tests_lecturer_decides: >-
+          wegen entschuldigter Tests entscheidet Deine Dozentin oder Dein Dozent
         you_have_tests: "Du hast %{passed} von bisher %{settled}"
         tests_out_of_reach:
           one: >
@@ -3148,10 +3057,9 @@ de:
           Doch mit einem Team abgegeben? Mit dessen Code kommst Du noch dazu,
           solange das Team nicht bewertet ist; danach kann Dich Dein Tutor
           noch aufnehmen.
-        correctors:
-          one: "Deine KorrektorIn:"
-          other: "Deine KorrektorInnen:"
+        marked_by: "Korrigiert von"
         corrector_tutorial: "Tutorium %{tutorial}"
+        uploaded_by: "hochgeladen von %{tutor}"
         team_code: >
           Fehlt jemand in Deinem Team? Mit diesem Code kommt die Person noch
           dazu, solange das Team nicht bewertet ist:
@@ -3197,7 +3105,7 @@ de:
           other: "Bestehensgrenze: %{points} Punkte"
         passed: bestanden
         failed: nicht bestanden
-        excused: zählt als bestanden
+        excused: entschuldigt
       notes:
         grace_period: die Frist ist um, Du hast noch %{time}
         tutor_decides: nach der Frist abgegeben
@@ -3601,6 +3509,12 @@ de:
       %{tutor} hat Dich in das Team von %{team} für %{assignment} in
       %{lecture} aufgenommen. Die Abgabe des Teams zählt jetzt auch für Dich,
       und ebenso die Punkte, die sie bekommt.
+    submission_uploaded_by_tutor_subject: >
+      Deine Abgabe zu %{assignment} in %{lecture} ist jetzt auf MaMpf
+    submission_uploaded_by_tutor_html: >
+      %{tutor} hat die Datei „%{filename}“, die Du auf anderem Weg eingereicht
+      hast, als Deine Abgabe zu %{assignment} in %{lecture} hochgeladen. Sie
+      zählt als abgegeben. Du findest sie unter diesem %{link}.
     submission_removed_subject: >
       Du bist nicht mehr im Team für %{assignment} in %{lecture}
     submission_removed: >

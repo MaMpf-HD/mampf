@@ -96,13 +96,12 @@ module Seeds
       Rails.root.join("db/backups/development/uploads.zip").to_s
     end
 
-    # rubocop:disable Rails/Exit
+    # rubocop:disable-next Rails/Exit
     def ensure_development!
       return if Rails.env.development?
 
       abort("This packs the development seed: refusing to run in #{Rails.env}.")
     end
-    # rubocop:enable Rails/Exit
 
     def report!(path, wanted, missing)
       Rails.logger.debug do

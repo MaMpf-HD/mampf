@@ -19,6 +19,10 @@ module StudentPerformance
       among(tests_failed_ids, test_ids)
     end
 
+    def tests_excused_among(test_ids)
+      among(tests_excused_ids, test_ids)
+    end
+
     private
 
       def among(recorded_ids, test_ids)

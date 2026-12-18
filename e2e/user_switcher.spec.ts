@@ -8,7 +8,7 @@ function switcherName(email: string) {
 test("finds a user in the user switcher by name", async ({ student, teacher }) => {
   const page = student.page;
   await page.goto("/");
-  await page.getByRole("button", { name: "Switch user (dev only)" }).click();
+  await page.getByRole("button", { name: "Account menu" }).click();
 
   const search = page.getByPlaceholder("Search...");
   await expect(search).toBeFocused();

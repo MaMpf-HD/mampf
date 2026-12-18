@@ -83,7 +83,7 @@ module Assessment
             else
               Participation
                 .where(assessment_id: assessment_ids, user_id: user.id)
-                .includes(:task_points)
+                .includes(:task_points, :grader)
                 .index_by(&:assessment_id)
             end
         end
@@ -97,7 +97,7 @@ module Assessment
               Submission.joins(:user_submission_joins)
                         .where(user_submission_joins: { user_id: user.id },
                                assignment_id: assignments.map(&:id))
-                        .includes(:users, tutorial: :tutors)
+                        .includes(:users, :uploaded_by, tutorial: :tutors)
                         .index_by(&:assignment_id)
             end
         end
@@ -114,7 +114,7 @@ module Assessment
         end
 
         def standing
-          Standing.new(record: record, rule: rule,
+          Standing.new(record: record, rule: rule, achievements: achievements,
                        achievement_values: achievement_values,
                        points_still_open: points_still_open,
                        points_marked_so_far: points_marked_so_far,
@@ -126,6 +126,7 @@ module Assessment
                        pass_fail_tests: pass_fail_test_sheets.size,
                        tests_passed: test_verdicts.fetch(:passed, 0),
                        tests_failed: test_verdicts.fetch(:failed, 0),
+                       tests_excused: test_verdicts.fetch(:excused, 0),
                        past_tests_without_threshold: past_tests_without_threshold,
                        assignments_complete: lecture.assignments_complete?,
                        uses_exam_eligibility: lecture.uses_exam_eligibility?)
@@ -277,6 +278,10 @@ module Assessment
         def rule
           lecture.active_performance_rule
                  &.tap { |active_rule| active_rule.required_achievements.load }
+        end
+
+        def achievements
+          lecture.achievements.order(:title).to_a
         end
 
         # The record says which achievements were met and which are not graded yet,

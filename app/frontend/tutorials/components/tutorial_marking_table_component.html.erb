@@ -1,6 +1,15 @@
 <%= helpers.turbo_frame_tag "marking-table" do %>
   <% if rows? %>
-    <div data-controller="marking-table status-filter">
+    <div
+      data-controller="marking-table status-filter marking-sort"
+      data-marking-sort-key-value="<%= sort_key %>"
+      data-marking-sort-ranks-value="<%= name_ranks.to_json %>"
+      data-status-filter-page-size-value="20"
+      data-action="
+        status-filter:page-size@window->status-filter#adoptPageSize
+        marking-sort:sorted->status-filter#apply
+      "
+    >
       <div class="my-3">
         <%= render toolbar %>
       </div>
@@ -40,11 +49,12 @@
             <thead>
               <%= render(MarkingTableHeaderComponent.new(
                 assessable: @assignment,
-                layout: layout
+                layout: layout,
+                sortable_names: true
               )) %>
             </thead>
 
-            <tbody>
+            <tbody data-marking-sort-target="body">
               <% if @mode == "tutor" %>
                 <% @stack.each do |submission| %>
                   <%= render(SubmissionRowComponent.new(
@@ -109,6 +119,16 @@
       <p class="text-muted my-3" hidden data-status-filter-target="empty">
         <%= t("assessment.grading_tutorial.filter_no_match") %>
       </p>
+
+      <div class="d-flex justify-content-end my-3">
+        <%= render partial: "assessment/participations/pager",
+                   locals: { id: "marking-#{@assignment.id}", with_size: false } %>
+      </div>
+
+      <% if grading_enabled? %>
+        <%= render partial: "assessment/participations/exempt_modal",
+                   locals: { title: exempt_modal_title } %>
+      <% end %>
     </div>
   <% else %>
     <div class="jumbotron mt-3">

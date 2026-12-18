@@ -9,6 +9,11 @@
     <%= stylesheet_link_tag "thredded_katex", 'data-turbo-track': 'reload' %>
     <%= stylesheet_link_tag "forum_posts", 'data-turbo-track': 'reload' %>
     <%= csrf_meta_tag %>
+    <%# Thredded's scripts need Turbo, e.g. for the confirmation before a
+        delete. Turbo is an ES module, so it gets a tag of its own. Module
+        and deferred scripts run in order, so Turbo is there first. %>
+    <%= javascript_include_tag "turbo.min", type: "module",
+                               'data-turbo-track': 'reload' %>
     <%= javascript_include_tag "thredded_timeago",
                                defer: true,
                                'data-turbo-track': 'reload'%>

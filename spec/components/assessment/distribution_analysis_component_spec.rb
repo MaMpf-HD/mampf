@@ -94,6 +94,47 @@ RSpec.describe(DistributionAnalysisComponent, type: :component) do
     end
   end
 
+  describe "#bins with a small point total" do
+    before do
+      assessment.tasks.first.update!(max_points: 12)
+      [3, 10, 11, 12].each { |p| create_reviewed(points: p) }
+    end
+
+    let(:component) { described_class.new(assessment: assessment.reload) }
+
+    it "spans exactly the point range of the axis" do
+      expect(component.bins.sum { |b| b[:span] }).to eq(12)
+      expect(component.bins.last[:high]).to eq(12)
+    end
+
+    it "places points in the bin matching their axis position" do
+      bin = component.bins.find { |b| b[:low] == 10 }
+      offset = component.bins.take_while { |b| !b.equal?(bin) }.sum { |b| b[:span] }
+      expect(offset).to eq(10)
+      expect(bin[:count]).to eq(1)
+      expect(component.bins.last[:count]).to eq(2)
+    end
+
+    it "sizes each bin by its share of the axis" do
+      expect(component.bins.sum { |b| b[:width_pct] }).to be_within(0.001).of(100)
+      bin = component.bins.find { |b| b[:low] == 10 }
+      offset = component.bins.take_while { |b| !b.equal?(bin) }.sum { |b| b[:width_pct] }
+      expect(offset).to be_within(0.001).of(10.0 / 12 * 100)
+    end
+
+    it "labels each bin with the interval it takes points from" do
+      expect(component.bins.find { |b| b[:low] == 10 }[:label]).to eq("[10, 11)")
+      expect(component.bins.last[:label]).to eq("[11, 12]")
+    end
+
+    it "includes bonus points beyond the maximum in the last label" do
+      create_reviewed(points: 13.5)
+
+      expect(component.bins.last).to include(label: "[11, 13.5]", count: 3)
+      expect(component.bins.sum { |b| b[:span] }).to eq(12)
+    end
+  end
+
   describe "#max_possible" do
     it "returns the assessment total points" do
       create_reviewed(points: 50)

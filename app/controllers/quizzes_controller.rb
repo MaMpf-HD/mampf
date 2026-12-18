@@ -110,7 +110,7 @@ class QuizzesController < ApplicationController
 
       quiz_round_params[:save_probe] =
         if user_signed_in?
-          should_omit_probe = current_user.admin? \
+          should_omit_probe = current_user.admin?
             || current_user.in?(Quiz.find(params[:id]).editors_with_inheritance)
           !should_omit_probe
         else

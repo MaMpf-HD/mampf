@@ -10,7 +10,7 @@ class ParticipationRowComponent < ViewComponent::Base
   # What a grade scheme would give the row, and how to explain it.
   Proposal = Struct.new(:grade, :tooltip, keyword_init: true)
 
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(participation:, assessment:, grading_scope:, table_option: :points,
                  proposal: nil, filter_tutorial_id: nil)
     super()
@@ -30,7 +30,6 @@ class ParticipationRowComponent < ViewComponent::Base
           I18n.t("assessment.grading_tutorial.no_user_for_config",
                  participation_id: @participation&.id))
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def grading_enabled?
     @assessment.persisted?
@@ -314,11 +313,13 @@ class ParticipationRowComponent < ViewComponent::Base
   # the failing grade, so an absent row can be exempted directly.
   def exemption_button
     return unless helpers.current_user.can_edit?(@assessable.lecture)
+    return unless @participation.persisted?
+    return if left_lecture?
 
     if @participation.exempt?
       row_action_link(remove_exempt_path(@participation, grading_scope_type: grading_scope_type),
                       "bi-file-earmark-x-fill", t("assessment.grading_exam.remove_exempt"))
-    elsif @participation.pending? || @participation.absent? || achievement?
+    elsif exemption_offered?
       label = t("assessment.grading_exam.mark_exempt")
       tag.button(type: "button",
                  class: ROW_ACTION_CLASSES,
@@ -331,6 +332,18 @@ class ParticipationRowComponent < ViewComponent::Base
         tag.i(class: "bi bi-file-earmark-medical-fill")
       end
     end
+  end
+
+  def exemption_offered?
+    return true if achievement?
+    return @participation.pending? || @participation.absent? unless sheet_or_test?
+    return false if elsewhere? || !allow_grading?
+
+    @participation.absent? || (@participation.pending? && !paper_hand_in?)
+  end
+
+  def sheet_or_test?
+    @assessable.is_a?(Assignment)
   end
 
   def row_action_link(url, icon, label)

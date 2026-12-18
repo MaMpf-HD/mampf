@@ -4,13 +4,18 @@ export function buildHistogramBars(container, maxPoints, studentPoints, pointsLa
   if (maxPoints <= 0) return;
 
   const points = studentPoints.map(p => parseFloat(p));
-  const binCount = Math.min(30, Math.max(10, Math.round(maxPoints / 4)));
-  const binWidth = Math.ceil(maxPoints / binCount);
-  const bins = Array.from({ length: binCount }, (_, i) => ({
-    low: i * binWidth,
-    high: i === binCount - 1 ? maxPoints : (i + 1) * binWidth - 1,
-    count: 0,
-  }));
+  const target = Math.min(30, Math.max(10, Math.round(maxPoints / 4)));
+  const binWidth = Math.max(1, Math.round(maxPoints / target));
+  const binCount = Math.ceil(maxPoints / binWidth);
+  const bins = Array.from({ length: binCount }, (_, i) => {
+    const low = i * binWidth;
+    const last = i === binCount - 1;
+    const upper = last ? maxPoints : (i + 1) * binWidth;
+    const span = upper - low;
+    const labelEnd = last ? Math.max(maxPoints, ...points) : upper;
+    const label = `[${low}, ${labelEnd}${last ? "]" : ")"}`;
+    return { span, label, count: 0 };
+  });
 
   points.forEach((p) => {
     const idx = Math.min(Math.floor(p / binWidth), binCount - 1);
@@ -22,11 +27,15 @@ export function buildHistogramBars(container, maxPoints, studentPoints, pointsLa
   container.innerHTML = bins.map((bin) => {
     const pct = Math.round((bin.count / maxCount) * 100);
     const minH = bin.count > 0 ? 4 : 0;
-    return `<div class="flex-fill rounded-top"
-      style="height: ${pct}%; min-height: ${minH}px;
-             background-color: #0d6efd;"
-      title="${bin.low}\u2013${bin.high} ${pointsLabel}: ${bin.count}"
-      data-bs-toggle="tooltip"></div>`;
+    const widthPct = (bin.span / maxPoints) * 100;
+    return `<div class="d-flex align-items-end h-100"
+      style="flex: 0 0 ${widthPct}%; padding: 0 2px;">
+      <div class="rounded-top w-100"
+        style="height: ${pct}%; min-height: ${minH}px;
+               background-color: #0d6efd;"
+        title="${bin.label} ${pointsLabel}: ${bin.count}"
+        data-bs-toggle="tooltip"></div>
+    </div>`;
   }).join("");
 }
 

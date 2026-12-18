@@ -9,8 +9,10 @@ export default class extends Controller {
 
   // A row that was swapped out - saved, or its hand-in taken back - has
   // nothing left to save; what was typed into it must not come back with
-  // the next bulk save.
+  // the next bulk save. A row moved by sorting is still in the table.
   rowTargetDisconnected(row) {
+    if (this.element.contains(row)) return;
+
     this.newValues = this.newValues.filter(value => value.id !== row.dataset.rowId);
     this.updateBulkState();
   }
