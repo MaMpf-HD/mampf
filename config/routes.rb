@@ -1007,6 +1007,18 @@ Rails.application.routes.draw do
         to: "assessment/task_points#remove_absent",
         as: "remove_absent"
 
+  get "participations/:participation_id/hand_in_upload/new",
+      to: "assessment/hand_in_uploads#new",
+      as: "new_hand_in_upload"
+
+  get "participations/:participation_id/hand_in_upload/cancel",
+      to: "assessment/hand_in_uploads#cancel",
+      as: "cancel_hand_in_upload"
+
+  post "participations/:participation_id/hand_in_upload",
+       to: "assessment/hand_in_uploads#create",
+       as: "hand_in_upload"
+
   patch "participations/:participation_id/mark_as_exempt",
         to: "assessment/task_points#mark_as_exempt",
         as: "mark_as_exempt"

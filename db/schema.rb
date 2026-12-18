@@ -968,10 +968,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_000001) do
     t.boolean "accepted"
     t.datetime "corrected_at"
     t.bigint "handed_over_to_id"
+    t.bigint "uploaded_by_id"
     t.index ["assignment_id"], name: "index_submissions_on_assignment_id"
     t.index ["handed_over_to_id"], name: "index_submissions_on_handed_over_to_id"
     t.index ["token"], name: "index_submissions_on_token", unique: true
     t.index ["tutorial_id"], name: "index_submissions_on_tutorial_id"
+    t.index ["uploaded_by_id"], name: "index_submissions_on_uploaded_by_id"
   end
 
   create_table "tags", force: :cascade do |t|
@@ -1626,6 +1628,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_000001) do
   add_foreign_key "submissions", "assignments"
   add_foreign_key "submissions", "tutorials"
   add_foreign_key "submissions", "tutorials", column: "handed_over_to_id", on_delete: :nullify
+  add_foreign_key "submissions", "users", column: "uploaded_by_id", on_delete: :nullify
   add_foreign_key "talk_tag_joins", "tags"
   add_foreign_key "talk_tag_joins", "talks"
   add_foreign_key "talks", "lectures"

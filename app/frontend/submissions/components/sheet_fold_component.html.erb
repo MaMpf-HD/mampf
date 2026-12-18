@@ -60,6 +60,9 @@
               <% if handed_in_at %>
                 <span class="text-muted">&middot; <%= handed_in_at %></span>
               <% end %>
+              <% if uploaded_by_line %>
+                <span class="text-muted">&middot; <%= uploaded_by_line %></span>
+              <% end %>
             <% else %>
               <span class="text-muted">
                 <%= t("submission.hub.fold.no_file") %>

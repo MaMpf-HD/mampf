@@ -381,6 +381,12 @@ en:
       paper_hand_in: 'Record a hand-in on paper or by other means'
       paper_hand_in_remove: 'Take the hand-in record back'
       paper_hand_in_kept: 'Handed in on paper or by other means; with points entered the record stays'
+      upload_hand_in: 'Upload a hand-in received another way'
+      hand_in_uploaded: 'Hand-in of %{name} uploaded.'
+      hand_in_upload_refused: 'No hand-in can be uploaded for this row.'
+      hand_in_exists: 'There already is a hand-in for this sheet.'
+      hand_in_team_elsewhere: "The student's team, without a file, belongs to another tutorial; the hand-in goes up there."
+      uploaded_by_tutor: 'Uploaded by %{tutor} on %{time}, received another way.'
       held_by: 'Hand-in held by %{tutorial}'
       sheet_not_yet_closed: 'The hand-in for this sheet is still open.'
       test_not_yet_open: 'The test week has not begun yet.'

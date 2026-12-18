@@ -689,6 +689,41 @@ RSpec.describe(SubmissionRowComponent, type: :component) do
     end
   end
 
+  describe "a hand-in a tutor put up" do
+    let(:uploaded) do
+      create(:submission, assignment: assignment, tutorial: tutorial, users: [student2],
+                          created_at: assignment.deadline - 1.day, accepted: true,
+                          last_modification_by_users_at: assignment.deadline + 2.days,
+                          uploaded_by: tutor)
+    end
+
+    def render_row(row)
+      allow(vc_test_controller).to receive(:current_user).and_return(tutor)
+      render_inline(described_class.new(submission: row, assignment: assignment,
+                                        grading_scope: tutorial))
+      rendered_content
+    end
+
+    it "names the tutor and the time instead of calling it late" do
+      content = render_row(uploaded)
+
+      expect(content).to include("bi-envelope-arrow-up")
+      expect(content).to include(
+        I18n.t("assessment.grading_tutorial.uploaded_by_tutor",
+               tutor: tutor.tutorial_name,
+               time: I18n.l(uploaded.last_modification_by_users_at, format: :file_time))
+      )
+      expect(content).not_to include("bi-exclamation-triangle-fill")
+    end
+
+    it "still calls a late hand-in of the team's own late" do
+      content = render_row(late_rejected_submission)
+
+      expect(content).to include("bi-exclamation-triangle-fill")
+      expect(content).not_to include("bi-envelope-arrow-up")
+    end
+  end
+
   describe "a team across tutorials" do
     let(:other_tutor) { create(:confirmed_user, first_name: "Grace", last_name: "Hopper") }
     let(:other_tutorial) do
