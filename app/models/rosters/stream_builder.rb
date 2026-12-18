@@ -6,7 +6,7 @@ module Rosters
   class StreamBuilder
     GROUP_TYPE_KEYS = [:tutorials, :talks, :cohorts].freeze
 
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def initialize(view_context:, turbo_stream:, lecture:, rosterable:, mparams:,
                    participants_state: {}, target: nil, roster_tab: nil,
                    refresh_campaigns_stream: nil)
@@ -20,7 +20,6 @@ module Rosters
       @roster_tab = roster_tab
       @refresh_campaigns_stream = refresh_campaigns_stream
     end
-    # rubocop:enable Metrics/ParameterLists
 
     def streams(variant: nil, update_rows: true)
       return move_panel_streams if variant == :move_panel

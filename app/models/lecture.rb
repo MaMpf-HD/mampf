@@ -375,7 +375,7 @@ class Lecture < ApplicationRecord
   # associated to the lecture
   def tags
     Rails.cache.fetch("#{cache_key_with_version}/tags") do
-      chapters.includes(sections: [tags: [:notions]]).map(&:sections).flatten.collect(&:tags)
+      chapters.includes(sections: [{ tags: [:notions] }]).map(&:sections).flatten.collect(&:tags)
               .flatten.uniq
     end
   end
@@ -430,9 +430,9 @@ class Lecture < ApplicationRecord
   end
 
   def media_with_inheritance_uncached_eagerload_stuff
-    Medium.includes(:tags, teachable: [lecture: [:lessons, :talks]])
+    Medium.includes(:tags, teachable: [{ lecture: [:lessons, :talks] }])
           .proper.where(teachable: self)
-          .or(Medium.includes(:tags, teachable: [lecture: [:lessons, :talks]])
+          .or(Medium.includes(:tags, teachable: [{ lecture: [:lessons, :talks] }])
                     .proper.where(teachable: lessons + talks))
   end
 
@@ -1015,7 +1015,7 @@ class Lecture < ApplicationRecord
     # Rails handles timestamps automatically.
     # We use insert_all to ignore duplicates (DO NOTHING), preventing the reset
     # of created_at/updated_at for existing members.
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     transaction do
       LectureMembership.insert_all(
         attributes,
@@ -1030,7 +1030,6 @@ class Lecture < ApplicationRecord
         unique_by: [:lecture_id, :user_id]
       )
     end
-    # rubocop:enable Rails/SkipsModelValidations
 
     sync_student_performance_for_members!(new_user_ids + readmitted_user_ids)
   end

@@ -164,7 +164,7 @@ module StudentMessages
         running = Registration::Item.running
         items = running.where(registerable: @sender.given_tutorials.where(lecture: @lecture))
                        .or(running.where(registerable: @sender.given_cohorts
-                                                             .where(context: @lecture)))
+                                                              .where(context: @lecture)))
                        .preload(:registerable, :registration_campaign)
         items.filter_map do |item|
           users = item.provisional_users

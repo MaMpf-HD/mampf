@@ -537,9 +537,8 @@ RSpec.describe("StudentPerformance::Rules", type: :request) do
           [[2.days.ago, 50], [3.days.from_now, 50]].each do |deadline, points|
             assignment = FactoryBot.create(:assignment, lecture: lecture,
                                                         deadline: 1.year.from_now)
-            # rubocop:disable Rails/SkipsModelValidations
+            # rubocop:disable-next Rails/SkipsModelValidations
             assignment.update_column(:deadline, deadline)
-            # rubocop:enable Rails/SkipsModelValidations
             FactoryBot.create(:assessment_task,
                               assessment: assignment.assessment,
                               max_points: points)

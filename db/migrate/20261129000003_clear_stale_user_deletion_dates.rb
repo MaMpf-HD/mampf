@@ -6,9 +6,8 @@ class ClearStaleUserDeletionDates < ActiveRecord::Migration[8.0]
   end
 
   def up
-    # rubocop:disable Rails/SkipsModelValidations
+    # rubocop:disable-next Rails/SkipsModelValidations
     User.where.not(deletion_date: nil).update_all(deletion_date: nil)
-    # rubocop:enable Rails/SkipsModelValidations
   end
 
   # The cleared dates are not kept; the cleaner sets new ones.

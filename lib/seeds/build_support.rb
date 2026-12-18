@@ -112,10 +112,9 @@ module Seeds
     # keep that first time.
     def skip_first_sign_in!
       ensure_development!
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       User.where(sign_in_count: 0).where.not(email: sign_in_question_accounts)
           .update_all(sign_in_count: 1)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 
     # The password ships with the dump, so it has to pass the policy. A lock
@@ -167,10 +166,9 @@ module Seeds
       ensure_development!
       return unless User.column_names.include?("password_policy_version")
 
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       User.where(email: STALE_PASSWORD_ACCOUNTS)
           .update_all(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 
     # Students answer yes with a name, a number and a program, so rosters and
@@ -198,9 +196,8 @@ module Seeds
     # dump someone restores months later.
     def extend_open_deadlines!
       ensure_development!
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       Registration::Campaign.open.update_all(registration_deadline: 1.year.from_now)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 
     private
@@ -238,13 +235,12 @@ module Seeds
         lecture.ensure_roster_membership!([user.id])
       end
 
-      # rubocop:disable Rails/Exit
+      # rubocop:disable-next Rails/Exit
       def ensure_development!
         return if Rails.env.development?
 
         abort("This rebuilds the development dump: refusing to run in #{Rails.env}.")
       end
-      # rubocop:enable Rails/Exit
 
       def shift(months, *columns)
         columns.map { |c| "#{c} = #{c} + interval '#{months} months'" }.join(", ")

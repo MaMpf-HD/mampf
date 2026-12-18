@@ -29,10 +29,9 @@ module Demo
     end
 
     def draft!(campaign)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       campaign.update_columns(status: Registration::Campaign.statuses[:draft],
                               updated_at: Time.current)
-      # rubocop:enable Rails/SkipsModelValidations
     end
   end
 end
