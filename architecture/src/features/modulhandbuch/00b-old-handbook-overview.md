@@ -132,16 +132,19 @@ Footer                      \end{document}
 
 ## Problems and what changes
 
-| Old | Problem | New |
-|---|---|---|
-| No record per handbook and term | No place for status, language, issue date | `Handbook` (`HandbookSeries` + `Term`) |
-| Same screens in several tabs | Small differences between copies | One screen; roles decide the actions |
-| DE + EN for every field | EN mostly empty | One language per `ModuleEdition` / `Handbook` |
-| Order by number prefix in `Kurz` | Renumbering by hand, gaps | `position`, drag and drop |
-| Chapters hidden in Intro / Latex Extro | Outline invisible, breaks on reordering | `Section` with `heading_level` |
-| Header / Footer copied per handbook and semester | Same LaTeX stored hundreds of times | Reusable `LatexLayout`, footer in the template |
-| Date typed inside the Intro LaTeX | Easy to forget | `issue_date` required before publishing (title page stays content) |
-| Section numbers typed in text | Go stale ("Section 2.3" for today's 4.2) | Numbering generated; `\ref` / `\label` |
-| `Info` explains hidden LaTeX | Notes go stale | Intro / outro visible in the editor |
-| `History` log, Git Export | Hard to read, missing on Modul | Created / changed by, only ([History](18-history.md)) |
-| `draft=1` on public scripts | Unreleased data visible without login | Drafts need a login |
+* Each problem became a requirement ([Requirements](00a-requirements.md))
+
+| Old | Problem | New | Requirement |
+|---|---|---|---|
+| No record per handbook and term | No place for status, language, issue date | `Handbook` (`HandbookSeries` + `Term`) | R-HB-1, R-RP-5 |
+| Same screens in several tabs | Small differences between copies | One screen; roles decide the actions | R-GE-2 |
+| DE + EN for every field | EN mostly empty | One language per description / handbook | R-DE-4 |
+| Order by number prefix in `Kurz` | Renumbering by hand, gaps | Drag and drop | R-HB-5 |
+| Chapters hidden in Intro / Latex Extro | Outline invisible, breaks on reordering | `Section` with `heading_level` | R-HB-2 |
+| Header / Footer copied per handbook and semester | Same LaTeX stored hundreds of times | Reusable `LatexLayout` | R-BD-8 |
+| Date typed inside the Intro LaTeX | Easy to forget | `issue_date` required before publishing | R-RP-6 |
+| Section numbers typed in text | Go stale ("Section 2.3" for today's 4.2) | Generated numbering, `\ref` / `\label` | R-HB-8 |
+| `Info` explains hidden LaTeX | Notes go stale | Intro / outro visible in the editor | R-HB-3 |
+| `History` log, Git Export | Hard to read, missing on Modul | Created / changed by, only | R-GE-4 |
+| Draft PDF holds all Module | `checked` changes nothing | Draft PDF = `checked` + `published` | R-RP-9 |
+| `draft=1` on public scripts | Unreleased data visible without login | Drafts need a login | R-PU-2 |

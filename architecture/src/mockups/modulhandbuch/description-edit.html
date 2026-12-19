@@ -425,6 +425,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="side-block admin-only">
         <div class="side-title">Status</div>
         <div class="d-flex gap-2 flex-wrap" id="stBtns"></div>
+        <div class="form-text" id="stWhere"></div>
         <div class="form-text" id="dirtyHint" style="display:none"><i class="bi bi-info-circle"></i> Save first: there are unsaved changes.</div>
       </div>
       <div class="side-block">
@@ -677,9 +678,12 @@ $('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${ev
 /* Status + save */
 let status = e.status, dirty = false;
 function stBtns() {
-  $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn btn-default ${s === status ? 'is-on' : ''}" data-to="${s}" ${dirty || !can('set_status') ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`
+  $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn btn-default ${s === status ? 'is-on' : ''}" data-to="${s}" title="${STATUS_HINT[s]}" ${dirty || !can('set_status') ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`
     + (can('set_status') ? '' : '<div class="form-text w-100">Set by the Dean of Studies.</div>');
   $('#stPill').className = 'st ms-2 st-' + status; $('#stPill').textContent = status;
+  $('#stWhere').innerHTML = { created: 'Not in any PDF yet; the draft PDF shows a “not checked yet” line.',
+    checked: 'In the draft PDF; not public yet.', published: 'In the draft and official PDF and on public pages.' }[status];
+  $('#stPill').title = STATUS_HINT[status];
   $('#dirtyHint').style.display = dirty ? 'block' : 'none';
 }
 $('#stBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-to]'); if (!b || b.dataset.to === status) return; status = b.dataset.to; stBtns(); toast('Status: ' + status); });

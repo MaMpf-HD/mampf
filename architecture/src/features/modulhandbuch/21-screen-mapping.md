@@ -1,6 +1,6 @@
 # Screen Mapping
 
-* Every new screen ([Mockups](mockups-index.md)), the old screen(s) it replaces ([Old System: All Screens](20-old-handbook-system-all-screens.md)) and who sees what
+* Every new screen (with its mockup), the old screen(s) it replaces ([Old System: All Screens](20-old-handbook-system-all-screens.md)) and who sees what
 * Roles: [Roles & Permissions](00c-roles-and-permissions.md)
 * "new" = the old system had nothing like it
 * **Who:**
@@ -15,19 +15,29 @@
 * Everyone else: no menu entry; the URL gives "not allowed", or the login page when not logged in
 ```
 
-| New screen | Old screen(s) | Who |
-|---|---|---|
-| Navigation (app header) | tab bar | all (differs per role) |
-| [Handbooks list](../../mockups/modulhandbuch/handbooks-list.html) | selector *Modulhandbuch → Semester*; Semester → `copy to next Semester`; Output (Latex) | Dean |
-| [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) (incl. intro block) | ZusammenstellungListe; GruppierungListe → Edit; LatexElementeListe → Intro; Output (Latex) | Dean |
-| [LaTeX layouts](../../mockups/modulhandbuch/master-data-layouts.html) | LatexElementeListe → Header | Dean |
-| [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | Course (Liste); StudDekanin → ModulListe; Dozent → CourseListe | Dean, Lecturer |
-| [Description edit](../../mockups/modulhandbuch/description-edit.html) | StudDekanin → ModulListe → Edit; Dozent edit | Dean, Lecturer |
-| [Curriculum modules](../../mockups/modulhandbuch/master-data-modules.html) / [detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | Course → Code; StudDekanin → CodeList | Dean |
-| [Study programs](../../mockups/modulhandbuch/master-data-programs.html) / [detail](../../mockups/modulhandbuch/study-program-detail.html) | ModulhandbuchListe | Dean |
-| [Public handbook](../../mockups/modulhandbuch/public-handbook.html) | Output_Html: `web_(page_)display_toc.php`; PDF | all |
-| [Public module](../../mockups/modulhandbuch/public-module.html) | Output_Html: `web_(page_)display_course.php`, `json_course.php`; Dozent → pdf | all |
-| [Import report](../../mockups/modulhandbuch/import-report.html) | new (migration) | Dean |
+## Screens and mockups
+
+* Clickable HTML mockups of every screen; start page: [All screens](../../mockups/modulhandbuch/index.html)
+* **Log in as** (mockup header): act as a mock user (Dean of Studies, assigned lecturer, other user, not logged in)
+   * kept across pages
+   * what each one sees: [`permissions.json`](../../mock_data/modulhandbuch/permissions.json)
+* Data: from the old system ([mock data](../../mock_data/modulhandbuch/README.md)); people's names are made up
+
+| New screen (mockup) | What | Old screen(s) | Who |
+|---|---|---|---|
+| Navigation (app header) | – | tab bar | all (differs per role) |
+| [Handbooks list](../../mockups/modulhandbuch/handbooks-list.html) | All handbooks (program × term), filters, status; *New handbook*, *Prepare a term*, *Check the new term* | selector *Modulhandbuch → Semester*; Semester → `copy to next Semester`; Output (Latex) | Dean |
+| [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) | One handbook: intro block, sections and entries (drag, move, remove, add via find‑or‑create), side panel, check render, publish, export, public link | ZusammenstellungListe; GruppierungListe → Edit; LatexElementeListe → Intro; Output (Latex) | Dean |
+| [LaTeX layouts](../../mockups/modulhandbuch/master-data-layouts.html) | Reusable layouts (old Header): list, edit source, duplicate, set default, delete if unused | LatexElementeListe → Header | Dean |
+| [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | All descriptions of a term (or all terms): filters, status chips, columns, bulk status, delete, CSV, *New description* | Course (Liste); StudDekanin → ModulListe; Dozent → CourseListe | Dean, Lecturer |
+| [Description edit](../../mockups/modulhandbuch/description-edit.html) | One description: all fields, compare with previous term, preview, status, "Used in", last changed | StudDekanin → ModulListe → Edit; Dozent edit | Dean, Lecturer |
+| [Curriculum modules](../../mockups/modulhandbuch/master-data-modules.html) | Term‑independent modules: search, filters, create (also from an empty search) | Course → Code; StudDekanin → CodeList | Dean |
+| [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | Locked code, deactivate / reactivate, descriptions per term | Code → Edit | Dean |
+| [Study programs](../../mockups/modulhandbuch/master-data-programs.html) | Programs (program + PO), expired filter, create | ModulhandbuchListe | Dean |
+| [Study program detail](../../mockups/modulhandbuch/study-program-detail.html) | Expire date, short name warning, handbooks per term | ModulhandbuchListe → Edit | Dean |
+| [Public handbook](../../mockups/modulhandbuch/public-handbook.html) | Published handbook without login: term selector, about, contents, official PDF | Output_Html: `web_(page_)display_toc.php`; PDF | all |
+| [Public module](../../mockups/modulhandbuch/public-module.html) | One published description | Output_Html: `web_(page_)display_course.php`, `json_course.php`; Dozent → pdf | all |
+| [Import report](../../mockups/modulhandbuch/import-report.html) | Result of the import: counts, flagged records by reason, resolve / repeat | new (migration) | Dean |
 
 * No new screen (dropped or moved to the host system): Fachgebiet, Course Cycle, Course Source, LSF‑Sortierung, Git → Export, Abfragen, Semester list (→ MaMpf `Term`).
 
@@ -63,7 +73,6 @@
 | Public link (page / embed / JSON) | Output_Html docs |
 | Clone to another term | `copy to next Semester` |
 | Delete handbook | new |
-
 
 ### Handbook intro (Dean only)
 

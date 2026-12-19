@@ -1,97 +1,39 @@
 # Domain Model
 
-* The principal entities in one place
-* Behavior: in the referenced chapters
+* The big picture: all entities on one page
+* Fields and behavior: in the sub‑chapters
+* Old → new mapping: [Old Handbook System](00b-old-handbook-overview.md#how-a-handbook-is-stored) (entities), [Migration](23-migration.md) (fields)
 
-## Base Data
+## Stable vs. per term
 
-| Component | Type | Description |
-|-----------|------|-------------|
-| `Handbook::HandbookSeries` | ActiveRecord | Stable parent of a program's handbooks, one per program + PO version (e.g., "Informatik BSc 100%", "Informatik BSc 100% alt"); default language, expire date. Old Modulhandbuch |
-| `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, sort key, subject area, info, active (old Code: Kurz, Name, Fachgebiet, Info) |
-| `Term` | ActiveRecord (MaMpf, reused) | Semester (e.g., WS 2026/27) |
-| `Handbook::HeadingSuggestion` | ActiveRecord | Suggested section headings with German and English name; picked text is copied into `Section#title` (see [LaTeX](22-latex.md#headings)) |
-
-## Module Editions
-
-| Component | Type | Description |
-|-----------|------|-------------|
-| `Handbook::ModuleEdition` | ActiveRecord | One `CurriculumModule` in one `Term`: language, printed name, ECTS, text fields, status (created/checked/published) |
-| `Handbook::EditionCopier` | Service | Finds or builds the `ModuleEdition` for a target term from a source one (copies everything incl. status, sets `cloned_from`) |
-
-## Handbooks
-
-| Component | Type | Description |
-|-----------|------|-------------|
-| `Handbook::Handbook` | ActiveRecord | One `HandbookSeries` in one `Term`: language, LaTeX intro as typed (title page, TOC, Präambel, Studienverlaufspläne), management title / issue date, ordered sections, status (draft/published) |
-| `Handbook::Section` | ActiveRecord | Ordered, titled group inside one `Handbook`, with optional intro / outro |
-| `Handbook::LatexLayout` | ActiveRecord | Reusable LaTeX style (`\documentclass` … `\begin{document}`); each `Handbook` picks one; one is the default (see [LaTeX](22-latex.md)) |
-| `Handbook::SectionEntry` | ActiveRecord | Ordered link (`Section`, `ModuleEdition`); a `ModuleEdition` appears at most once per `Handbook` |
-
-## Cloning, Export, Access
-
-| Component | Type | Description |
-|-----------|------|-------------|
-| `Handbook::CloneService` | Service | Copies a `Handbook` into a target term; find‑or‑create `ModuleEdition`s. "Prepare a term" runs it for many programs at once |
-| `Handbook::Exporter` | Service | Renders a `Handbook` (draft = all, official = published only) through a template; also single `ModuleEdition`s |
-| `HandbookAbility` | Ability (CanCanCan) | Permissions per action; roles see [Roles & Permissions](00c-roles-and-permissions.md) |
-| Created / changed | 4 DB columns, no model | `created_at/by`, `updated_at/by`; no change log. See [History](18-history.md) |
-
-## Old System → New
-
-* Entity level only; field mapping and import rules: [Migration](23-migration.md)
-
-| Old | New |
-|-----|-----|
-| Code | `CurriculumModule` |
-| Fachgebiet (table) | enum `subject_area` on `CurriculumModule` |
-| Modulhandbuch | `HandbookSeries` (term‑independent, like the old one) |
-| Semester | MaMpf `Term` |
-| — (only a selector pair Modulhandbuch → Semester) | `Handbook` |
-| Modul | `ModuleEdition` (one language instead of DE/EN pairs) |
-| Gruppierung | `Section` |
-| Zusammenstellung | `SectionEntry` |
-| Latex Elemente Header / Intro / Footer | `LatexLayout` / `Handbook#intro` / export template ([LaTeX](22-latex.md)) |
-| Course Cycle, Course Source, LSF‑Sortierung, Abfragen, Git Export | dropped or derived ([Migration → Not migrated](23-migration.md#not-migrated)) |
-
-## Linking Concepts
-
-```admonish info "What are linking concepts?"
-* Where the handbook touches existing MaMpf models
-* Loosely coupled on purpose: `Term`, `User`, the role system (boolean flag on `User` + CanCanCan ability); nothing else
+```mermaid
+flowchart LR
+    A1[Handbook Series] --> C[Handbooks];
+    A2[Curriculum Modules] --> B[Module Editions];
+    B --> C;
+    C --> D[Review & Publishing];
+    D --> E[Export / Public pages];
+    C --> F[Cloning];
+    F --> C;
 ```
 
-| Domain Model | Links To | Via | Purpose |
-|--------------|----------|-----|---------|
-| `Term` | `ModuleEdition` | `belongs_to :term` | Scope a `ModuleEdition` to a semester |
-| `Term` | `Handbook` | `belongs_to :term` | Scope a `Handbook` to a semester |
-| `User` | Permissions | new flag `users.dean_of_studies` + `HandbookAbility` | Role, like the existing `admin` / `deans_office` flags, see [Roles & Permissions](00c-roles-and-permissions.md) |
-| `User` | `ModuleEdition` | `responsible_user_id` (nullable) | Lecturer assigned to a description. Access check is a user id match, not a role (see [Roles & Permissions](00c-roles-and-permissions.md)) |
-| `Lecture` | `ModuleEdition` | none (future, optional) | Link a `ModuleEdition` to the lecture that teaches it |
+| Stable (term‑independent) | Per term | Old system |
+|---|---|---|
+| `HandbookSeries`: one per program + PO | `Handbook`: one per series and term | Modulhandbuch → (Modulhandbuch, Semester) |
+| `CurriculumModule`: one per code | `ModuleEdition`: one per module and term | Code → Modul |
 
-**Example flows**
+* Never changes between terms (code, subject area, program name) → stable record
+* Everything else → per‑term record; earlier terms never change
 
-1. **Build a handbook**
-   * `HandbookSeries` + `Term` → `Handbook` (intro) → `Section`s → `SectionEntry`
-   * entry links a `ModuleEdition`, found or created for `CurriculumModule` + `Term`
-2. **Publish**
-   * `ModuleEdition`: created / checked → published (release right, [Roles & Permissions](00c-roles-and-permissions.md))
-   * `Handbook`: draft → published
-3. **Next term**: "Prepare a term" runs `CloneService` per program
-   * copies `Handbook` + `Section`s
-   * finds or creates `ModuleEdition`s in the target term
-   * rebuilds `SectionEntry`s
-4. **Export**: `Exporter` walks `LatexLayout` → intro → sections → entries → editions in order
-   * filters by status, fills the template
-
-## High-Level ERD (Simplified)
+## ERD
 
 ```mermaid
 erDiagram
-    HANDBOOK_SERIES ||--o{ HANDBOOK : "has per term"
+    HANDBOOK_SERIES ||--o{ HANDBOOK : "one per term"
     TERM ||--o{ HANDBOOK : scopes
     TERM ||--o{ MODULE_EDITION : scopes
-    CURRICULUM_MODULE ||--o{ MODULE_EDITION : "described per term by"
+    CURRICULUM_MODULE ||--o{ MODULE_EDITION : "one per term"
+    LATEX_LAYOUT ||--o{ HANDBOOK : "used by"
     HANDBOOK ||--o{ SECTION : contains
     SECTION ||--o{ SECTION_ENTRY : orders
     MODULE_EDITION ||--o{ SECTION_ENTRY : "listed via"
@@ -105,3 +47,34 @@ erDiagram
 * Editing it changes all of them: intended
 * → the reason cloning uses find‑or‑create ([Cloning](16-cloning.md))
 ```
+
+## Entities
+
+| Component | Type | Description | Details |
+|---|---|---|---|
+| `Handbook::HandbookSeries` | ActiveRecord | Stable parent of a program's handbooks, one per program + PO version ("Informatik BSc 100%", "… alt"); default language, expire date | [Base Data](02-base-data.md) |
+| `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, sort key, subject area, info, active | [Base Data](02-base-data.md) |
+| `Term` | ActiveRecord (MaMpf) | Semester (e.g., WS 2026/27), reused | [Base Data](02-base-data.md#term-mampf-reused) |
+| `Handbook::ModuleEdition` | ActiveRecord | One module in one term: language, printed name, ECTS, text fields, status (created / checked / published) | [Module Editions](03-module-editions.md) |
+| `Handbook::Handbook` | ActiveRecord | One series in one term: language, LaTeX intro, management title / issue date, status (draft / published) | [Handbooks](04-handbooks.md) |
+| `Handbook::Section` | ActiveRecord | Ordered, titled group inside one handbook (chapter / section), optional intro / outro | [Handbooks](04-handbooks.md) |
+| `Handbook::SectionEntry` | ActiveRecord | Ordered link (`Section`, `ModuleEdition`); an edition at most once per handbook | [Handbooks](04-handbooks.md) |
+| `Handbook::LatexLayout` | ActiveRecord | Reusable LaTeX style (`\documentclass` … `\begin{document}`); one default | [LaTeX](22-latex.md#handbooklatexlayout) |
+| `Handbook::HeadingSuggestion` | ActiveRecord ⚑ | Suggested section headings (DE / EN); maybe not needed | [LaTeX](22-latex.md#headings) |
+| `Handbook::EditionCopier` | Service | Finds or builds the edition for a target term (copies everything incl. status, sets `cloned_from`) | [Module Editions](03-module-editions.md#handbookeditioncopier-service-object) |
+| `Handbook::CloneService` | Service | Copies a handbook into a target term, one transaction; "Prepare a term" runs it per program | [Cloning](16-cloning.md) |
+| `Handbook::Exporter` | Service | Renders a handbook (draft = `checked` + `published`, official = `published` only) or one edition through a template | [Export](17-export.md) |
+| `HandbookAbility` | Ability (CanCanCan) | Permissions per action | [Roles & Permissions](00c-roles-and-permissions.md) |
+| Created / changed | 4 DB columns, no model | `created_at/by`, `updated_at/by`; no change log | [History](18-history.md) |
+
+## Reused from MaMpf
+
+* Loosely coupled on purpose: `Term`, `User`, the role system; nothing else ([Base Data → Not reused](02-base-data.md#not-reused-from-mampf))
+
+| MaMpf model | Links to | Via | Purpose |
+|---|---|---|---|
+| `Term` | `ModuleEdition`, `Handbook` | `belongs_to :term` | Scope to a semester |
+| `User` | permissions | new flag `users.dean_of_studies` + `HandbookAbility` | Role, like the existing `admin` / `deans_office` flags |
+| `User` | `ModuleEdition` | `responsible_user_id` (nullable) | Assigned lecturer; a user id match, not a role |
+| `User` | main records | `created_by_id`, `updated_by_id` | Created / last changed by |
+| `Lecture` | `ModuleEdition` | none (future, optional) | Link to the lecture that teaches it ([Future Extensions](09-future-extensions.md#link-to-mampf-lecture)) |

@@ -596,8 +596,8 @@ const grid = Grid({
     { key: 'updated_at', label: 'Last changed', render: r => fmtDate(r.updated_at.slice(0, 10)) },
     { key: 'act', label: '', cls: 'act', sortable: false, render: r => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
       <li><a class="dropdown-item" href="${editorUrl(r)}"><i class="bi bi-pencil-square"></i>Open</a></li>
-      <li><a class="dropdown-item" href="#" onclick="toast('Draft PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>Draft PDF</a></li>
-      <li><a class="dropdown-item ${r.status === 'published' || !isViewer() ? '' : 'disabled'}" href="#" onclick="toast('Official PDF is being prepared')"><i class="bi bi-file-earmark-check"></i>Official PDF</a></li>
+      <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); exportHandbookPdf(MOCK_DATA.handbook[${r.id}], handbookSections(MOCK_DATA.handbook[${r.id}]), 'draft')"><i class="bi bi-file-earmark-pdf"></i>Draft PDF <span class="desc">${PDF_MODES.draft.desc}</span></a></li>
+      <li><a class="dropdown-item ${r.status === 'published' || !isViewer() ? '' : 'disabled'}" href="#" onclick="event.preventDefault(); exportHandbookPdf(MOCK_DATA.handbook[${r.id}], handbookSections(MOCK_DATA.handbook[${r.id}]), 'official')"><i class="bi bi-file-earmark-check"></i>Official PDF <span class="desc">${PDF_MODES.official.desc}</span></a></li>
       <li><a class="dropdown-item" href="public-handbook.html"><i class="bi bi-globe2"></i>Public page</a></li>
       <li class="admin-only"><hr class="dropdown-divider"></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#prepare"><i class="bi bi-copy"></i>Clone to another term</a></li>

@@ -598,7 +598,7 @@ const grid = Grid({
     { key: 'lecturers', label: 'Lecturers', cls: 'trunc', visible: false },
     { key: 'cycle', label: 'Cycle', visible: false },
     { key: 'responsible', label: 'Responsible', visible: false, sortVal: d => d.responsible ? d.responsible.name : '', render: d => d.responsible ? esc(d.responsible.name) : '<span class="sub">—</span>' },
-    { key: 'status', label: 'Status', render: d => pill(d.status) },
+    { key: 'status', label: 'Status', render: d => edPill(d.status) },
     { key: 'source', label: 'Source', render: d => `<span class="sub">${esc(SRC[d.source])}</span>` },
     { key: 'used', label: 'Used in', cls: 'num', sortVal: d => d.handbooks.length, render: d => d.handbooks.length ? `<span data-bs-toggle="tooltip" title="${esc(progNames(d).join(', '))}"><i class="bi bi-link-45deg"></i>${d.handbooks.length}</span>` : '<span class="st st-draft">none</span>' },
     { key: 'changed', label: 'Last changed', sortVal: d => d.updated_at, render: d => `${fmtDate(d.updated_at.slice(0, 10))} <span class="sub">· ${esc(d.updatedBy ? d.updatedBy.name : '—')}</span>` },
@@ -613,7 +613,7 @@ const grid = Grid({
   onRender: () => {
     const rows = DESCRIPTIONS.filter(base), c = s => rows.filter(d => d.status === s).length;
     $('#chips').innerHTML = [['', 'All', rows.length], ['created', 'Created', c('created')], ['checked', 'Checked', c('checked')], ['published', 'Published', c('published')]]
-      .map(([k, l, n]) => `<button class="chip ${status === k ? 'active' : ''}" data-s="${k}">${l} <span class="n">${n}</span></button>`).join('');
+      .map(([k, l, n]) => `<button class="chip ${status === k ? 'active' : ''}" data-s="${k}" title="${STATUS_HINT[k] || ''}">${l} <span class="n">${n}</span></button>`).join('');
     ['#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value));
     $$('#grid [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
   },
@@ -646,6 +646,8 @@ $('#grid').addEventListener('click', e => {
   const verb = { created: 'Set to created', checked: 'Mark checked', published: 'Publish' }[to];
   $('#bpTitle').textContent = `${verb}: ${ok.length} description${ok.length === 1 ? '' : 's'}?`;
   $('#bpBody').innerHTML = (to === 'published' ? `<div class="mb-2">They appear in the official PDF and on public pages of published handbooks.</div>` : '') +
+    (to === 'checked' && ok.some(d => d.status === 'created') ? `<div class="mb-2">Created ones now appear in the draft PDF of their handbooks.</div>` : '') +
+    (to === 'created' ? `<div class="mb-2">They leave the draft PDF; it shows only a “not checked yet” line for them.</div>` : '') +
     (to !== 'published' && ok.some(d => d.status === 'published') ? `<div class="mb-2">Published ones disappear from official PDFs until published again.</div>` : '') +
     (shared ? `<div class="mb-2"><i class="bi bi-link-45deg"></i> ${shared} are used in more than one handbook.</div>` : '') +
     (skip.length ? `<div class="muted">${skip.length} skipped (already in that status): ${skip.slice(0, 6).map(d => esc(d.module.code)).join(', ')}${skip.length > 6 ? ' …' : ''}</div>` : '');

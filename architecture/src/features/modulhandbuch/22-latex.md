@@ -5,8 +5,6 @@
 * Migration: [Migration → LaTeX](23-migration.md#latex)
 * Export flows and screens: [Export](17-export.md)
 
----
-
 ## Principle
 
 * **Stored texts stay LaTeX fragments**, taken over as they are
@@ -27,8 +25,6 @@
 * **Präambel**: the university's qualification-objectives text (DaCS 1.1); part of `Handbook#intro`
 * **Intro**: `Handbook#intro` (old Latex Element Intro) or `Section#intro` (old Gruppierung Latex Intro); the context says which
 ```
-
----
 
 ## New Design
 
@@ -216,8 +212,6 @@
    * a zip: `MHB_<short_name>_<term>[_draft].tex` plus the template's class / style files; compiles on its own
    * it is what the export compiles → a manual fix can be copied back into the right field
    * manual fixes in the file stay outside the system; the next export starts from the stored texts
-
----
 
 ## Template
 

@@ -23,19 +23,11 @@
 * handbook assembly, review & publish, cloning to the next term
 * PDF export, public pages
 * migration of the old data
+* what exactly must be built: [Requirements](00a-requirements.md)
 
-## The new model in one picture
+## The new model in short
 
-```mermaid
-flowchart LR
-    A1[Handbook Series] --> B[Module Editions];
-    A2[Curriculum Modules] --> B;
-    B --> C[Handbooks];
-    C --> D[Review & Publishing];
-    D --> E[Export / Public pages];
-    C --> F[Cloning];
-    F --> C;
-```
+* Picture and all entities: [Domain Model](01-domain-model.md)
 
 1. **Base data**: `HandbookSeries`, `CurriculumModule`, MaMpf `Term` ([Base Data](02-base-data.md))
 2. **Module descriptions** per term: `ModuleEdition` ([Module Editions](03-module-editions.md))
@@ -66,9 +58,10 @@ flowchart LR
 
 | If you want to… | Read |
 |---|---|
+| know what must be built | [Requirements](00a-requirements.md) |
 | understand the new design | [Domain Model](01-domain-model.md) and its sub-chapters |
 | know how the old system works | [Old Handbook System](00b-old-handbook-overview.md), [All Screens](20-old-handbook-system-all-screens.md) |
 | see who can do what | [Roles & Permissions](00c-roles-and-permissions.md), [Screen Mapping](21-screen-mapping.md) |
 | follow a task step by step | [End-to-End Workflow](10-end-to-end-workflow.md) (11–19) |
 | know how old data is imported | [Migration](23-migration.md) |
-| click through the screens | [Mockups](mockups-index.md) |
+| click through the screens | [Screen Mapping → mockups](21-screen-mapping.md#screens-and-mockups) |

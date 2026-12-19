@@ -40,11 +40,9 @@
    * no button or field visible in the PDFs, not even in the Modul edit form
    * but it exists: Output_Html `draft=1` shows "nicht freigegebene" modules
    * needed to migrate the status; see §0 (Ansicht / Extra Feld, database dump)
-- [ ] **Ask the staff: does `checked` affect the two status exports?**
-   * exports (old and new): **Draft PDF** (all descriptions), **PDF / Official PDF** (`published` only)
-   * should one depend on `checked` (e.g. a draft with only `checked` + `published`)?
-   * until answered: `checked` is a progress marker only
-   * → [Review & Publish](14-review-and-publish.md), [Module Editions](03-module-editions.md#status-lifecycle), [Export](17-export.md)
+- [x] **Does `checked` affect the exports?** Confirmed: Draft PDF = `checked` + `published`, `created` only as a "not checked yet" line
+   * **Tell the staff**: differs from the old Draft PDF (all descriptions); shown in the mockups (editor → Export)
+   * → [Review & Publish](14-review-and-publish.md#what-each-status-does), [Export](17-export.md)
 
 ## 3. Base data & lookups
 

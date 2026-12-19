@@ -404,8 +404,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="dropdown">
         <button class="btn btn-default" data-bs-toggle="dropdown"><i class="bi bi-file-earmark-pdf"></i>Export<i class="bi bi-chevron-down"></i></button>
         <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="#" onclick="toast('Draft PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>Draft PDF <span class="desc">all, watermark</span></a></li>
-          <li><a class="dropdown-item" href="#" onclick="toast('Official PDF is being prepared')"><i class="bi bi-file-earmark-check"></i>Official PDF <span class="desc">published only</span></a></li>
+          <li><a class="dropdown-item" href="#" data-pdf="draft"><i class="bi bi-file-earmark-pdf"></i>Draft PDF <span class="desc" id="covDraft">checked + published, watermark</span></a></li>
+          <li><a class="dropdown-item" href="#" data-pdf="official"><i class="bi bi-file-earmark-check"></i>Official PDF <span class="desc" id="covOfficial">published only</span></a></li>
           <li class="admin-only"><hr class="dropdown-divider"></li>
           <li class="admin-only"><a class="dropdown-item" href="#"><i class="bi bi-filetype-tex"></i>LaTeX (draft)</a></li>
           <li class="admin-only"><a class="dropdown-item" href="#"><i class="bi bi-filetype-tex"></i>LaTeX (official)</a></li>
@@ -751,7 +751,7 @@ function entryRow(id) {
     <span class="code">${esc(e.module.code)}</span>
     <span class="main"><span class="name" data-open>${esc(e.name)}</span>${entryMeta(e, id)}</span>
     <span class="ects">${esc(ectsLabel(e))}</span>
-    <span>${pill(st(id))}</span>
+    <span>${edPill(st(id))}</span>
     <span class="r"><button class="row-btn" title="Module page (PDF)" onclick="exportModulePage(MOCK_DATA.edition[${e.id}])"><i class="bi bi-file-earmark-pdf"></i></button><span class="dropdown d-inline-block"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
       <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-open><i class="bi bi-layout-sidebar-reverse"></i>Open description</a></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-move><i class="bi bi-arrow-left-right"></i>Move to…</a></li>
@@ -809,10 +809,16 @@ function counts() {
   const all = SECTIONS.flatMap(s => s.entries), c = { created: 0, checked: 0, published: 0 };
   all.forEach(x => c[st(x)]++);
   $('#cntAll').textContent = plural(all.length, 'module');
-  $('#cntBy').innerHTML = `${pill('created', c.created + ' created')} ${pill('checked', c.checked + ' checked')} ${pill('published', c.published + ' published')}`;
+  $('#cntBy').innerHTML = `${edPill('created', c.created + ' created')} ${edPill('checked', c.checked + ' checked')} ${edPill('published', c.published + ' published')}`;
   const w = x => all.length ? (100 * x / all.length).toFixed(1) + '%' : '0%';
   $('#bigBar').innerHTML = `<span style="width:${w(c.published)};background:#9fd7ae"></span><span style="width:${w(c.checked)};background:#a9c8ef"></span><span style="width:${w(c.created)};background:#f0d27a"></span>`;
+  ['draft', 'official'].forEach(m => { const v = pdfCoverage(pdfSections(), m);
+    $(m === 'draft' ? '#covDraft' : '#covOfficial').textContent = `${v.n} of ${v.total} · ${PDF_MODES[m].desc}`; });
 }
+/** The editor's sections (with unsaved order and new entries) in the shape exportHandbookPdf expects. */
+const pdfSections = () => SECTIONS.map(s => ({ title: s.title, editions: s.entries.map(id => E[id]) }));
+/* Export E1 / E2 from the editor: opens the printable preview of the PDF */
+$$('[data-pdf]').forEach(a => a.onclick = ev => { ev.preventDefault(); exportHandbookPdf(H, pdfSections(), a.dataset.pdf); });
 
 let curSec = null, curId = null;
 $('#sections').addEventListener('click', e => {
@@ -886,7 +892,7 @@ $('#amRes').addEventListener('click', e => {
 /* Side panel */
 function openPanel(id) {
   const e = E[id];
-  $('#pTitle').textContent = `${e.module.code} · ${T.short}`; $('#pSub').innerHTML = pill(st(id));
+  $('#pTitle').textContent = `${e.module.code} · ${T.short}`; $('#pSub').innerHTML = edPill(st(id));
   $('#pUsed').textContent = `Used in ${plural(used(id), 'handbook')} this term.${used(id) > 1 ? ' Changes apply to all of them.' : ''}`;
   $('#pName').value = e.name || ''; $('#pLv').value = e.lv_number || ''; $('#pEcts').value = e.ects ?? ''; $('#pLect').value = e.lecturers || '';
   $('#pGoals').value = e.learning_goals || ''; $('#pTopics').value = e.topics || '';
@@ -908,7 +914,7 @@ $('#pubTitle').textContent = `Publish ${P.name} · ${T.short}?`;
 $('#publish').addEventListener('show.bs.modal', () => {
   const miss = SECTIONS.flatMap(s => s.entries).filter(c => st(c) !== 'published');
   $('#pubMissN').textContent = miss.length;
-  $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${pill(st(c))}</div>`).join('');
+  $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${edPill(st(c))}</div>`).join('');
   $('#pubGo').textContent = miss.length ? 'Publish anyway' : 'Publish';
 });
 

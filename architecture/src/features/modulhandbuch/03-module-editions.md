@@ -3,7 +3,7 @@
 ````admonish question "What is a 'Module Edition'?"
 A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`.
 
-* Examples: "MA4 Lineare Algebra I, WS 2026/27, German, 8 LP", "MA4 Linear Algebra I, WS 2027/28, English, 8 LP"
+* Examples: "MA4 Lineare Algebra I, SoSe 2026, German, 8 LP", "MA4 Linear Algebra I, WS 2026/27, English, 8 LP"
 * Old system: Modul (StudDekanin → ModulListe / Modul Edit, Course → Course Liste, Dozent → Course-Liste)
 ````
 
@@ -28,8 +28,6 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
 * Old system: a DE and an EN box for every field, but almost always only one is filled (e.g., IMS: EN only)
 * The printed DaCS handbook has German modules inside an English handbook
 ````
-
----
 
 ## Handbook::ModuleEdition (ActiveRecord Model)
 
@@ -111,8 +109,7 @@ stateDiagram-v2
 * Manual flag: nothing changes it automatically; saving keeps it
    * the save names every affected `Handbook`
 * Who: Dean of Studies only (all three values); the assigned lecturer only edits the text ([Roles & Permissions](00c-roles-and-permissions.md))
-* Export: official = `published` only; draft = all (old: PDF vs Draft PDF, `draft=1`)
-* Open: what `checked` changes → [Review & Publish](14-review-and-publish.md)
+* Export: draft = `checked` + `published`; official = `published` only ([What each status does](14-review-and-publish.md#what-each-status-does))
 
 ### Behavior
 
@@ -123,8 +120,6 @@ stateDiagram-v2
    * status too: published for BSc 100% = published for BSc 50%
 * Destroy: blocked while any `SectionEntry` references it
    * in no handbook → "Not in any handbook" in the list, deletable there
-
----
 
 ## Handbook::EditionCopier (Service Object)
 
@@ -150,8 +145,6 @@ Finds or builds the `ModuleEdition` for a **target term** from a **source `Modul
 * The unique index rejects the second insert
 * `EditionCopier` rescues `ActiveRecord::RecordNotUnique` and returns the existing edition as reused
 ```
-
----
 
 * Import rules and what is not migrated: [Migration](23-migration.md#module-descriptions)
 

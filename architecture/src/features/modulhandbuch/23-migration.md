@@ -21,8 +21,6 @@
    * split into two curriculum modules if genuinely different (e.g. different ECTS for another faculty)
 ```
 
----
-
 ## Base data
 
 | Old | New |

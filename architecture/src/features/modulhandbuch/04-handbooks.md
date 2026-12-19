@@ -45,8 +45,6 @@ A `Handbook` is the ordered list of modules a `HandbookSeries` offers in a `Term
 * **Entry:** one `ModuleEdition` placed in a section at a position
 ```
 
----
-
 ## Handbook::Handbook (ActiveRecord Model)
 **_The Document_**
 
@@ -93,8 +91,6 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 * Studienverlaufspläne: part of `intro` (text + `tabular`)
 * `\label` / `\pageref`: work across `intro` and sections (one `.tex` file)
 
----
-
 ## Handbook::Section (ActiveRecord Model)
 **_A Chapter of the Handbook_**
 
@@ -136,8 +132,6 @@ A heading in the PDF with its intro text: "Pflichtmodule Informatik", "Wahlmodul
    * the Dean can turn one into its own section (chapter, no entries)
 * Delete with entries: asks first; removes the entries, never the editions (old system: blocked while non‑empty)
 
----
-
 ## Handbook::SectionEntry (ActiveRecord Model)
 **_A Module's Place in a Section_**
 
@@ -169,8 +163,6 @@ The placement of one `ModuleEdition` at a position in one `Section`.
 * **Add, no edition yet**: UI offers "empty" or "copy from previous term" ([EditionCopier](03-module-editions.md#handbookeditioncopier-service-object)), then creates the entry
 * **Move**: entry changes `section_id` and `position`; the edition is untouched
 
----
-
 ## ERD
 
 ```mermaid
@@ -183,8 +175,6 @@ erDiagram
   "Handbook::Handbook" |o--o{ "Handbook::Handbook" : "cloned_from"
   "Handbook::Section" |o--o{ "Handbook::Section" : "cloned_from"
 ```
-
----
 
 * Import rules and what is not migrated: [Migration](23-migration.md#handbooks-sections-entries)
 

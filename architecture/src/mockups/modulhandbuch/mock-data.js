@@ -199,6 +199,71 @@ function exportModulePage(e, lang) {
   w.document.close();
 }
 
+/** What a description status means for the PDFs and public pages (Review & Publish), shown on hover. */
+const STATUS_HINT = {
+  created: 'created: not verified yet. Draft PDF shows only a “not checked yet” line; not in the official PDF.',
+  checked: 'checked: verified, not public. In the draft PDF; not in the official PDF or on public pages.',
+  published: 'published: verified and public. In the draft and official PDF and on public pages.',
+};
+
+/** Status pill of a description (ModuleEdition) with its meaning on hover. */
+function edPill(st, label) { return `<span title="${STATUS_HINT[st] || ''}">${pill(st, label)}</span>`; }
+
+/** What each handbook PDF contains (Export E1, E2). */
+const PDF_MODES = {
+  draft: { label: 'Draft PDF', includes: ['checked', 'published'], desc: 'checked + published, watermark' },
+  official: { label: 'Official PDF', includes: ['published'], desc: 'published only' },
+};
+
+/** Sections of a handbook from the mock data: [{ title, editions: [ModuleEdition] }]. */
+function handbookSections(h) {
+  return MOCK_DATA.raw.sections.filter(s => s.handbook_id === h.id).sort((a, b) => a.position - b.position)
+    .map(s => ({ title: s.title || '', editions: MOCK_DATA.raw.section_entries.filter(x => x.section_id === s.id)
+      .sort((a, b) => a.position - b.position).map(x => MOCK_DATA.edition[x.module_edition_id]).filter(Boolean) }));
+}
+
+/** How many entries of a handbook go into the PDF of `mode`: { n, total }. */
+function pdfCoverage(sections, mode) {
+  const all = sections.flatMap(s => s.editions);
+  return { n: all.filter(e => PDF_MODES[mode].includes.includes(e.status)).length, total: all.length };
+}
+
+/**
+ * Quick export: a handbook PDF as a printable page. Stands in for Export E1 / E2; the real one is
+ * rendered by the LaTeX template. Draft: `checked` + `published` with a status mark, a `created`
+ * entry only as a "not checked yet" line, empty sections kept, watermark. Official: `published` only,
+ * empty sections left out.
+ */
+function exportHandbookPdf(h, sections, mode) {
+  const w = window.open('', '_blank');
+  if (!w) { if (typeof toast === 'function') toast('Allow pop-ups to export the handbook'); return; }
+  const M = PDF_MODES[mode], draft = mode === 'draft', lang = h.language === 'en' ? 'en' : 'de';
+  const inPdf = e => M.includes.includes(e.status);
+  const missing = sections.flatMap(s => s.editions).filter(e => !inPdf(e));
+  const { n, total } = pdfCoverage(sections, mode);
+  const body = sections.filter(s => draft || s.editions.some(inPdf)).map(s => `<h2>${esc(s.title)}</h2>` +
+    (s.editions.length ? '' : '<p class="ph">No modules in this section.</p>') +
+    s.editions.map(e => inPdf(e)
+      ? `<div class="mod">${draft ? `<span class="mark mark-${e.status}">${e.status}</span>` : ''}${modulePageHtml(e, lang)}</div>`
+      : (draft ? `<p class="ph">${esc(abbreviationText(e))} · ${esc(e.name)}: <b>not checked yet</b>, not in this PDF</p>` : '')).join('')).join('');
+  const note = draft
+    ? `<div class="note">Draft PDF: ${n} of ${total} modules (<b>checked</b> + <b>published</b>).
+       ${missing.length ? `${missing.length} still <b>created</b>, shown as a line only: ${missing.map(e => esc(abbreviationText(e))).join(', ')}.` : ''}</div>`
+    : (missing.length ? `<div class="note">Official PDF: ${n} of ${total} modules (<b>published</b> only). Left out: ${missing.map(e => esc(abbreviationText(e))).join(', ')}.</div>` : '');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(M.label)} · ${esc(h.program.name)} · ${esc(h.term.short)}</title>
+    <style>@page { size: A4; margin: 20mm; } body { margin: 20mm; font: 10.5pt/1.35 "Latin Modern Roman", "Times New Roman", serif; }
+    @media print { body { margin: 0; } .note { display: none; } } ${MODULE_PAGE_CSS}
+    h1 { font: 600 20pt/1.2 "Latin Modern Sans", Helvetica, Arial, sans-serif; } h2 { font: 600 15pt/1.2 "Latin Modern Sans", Helvetica, Arial, sans-serif; margin: 28px 0 12px; }
+    .mod { position: relative; margin-bottom: 24px; } .ph { border: 1px dashed #999; color: #666; padding: 6px 8px; font-style: italic; }
+    .mark { position: absolute; right: 0; top: 0; font: 9pt sans-serif; padding: 1px 6px; border: 1px solid; border-radius: 3px; }
+    .mark-checked { color: #2a5ca8; } .mark-published { color: #2f7a43; }
+    .note { font: 10pt sans-serif; background: #fff8dc; border: 1px solid #e0c96a; padding: 8px 10px; margin-bottom: 16px; }
+    .wm { position: fixed; top: 45%; left: 0; right: 0; text-align: center; transform: rotate(-30deg); font: 700 72pt sans-serif; color: rgba(200, 0, 0, .08); pointer-events: none; }</style>
+    </head><body>${draft ? '<div class="wm">Entwurf / Draft</div>' : ''}${note}
+    <h1>${esc(h.program.name)} · ${esc(h.term.short)}</h1>${body}</body></html>`);
+  w.document.close();
+}
+
 /** Query string parameter as number, or the fallback. */
 function paramId(name, fallback) {
   const v = new URLSearchParams(location.search).get(name);

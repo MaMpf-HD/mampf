@@ -385,7 +385,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="with-side">
     <div>
       <div class="box">
-        <div class="box-head">Study program</div>
+        <div class="box-head">Study program <span class="muted fw-normal">· same in every term</span></div>
         <div class="box-body">
           <div class="fgrid">
             <label>Name</label>
@@ -408,7 +408,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       </div>
 
       <div class="box">
-        <div class="box-head">Handbooks</div>
+        <div class="box-head">Handbooks <span class="muted fw-normal">· one per term</span></div>
         <div id="hbGrid" class="grid" style="border:0;border-radius:0"></div>
       </div>
     </div>
@@ -417,7 +417,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="side-block">
         <div class="side-title">Details</div>
         <dl class="kv" style="grid-template-columns:110px 1fr">
-          <dt>Public URL</dt><dd><a href="public-handbook.html" id="pUrl"></a></dd>
+          <dt>Public URL</dt><dd><a href="public-handbook.html" id="pUrl" style="word-break:break-all"></a><div class="form-text">newest published term</div></dd>
         </dl>
       </div>
     </aside>

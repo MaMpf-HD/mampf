@@ -380,18 +380,20 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 
   <div class="banner banner-warn admin-only" id="usedBanner"><i class="bi bi-exclamation-triangle"></i>
-    <div>Used in <span id="usedCount"></span>. <b>Title</b> and <b>subject area</b> change everywhere. Printed names are not affected: they are set per term on the description.</div></div>
+    <div>Used in <span id="usedCount"></span>. <b>Sort key</b>, <b>subject area</b> and <b>info</b> change in every term. Printed names are not affected: they are set per term on the description.</div></div>
   <div class="banner banner-muted" id="inactiveBanner"><i class="bi bi-pause-circle"></i>
-    <div>Inactive: hidden in <i>Add module</i> and skipped when cloning. Existing handbooks keep it.</div></div>
+    <div>Inactive: hidden in <i>Add module</i>. Cloning still copies it; remove it in the new term (<i>Check the new term</i>). Existing handbooks keep it.</div></div>
 
   <div class="with-side">
     <div>
       <div class="box">
-        <div class="box-head">Module</div>
+        <div class="box-head">Module <span class="muted fw-normal">· same in every term</span></div>
         <div class="box-body">
           <div class="fgrid">
             <label>Code <span class="hint" id="codeHint"></span></label>
             <div><input class="form-control" id="fCode" style="max-width:200px"></div>
+            <label>Sort key <span class="hint">List order</span></label>
+            <div><input class="form-control ro-field" id="fSort" style="max-width:200px"></div>
             <label>Subject area</label>
             <div><select class="form-select ro-field" id="fSubject" style="max-width:260px"></select></div>
             <label>Info</label>
@@ -404,7 +406,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       </div>
 
       <div class="box">
-        <div class="box-head">Descriptions per term <span class="muted fw-normal">· one per term</span></div>
+        <div class="box-head">Descriptions per term <span class="muted fw-normal">· one per term, shared by its handbooks</span></div>
         <div id="descGrid" class="grid" style="border:0;border-radius:0"></div>
       </div>
     </div>
@@ -416,6 +418,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
           <dt>Status</dt><dd id="sideStatus"></dd>
           <dt>First term</dt><dd id="sideFirst"></dd>
           <dt>Last term</dt><dd id="sideLast"></dd>
+          <dt>Public URL</dt><dd><a href="public-module.html" id="mUrl" style="word-break:break-all"></a><div class="form-text">newest published term</div></dd>
         </dl>
       </div>
     </aside>
@@ -731,7 +734,7 @@ Object.assign(DESCRIPTIONS.find(d => d.id === 'IACO|WS 2026/27'), { used: 3, sta
 <script src="login.js"></script>
 <script>
 loadMockData().then(D => {
-const m = D.module[paramId('id', 1)] || D.modules[0];
+const m = D.module[paramId('id', 12)] || D.modules[0];
 const eds = D.editions.filter(e => e.curriculum_module_id === m.id).sort((a, b) => b.term.order - a.term.order);
 const nTerms = plural(m.editionCount, 'term');
 document.title = `${m.code} · Curriculum module`;
@@ -755,6 +758,8 @@ $('#fCode').readOnly = m.editionCount > 0;
 $('#codeHint').textContent = m.editionCount ? 'Locked: has descriptions' : '';
 $('#fSubject').innerHTML = D.subjectAreas.map(a => `<option value="${a.key}" ${a.key === m.subject_area ? 'selected' : ''}>${esc(a.label_en)}</option>`).join('');
 $('#fInfo').value = m.info || '';
+$('#fSort').value = m.sort_key || m.code;
+$('#mUrl').textContent = `/modulhandbuch/module/${encodeURIComponent(m.code)}`;
 
 /* Details */
 $('#sideFirst').textContent = m.first ? m.first.short : '—';
@@ -771,7 +776,7 @@ Grid({
     { key: 'name', label: 'Printed name' },
     { key: 'lang', label: 'Lang', render: r => lang(r.lang) },
     { key: 'ects', label: 'ECTS', cls: 'num' },
-    { key: 'status', label: 'Status', render: r => pill(r.status) },
+    { key: 'status', label: 'Status', render: r => edPill(r.status) },
     { key: 'hb', label: 'Handbooks', cls: 'trunc', render: r => `<span class="sub">${esc(r.hb.join(', ') || '—')}</span>` },
     { key: 'go', label: '', cls: 'act', sortable: false, render: r => `<a class="row-btn" href="${url(r)}"><i class="bi bi-box-arrow-up-right"></i></a>` },
   ],
