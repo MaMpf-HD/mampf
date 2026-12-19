@@ -401,7 +401,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
           </div>
         </div>
         <div class="d-flex justify-content-end gap-2 px-3 pb-3 admin-only">
-          <button class="btn btn-default">Cancel</button><button class="btn btn-primary" onclick="toast('Saved')">Save</button>
+          <button class="btn btn-default" onclick="location.reload()">Cancel</button><button class="btn btn-primary" id="mSave">Save</button>
         </div>
       </div>
 
@@ -750,7 +750,7 @@ $('#usedCount').textContent = nTerms;
 const del = $('#deleteBtn'), delWrap = $('#deleteWrap');
 del.disabled = m.editionCount > 0;
 if (m.editionCount) delWrap.title = `Has descriptions in ${nTerms}. Deactivate instead.`;
-else { delWrap.removeAttribute('data-bs-toggle'); del.onclick = () => toast(`${m.code} deleted`); }
+else { delWrap.removeAttribute('data-bs-toggle'); del.onclick = () => { mockDelete('curriculum_modules', m.id); mockReload(`${m.code} deleted`, 'master-data-modules.html'); }; }
 
 /* Form */
 $('#fCode').value = m.code;
@@ -760,6 +760,13 @@ $('#fSubject').innerHTML = D.subjectAreas.map(a => `<option value="${a.key}" ${a
 $('#fInfo').value = m.info || '';
 $('#fSort').value = m.sort_key || m.code;
 $('#mUrl').textContent = `/modulhandbuch/module/${encodeURIComponent(m.code)}`;
+$('#mSave').onclick = () => {
+  const code = $('#fCode').value.trim();
+  if (!code) { toast('Code is required'); return; }
+  if (code !== m.code && D.modules.some(x => x.code === code)) { toast(`Code ${code} exists already`); return; }
+  mockSave('curriculum_modules', m.id, { code, sort_key: $('#fSort').value.trim() || code, subject_area: $('#fSubject').value || null, info: $('#fInfo').value });
+  mockReload('Saved');
+};
 
 /* Details */
 $('#sideFirst').textContent = m.first ? m.first.short : '—';
@@ -793,9 +800,8 @@ function showActive() {
   $('#inactiveBanner').style.display = active ? 'none' : 'flex';
 }
 $('#toggleActive').onclick = () => {
-  active = !active;
-  showActive();
-  toast(active ? `${m.code} reactivated` : `${m.code} deactivated`);
+  mockSave('curriculum_modules', m.id, { active: !active });
+  mockReload(!active ? `${m.code} reactivated` : `${m.code} deactivated`);
 };
 showActive();
 $$('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));

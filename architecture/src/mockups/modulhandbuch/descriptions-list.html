@@ -654,7 +654,7 @@ $('#grid').addEventListener('click', e => {
   $('#bpGo').textContent = `${verb} ${ok.length}`; $('#bpGo').disabled = !ok.length;
   pending = { to, ok }; new bootstrap.Modal('#bulkPub').show();
 });
-$('#bpGo').onclick = () => { pending.ok.forEach(d => d.status = pending.to); bootstrap.Modal.getInstance('#bulkPub').hide(); grid.clearSelection(); toast(`${pending.ok.length} updated`); };
+$('#bpGo').onclick = () => { pending.ok.forEach(d => { d.status = pending.to; mockSave('module_editions', d.id, { status: pending.to }); }); bootstrap.Modal.getInstance('#bulkPub').hide(); grid.clearSelection(); toast(`${pending.ok.length} updated`); };
 /* New description: one per module and term; copy from the latest earlier term if there is one */
 $('#ndModule').innerHTML = D.modules.filter(m => m.active).sort((a, b) => a.code.localeCompare(b.code))
   .map(m => `<option value="${m.id}">${esc(m.code)}${m.latestName ? ' · ' + esc(m.latestName) : ''}</option>`).join('');
@@ -672,8 +672,13 @@ function ndState() {
   (src ? $('#ndCopy') : $('#ndEmpty')).checked = true;
 }
 ['#ndModule', '#ndTerm'].forEach(s => $(s).addEventListener('change', ndState)); ndState();
-$('#ndGo').onclick = () => { bootstrap.Modal.getInstance('#newDesc').hide(); toast('Description created · status created'); };
-$('#delGo').onclick = () => { pending.ok.forEach(d => DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1)); bootstrap.Modal.getInstance('#del').hide(); grid.clearSelection(); toast(`${pending.ok.length} deleted`); };
+$('#ndGo').onclick = () => {
+  const mid = +$('#ndModule').value, t = D.term[+$('#ndTerm').value];
+  const src = DESCRIPTIONS.filter(x => x.curriculum_module_id === mid && x.term.order < t.order).sort((a, b) => b.term.order - a.term.order)[0];
+  const id = $('#ndCopy').checked && src ? mockCopyEdition(src.id, t.id) : mockNewEdition(mid, t.id);
+  mockReload($('#ndCopy').checked && src ? `Description created · copied from ${src.term.short}` : 'Description created · status created', `description-edit.html?id=${id}`);
+};
+$('#delGo').onclick = () => { pending.ok.forEach(d => { DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1); mockDelete('module_editions', d.id); }); bootstrap.Modal.getInstance('#del').hide(); grid.clearSelection(); toast(`${pending.ok.length} deleted`); };
 });
 </script>
 </body></html>

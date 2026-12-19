@@ -22,6 +22,10 @@
    * kept across pages
    * what each one sees: [`permissions.json`](../../mock_data/modulhandbuch/permissions.json)
 * Data: from the old system ([mock data](../../mock_data/modulhandbuch/README.md)); people's names are made up
+* **Changes** (save, add, delete, status, publish): shown on every mockup page until the browser tab is closed
+   * kept in the tab's `sessionStorage`, never written to the JSON files
+   * **Screens → Reset mock data**: back to the original data
+   * not yet: public pages and the import report use their own fixed data
 
 | New screen (mockup) | What | Old screen(s) | Who |
 |---|---|---|---|

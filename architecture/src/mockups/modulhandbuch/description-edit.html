@@ -642,12 +642,12 @@ $('#fGeneral').innerHTML = `<label>Language <span class="hint">Of teaching and o
 FIELDS.forEach(([box, key, label, hint, kind]) => {
   const v = e[key] ?? '';
   const ctl = typeof kind === 'number'
-    ? `<textarea class="form-control ro-field dirty" rows="${Math.max(kind, String(v).split('\n').length)}">${esc(v)}</textarea>`
-    : `<input class="form-control ro-field dirty" ${kind === 'number' ? 'type="number" style="max-width:100px"' : ''} value="${esc(v)}">`;
+    ? `<textarea class="form-control ro-field dirty" data-key="${key}" rows="${Math.max(kind, String(v).split('\n').length)}">${esc(v)}</textarea>`
+    : `<input class="form-control ro-field dirty" data-key="${key}" ${kind === 'number' ? 'type="number" style="max-width:100px"' : ''} value="${esc(v)}">`;
   $('#' + box).insertAdjacentHTML('beforeend', `<label>${esc(label)}${hint ? ` <span class="hint">${esc(hint)}</span>` : ''}</label><div>${ctl}${src ? diff(src[key], v) : ''}</div>`);
 });
 $('#fResp').innerHTML = '<option value="">— none —</option>' + Object.values(D.users)
-  .map(u => `<option ${u === e.responsible ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
+  .map(u => `<option value="${u.id}" ${u === e.responsible ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
 $('#fRemarks').value = e.internal_remarks || '';
 
 if (src) $('#cmpLabel').textContent = `Compare with ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}`;
@@ -686,10 +686,23 @@ function stBtns() {
   $('#stPill').title = STATUS_HINT[status];
   $('#dirtyHint').style.display = dirty ? 'block' : 'none';
 }
-$('#stBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-to]'); if (!b || b.dataset.to === status) return; status = b.dataset.to; stBtns(); toast('Status: ' + status); });
+$('#stBtns').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-to]'); if (!b || b.dataset.to === status) return;
+  mockSave('module_editions', e.id, { status: b.dataset.to }); mockReload('Status: ' + b.dataset.to);
+});
+/** The form's values as ModuleEdition fields. */
+function formFields() {
+  const f = Object.fromEntries($$('[data-key]').map(el => [el.dataset.key, el.value]));
+  f.language = $('#l_en').checked ? 'en' : 'de';
+  f.responsible_user_id = $('#fResp').value ? +$('#fResp').value : null;
+  f.internal_remarks = $('#fRemarks').value;
+  return f;
+}
+function saveForm(msg) { mockSave('module_editions', e.id, formFields()); mockReload(msg); }
 $$('.dirty').forEach(el => el.addEventListener('input', () => { dirty = true; stBtns(); }));
-$('#save').onclick = () => { if (dirty && status === 'published') new bootstrap.Modal('#reset').show(); else { dirty = false; stBtns(); toast('Saved'); } };
-$('#resetGo').onclick = () => { dirty = false; stBtns(); bootstrap.Modal.getInstance('#reset').hide(); toast('Saved · still published'); };
+['#fResp', '#fRemarks'].forEach(s => $(s).addEventListener('input', () => { dirty = true; stBtns(); }));
+$('#save').onclick = () => { if (dirty && status === 'published') new bootstrap.Modal('#reset').show(); else saveForm('Saved'); };
+$('#resetGo').onclick = () => saveForm('Saved · still published');
 $('#cmp').addEventListener('change', ev => $$('.cmp').forEach(c => c.style.display = ev.target.checked ? 'block' : 'none'));
 $$('[data-tab]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === a)); $('#tabEdit').style.display = a.dataset.tab === 'edit' ? '' : 'none'; $('#tabPreview').style.display = a.dataset.tab === 'preview' ? '' : 'none'; }));
 /** Rights of the logged-in user on this description (permissions.json: scope, edit_when, denied_actions). */

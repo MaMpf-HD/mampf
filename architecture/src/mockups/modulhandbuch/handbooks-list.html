@@ -601,12 +601,20 @@ const grid = Grid({
       <li><a class="dropdown-item" href="public-handbook.html"><i class="bi bi-globe2"></i>Public page</a></li>
       <li class="admin-only"><hr class="dropdown-divider"></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#prepare"><i class="bi bi-copy"></i>Clone to another term</a></li>
-      <li class="admin-only"><a class="dropdown-item text-danger ${r.status === 'published' ? 'disabled' : ''}" href="#"><i class="bi bi-trash"></i>Delete ${r.status === 'published' ? '<span class="desc">unpublish first</span>' : ''}</a></li></ul></div>` },
+      <li class="admin-only"><a class="dropdown-item text-danger ${r.status === 'published' ? 'disabled' : ''}" href="#" data-delhb="${r.id}"><i class="bi bi-trash"></i>Delete ${r.status === 'published' ? '<span class="desc">unpublish first</span>' : ''}</a></li></ul></div>` },
   ],
   onRow: r => location.href = editorUrl(r),
   onRender: () => ['#fTerm', '#fProg', '#fStatus'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value)),
 });
 ['#fTerm', '#fProg', '#fStatus', '#fExp'].forEach(s => $(s).addEventListener('input', grid.refresh));
+if (paramId('term', 0) && D.term[paramId('term', 0)]) { $('#fTerm').value = String(paramId('term', 0)); grid.refresh(); }
+$('#grid').addEventListener('click', ev => {
+  const a = ev.target.closest('[data-delhb]'); if (!a) return;
+  ev.preventDefault();
+  const r = D.handbook[+a.dataset.delhb];
+  if (!confirm(`Delete ${r.program.name} · ${r.term.short} with its sections and module list? Module descriptions stay.`)) return;
+  mockDelete('handbooks', r.id); mockReload(`${r.program.name} · ${r.term.short} deleted`);
+});
 $('#reset').onclick = () => { $('#fTerm').value = ''; $('#fProg').value = ''; $('#fStatus').value = ''; $('#fExp').value = 'hide'; grid.refresh(); };
 
 /* New handbook: exists check, clone sources of the chosen program */
@@ -619,13 +627,21 @@ function newHbState() {
   if (ex) $('#nhOpen').href = editorUrl(ex);
   $('#nhCreate').classList.toggle('disabled', !!ex);
   const srcs = HB.filter(h => h.handbook_series_id === p.id && h.term.order < t.order).sort((a, b) => b.term.order - a.term.order);
-  $('#nhSrc').innerHTML = srcs.map(h => `<option>${esc(h.term.short)}</option>`).join('');
+  $('#nhSrc').innerHTML = srcs.map(h => `<option value="${h.id}">${esc(h.term.short)}</option>`).join('');
   $('#nhClone').disabled = !srcs.length;
   $('#nhCloneCard').classList.toggle('opacity-50', !srcs.length);
   (srcs.length ? $('#nhClone') : $('#nhEmpty')).checked = true;
   $('#nhLang').textContent = `Language: ${D.languageLabel[p.default_language]} (from the program; can be changed in the handbook).`;
 }
 ['#nhProg', '#nhTerm'].forEach(s => $(s).addEventListener('change', newHbState)); newHbState();
+$('#nhCreate').onclick = ev => {
+  ev.preventDefault();
+  const p = D.program[+$('#nhProg').value], t = D.term[+$('#nhTerm').value];
+  if (find(p.id, t.id)) return;
+  const clone = $('#nhClone').checked && $('#nhSrc').value;
+  const id = clone ? mockCloneHandbook(+$('#nhSrc').value, t.id) : mockNewHandbook(p.id, t.id);
+  mockReload(`${p.name} · ${t.short} created${clone ? ' (cloned)' : ''}`, `handbook-editor.html?id=${id}`);
+};
 
 /* Prepare a term: find-or-create editions per program; everything is copied, inactive modules too */
 $('#ptTarget').innerHTML = newest.map(t => `<option value="${t.id}">${esc(t.short)}</option>`).join('');
@@ -663,17 +679,20 @@ $('#ptGo').onclick = () => {
   const t = D.term[+$('#ptTarget').value], s = D.term[+$('#ptSource').value];
   const inTarget = new Set(D.editions.filter(e => e.term === t).map(e => e.curriculum_module_id));
   $('#resRows').innerHTML = $$('.pt:checked').map(c => {
-    const p = D.program[+c.dataset.p], eds = editionsOf(find(p.id, s.id));
+    const p = D.program[+c.dataset.p], srcHb = find(p.id, s.id), eds = editionsOf(srcHb);
     const inactive = eds.filter(e => !e.module.active), r = { created: 0, reused: 0 };
     eds.forEach(e => {
       if (inTarget.has(e.curriculum_module_id)) r.reused++; else { r.created++; inTarget.add(e.curriculum_module_id); }
     });
+    const newId = mockCloneHandbook(srcHb.id, t.id);
     return `<tr><td>${esc(p.name)}</td><td class="num">${r.created}</td><td class="num">${r.reused}</td>
       <td>${pill('ok', 'cloned')}${inactive.length ? ` <span class="sub">${inactive.length} inactive: ${inactive.map(e => esc(e.module.code)).join(', ')}</span>` : ''}</td>
-      <td class="act"><a class="row-btn" href="handbook-editor.html"><i class="bi bi-box-arrow-up-right"></i></a></td></tr>`;
+      <td class="act"><a class="row-btn" href="handbook-editor.html?id=${newId}"><i class="bi bi-box-arrow-up-right"></i></a></td></tr>`;
   }).join('');
   $('#resTitle').textContent = `${t.short} prepared`;
   $('#resGo').textContent = `Go to handbooks ${t.short}`;
+  $('#resGo').onclick = () => mockReload(null, `handbooks-list.html?term=${t.id}`);
+  $('#result').addEventListener('hidden.bs.modal', () => mockReload(null, `handbooks-list.html?term=${t.id}`), { once: true });
   new bootstrap.Modal('#result').show();
 };
 });

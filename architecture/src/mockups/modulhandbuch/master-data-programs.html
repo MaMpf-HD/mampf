@@ -395,17 +395,17 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 <div class="modal fade" id="newProgram" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title">New study program</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
-    <div class="mb-3"><label class="form-label">Name</label><input class="form-control" placeholder="e.g. Informatik BSc 100%"></div>
-    <div class="mb-3"><label class="form-label">Short name</label><input class="form-control" placeholder="e.g. Informatik BSc 100">
+    <div class="mb-3"><label class="form-label">Name</label><input class="form-control" id="npName" placeholder="e.g. Informatik BSc 100%"></div>
+    <div class="mb-3"><label class="form-label">Short name</label><input class="form-control" id="npShort" placeholder="e.g. Informatik BSc 100">
       <div class="form-text">Unique. Used in public URLs.</div></div>
     <div class="mb-3"><label class="form-label">Default language</label>
       <div class="d-flex gap-3"><div class="form-check"><input class="form-check-input" type="radio" name="nl" id="nl1" checked><label class="form-check-label" for="nl1">German</label></div>
       <div class="form-check"><input class="form-check-input" type="radio" name="nl" id="nl2"><label class="form-check-label" for="nl2">English</label></div></div>
       <div class="form-text">New handbooks of this program start in this language.</div></div>
-    <div class="mb-3"><label class="form-label">Expires on <span class="muted fw-normal">(optional)</span></label><input class="form-control" placeholder="dd.mm.yyyy" style="max-width:200px"></div>
-    <div><label class="form-label">Info</label><textarea class="form-control" rows="2" placeholder="PO version and date"></textarea></div>
+    <div class="mb-3"><label class="form-label">Expires on <span class="muted fw-normal">(optional)</span></label><input class="form-control" id="npExp" placeholder="dd.mm.yyyy" style="max-width:200px"></div>
+    <div><label class="form-label">Info</label><textarea class="form-control" id="npInfo" rows="2" placeholder="PO version and date"></textarea></div>
   </div>
-  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="bootstrap.Modal.getInstance('#newProgram').hide();toast('Program created')">Create program</button></div>
+  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="npGo">Create program</button></div>
 </div></div></div>
 
 
@@ -566,6 +566,16 @@ const grid = Grid({
 $('#tabCountM').textContent = D.modules.length;
 $('#tabCountL').textContent = D.layouts.length;
 $('#tabCountP').textContent = PROGRAMS.length;
+$('#npGo').onclick = () => {
+  const name = $('#npName').value.trim(), short = $('#npShort').value.trim();
+  if (!name || !short) { toast('Name and short name are required'); return; }
+  if (PROGRAMS.some(p => p.short_name === short)) { toast(`Short name ${short} exists already`); return; }
+  const x = $('#npExp').value.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if ($('#npExp').value.trim() && !x) { toast('Expires on: use dd.mm.yyyy'); return; }
+  const id = mockAdd('handbook_series', { name, short_name: short, default_language: $('#nl2').checked ? 'en' : 'de',
+    expires_on: x ? `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}` : null, info: $('#npInfo').value });
+  mockReload(`${name} created`, `study-program-detail.html?id=${id}`);
+};
 ['#q', '#fLang', '#fExp'].forEach(s => $(s).addEventListener('input', grid.refresh));
 $('#reset').onclick = () => { $('#q').value = ''; $('#fLang').value = ''; $('#fExp').value = 'active'; grid.refresh(); };
 });

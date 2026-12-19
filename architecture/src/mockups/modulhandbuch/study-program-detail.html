@@ -397,13 +397,13 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
             <div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input ro-field" type="radio" name="dl" id="dl1"><label class="form-check-label" for="dl1">German</label></div>
               <div class="form-check"><input class="form-check-input ro-field" type="radio" name="dl" id="dl2"><label class="form-check-label" for="dl2">English</label></div></div>
             <label>Expires on</label>
-            <div class="d-flex gap-2"><input class="form-control ro-field" id="fExpires" placeholder="dd.mm.yyyy" style="max-width:200px"><button class="btn btn-default admin-only">Clear</button></div>
+            <div class="d-flex gap-2"><input class="form-control ro-field" id="fExpires" placeholder="dd.mm.yyyy" style="max-width:200px"><button class="btn btn-default admin-only" onclick="document.getElementById('fExpires').value = ''">Clear</button></div>
             <label>Info</label>
             <div><textarea class="form-control ro-field" rows="2" id="fInfo"></textarea></div>
           </div>
         </div>
         <div class="d-flex justify-content-end gap-2 px-3 pb-3 admin-only">
-          <button class="btn btn-default">Cancel</button><button class="btn btn-primary" onclick="toast('Saved')">Save</button>
+          <button class="btn btn-default" onclick="location.reload()">Cancel</button><button class="btn btn-primary" id="pSave">Save</button>
         </div>
       </div>
 
@@ -565,7 +565,21 @@ if (n) {
   $('#pDelete').disabled = true;
   $('#pDeleteWrap').title = `Has ${n} ${n === 1 ? 'handbook' : 'handbooks'}. Set an expire date instead.`;
   new bootstrap.Tooltip($('#pDeleteWrap'));
-} else $('#pDelete').onclick = () => toast(`${p.name} deleted`);
+} else $('#pDelete').onclick = () => { mockDelete('handbook_series', p.id); mockReload(`${p.name} deleted`, 'master-data-programs.html'); };
+/** "dd.mm.yyyy" → "yyyy-mm-dd"; empty → null; undefined if not a date. */
+function isoDate(v) {
+  if (!v.trim()) return null;
+  const x = v.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  return x ? `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}` : undefined;
+}
+$('#pSave').onclick = () => {
+  const exp = isoDate($('#fExpires').value);
+  if (exp === undefined) { toast('Expires on: use dd.mm.yyyy'); return; }
+  if (!$('#fName').value.trim() || !$('#short').value.trim()) { toast('Name and short name are required'); return; }
+  mockSave('handbook_series', p.id, { name: $('#fName').value.trim(), short_name: $('#short').value.trim(),
+    default_language: $('#dl2').checked ? 'en' : 'de', expires_on: exp, info: $('#fInfo').value });
+  mockReload('Saved');
+};
 
 Grid({
   el: '#hbGrid', data: p.handbooks, pageSize: 10, sort: 'term', dir: -1,

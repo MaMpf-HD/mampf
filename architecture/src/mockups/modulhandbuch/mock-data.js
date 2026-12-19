@@ -21,7 +21,136 @@ async function loadMockData() {
     showMockDataError(e);
     throw e;
   }
+  mockChanges().forEach(c => applyMockChange(raw, c));
+  globalThis.MOCK_RAW = raw;
+  setTimeout(mockAfterLoad);
   return (globalThis.MOCK_DATA = buildMockData(raw));
+}
+
+/* ===== Mock changes =====
+ * Saves, adds and deletes are kept in sessionStorage as a list of changes and replayed on
+ * every load, so all mockup pages show them until the tab is closed or "Reset mock data".
+ * Nothing is written to the JSON files.
+ */
+const MOCK_CHANGES_KEY = 'mhb-mock-changes';
+const MOCK_FLASH_KEY = 'mhb-mock-flash';
+
+function mockChanges() {
+  try { return JSON.parse(sessionStorage.getItem(MOCK_CHANGES_KEY)) || []; } catch (e) { return []; }
+}
+
+/** Applies one change ({ op: set / add / del, table, id, fields }) to the raw tables. */
+function applyMockChange(raw, c) {
+  const rows = raw[c.table];
+  if (!rows) return;
+  if (c.op === 'add') rows.push({ ...c.fields, id: c.id });
+  const i = rows.findIndex(r => r.id === c.id);
+  if (i < 0) return;
+  if (c.op === 'set') Object.assign(rows[i], c.fields);
+  if (c.op === 'del') rows.splice(i, 1);
+}
+
+function mockRecord(c) {
+  const all = mockChanges(); all.push(c);
+  sessionStorage.setItem(MOCK_CHANGES_KEY, JSON.stringify(all));
+  if (globalThis.MOCK_RAW) applyMockChange(MOCK_RAW, c);
+}
+
+/** Changed-by stamp of the logged-in user (History: four columns). */
+function mockStamp() {
+  const u = typeof currentUser === 'function' ? currentUser() : null;
+  return { updated_at: new Date().toISOString(), updated_by_id: u ? u.id : null };
+}
+
+/** Saves fields of one record; also stamps updated_at / updated_by_id where the table has them. */
+function mockSave(table, id, fields) {
+  const row = MOCK_RAW[table].find(r => r.id === id);
+  const stamp = row && 'updated_at' in row ? mockStamp() : {};
+  mockRecord({ op: 'set', table, id, fields: { ...fields, ...stamp } });
+}
+
+/** Adds a record with the next free id; returns the id. */
+function mockAdd(table, fields) {
+  const id = Math.max(0, ...MOCK_RAW[table].map(r => r.id)) + 1;
+  const s = mockStamp(), stamp = { created_at: s.updated_at, created_by_id: s.updated_by_id, ...s };
+  mockRecord({ op: 'add', table, id, fields: { ...stamp, ...fields } });
+  return id;
+}
+
+/** Deletes a record and what hangs below it (handbook → sections → entries; edition → entries). */
+function mockDelete(table, id) {
+  if (table === 'handbooks') MOCK_RAW.sections.filter(s => s.handbook_id === id).forEach(s => mockDelete('sections', s.id));
+  if (table === 'sections') MOCK_RAW.section_entries.filter(x => x.section_id === id).forEach(x => mockDelete('section_entries', x.id));
+  if (table === 'module_editions') MOCK_RAW.section_entries.filter(x => x.module_edition_id === id).forEach(x => mockDelete('section_entries', x.id));
+  mockRecord({ op: 'del', table, id });
+}
+
+const MOCK_NO_COPY = ['id', 'created_at', 'updated_at', 'created_by_id', 'updated_by_id'];
+const mockCopyFields = r => Object.fromEntries(Object.entries(r).filter(([k]) => !MOCK_NO_COPY.includes(k)));
+
+/** EditionCopier: the edition of the source's module in `termId`; copied (status kept) if missing. Returns its id. */
+function mockCopyEdition(srcId, termId) {
+  const src = MOCK_RAW.module_editions.find(e => e.id === srcId);
+  const ex = MOCK_RAW.module_editions.find(e => e.curriculum_module_id === src.curriculum_module_id && e.term_id === termId);
+  if (ex) return ex.id;
+  return mockAdd('module_editions', { ...mockCopyFields(src), term_id: termId, cloned_from_id: src.id });
+}
+
+/** A new, empty edition of a module (status created). Returns its id. */
+function mockNewEdition(moduleId, termId, extra = {}) {
+  const fields = Object.fromEntries(Object.keys(MOCK_RAW.module_editions[0]).map(k => [k, '']));
+  const m = MOCK_RAW.curriculum_modules.find(x => x.id === moduleId);
+  const last = MOCK_RAW.module_editions.filter(e => e.curriculum_module_id === moduleId).pop();
+  return mockAdd('module_editions', { ...mockCopyFields(fields), curriculum_module_id: moduleId, term_id: termId,
+    language: 'de', name: last ? last.name : m.code, status: 'created', responsible_user_id: null, cloned_from_id: null, ...extra });
+}
+
+/** CloneService: a draft copy of a handbook in `termId` with its sections and entries. Returns the new id. */
+function mockCloneHandbook(srcId, termId) {
+  const src = MOCK_RAW.handbooks.find(h => h.id === srcId);
+  const id = mockAdd('handbooks', { ...mockCopyFields(src), term_id: termId, status: 'draft', issue_date: null,
+    published_at: null, cloned_from_id: src.id });
+  MOCK_RAW.sections.filter(s => s.handbook_id === srcId).forEach(s => {
+    const sid = mockAdd('sections', { ...mockCopyFields(s), handbook_id: id, cloned_from_id: s.id });
+    MOCK_RAW.section_entries.filter(x => x.section_id === s.id).forEach(x =>
+      mockAdd('section_entries', { section_id: sid, position: x.position, module_edition_id: mockCopyEdition(x.module_edition_id, termId) }));
+  });
+  return id;
+}
+
+/** An empty handbook (language from the series, default layout, one section). Returns the new id. */
+function mockNewHandbook(seriesId, termId) {
+  const p = MOCK_RAW.handbook_series.find(x => x.id === seriesId);
+  const layout = MOCK_RAW.latex_layouts.find(l => l.default) || MOCK_RAW.latex_layouts[0];
+  const id = mockAdd('handbooks', { handbook_series_id: seriesId, term_id: termId, language: p.default_language,
+    latex_layout_id: layout ? layout.id : null, title: '', issue_date: null, intro: '', status: 'draft',
+    published_at: null, cloned_from_id: null });
+  mockAdd('sections', { handbook_id: id, title: 'Pflichtmodule', heading_level: 'section', intro: '', outro: '',
+    position: 1, cloned_from_id: null, info: '' });
+  return id;
+}
+
+/** Message shown by `toast` on the next page load (after a reload or a redirect). */
+function mockFlash(msg) { sessionStorage.setItem(MOCK_FLASH_KEY, msg); }
+/** Reloads (or opens `url`) so the page is built again from the changed data; `msg` is toasted there. */
+function mockReload(msg, url) { if (msg) mockFlash(msg); if (url) location.href = url; else location.reload(); }
+
+function mockReset() {
+  sessionStorage.removeItem(MOCK_CHANGES_KEY);
+  mockReload('Mock data reset');
+}
+
+/** After load: pending toast; "Screens" menu gets the change count and "Reset mock data". */
+function mockAfterLoad() {
+  const msg = sessionStorage.getItem(MOCK_FLASH_KEY);
+  if (msg) { sessionStorage.removeItem(MOCK_FLASH_KEY); if (typeof toast === 'function') toast(msg); }
+  const header = [...document.querySelectorAll('.dropdown-header')].find(h => h.textContent === 'Mockup screens');
+  if (!header || header.parentElement.querySelector('.mock-reset')) return;
+  const n = mockChanges().length;
+  header.parentElement.insertAdjacentHTML('beforeend', `<li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item mock-reset ${n ? '' : 'disabled'}" href="#"><i class="bi bi-arrow-counterclockwise"></i>Reset mock data
+    <span class="desc">${n ? plural(n, 'change') + ' in this tab' : 'no changes'}</span></a></li>`);
+  header.parentElement.querySelector('.mock-reset').onclick = e => { e.preventDefault(); mockReset(); };
 }
 
 function showMockDataError(e) {

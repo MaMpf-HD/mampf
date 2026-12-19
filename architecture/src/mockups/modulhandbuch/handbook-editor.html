@@ -468,7 +468,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     </div>
     <div class="muted mt-3">Other fields on the full page.</div>
   </div>
-  <div class="d-flex gap-2 p-3 border-top"><a class="btn btn-default" id="pFull" href="description-edit.html"><i class="bi bi-box-arrow-up-right"></i>Open full page</a><a class="btn btn-default" href="#" onclick="toast('Module PDF is being prepared')"><i class="bi bi-file-earmark-pdf"></i>PDF</a><span class="ms-auto"></span><button class="btn btn-primary admin-only" onclick="toast('Saved')">Save</button></div>
+  <div class="d-flex gap-2 p-3 border-top"><a class="btn btn-default" id="pFull" href="description-edit.html"><i class="bi bi-box-arrow-up-right"></i>Open full page</a><a class="btn btn-default" href="#" id="pPdf"><i class="bi bi-file-earmark-pdf"></i>PDF</a><span class="ms-auto"></span><button class="btn btn-primary admin-only" id="pSave">Save</button></div>
 </div>
 
 <!-- Remove entry -->
@@ -517,9 +517,9 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-header"><h2 class="modal-title" id="plTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="fgrid" style="grid-template-columns:70px 1fr">
-      <label>Page</label><div class="input-group"><input class="form-control" readonly id="plPage"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
-      <label>Embed</label><div class="input-group"><input class="form-control" readonly id="plEmbed"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
-      <label>JSON</label><div class="input-group"><input class="form-control" readonly id="plJson"><button class="btn btn-default" onclick="toast('Copied')"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>Page</label><div class="input-group"><input class="form-control" readonly id="plPage"><button class="btn btn-default"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>Embed</label><div class="input-group"><input class="form-control" readonly id="plEmbed"><button class="btn btn-default"><i class="bi bi-clipboard"></i>Copy</button></div>
+      <label>JSON</label><div class="input-group"><input class="form-control" readonly id="plJson"><button class="btn btn-default"><i class="bi bi-clipboard"></i>Copy</button></div>
     </div>
     <div class="banner banner-muted mt-3 mb-0" id="plNote"></div>
   </div>
@@ -679,17 +679,21 @@ $('#hTitle').textContent = `${P.name} · ${T.short}`;
 $('#hbStatus').className = `st ms-2 st-${H.status}`; $('#hbStatus').textContent = H.status;
 $('#hSub').textContent = SRC ? `cloned from ${SRC.term.short}` : '';
 /* Management fields (not printed) and the LaTeX layout */
-$('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; toast('Language changes the module page labels of this handbook'); };
+$('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; mockSave('handbooks', H.id, { language: H.language }); render(); toast('Language changes the module page labels of this handbook'); };
 $('#hmTitle').value = H.title || ''; $('#hmDate').value = H.issue_date || '';
 $('#hmLayout').innerHTML = DATA.layouts.map(l => `<option value="${l.id}" ${l.id === H.latex_layout_id ? 'selected' : ''}>${esc(l.name)}${l.default ? ' ★' : ''}</option>`).join('');
 const layoutLink = () => { $('#hmLayoutLink').href = `master-data-layouts.html?id=${$('#hmLayout').value}`; };
 layoutLink();
-$('#hmLayout').onchange = () => { H.latex_layout_id = +$('#hmLayout').value; layoutLink(); toast('Layout changed. Run Check render to see the result.'); };
-$('#hmTitle').onchange = () => { H.title = $('#hmTitle').value; toast('Title saved'); };
-$('#hmDate').onchange = () => { H.issue_date = $('#hmDate').value; toast('Issue date saved'); };
+$('#hmLayout').onchange = () => { H.latex_layout_id = +$('#hmLayout').value; layoutLink(); mockSave('handbooks', H.id, { latex_layout_id: H.latex_layout_id }); toast('Layout changed. Run Check render to see the result.'); };
+$('#hmTitle').onchange = () => { H.title = $('#hmTitle').value; mockSave('handbooks', H.id, { title: H.title }); toast('Title saved'); };
+$('#hmDate').onchange = () => { H.issue_date = $('#hmDate').value || null; mockSave('handbooks', H.id, { issue_date: H.issue_date }); toast('Issue date saved'); };
 if (H.status === 'published') {
   $('#pubBanner').style.display = '';
-  $('#publishBtn').outerHTML = '<button class="btn btn-default admin-only" onclick="toast(\'Unpublished\')"><i class="bi bi-eye-slash"></i>Unpublish</button>';
+  $('#publishBtn').outerHTML = '<button class="btn btn-default admin-only" id="unpublishBtn"><i class="bi bi-eye-slash"></i>Unpublish</button>';
+  $('#unpublishBtn').onclick = () => {
+    if (!confirm(`Removes ${P.name} · ${T.short} from public pages.`)) return;
+    mockSave('handbooks', H.id, { status: 'draft', published_at: null }); mockReload('Unpublished');
+  };
 }
 $('#amHint').textContent = `State in ${T.short} is shown before anything is added.`;
 
@@ -734,7 +738,7 @@ $('#hbIntro').addEventListener('click', e => {
   if (e.target.closest('[data-src]')) { const b = e.target.closest('.sec-intro'); b.classList.toggle('open'); e.target.textContent = b.classList.contains('open') ? 'Hide source' : 'Source'; }
   else if (e.target.closest('[data-iedit]')) { $('.sec-edit', blk).classList.toggle('show'); }
   else if (e.target.closest('[data-icancel]')) { $('.sec-edit', blk).classList.remove('show'); }
-  else if (e.target.closest('[data-isave]')) { H.intro = $('[data-f=hintro]', blk).value; render(); toast('Intro saved'); }
+  else if (e.target.closest('[data-isave]')) { H.intro = $('[data-f=hintro]', blk).value; mockSave('handbooks', H.id, { intro: H.intro }); render(); toast('Intro saved'); }
 });
 function numbers() { let ch = introChapterCount(H.intro), se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
@@ -759,7 +763,37 @@ function entryRow(id) {
   </div>`;
 }
 
+/**
+ * Saves the outline into the mock data: new editions (EditionCopier), sections (added, changed, deleted,
+ * order) and entries (added, moved, removed, order). Only differences are recorded.
+ */
+function persist() {
+  SECTIONS.forEach(s => { s.entries = s.entries.map(id => {
+    if (!String(id).startsWith('new-')) return id;
+    const e = E[id];
+    const nid = e._from ? mockCopyEdition(e._from, T.id) : mockNewEdition(e.curriculum_module_id, T.id, { language: e.language });
+    E[nid] = { ...e, id: nid }; delete E[id]; return nid;
+  }); });
+  const rawSecs = MOCK_RAW.sections.filter(x => x.handbook_id === H.id);
+  rawSecs.filter(r => !SECTIONS.some(s => s.id === String(r.id))).forEach(r => mockDelete('sections', r.id));
+  SECTIONS.forEach((s, i) => {
+    const f = { title: s.title, heading_level: s.level, intro: s.intro, outro: s.outro, info: s.info, position: i + 1 };
+    const r = rawSecs.find(x => String(x.id) === s.id);
+    if (!r) s.id = String(mockAdd('sections', { ...f, handbook_id: H.id, cloned_from_id: null }));
+    else if (Object.keys(f).some(k => (r[k] ?? '') !== (f[k] ?? ''))) mockSave('sections', r.id, f);
+    const sid = +s.id;
+    MOCK_RAW.section_entries.filter(x => x.section_id === sid && !s.entries.includes(x.module_edition_id))
+      .forEach(x => mockDelete('section_entries', x.id));
+    s.entries.forEach((eid, j) => {
+      const x = MOCK_RAW.section_entries.find(y => y.section_id === sid && y.module_edition_id === eid);
+      if (!x) mockAdd('section_entries', { section_id: sid, module_edition_id: eid, position: j + 1 });
+      else if (x.position !== j + 1) mockSave('section_entries', x.id, { position: j + 1 });
+    });
+  });
+}
+
 function render() {
+  persist();
   renderIntro();
   const nums = numbers(), f = $('#fEntry').value;
   $('#sections').innerHTML = SECTIONS.map((s, i) => {
@@ -858,7 +892,7 @@ function addEdition(m, from) {
   let e = inTerm(m);
   if (!e) {
     const id = 'new-' + m.id;
-    e = E[id] = { ...(from || {}), id, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
+    e = E[id] = { ...(from || {}), id, _from: from ? from.id : null, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
       name: from ? from.name : (m.latestName || m.code), language: from ? from.language : H.language, ects: from ? from.ects : null };
   }
   if (!e.handbooks.some(h => h.id === H.id)) e.handbooks = [...e.handbooks, H];
@@ -878,11 +912,18 @@ function results() {
     else { state = 'new · no earlier description'; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add empty</button>`; }
     return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.latestName ? esc(m.latestName) : `<span class="muted">${esc(m.info || 'No description yet')}</span>`}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
   }).join('');
-  if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" onclick="toast('Module created and added')"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
+  if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" data-newmod="${esc(q.toUpperCase())}"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
   $('#amRes').innerHTML = h;
 }
 $('#amQ').addEventListener('input', results); $('#amInactive').addEventListener('change', results);
 $('#amRes').addEventListener('click', e => {
+  const nb = e.target.closest('[data-newmod]');
+  if (nb) {
+    const mid = mockAdd('curriculum_modules', { code: nb.dataset.newmod, sort_key: nb.dataset.newmod, subject_area: null, info: '', active: true });
+    const m = { ...MOCK_RAW.curriculum_modules.find(x => x.id === mid), latestName: '' };
+    DATA.modules.push(m); DATA.module[mid] = m;
+    addEdition(m, null); render(); $('#amQ').value = ''; results(); toast(`${m.code} created and added to ${curSec.title}`); return;
+  }
   const b = e.target.closest('[data-pick]'); if (!b) return;
   const m = DATA.module[+b.dataset.pick];
   addEdition(m, b.dataset.from ? DATA.edition[+b.dataset.from] : null);
@@ -890,7 +931,18 @@ $('#amRes').addEventListener('click', e => {
 });
 
 /* Side panel */
+let panelId = null;
+$('#pPdf').onclick = ev => { ev.preventDefault(); exportModulePage(E[panelId]); };
+$('#pSave').onclick = () => {
+  const e = E[panelId];
+  const f = { name: $('#pName').value, lv_number: $('#pLv').value, ects: $('#pEcts').value, lecturers: $('#pLect').value,
+    learning_goals: $('#pGoals').value, topics: $('#pTopics').value, language: $('#pen').checked ? 'en' : 'de' };
+  Object.assign(e, f);
+  if (typeof e.id === 'number') mockSave('module_editions', e.id, f);
+  bootstrap.Offcanvas.getInstance('#panel').hide(); render(); toast(`${e.module.code} saved`);
+};
 function openPanel(id) {
+  panelId = id;
   const e = E[id];
   $('#pTitle').textContent = `${e.module.code} · ${T.short}`; $('#pSub').innerHTML = edPill(st(id));
   $('#pUsed').textContent = `Used in ${plural(used(id), 'handbook')} this term.${used(id) > 1 ? ' Changes apply to all of them.' : ''}`;
@@ -917,6 +969,10 @@ $('#publish').addEventListener('show.bs.modal', () => {
   $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${edPill(st(c))}</div>`).join('');
   $('#pubGo').textContent = miss.length ? 'Publish anyway' : 'Publish';
 });
+$('#pubGo').onclick = () => {
+  if (!H.issue_date) { bootstrap.Modal.getInstance('#publish').hide(); $('#hmDate').focus(); toast('Set the issue date first'); return; }
+  mockSave('handbooks', H.id, { status: 'published', published_at: new Date().toISOString() }); mockReload(`${P.name} · ${T.short} published`);
+};
 
 /* Public link (placeholder domain) */
 const base = `https://mampf.example.org/modulhandbuch/${P.slug}`;
@@ -934,6 +990,9 @@ $('#delText').innerHTML = H.status === 'published'
   ? 'A published handbook cannot be deleted. Unpublish it first.'
   : `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${plural(SECTIONS.length, 'section')}</b> and <b>${plural(nEntries, 'entry', 'entries')}</b>. Module descriptions stay.`;
 $('#delGo').classList.toggle('disabled', H.status === 'published');
+$('#delGo').onclick = ev => { ev.preventDefault(); if (H.status === 'published') return; mockDelete('handbooks', H.id); mockReload(`${P.name} · ${T.short} deleted`, 'handbooks-list.html'); };
+/* Public link: copy buttons */
+$$('#publicLink .input-group').forEach(g => { $('button', g).onclick = () => { navigator.clipboard?.writeText($('input', g).value); toast('Copied'); }; });
 
 document.addEventListener('rolechange', render);
 applyRole(currentRole());

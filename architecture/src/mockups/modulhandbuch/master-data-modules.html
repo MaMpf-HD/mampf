@@ -408,11 +408,11 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div class="mb-3"><label class="form-label">Code</label><input id="nmCode" class="form-control" placeholder="e.g. IARCA">
       <div class="form-text">Unique. Cannot be changed once the module has descriptions.</div>
       <div class="form-text text-danger" id="nmErr" style="display:none">Code exists already: <a id="nmErrLink" href="curriculum-module-detail.html">open</a></div></div>
-    <div class="mb-3"><label class="form-label">Title</label><input class="form-control" placeholder="Internal label for search and lists">
+    <div class="mb-3"><label class="form-label">Sort key <span class="muted fw-normal">(optional)</span></label><input class="form-control" id="nmSort" placeholder="List order; empty = code">
       <div class="form-text">The printed name is set per term on the description.</div></div>
     <div class="mb-3"><label class="form-label">Subject area</label>
       <select class="form-select" id="nmSubject"></select></div>
-    <div><label class="form-label">Info</label><textarea class="form-control" rows="2" placeholder="e.g. ab SoSe 2026 im MHB"></textarea></div>
+    <div><label class="form-label">Info</label><textarea class="form-control" id="nmInfo" rows="2" placeholder="e.g. ab SoSe 2026 im MHB"></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="nmSave">Create module</button></div>
 </div></div></div>
@@ -593,7 +593,13 @@ $('#nmCode').addEventListener('input', e => {
   $('#nmErr').style.display = hit ? 'block' : 'none';
   if (hit) { $('#nmErrLink').textContent = `open ${hit.code}`; $('#nmErrLink').href = detailUrl(hit); }
 });
-$('#nmSave').onclick = () => { bootstrap.Modal.getInstance('#newModule').hide(); toast('Module created'); };
+$('#nmSave').onclick = () => {
+  const code = $('#nmCode').value.trim();
+  if (!code || MODULES.some(m => m.code === code)) { toast(code ? `Code ${code} exists already` : 'Code is required'); return; }
+  const id = mockAdd('curriculum_modules', { code, sort_key: $('#nmSort').value.trim() || code, subject_area: $('#nmSubject').value || null,
+    info: $('#nmInfo').value, active: true });
+  mockReload(`${code} created`, `curriculum-module-detail.html?id=${id}`);
+};
 $('#csv').onclick = () => toast('CSV with current filter downloaded');
 });
 </script>

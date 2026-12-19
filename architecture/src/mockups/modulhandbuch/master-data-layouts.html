@@ -575,11 +575,13 @@ function open(l) {
 }
 $('#newLayout').onclick = () => open({ name: '', notes: '', source: '', handbooks: [] });
 $('#leDup').onclick = () => open({ name: `${cur.name} (copy)`, notes: cur.notes, source: cur.source, handbooks: [] });
-$('#leDefault').onclick = () => { LAYOUTS.forEach(x => x.default = x === cur); grid.refresh(); open(cur); toast(`${cur.name} is the default`); };
-$('#leDel').onclick = () => { LAYOUTS.splice(LAYOUTS.indexOf(cur), 1); bootstrap.Modal.getInstance('#layoutEdit').hide(); grid.refresh(); toast('Layout deleted'); };
+$('#leDefault').onclick = () => { LAYOUTS.forEach(x => { if (!!x.default !== (x === cur)) mockSave('latex_layouts', x.id, { default: x === cur }); x.default = x === cur; }); grid.refresh(); open(cur); toast(`${cur.name} is the default`); };
+$('#leDel').onclick = () => { LAYOUTS.splice(LAYOUTS.indexOf(cur), 1); mockDelete('latex_layouts', cur.id); bootstrap.Modal.getInstance('#layoutEdit').hide(); grid.refresh(); toast('Layout deleted'); };
 $('#leSave').onclick = () => {
   Object.assign(cur, { name: $('#leName').value, notes: $('#leNotes').value, source: $('#leSource').value });
-  if (!cur.id) { cur.id = Math.max(...LAYOUTS.map(x => x.id)) + 1; cur.created_at = cur.updated_at = MOCK_TODAY; LAYOUTS.push(cur); }
+  const f = { name: cur.name, notes: cur.notes, source: cur.source };
+  if (!cur.id) { cur.id = mockAdd('latex_layouts', { ...f, default: false }); cur.created_at = cur.updated_at = MOCK_TODAY; LAYOUTS.push(cur); }
+  else mockSave('latex_layouts', cur.id, f);
   bootstrap.Modal.getInstance('#layoutEdit').hide(); grid.refresh(); toast('Layout saved');
 };
 const pre = new URLSearchParams(location.search).get('id');
