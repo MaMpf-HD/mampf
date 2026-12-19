@@ -914,7 +914,7 @@ $('#publish').addEventListener('show.bs.modal', () => {
 
 /* Public link (placeholder domain) */
 const base = `https://mampf.example.org/modulhandbuch/${P.slug}`;
-const lastPub = DATA.handbooks.filter(h => h.study_program_id === P.id && h.status === 'published').sort((a, b) => b.term.order - a.term.order)[0];
+const lastPub = DATA.handbooks.filter(h => h.handbook_series_id === P.id && h.status === 'published').sort((a, b) => b.term.order - a.term.order)[0];
 const termSlug = T.short.toLowerCase().replace(/\//g, '-').replace(/\s+/g, '-');
 $('#plTitle').textContent = `Public link · ${P.name}`;
 $('#plPage').value = base; $('#plEmbed').value = base + '?embed=1'; $('#plJson').value = base + '.json';

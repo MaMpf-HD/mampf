@@ -5,7 +5,7 @@
  */
 const MOCK_DATA_DIR = '../../mock_data/modulhandbuch/';
 const MOCK_TODAY = '2026-11-21';
-const MOCK_FILES = ['enums', 'terms', 'users', 'study_programs', 'curriculum_modules',
+const MOCK_FILES = ['enums', 'terms', 'users', 'handbook_series', 'curriculum_modules',
   'module_editions', 'handbooks', 'sections', 'section_entries', 'latex_layouts'];
 
 async function loadMockData() {
@@ -44,11 +44,11 @@ function buildMockData(raw) {
 
   const users = byId(raw.users);
   const sections = byId(raw.sections);
-  const studyProgram = byId(raw.study_programs);
+  const handbookSeries = byId(raw.handbook_series);
 
   /* Handbooks: term, program, number of module entries */
   const handbooks = raw.handbooks.map(h => ({
-    ...h, term: term[h.term_id], program: studyProgram[h.study_program_id],
+    ...h, term: term[h.term_id], program: handbookSeries[h.handbook_series_id],
     moduleCount: raw.section_entries.filter(se => sections[se.section_id].handbook_id === h.id).length,
   }));
   const handbook = byId(handbooks);
@@ -86,8 +86,8 @@ function buildMockData(raw) {
   });
 
   /* Study programs: expired flag, handbooks, latest term */
-  const programs = raw.study_programs.map(p => {
-    const hbs = handbooks.filter(h => h.study_program_id === p.id)
+  const programs = raw.handbook_series.map(p => {
+    const hbs = handbooks.filter(h => h.handbook_series_id === p.id)
       .sort((a, b) => b.term.order - a.term.order);
     return {
       ...p,

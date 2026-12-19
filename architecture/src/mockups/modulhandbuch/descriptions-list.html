@@ -572,7 +572,7 @@ const base = d => {
   const q = $('#q').value.trim().toLowerCase();
   if (q && !(d.module.code.toLowerCase().includes(q) || d.name.toLowerCase().includes(q))) return false;
   if ($('#fTerm').value && d.term_id !== +$('#fTerm').value) return false;
-  if ($('#fProg').value && !d.handbooks.some(h => h.study_program_id === +$('#fProg').value)) return false;
+  if ($('#fProg').value && !d.handbooks.some(h => h.handbook_series_id === +$('#fProg').value)) return false;
   if ($('#fSubj').value && d.module.subject_area !== $('#fSubj').value) return false;
   if ($('#fLang').value && d.language !== $('#fLang').value) return false;
   if ($('#fSrc').value && d.source !== $('#fSrc').value) return false;

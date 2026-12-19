@@ -1,6 +1,7 @@
 # Flows & Screens: Review & Publish
 
-Publishing is a **status flag**, nothing more. There are two independent flags:
+* Publishing is a **status flag**, nothing more
+* Two independent flags:
 
 | Flag | On | Values | Means |
 |---|---|---|---|
@@ -8,16 +9,19 @@ Publishing is a **status flag**, nothing more. There are two independent flags:
 | Handbook status | `Handbook.status` | `draft` / `published` | "This handbook is online." Read‑only users and public pages see only `published` handbooks. |
 
 ```admonish info "Release is a separate right"
-The description status is a manual flag; nothing changes it automatically, and saving keeps the status.
-- `created` / `checked` / `published`: Dean of Studies only. The assigned lecturer only edits the text.
-- `published` (Freigabe), set or remove: only with the **release right**.
-- Any transition is allowed within those rights (e.g., `created` → `published`).
-
-Who has which right: [Roles & Permissions](00c-roles-and-permissions.md). An enforced workflow (fixed order, reset on edit) is in [Future Extensions](09-future-extensions.md#enforced-review-workflow).
+* Description status: a manual flag; nothing changes it automatically, saving keeps it
+* `created` / `checked` / `published`: Dean of Studies only; the assigned lecturer only edits the text
+* `published` (Freigabe), set or remove: only with the **release right**
+* Any transition within those rights (e.g., `created` → `published`)
+* Who has which right: [Roles & Permissions](00c-roles-and-permissions.md)
+* Enforced workflow (fixed order, reset on edit): [Future Extensions](09-future-extensions.md#enforced-review-workflow)
 ```
 
 ```admonish warning "⚑ Open: what does `checked` change?"
-So far `checked` only affects export and views; it is not yet clear how. Candidates: a draft export of "checked + published", a status filter / chip in the lists. **TODO: ask the staff.** Until then, `checked` is a progress marker only.
+* `checked` should affect export and views; how is not clear yet
+* Candidates: a draft export of "checked + published", a status filter / chip in the lists
+* **TODO: ask the staff** ([To Verify](pending-thing-need-to-verify.md) §2)
+* Until then: `checked` is a progress marker only
 ```
 
 ---
@@ -27,34 +31,34 @@ So far `checked` only affects export and views; it is not yet clear how. Candida
 ### Description status (`ModuleEdition`)
 
 **R1. Set the status of one description**
-- Edit page → status control (S4) → choose `created` or `checked`, or `published` (release right only).
-- Without the release right, `published` is disabled ("Needs release right").
-- Setting `published` or leaving it: if the description is in a published handbook, the confirmation says so ("IAD appears in / disappears from the official PDF of BSc 100%").
+* Edit page → status control (S4) → choose `created` or `checked`, or `published` (release right only).
+* Without the release right, `published` is disabled ("Needs release right").
+* Setting `published` or leaving it: if the description is in a published handbook, the confirmation says so ("IAD appears in / disappears from the official PDF of BSc 100%").
 
 **R2. Set the status in bulk**
 1. Descriptions list → filter by status (e.g., chip "created 40").
 2. Select rows (or all) → **Set status ▾** → `created` / `checked` / `published` (bulk bar; `published` with release right only).
-   - Typical release: filter **checked** → select all → **published**.
+   * Typical release: filter **checked** → select all → **published**.
 3. Dialog (S2): "Publish 37 descriptions? 12 are used in published handbooks and appear there now." → confirm.
 
 **R3. Edit a published description**
-- **Save** keeps the status. The change is live at once in every handbook that lists it.
-- The save names the handbooks that use it ("Used in: MSc Mathematik, MSc DaCS"), so the reach of the change is visible.
+* **Save** keeps the status. The change is live at once in every handbook that lists it.
+* The save names the handbooks that use it ("Used in: MSc Mathematik, MSc DaCS"), so the reach of the change is visible.
 
 ### Handbook status (`Handbook`)
 
 **R4. Publish a handbook**
 1. Handbook editor → **Publish**.
 2. Dialog (S3):
-   - `issue_date` empty → "Set the issue date first" (blocks).
-   - Descriptions not `published` → "3 descriptions are not published and will be missing from the official PDF: IPK, IITS3, MLat." → **Publish anyway** / **Go to descriptions**.
+   * `issue_date` empty → "Set the issue date first" (blocks).
+   * Descriptions not `published` → "3 descriptions are not published and will be missing from the official PDF: IPK, IITS3, MLat." → **Publish anyway** / **Go to descriptions**.
 3. Status `published`, `published_at` set. Read‑only users and public pages see it.
 
 **R5. Unpublish a handbook**
-- Editor → ⋯ → **Unpublish** → "Removes BSc 100% WS 2026/27 from public pages." → confirm → `draft`.
+* Editor → ⋯ → **Unpublish** → "Removes BSc 100% WS 2026/27 from public pages." → confirm → `draft`.
 
 **R6. Publish the whole term** (shortcut)
-- Handbooks list → filter term → select → **Publish** → same checks as R4, per handbook; the result lists the blocked ones.
+* Handbooks list → filter term → select → **Publish** → same checks as R4, per handbook; the result lists the blocked ones.
 
 ---
 

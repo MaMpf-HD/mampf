@@ -1,8 +1,11 @@
 # Mockups
 
-Clickable HTML mockups of the new Modulhandbuch screens. Use **Log in as** in the header to act as a mock user (Dean of Studies, assigned lecturer, other user, not logged in). The choice is kept across pages; what each one sees comes from [`permissions.json`](../../mock_data/modulhandbuch/permissions.json), see [Roles & Permissions](00c-roles-and-permissions.md). The data comes from the old system; the people's names are made up.
-
-Start page with all screens: [All screens](../../mockups/modulhandbuch/index.html)
+* Clickable HTML mockups of the new Modulhandbuch screens
+* **Log in as** (header): act as a mock user (Dean of Studies, assigned lecturer, other user, not logged in)
+   * kept across pages
+   * what each one sees: [`permissions.json`](../../mock_data/modulhandbuch/permissions.json), see [Roles & Permissions](00c-roles-and-permissions.md)
+* Data: from the old system; people's names are made up
+* Start page with all screens: [All screens](../../mockups/modulhandbuch/index.html)
 
 ## Handbooks
 

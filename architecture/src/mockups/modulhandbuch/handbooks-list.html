@@ -581,9 +581,9 @@ const grid = Grid({
   emptyText: 'No handbooks for these filters.',
   filter: r => {
     if ($('#fTerm').value && r.term_id !== +$('#fTerm').value) return false;
-    if ($('#fProg').value && r.study_program_id !== +$('#fProg').value) return false;
+    if ($('#fProg').value && r.handbook_series_id !== +$('#fProg').value) return false;
     if ($('#fStatus').value && r.status !== $('#fStatus').value) return false;
-    if ($('#fExp').value === 'hide' && D.program[r.study_program_id].expired) return false;
+    if ($('#fExp').value === 'hide' && D.program[r.handbook_series_id].expired) return false;
     return true;
   },
   columns: [
@@ -610,7 +610,7 @@ const grid = Grid({
 $('#reset').onclick = () => { $('#fTerm').value = ''; $('#fProg').value = ''; $('#fStatus').value = ''; $('#fExp').value = 'hide'; grid.refresh(); };
 
 /* New handbook: exists check, clone sources of the chosen program */
-const find = (pid, tid) => HB.find(h => h.study_program_id === pid && h.term_id === tid);
+const find = (pid, tid) => HB.find(h => h.handbook_series_id === pid && h.term_id === tid);
 $('#nhProg').innerHTML = ACTIVE.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
 $('#nhTerm').innerHTML = newest.map(t => `<option value="${t.id}">${esc(t.short)}</option>`).join('');
 function newHbState() {
@@ -618,7 +618,7 @@ function newHbState() {
   $('#nhExists').style.display = ex ? 'flex' : 'none';
   if (ex) $('#nhOpen').href = editorUrl(ex);
   $('#nhCreate').classList.toggle('disabled', !!ex);
-  const srcs = HB.filter(h => h.study_program_id === p.id && h.term.order < t.order).sort((a, b) => b.term.order - a.term.order);
+  const srcs = HB.filter(h => h.handbook_series_id === p.id && h.term.order < t.order).sort((a, b) => b.term.order - a.term.order);
   $('#nhSrc').innerHTML = srcs.map(h => `<option>${esc(h.term.short)}</option>`).join('');
   $('#nhClone').disabled = !srcs.length;
   $('#nhCloneCard').classList.toggle('opacity-50', !srcs.length);

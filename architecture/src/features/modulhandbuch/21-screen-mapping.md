@@ -1,4 +1,35 @@
-# Screen mapping
+# Screen Mapping
+
+* Every new screen ([Mockups](mockups-index.md)), the old screen(s) it replaces ([Old System: All Screens](20-old-handbook-system-all-screens.md)) and who sees what
+* Roles: [Roles & Permissions](00c-roles-and-permissions.md)
+* "new" = the old system had nothing like it
+* **Who:**
+   * **Dean** = role `dean_of_studies`
+   * **Lecturer** = logged in, assigned to at least one description (no role)
+   * **Other** = logged in, no role and no assignment
+   * **Public** = not logged in
+* **Marks:** ✓ = sees / may do · R = sees, read‑only · `own` = only descriptions assigned to them · `own·draft` = assigned **and** not `published` · `pub` = published content only · – = hidden · ⚑ = open
+
+```admonish note "Dean‑only screens"
+* Tables of "Dean only" screens have only the old column
+* Everyone else: no menu entry; the URL gives "not allowed", or the login page when not logged in
+```
+
+| New screen | Old screen(s) | Who |
+|---|---|---|
+| Navigation (app header) | tab bar | all (differs per role) |
+| [Handbooks list](../../mockups/modulhandbuch/handbooks-list.html) | selector *Modulhandbuch → Semester*; Semester → `copy to next Semester`; Output (Latex) | Dean |
+| [Handbook editor](../../mockups/modulhandbuch/handbook-editor.html) (incl. intro block) | ZusammenstellungListe; GruppierungListe → Edit; LatexElementeListe → Intro; Output (Latex) | Dean |
+| [LaTeX layouts](../../mockups/modulhandbuch/master-data-layouts.html) | LatexElementeListe → Header | Dean |
+| [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | Course (Liste); StudDekanin → ModulListe; Dozent → CourseListe | Dean, Lecturer |
+| [Description edit](../../mockups/modulhandbuch/description-edit.html) | StudDekanin → ModulListe → Edit; Dozent edit | Dean, Lecturer |
+| [Curriculum modules](../../mockups/modulhandbuch/master-data-modules.html) / [detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | Course → Code; StudDekanin → CodeList | Dean |
+| [Study programs](../../mockups/modulhandbuch/master-data-programs.html) / [detail](../../mockups/modulhandbuch/study-program-detail.html) | ModulhandbuchListe | Dean |
+| [Public handbook](../../mockups/modulhandbuch/public-handbook.html) | Output_Html: `web_(page_)display_toc.php`; PDF | all |
+| [Public module](../../mockups/modulhandbuch/public-module.html) | Output_Html: `web_(page_)display_course.php`, `json_course.php`; Dozent → pdf | all |
+| [Import report](../../mockups/modulhandbuch/import-report.html) | new (migration) | Dean |
+
+* No new screen (dropped or moved to the host system): Fachgebiet, Course Cycle, Course Source, LSF‑Sortierung, Git → Export, Abfragen, Semester list (→ MaMpf `Term`).
 
 ### Handbooks list (Dean only)
 

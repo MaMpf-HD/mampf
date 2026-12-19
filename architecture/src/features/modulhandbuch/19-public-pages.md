@@ -1,15 +1,16 @@
 # Flows & Screens: Public Pages
 
-Published handbooks and modules on the web, without login. Replaces the old Output html/JSON scripts.
+* Published handbooks and modules on the web, without login
+* Replaces the old Output html / JSON scripts
 
 | Who | Sees |
 |-----|------|
 | Anyone (no login) | published `Handbook`s, published `ModuleEdition`s |
 | Dean of Studies | the same + **draft preview** (handbook and module) |
 
-Roles: see [Roles & Permissions](00c-roles-and-permissions.md).
+* Roles: [Roles & Permissions](00c-roles-and-permissions.md)
 
-**URLs** (design, stable):
+* **URLs** (design, stable):
 
 | Page | URL |
 |------|-----|
@@ -30,25 +31,25 @@ Roles: see [Roles & Permissions](00c-roles-and-permissions.md).
 3. **Official PDF** button for the whole handbook.
 
 **Pu2. Older term**
-- Term selector on S1 / S2 → any term with a published handbook / module.
+* Term selector on S1 / S2 → any term with a published handbook / module.
 
 **Pu3. Website embeds the TOC** (old `web_display_toc.php`)
-- The website includes the `?embed=1` fragment: TOC only, no MaMpf layout.
+* The website includes the `?embed=1` fragment: TOC only, no MaMpf layout.
 
 **Pu4. Program consumes JSON** (old `json_code.php`, `json_course.php`)
-- Handbook JSON: program, term, sections with module code + name + link.
-- Module JSON: all printed fields of the `ModuleEdition`.
-- Module list JSON: all active `CurriculumModule`s (code, title, subject area).
+* Handbook JSON: program, term, sections with module code + name + link.
+* Module JSON: all printed fields of the `ModuleEdition`.
+* Module list JSON: all active `CurriculumModule`s (code, title, subject area).
 
 **Pu5. Preview a draft**
-- Dean of Studies → handbook / module page shows **Show draft** toggle → draft content with a "Draft" banner. Never visible without login (old `draft=1` hole closed). Lecturers preview their own description in description edit. See [Roles & Permissions](00c-roles-and-permissions.md#decisions-taken-in-this-step) (module draft still ⚑).
+* Dean of Studies → handbook / module page shows **Show draft** toggle → draft content with a "Draft" banner. Never visible without login (old `draft=1` hole closed). Lecturers preview their own description in description edit. See [Roles & Permissions](00c-roles-and-permissions.md#changes-against-the-old-system).
 
 **Pu6. Old links**
-- Old `…/OUTPUT/web_page_display_course.php?code=IMI1` → redirect to `/modulhandbuch/module/IMI1`.
-- Old `…?id_modulhandbuch=13` → redirect via a mapping of old ids to `short_name`.
+* Old `…/OUTPUT/web_page_display_course.php?code=IMI1` → redirect to `/modulhandbuch/module/IMI1`.
+* Old `…?id_modulhandbuch=13` → redirect via a mapping of old ids to `short_name`.
 
 **Pu7. Get a link to share**
-- Handbook editor → ⋯ → **Public link** → copy URL / embed URL.
+* Handbook editor → ⋯ → **Public link** → copy URL / embed URL.
 
 ---
 
@@ -72,7 +73,7 @@ Contents
   …
 ```
 
-- Intro (Präambel, Studienverlaufspläne; title page and TOC skipped) above or as a collapsible "About this handbook".
+* Intro (Präambel, Studienverlaufspläne; title page and TOC skipped) above or as a collapsible "About this handbook".
 
 ### S2. Public module page
 

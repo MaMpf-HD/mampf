@@ -1,36 +1,74 @@
 # Overview
 
-A **Modulhandbuch** (module handbook) is the official catalog of a study program
-for one term: which modules are offered, grouped into sections, with one
-description per module (content, ECTS, cycle, prerequisites, …). It is published
-as a **PDF** and as public web pages.
+* **Modulhandbuch** (module handbook): the official catalog of a study program for one term
+   * which modules are offered, grouped into sections
+   * one description per module (content, ECTS, cycle, prerequisites, …)
+   * published as a **PDF** and as public web pages
 
 ## Why a rebuild
 
-Today the handbook lives in a separate legacy system:
-
-- the same screens are duplicated per role tab (Course, StudDekanin, Modulhandbuch, Dozent)
-- every module field exists twice (DE + EN), although usually only one is filled
-- the semester copy duplicates everything, with no record of where it came from
-- LaTeX layout is mixed with the data
-
-The new handbook moves into MaMpf: one screen per thing, roles decide what is
-shown, it reuses MaMpf's `Term` and `User`, and export templates are separate
-from the data.
+* Today: a separate legacy system
+   * the same screens duplicated per role tab (Course, StudDekanin, Modulhandbuch, Dozent)
+   * every module field twice (DE + EN), usually only one filled
+   * the semester copy duplicates everything, with no record of where it came from
+   * LaTeX layout mixed with the data
+* New: inside MaMpf
+   * one screen per thing; roles decide what is shown
+   * reuses MaMpf's `Term`, `User` and role system
+   * export templates separate from the data
 
 ## Scope
 
-- master data (study programs, curriculum modules), per-term module descriptions, 
-- handbook assembly, review & publish, cloning to the next term
-- PDF export, public pages
-- migration of the old data
+* master data (study programs, curriculum modules), per-term module descriptions
+* handbook assembly, review & publish, cloning to the next term
+* PDF export, public pages
+* migration of the old data
+
+## The new model in one picture
+
+```mermaid
+flowchart LR
+    A1[Handbook Series] --> B[Module Editions];
+    A2[Curriculum Modules] --> B;
+    B --> C[Handbooks];
+    C --> D[Review & Publishing];
+    D --> E[Export / Public pages];
+    C --> F[Cloning];
+    F --> C;
+```
+
+1. **Base data**: `HandbookSeries`, `CurriculumModule`, MaMpf `Term` ([Base Data](02-base-data.md))
+2. **Module descriptions** per term: `ModuleEdition` ([Module Editions](03-module-editions.md))
+3. **Handbook** per program and term: `Handbook` → `Section` → `SectionEntry` ([Handbooks](04-handbooks.md))
+
+## Design tenets
+
+* **Reused from MaMpf**
+   * `Term`
+   * `User`: login, assigned lecturer, created / changed by
+   * role system: a new role `dean_of_studies` ([Roles & Permissions](00c-roles-and-permissions.md))
+   * nothing else: `Course` / `Lecture`, `Subject` / `Program` / `Division` are created freely and not verified ([Base Data → Not reused](02-base-data.md#not-reused-from-mampf))
+   * future: link a `ModuleEdition` to a `Lecture` ([Future Extensions](09-future-extensions.md))
+* **Stable vs. per term**, the same pattern twice
+   * `HandbookSeries` → `Handbook` per term
+   * `CurriculumModule` → `ModuleEdition` per term
+   * never changes between terms (code, subject area) → `CurriculumModule`; everything else → `ModuleEdition`
+* **Descriptions are shared**
+   * a module's description for a term lives in `ModuleEdition`; handbooks only reference it
+   * a `Handbook` reaches its editions only via `Section` → `SectionEntry`
+* **Copies keep lineage**
+   * `cloned_from` instead of overwriting history
+   * cloning: one transaction, find‑or‑create descriptions
+   * a second clone into the same (program, term) is blocked ([Cloning](16-cloning.md) C6)
+* **Export format** is a template choice, not a data concern
 
 ## How to read this chapter
 
 | If you want to… | Read |
 |---|---|
-| understand the new design | [New Handbook](00a-new-handbook-overview.md) → [Domain Model](01-domain-model.md) |
-| know how the old system works | [Old Handbook System](00b-old-handbook-overview.md), [LaTeX Structure](00d-old-latex-structure.md) |
-| see who can do what | [Roles & Permissions](00c-roles-and-permissions.md) |
+| understand the new design | [Domain Model](01-domain-model.md) and its sub-chapters |
+| know how the old system works | [Old Handbook System](00b-old-handbook-overview.md), [All Screens](20-old-handbook-system-all-screens.md) |
+| see who can do what | [Roles & Permissions](00c-roles-and-permissions.md), [Screen Mapping](21-screen-mapping.md) |
 | follow a task step by step | [End-to-End Workflow](10-end-to-end-workflow.md) (11–19) |
+| know how old data is imported | [Migration](23-migration.md) |
 | click through the screens | [Mockups](mockups-index.md) |

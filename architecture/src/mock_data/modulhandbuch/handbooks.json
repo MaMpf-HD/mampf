@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "study_program_id": 1,
+    "handbook_series_id": 1,
     "term_id": 1,
     "language": "de",
     "latex_layout_id": 1,
@@ -18,7 +18,7 @@
   },
   {
     "id": 2,
-    "study_program_id": 1,
+    "handbook_series_id": 1,
     "term_id": 2,
     "language": "de",
     "latex_layout_id": 1,
@@ -35,7 +35,7 @@
   },
   {
     "id": 3,
-    "study_program_id": 1,
+    "handbook_series_id": 1,
     "term_id": 3,
     "language": "de",
     "latex_layout_id": 1,
@@ -52,7 +52,7 @@
   },
   {
     "id": 4,
-    "study_program_id": 1,
+    "handbook_series_id": 1,
     "term_id": 4,
     "language": "de",
     "latex_layout_id": 1,
@@ -69,7 +69,7 @@
   },
   {
     "id": 5,
-    "study_program_id": 2,
+    "handbook_series_id": 2,
     "term_id": 2,
     "language": "de",
     "latex_layout_id": 1,
@@ -86,7 +86,7 @@
   },
   {
     "id": 6,
-    "study_program_id": 3,
+    "handbook_series_id": 3,
     "term_id": 1,
     "language": "en",
     "latex_layout_id": 2,
@@ -103,7 +103,7 @@
   },
   {
     "id": 7,
-    "study_program_id": 3,
+    "handbook_series_id": 3,
     "term_id": 2,
     "language": "en",
     "latex_layout_id": 2,
@@ -120,7 +120,7 @@
   },
   {
     "id": 8,
-    "study_program_id": 3,
+    "handbook_series_id": 3,
     "term_id": 3,
     "language": "en",
     "latex_layout_id": 2,
@@ -137,7 +137,7 @@
   },
   {
     "id": 9,
-    "study_program_id": 3,
+    "handbook_series_id": 3,
     "term_id": 4,
     "language": "en",
     "latex_layout_id": 2,
@@ -154,7 +154,7 @@
   },
   {
     "id": 10,
-    "study_program_id": 4,
+    "handbook_series_id": 4,
     "term_id": 2,
     "language": "de",
     "latex_layout_id": 1,
@@ -171,7 +171,7 @@
   },
   {
     "id": 11,
-    "study_program_id": 4,
+    "handbook_series_id": 4,
     "term_id": 4,
     "language": "de",
     "latex_layout_id": 1,

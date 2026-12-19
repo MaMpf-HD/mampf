@@ -11,7 +11,7 @@ Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* 
 | `enums.json` | `subject_area`, `language`, `edition_status`, `handbook_status`, `heading_level`; `edition_source` (derived, not stored) | – |
 | `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
 | `users.json` | `User` | 7: 2 with role `dean_of_studies`, 4 lecturers (no role, assigned to descriptions), 1 student (no role, no assignment) |
-| `study_programs.json` | `Handbook::StudyProgram` | 4, one expired |
+| `handbook_series.json` | `Handbook::HandbookSeries` | 4, one expired |
 | `curriculum_modules.json` | `Handbook::CurriculumModule` | 57 |
 | `module_editions.json` | `Handbook::ModuleEdition` | 97 |
 | `handbooks.json` | `Handbook::Handbook` (old Modulhandbuch + Semester, Latex Elemente) | 11 |

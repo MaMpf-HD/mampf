@@ -1,15 +1,11 @@
-# Current Handbook System
+# Old System: All Screens
 
-Following this the list of all possible view options in ModuleHandbook at the moment
+Screen-by-screen reference of the old system. Overview, records and yearly flow: [Old Handbook System](00b-old-handbook-overview.md).
 
-Some notice:
-* `Edit` here is not the only possible action, but it is the only possible action that seems can lead to screen. Other possible action is `Delete` / `Copy` (I do not dare to click Delete so I do not know its behaviour)
-* Common pattern on every list: row actions `edit`, `copy`, `delete`; header link `Neu` (new).
-* `delete` is replaced by `[n]` when the record is still used by n other records.
-* Edit forms: `Reset`, `Speichern`, read-only `tst_create` / `tst_change` (or `Erstellt` / `Geändert`).
-  * Most also have a read-only `History` field (Code, Modulhandbuch, Gruppierung, Latex, Semester, LSF, Abfragen).
-  * **The Modul edit form (StudDekanin → ModulListe → Edit) has no `History` field**, only `Erstellt` / `Geändert`.
-* `Portfolio_Modulhandbuch` is one application of a generic "Portfolio" framework (`portfolio.iwr.uni-heidelberg.de`). The Abfragen help mentions other Portfolio modules (Personen, Buchung, Budget, …). Abfragen and probably Git are framework features, not handbook features.
+Common patterns:
+* Every list: row actions `edit`, `copy`, `delete`; header link `Neu` (new). `delete` is replaced by `[n]` when the record is still used by n other records. (`delete` was not tried, so its exact behaviour is unknown.)
+* Edit forms: `Reset`, `Speichern`, read-only `tst_create` / `tst_change` (or `Erstellt` / `Geändert`). Most also have a read-only `History` field (Code, Modulhandbuch, Gruppierung, Latex, Semester, LSF, Abfragen); **the Modul edit form has none**.
+* Abfragen and probably Git are features of the Portfolio framework (`portfolio.iwr.uni-heidelberg.de`), not of the handbook.
 
 ```
 Portfolio_Modulhandbuch
@@ -49,14 +45,47 @@ Portfolio_Modulhandbuch
     └── Liste
 ```
 
-You may notice that there is a lot of **duplicate screens**:
-```admonish info "Why so many duplicate screens"
-Most likely: in this framework **access is granted per tab**. (Abfragen → Info: "Der User muss Zugriff auf das Modul haben")
+## Differences between duplicated screens
 
-So each role gets its own tab with copies of the screens it needs
-```
+Access is granted per tab, so several tabs carry copies of the same screen (see [Old Handbook System](00b-old-handbook-overview.md)). The copies differ:
 
+**Module list** (Course Liste / StudDekanin ModulListe / Dozent CourseListe)
 
+| | Course | StudDekanin | Dozent |
+|---|---|---|---|
+| Filter | Semester, Fachgebiet, Sprache | + **Quelle** | Semester, Fachgebiet, Sprache |
+| Extra | — | **Ansicht, Extra Feld 1–4** | — |
+| Columns | Semester, Fachgebiet, Code, Name, PDF | Code, PDF only | Semester, Fachgebiet, Code, Name, pdf |
+| edit | all rows | all rows | **only some rows** |
+| copy, Neu | yes | yes | yes |
+| delete | only if unused | **every row**, even used ones | only if unused (and editable) |
+
+Only the StudDekanin Modul edit form is in the screenshots.
+
+**Code** (Course / StudDekanin): same actions and form; only Course shows a `tst_change` column.
+**Semester** (Course / StudDekanin): identical, incl. `copy to next Semester`.
+**Modulhandbuch** (Course / Modulhandbuch): only the Modulhandbuch tab has column `L` and field `Default Sprache`.
+
+**Gruppierung** (Course / Modulhandbuch)
+
+| | Course | Modulhandbuch |
+|---|---|---|
+| Header selector | Modulhandbuch → Semester | + **Source** (anzeigen / nicht anzeigen) |
+| List | edit, copy, delete-if-empty, PDF per Gruppierung | same |
+| Edit form | Name/Kurz DE+EN, Info | + **Vorsemester Gruppierung, Überschrift in Tex als, Latex Intro, Latex Extro** |
+
+**Zusammenstellung** (Course / Modulhandbuch / Output - Latex)
+
+| | Course | Modulhandbuch | Output - Latex |
+|---|---|---|---|
+| ADD / Delete module | yes | yes | **yes** |
+| Position field (editable) | no, sorted A–Z | **yes** | no |
+| PDF per module | yes | yes | no |
+| Handbook PDF | PDF | **Draft PDF + PDF** | (generate LaTeX) |
+| Language in header | no | yes ("- de") | no |
+| Check PDF generation of all modules | no | **yes** | no |
+
+Only in one tab: Latex Elemente / Latex Layout (Modulhandbuch), LSF-Sortierung (StudDekanin), Course Cycle / Course Source / Fachgebiet (Course), Git Export, Abfragen.
 
 ---
 
@@ -198,7 +227,7 @@ The per-semester screens (Gruppierung, Zusammenstellung, Latex) have a header se
 * In the PDFs: identical to LatexElementeListe (same records, same Edit form). (?) separate menu entry for the same data, or a different element type that is empty here.
 
 #### PDF generation of the whole handbook (?)
-* Header + Intro + for each Gruppierung (Latex Intro + modules + Latex Extro) + Footer.
+* See [How the PDF is built](00b-old-handbook-overview.md#how-the-pdf-is-built).
 
 ---
 
@@ -247,9 +276,9 @@ In the module [Dean of Studies]:
 * Used to sort modules in LSF.
 
 #### StudDekanin → SemesterList (→ Edit)
-Path: main → StudDekanin → SemesterList
-Same as Course → Semester, incl. `copy to next Semester`.
-Edit: `Name`*, `Name Kurz`*, `Start`*, `Ende`*, `Info`, `History`.
+* Path: main → StudDekanin → SemesterList
+* **Same as Course → Semester**, incl. `copy to next Semester`.
+* Edit: `Name`*, `Name Kurz`*, `Start`*, `Ende`*, `Info`, `History`.
 
 ---
 
@@ -295,8 +324,6 @@ The Output module generates data for web and PDF output.
   * WS 2026/27 lists **MLat** where SoSe 2026 lists **ILat**: a code swap between terms, done by hand.
 
 #### Output_Html (html / JSON)
-#TODO: Used by external websites to show the handbook
-
 * Path: main → Output → Html
 * Used by external websites to show the handbook
 * Documentation page for public PHP scripts under `/OUTPUT/`:
@@ -346,5 +373,3 @@ Abfragen is a feature of the generic Portfolio framework, not of the handbook, a
 #### Abfragen → Liste
 * List of stored queries: id, Go, Kurz, Name, Modul, Login, `new`. 
 * Empty.
-
-

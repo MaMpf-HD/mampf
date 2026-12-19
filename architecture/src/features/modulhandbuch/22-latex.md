@@ -1,12 +1,17 @@
 # LaTeX: Old → New
 
-How the new system builds the handbook PDF. The old system (records, how its PDF is assembled, the printed DaCS handbook): see [Old System: LaTeX Structure](00d-old-latex-structure.md). Migration: see [LaTeX Migration](23-latex-migration.md). Export flows and screens: see [Export](17-export.md).
+* How the new system builds the handbook PDF
+* Old records, old PDF assembly: [Old Handbook System](00b-old-handbook-overview.md#how-a-handbook-is-stored)
+* Migration: [Migration → LaTeX](23-migration.md#latex)
+* Export flows and screens: [Export](17-export.md)
 
 ---
 
 ## Principle
 
-**Stored texts stay LaTeX fragments, taken over as they are; the export puts them together and compiles**, as in the old system. Staff keep full control over the title page and the opening chapters, as before.
+* **Stored texts stay LaTeX fragments**, taken over as they are
+* **The export puts them together and compiles**, as in the old system
+* Staff keep full control over the title page and opening chapters
 
 | Part | Lives in | Old |
 |---|---|---|
@@ -17,9 +22,10 @@ How the new system builds the handbook PDF. The old system (records, how its PDF
 | `\end{document}` | Template | Latex Element Footer |
 
 ```admonish note "Words used here"
-- **LaTeX layout**: everything before `\begin{document}` (old *Header*): document class, packages, settings. Not called "preamble" here, to avoid a clash with:
-- **Präambel**: the university's qualification-objectives text (DaCS 1.1). It is part of `Handbook#intro`.
-- **Intro**: `Handbook#intro` (old Latex Element Intro) or `Section#intro` (old Gruppierung Latex Intro); the context says which.
+* **LaTeX layout**: everything before `\begin{document}` (old *Header*): document class, packages, settings
+   * not called "preamble", to avoid a clash with:
+* **Präambel**: the university's qualification-objectives text (DaCS 1.1); part of `Handbook#intro`
+* **Intro**: `Handbook#intro` (old Latex Element Intro) or `Section#intro` (old Gruppierung Latex Intro); the context says which
 ```
 
 ---
@@ -35,7 +41,7 @@ How the new system builds the handbook PDF. The old system (records, how its PDF
 | Footer | Template (`\end{document}`) | – |
 | Gruppierung Name DE / EN | `Section#title`, one text in the handbook's language | Plain text |
 | `Überschrift in Tex als` | `Section#heading_level`; the template writes `\chapter{title}` / `\section{title}` | Enum |
-| Gruppierung `Latex Intro` / `Latex Extro` | `Section#intro` / `#outro`, unchanged (a chapter heading inside an Extro stays, see [Migration](23-latex-migration.md)) | LaTeX |
+| Gruppierung `Latex Intro` / `Latex Extro` | `Section#intro` / `#outro`, unchanged (a chapter heading inside an Extro stays, see [Migration](23-migration.md#latex)) | LaTeX |
 | Gruppierung `Info` | `Section#info`: internal note, not printed | Plain text |
 | Latex Element `Info` | Dropped: the LaTeX is visible in the editor | – |
 | Module text fields | Same fields | LaTeX (mostly plain text, line breaks kept) |
@@ -53,12 +59,16 @@ How the new system builds the handbook PDF. The old system (records, how its PDF
 | `title` | Management: lists, editor header, public page header | No |
 | `issue_date` | Management: "version as of", shown in lists; set when publishing (default today), cleared by cloning | No |
 
-- **Title and date on the title page are content**: typed in `Handbook#intro`, as in the old system. `title` / `issue_date` only serve to manage handbooks; they are not linked to the LaTeX.
-- Dropped: `subtitle`, `title_page_notes`, `Handbook#outro`. The PO line and the facts block are on the title page in `intro`; the old system has no text after the last module (DaCS ends with a module page).
+* **Title and date on the title page are content**: typed in `Handbook#intro`, as in the old system
+   * `title` / `issue_date`: only for managing handbooks, not linked to the LaTeX
+* Dropped: `subtitle`, `title_page_notes`, `Handbook#outro`
+   * PO line and facts block: on the title page in `intro`
+   * no text after the last module in the old system (DaCS ends with a module page)
 
 ### `Handbook::LatexLayout`
 
-A reusable style: everything before `\begin{document}`. Staff make one, reuse it, and each handbook picks one.
+* A reusable style: everything before `\begin{document}`
+* Staff make one, reuse it; each handbook picks one
 
 | Name/Field | Type/Kind | Description |
 |---|---|---|
@@ -69,10 +79,13 @@ A reusable style: everything before `\begin{document}`. Staff make one, reuse it
 | `created_at/by`, `updated_at/by` | DB columns | See [History](18-history.md) |
 | `handbooks` | Association | Handbooks that use it |
 
-- Managed by the Dean of Studies in master data (see [Base Data](11-base-data.md)).
-- **The source is never changed for language.** A layout may set the language itself (e.g. `ngerman` in `\documentclass`); a German and an English layout can coexist. Check render warns if a layout's language does not match `Handbook#language`.
-- A change applies to every handbook using the layout at its next export. To try something without risk: **Duplicate** the layout first.
-- Delete only when no handbook uses it.
+* Managed in: master data ([Base Data](11-base-data.md))
+* Language: **the source is never changed for language**
+   * a layout may set it itself (e.g. `ngerman` in `\documentclass`); German and English layouts can coexist
+   * Check render warns if a layout's language does not match `Handbook#language`
+* Change: applies to every handbook using it, at its next export
+   * to try without risk: **Duplicate** first
+* Delete: only when no handbook uses it
 
 ### Section: chapters and sections with modules
 
@@ -84,8 +97,8 @@ A reusable style: everything before `\begin{document}`. Staff make one, reuse it
 | Section with modules | ✓ | section | optional | ✓ | 4.2 Modules from computer science |
 | Text without heading | empty | – | ✓ | – | (rare) |
 
-- A third level (4.3.1) is `\subsection{…}` inside a `Section#intro`, not a record.
-- `outro` is text after the last module page of that section (old Latex Extro), e.g. `\newpage`.
+* Third level (4.3.1): `\subsection{…}` inside a `Section#intro`, not a record
+* `outro`: text after the last module page of that section (old Latex Extro), e.g. `\newpage`
 
 ### Where it is printed
 
@@ -101,34 +114,61 @@ A reusable style: everything before `\begin{document}`. Staff make one, reuse it
 \end{document}
 ```
 
-### Worked example: Informatik MSc DaCS
+### The printed result: Informatik MSc DaCS
 
-| Printed | Number | Stored in |
-|---|---|---|
-| Title page, Contents | – | `Handbook#intro` |
-| Qualification objectives, profile, … (1.1–1.5.3) | 1 | `Handbook#intro` |
-| Model study plan and mobility (2.1, 2.2) | 2 | `Handbook#intro` |
-| Compulsory modules + IMS, IMP, IAF, IMT, IMC | 3 | Section, chapter |
-| Elective modules | 4 | Section, chapter (text) |
-| Module assignment to subject areas | 4.1 | Section, section (text + Table 4.1) |
-| Modules from computer science + 33 modules | 4.2 | Section, section |
-| Modules from BSc/MSc Mathematics (4.3.1, 4.3.2 as `\subsection`) | 4.3 | Section, section (text) |
-| Modules from MSc Physics | 4.4 | Section, section (text) |
-| Modules from the MSc Computer Engineering | 4.5 | Section, section (text) |
-| Interdisciplinary competencies + MLat, IInd, IBil, IAus | 5 | Section, chapter |
+* Source: *Module Handbook Master Data and Computer Science, version as of 15.07.2026* (84 pages, output of the old system)
+* Shows: where each printed part lives in the new design
+* Old source: inferred; the PDF does not say which record a text came from
 
-`title` "Modulhandbuch Informatik MSc DaCS" and `issue_date` 15.07.2026 are management fields. The printed title page, with its own typed date, is in `intro`.
+| Pages | Printed | No. | Old source (inferred) | New |
+|---|---|---|---|---|
+| 1 | Title page | – | Intro | `Handbook#intro` |
+| 2–3 | Contents | – | Intro (`\tableofcontents`) | `Handbook#intro` |
+| 4–7 | Qualification objectives, profile, particularities (1.1 *Preamble*, 1.2–1.5, 1.5.1–1.5.3 as subsections) | 1 | Intro | `Handbook#intro` |
+| 8 | Model study plan and mobility (2.1 CP table per year, 2.2) | 2 | Intro | `Handbook#intro` |
+| 9–15 | Compulsory modules: intro text, then IMS, IMP, IAF, IMT, IMC | 3 | Gruppierung (chapter) + Latex Intro | Section, chapter |
+| 16 | Elective modules: intro text | 4 | Gruppierung Latex Intro, or an Extro (?) | Section, chapter (text) |
+| 16–17 | Module assignment to subject areas, Table 4.1 | 4.1 | as above | Section, section (text + table) |
+| 18–75 | Modules from computer science: one line, then 33 module pages | 4.2 | Gruppierung (section) | Section, section |
+| 76–78 | Modules from BSc/MSc Mathematics (4.3.1, 4.3.2 as subsections), MSc Physics, MSc Computer Engineering: text only | 4.3–4.5 | Latex Extro of 4.2, or Gruppierungen without modules (?) | Sections, section (text) |
+| 79–84 | Interdisciplinary competencies: intro text, then MLat, IInd, IBil, IAus | 5 | Gruppierung (chapter) + Latex Intro | Section, chapter |
+| – | nothing after the last module page | – | Footer = `\end{document}` | template |
+
+**Title page**
+* title ("Module Handbook / Master Course of Studies …")
+* university and faculty (fixed)
+* "Version as of 15.07.2026" (typed by hand)
+* PO line ("corresponding to examination regulations of 22.07.2010 with changes …")
+* facts block (form of study, period, credit points, places, fee)
+* New: all content in `intro`; `title` "Modulhandbuch Informatik MSc DaCS" and `issue_date` 15.07.2026 are separate management fields
+
+**Module page** (fixed layout)
+* header box: LV‑Nr., Name, Abbreviation, CP, Duration, Offered, Format, Workload, Availability, Language, Lecturer(s), Examination scheme
+* labelled rows: Learning objectives, Learning content, Requirements for participation, Requirements for credits and final grade, Useful literature
+* labels in the handbook's language, text in the module's language (IT‑Sicherheit 2 / 3: German under English labels)
+* empty fields still print their label
+* `- ` lines are lists; line breaks are kept
+
+**Observations**
+* Präambel: a university‑wide text, printed as 1.1 after the TOC
+* Chapters 1 and 2: pure text; only 3–5 hold modules
+* Sections without modules exist (4.1, 4.3–4.5)
+* Typed section numbers go stale: chapter 4 says "Section 2.3" twice for today's 4.2
+* Hand‑typed tables repeat module data and drift (Table 4.1: "Inverse Probleme" vs. "Inverse Problems"; MKTP6 listed without a module page)
+* No handbook‑level closing text
 
 ### Numbering in the editor
 
-The editor shows the same numbers as the PDF. It counts the `\chapter{…}` lines in `Handbook#intro` (not `\chapter*`, not lines starting with `%`) and numbers the `Section`s on from there: DaCS has two, so the first `Section` is **3**, then 4, 4.1 … 4.5, 5.
-
-- Chapters made with `\chapter*` or own commands are not counted; then the editor's numbers can differ from the PDF. Check render compares them and warns.
-- Numbers are never stored.
+* Goal: the editor shows the same numbers as the PDF
+* How: count the `\chapter{…}` lines in `Handbook#intro` (not `\chapter*`, not lines starting with `%`), number the sections on from there
+   * DaCS: two → first section **3**, then 4, 4.1 … 4.5, 5
+* `\chapter*` or own commands: not counted → numbers can differ from the PDF; Check render compares and warns
+* Numbers are never stored
 
 ### New handbooks
 
-A handbook created empty gets a default `intro` from the template: a title page (program name, date placeholder) and `\tableofcontents`. Staff edit it like any other text. A cloned handbook copies the source's `intro`.
+* Created empty: default `intro` from the template (title page with program name and date placeholder, `\tableofcontents`); edited like any other text
+* Cloned: copies the source's `intro`
 
 ### LaTeX in stored texts
 
@@ -138,10 +178,15 @@ A handbook created empty gets a default `intro` from the template: a title page 
 | `Section#intro` / `#outro` | Paragraphs, `itemize`, `tabular`, `\subsection{…}`, `\newpage`, `\label` / `\ref` |
 | Module text fields | Plain text with line breaks and `- ` lines (as in the old form), a little math (`$O(n \log n)$`), sometimes `\href` |
 
-- Special characters are written as in LaTeX (`100\%`, `IBa\_100`). The editor can escape on paste; **Check render** finds the rest (see [Export](17-export.md)).
-- Line breaks in module text fields are kept by the template.
-- **References**: write `\ref{…}` / `\pageref{…}` to a `\label{…}`, never a typed number (DaCS still says "Section 2.3" for today's 4.2). Labels work across `intro` and sections, since the export is one `.tex` file (old: `\pageref{Studverlplanoption1}` in a Gruppierung points into the Intro). Check render reports references without a label.
-- **Web pages** (public handbook, preview) convert the same LaTeX to HTML (e.g. Pandoc, math with MathJax / KaTeX). The title page and `\tableofcontents` in `intro` are skipped; the page header shows `title` and the study program instead. Commands Pandoc does not know are shown as text; Check render warns about them.
+* Special characters: as in LaTeX (`100\%`, `IBa\_100`)
+   * the editor can escape on paste; **Check render** finds the rest ([Export](17-export.md))
+* Line breaks in module text fields: kept by the template
+* **References**: `\ref{…}` / `\pageref{…}` to a `\label{…}`, never a typed number
+   * labels work across `intro` and sections (one `.tex` file; old: `\pageref{Studverlplanoption1}` in a Gruppierung points into the Intro)
+   * Check render reports references without a label
+* **Web pages** (public handbook, preview): the same LaTeX converted to HTML (e.g. Pandoc, math with MathJax / KaTeX)
+   * title page and `\tableofcontents` in `intro` are skipped; the page header shows `title` and the program
+   * unknown commands are shown as text; Check render warns
 
 ### Headings
 
@@ -152,30 +197,31 @@ A handbook created empty gets a default `intro` from the template: a title page 
 | Third level | `\subsection` in an `intro` | As typed |
 | Labels on a module page (LV‑Nr., Learning objectives, …) | Template, one set per language | Handbook language (single module PDF: module's language) |
 
-**Section titles are plain text on the `Section`.** The frontend offers suggestions; the chosen or typed text is saved in `Section#title`. Numbers are never stored.
-
-- Suggestions come from `Handbook::HeadingSuggestion` (`name_de`, `name_en`, `heading_level`). Picking one copies the name in the handbook's language into `Section#title` and sets `heading_level`.
-- No link from `Section` to the suggestion: editing a suggestion never changes existing handbooks.
+* **Section titles**: plain text on the `Section`; numbers never stored
+* Frontend offers suggestions; the chosen or typed text is saved in `Section#title`
+   * source: `Handbook::HeadingSuggestion` (`name_de`, `name_en`, `heading_level`)
+   * picking one copies the name in the handbook's language and sets `heading_level`
+   * no link back: editing a suggestion never changes existing handbooks
 
 ```admonish warning "⚑ Open: is HeadingSuggestion needed?"
-Simpler: suggest the distinct `Section#title`s already used in handbooks of the same language. No new table and no admin screen; the list fills itself. Decide before building.
+* Simpler: suggest the distinct `Section#title`s already used in handbooks of the same language
+* No new table, no admin screen; the list fills itself
+* Decide before building
 ```
 
 ### Engine and Source Download
 
-**Engine: LaTeX**, as before. The stored fragments go into the template unchanged; nothing is converted for the PDF.
-
-**Source download** (Handbook editor → Draft PDF ▾ → Source, draft or official filter):
-
-- A zip: `MHB_<short_name>_<term>[_draft].tex` plus the template's class / style files; compiles on its own.
-- It is what the export compiles, so a manual fix can be copied back into the right field.
-- Manual fixes in the downloaded file stay outside the system; the next export starts again from the stored texts.
+* **Engine**: LaTeX, as before; stored fragments go into the template unchanged, nothing converted for the PDF
+* **Source download** (Handbook editor → Draft PDF ▾ → Source, draft or official filter)
+   * a zip: `MHB_<short_name>_<term>[_draft].tex` plus the template's class / style files; compiles on its own
+   * it is what the export compiles → a manual fix can be copied back into the right field
+   * manual fixes in the file stay outside the system; the next export starts from the stored texts
 
 ---
 
 ## Template
 
-One template per output, in the code base (versioned, reviewed like code):
+* One template per output, in the code base (versioned, reviewed like code)
 
 | Output | Uses |
 |---|---|
@@ -183,5 +229,7 @@ One template per output, in the code base (versioned, reviewed like code):
 | Single module | Default `LatexLayout`, one module page (labels in the module's language) |
 | New handbook | Default `intro` (title page, `\tableofcontents`) |
 
-- Module page layout and label sets are in the template.
-- Module page layout: a code change for all handbooks. Packages and settings: an edit of a `LatexLayout` (affects every handbook using it). Title page and opening chapters: edited per handbook in `intro`.
+* Where to change what:
+   * module page layout, label sets: template → a code change, all handbooks
+   * packages, settings: a `LatexLayout` → every handbook using it
+   * title page, opening chapters: per handbook, in `intro`

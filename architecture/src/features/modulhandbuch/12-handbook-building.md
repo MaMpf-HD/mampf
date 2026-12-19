@@ -1,6 +1,6 @@
 # Flows & Screens: Handbook Building
 
-Create a `Handbook`, edit its intro, sections and module list.
+* Create a `Handbook`, edit its intro, sections and module list
 
 ---
 
@@ -14,11 +14,11 @@ Create a `Handbook`, edit its intro, sections and module list.
 3. **Start empty** → `Handbook` in `draft`, language from the program, title "Modulhandbuch <program>"; the editor opens.
 
 **H2. Create a handbook by cloning**
-- New handbook → **Clone from** <earlier term>, or Prepare a term. See [Cloning](16-cloning.md).
+* New handbook → **Clone from** <earlier term>, or Prepare a term. See [Cloning](16-cloning.md).
 
 **H3. Delete a handbook**
-- Handbooks list → ⋯ → **Delete**. Only `draft`. Asks: "Deletes 5 sections and 39 entries. Module descriptions stay."
-- `published` → disabled: "Unpublish first."
+* Handbooks list → ⋯ → **Delete**. Only `draft`. Asks: "Deletes 5 sections and 39 entries. Module descriptions stay."
+* `published` → disabled: "Unpublish first."
 
 ### Intro
 
@@ -26,9 +26,9 @@ Create a `Handbook`, edit its intro, sections and module list.
 1. Editor → **Intro** block above the first section → ✎.
 2. Edit `intro` (LaTeX, as in the old Latex Element Intro): title page with its date, `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters.
 3. **Preview** shows it as printed. Save.
-- `title` and `issue_date` are management fields in the editor header, not part of the intro.
-- Cloned handbook: `intro` and `title` come from the source; `issue_date` is empty.
-- Empty new handbook: `intro` starts with the template's default title page and `\tableofcontents`.
+* `title` and `issue_date` are management fields in the editor header, not part of the intro.
+* Cloned handbook: `intro` and `title` come from the source; `issue_date` is empty.
+* Empty new handbook: `intro` starts with the template's default title page and `\tableofcontents`.
 
 ### LaTeX layout
 
@@ -37,22 +37,22 @@ Create a `Handbook`, edit its intro, sections and module list.
 2. After a change: "Run Check render to see the result."
 
 **L3. New handbook / cloning**
-- New handbook: the default layout. Clone: the source's layout.
+* New handbook: the default layout. Clone: the source's layout.
 
 ### Sections
 
 **H5. Add a section**
 1. Editor → **+ Section** (at the end, or "insert below" on a section).
 2. Enter `title`, `heading_level` (chapter / section), optional `intro`, `outro`. A section may stay without modules (text only).
-- A chapter usually has no modules: it is a heading for the sections below it ("Wahlbereich").
+* A chapter usually has no modules: it is a heading for the sections below it ("Wahlbereich").
 
 **H6. Edit / reorder a section**
-- Click the section title → edit inline (title, heading level, intro, outro).
-- Drag the section handle to reorder.
+* Click the section title → edit inline (title, heading level, intro, outro).
+* Drag the section handle to reorder.
 
 **H7. Delete a section**
-- Empty → deleted directly.
-- With entries → "Removes 14 entries from this handbook. The descriptions stay." → confirm.
+* Empty → deleted directly.
+* With entries → "Removes 14 entries from this handbook. The descriptions stay." → confirm.
 
 ### Entries
 
@@ -71,20 +71,20 @@ Create a `Handbook`, edit its intro, sections and module list.
 3. The entry appears at the end of the section, highlighted.
 
 **H9. Reorder / move a module**
-- Drag within a section, or to another section.
-- Or row menu ⋯ → **Move to…** (section list), for long handbooks.
+* Drag within a section, or to another section.
+* Or row menu ⋯ → **Move to…** (section list), for long handbooks.
 
 **H10. Remove a module**
-- Row ⋯ → **Remove** → "Removes IAD from BSc 100% only. BSc 50% keeps it." (or: "IAD WS 2026/27 is then in no handbook; it stays in the descriptions list.")
+* Row ⋯ → **Remove** → "Removes IAD from BSc 100% only. BSc 50% keeps it." (or: "IAD WS 2026/27 is then in no handbook; it stays in the descriptions list.")
 
 **H11. Open a description**
-- Click the row → side panel with the description (see [Description Editing](13-description-editing.md)).
+* Click the row → side panel with the description (see [Description Editing](13-description-editing.md)).
 
 ### Check
 
 **H12. Check before export**
-- Toolbar → **Check all modules render** → result list (see [Export](17-export.md)).
-- Toolbar → **Draft PDF**.
+* Toolbar → **Check all modules render** → result list (see [Export](17-export.md)).
+* Toolbar → **Draft PDF**.
 
 ---
 
@@ -104,8 +104,8 @@ Mathematik BSc 100%         WS 2026/27  published  52        0 / 0 / 52        �
 …
 ```
 
-- Row click → S2. ⋯ menu: Open, Clone to another term, Draft PDF, Official PDF, Delete.
-- Default term: newest term with handbooks.
+* Row click → S2. ⋯ menu: Open, Clone to another term, Draft PDF, Official PDF, Delete.
+* Default term: newest term with handbooks.
 
 ### S2. Handbook editor
 
@@ -129,10 +129,10 @@ Language [de ▾]  Layout [Standard ▾] edit
 [+ Section]
 ```
 
-- Intro block: the chapters found in `intro` are listed as a one-line outline; numbers continue from them (here: one `\chapter` in the intro, so the first section is 2; see [LaTeX → Numbering](22-latex.md#numbering-in-the-editor)).
-- ⠿ = drag handle. Status: ○ created, ◐ checked, ● published. 🔗N = used in N handbooks.
-- ✎ = edit section inline (S4). Row click → description side panel.
-- Collapse / expand all sections for long handbooks.
+* Intro block: the chapters found in `intro` are listed as a one-line outline; numbers continue from them (here: one `\chapter` in the intro, so the first section is 2; see [LaTeX → Numbering](22-latex.md#numbering-in-the-editor)).
+* ⠿ = drag handle. Status: ○ created, ◐ checked, ● published. 🔗N = used in N handbooks.
+* ✎ = edit section inline (S4). Row click → description side panel.
+* Collapse / expand all sections for long handbooks.
 
 ### S3. Add module dialog
 
@@ -166,11 +166,6 @@ Outro          [                                                ]
   \chapter{Studienverlaufspläne} \label{Studverlplanoption1} …
                                                   [Cancel] [Save]
 ```
-
-### Read-only view
-For users without edit rights (who: see [Roles & Permissions](00c-roles-and-permissions.md)).
-
-S1, S2 (incl. intro) read‑only: no drag handles, no buttons except PDF.
 
 ---
 
