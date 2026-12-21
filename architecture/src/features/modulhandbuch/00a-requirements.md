@@ -59,7 +59,7 @@
 | R-DE-12 | SHOULD | Choose extra columns; filters and columns kept in the URL | old |
 | R-DE-13 | SHOULD | CSV export of the current list | new |
 | R-DE-14 | MUST | Delete a description only when it is in no handbook, one at a time | decision |
-| R-DE-15 | SHOULD | Find what changed: filter Source (*new* / *copied*) and Changed since creation (*yes* / *no*); imported descriptions also show their old Quelle | old |
+| R-DE-15 | SHOULD | Find what changed: filter Source (stored `source`: *new* / *copied*, imported: the old Quelle value) and Changed since creation (*yes* / *no*) | old |
 
 ## Handbooks
 
@@ -154,4 +154,4 @@
 | R-MI-4 | ⚑ | Migrate the description status (old storage location unknown, [To Verify](pending-thing-need-to-verify.md) §2) | old |
 | R-MI-5 | MUST | The import checks for the same module with different text in two programs of a term and reports it | decision |
 | R-MI-6 | MUST | The old "Dozent (intern)" text is migrated together with "Bemerkungen" into the internal remarks | decision |
-| R-MI-7 | MUST | Each imported description keeps its old Course Source (Quelle) as it is | decision |
+| R-MI-7 | MUST | Each imported description keeps its old Course Source (Quelle) as it is, in `source` | decision |

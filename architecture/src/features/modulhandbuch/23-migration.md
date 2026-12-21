@@ -42,7 +42,7 @@
 * New:
    * `subject_area`: enum (3 values, DE / EN labels from the old Fachgebiet table) → a new value needs a developer
    * `cycle`: free text
-   * source: Source / Changed filters derived for new records; imported records keep the old Quelle (`legacy_source`)
+   * Course Source: the values stay; imported records keep theirs in `source`, new records get `new` / `copied`
 * **To do: tell the staff** ([To Verify](pending-thing-need-to-verify.md) §3)
 ```
 
@@ -57,7 +57,7 @@
 * `abbreviation` from `Kürzel`, as typed; the placeholder "info-kürzel" becomes empty.
 * `responsible_user_id` is **new**: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against MaMpf users; no match → empty and reported, the Dean assigns it. The text itself goes to `internal_remarks` together with `Bemerkungen`.
 * `status` ⚑ from the old status field, once found (old storage unknown, R-MI-4; [To Verify](pending-thing-need-to-verify.md) §2).
-* **Course Source** (Quelle) kept as it is: `legacy_source` = the old value (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test); not derived, not mapped ([History → Course Source](18-history.md#course-source))
+* **Course Source** (Quelle) kept as it is: `source` = the old value (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test); not derived, not mapped ([History → Course Source](18-history.md#course-source))
    * "05 Test" records are imported like any other and reported ("old source 05 Test"), so the Dean can delete them
 
 ## Handbooks, sections, entries
@@ -140,7 +140,7 @@ run Check render once; report errors
 | Gruppierung `Name EN` / `Kurz EN` | One `title` in the handbook's language |
 | Fachgebiet, Kürzel / Code on Modul | Come from `CurriculumModule` |
 | Course Cycle table (other, SS, WS, WS/SS) | Not used by the Modul form; `cycle` comes from free‑text Turnus |
-| Course Source table (01 Admin … 05 Test) | Not editable; each description keeps its value in `legacy_source` ([History → Course Source](18-history.md#course-source)) |
+| Course Source table (01 Admin … 05 Test) | Not editable; each description keeps its value in `source` ([History → Course Source](18-history.md#course-source)) |
 | `prerequisites`, `sugknowledge`, `objective` (JSON) | Obsolete since WS 2015/16 |
 | `sws_vorlesung`, `sws_uebung`, `leistungspunkte_lsf`, `typ_veranstaltung_lsf`, `lsfsort`, LSF‑Sortierung | **Do not implement** until answered whether still needed (LSF replaced by heiCO since SoSe 2024; [To Verify](pending-thing-need-to-verify.md) §3) |
 | Latex Layout list, Latex Element `Info`, Git Export | Same records / visible in the editor / database backups |

@@ -23,7 +23,17 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
 * **Teaching language** (`teaching_language`): a separate value, printed as the "Language" row
 * **Printed name** (`name`) lives here, not on `CurriculumModule` ([Base Data](02-base-data.md))
 * **Status** on the edition, shared by every handbook that lists it
-* **`cloned_from_id`**: previous term's edition → Source filter *new* / *copied* ([Descriptions List](15-descriptions-list.md))
+* **`cloned_from_id`**: previous term's edition (shown as "Copied from")
+* **`source`** (old Quelle): where the description came from; set once by the system, never typed ([Descriptions List](15-descriptions-list.md) L3)
+
+````admonish note "Why a hidden `source` column"
+* Old system: each Modul had a **Quelle** (Course Source) that nobody typed; the system set it (e.g. "copy to next Semester" → `02 Semester-Copy`), staff only filtered by it (StudDekanin → ModulListe, [Old System](20-old-handbook-system-all-screens.md))
+* Hidden: not on the edit form; shown read‑only (Details) and as filter / column on the descriptions list
+* Stored, not worked out from `cloned_from_id`:
+   * the old values must survive the import exactly ([R-MI-7](00a-requirements.md)); they cannot be calculated again (e.g. `04 geändert durch Dozent` says it was changed, not where it came from; `05 Test` has no rule at all)
+   * new descriptions write `new` / `copied` into the same column → one Source filter for old and new terms
+* Difference to the old Quelle: set once at creation, **never overwritten** on edit; "changed since creation" is its own filter from the timestamps (the old `04` mixed both questions)
+````
 
 ````admonish note "Why one text per field"
 * Old system: a DE and an EN box for every field, but almost always only one is filled (e.g., IMS: EN only)
@@ -56,7 +66,7 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `internal_remarks` | DB column | Internal notes; never exported. Edited by the Dean only |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
-| `legacy_source` | DB column, nullable | Imported descriptions only: the old Course Source (Quelle) as it was; never changed ([Migration](23-migration.md#module-descriptions)) |
+| `source` | DB column (string) | Old Quelle. Set once at creation, never changed, never typed: `new`, `copied`; imported: the old value as it was (`01 Admin`, `02 Semester-Copy`, `03 erstellt durch Dozent`, `04 geändert durch Dozent`, `05 Test`). Values fixed in code (`edition_source`). Shown read‑only; filter / column on the descriptions list |
 | `created_by_id` | DB column, nullable | MaMpf `User` who created it (also by cloning); old `Erstellt` |
 | `updated_by_id` | DB column, nullable | MaMpf `User` who saved last; not set by cloning ([History](18-history.md)) |
 | `section_entries` | Association | Where this `ModuleEdition` is listed |
@@ -136,6 +146,7 @@ Finds or builds the `ModuleEdition` for a **target term** from a **source `Modul
    * `cloned_from`: the source
    * `created_by_id`: the user who ran it; `updated_by_id`: empty
    * timestamps: new
+   * `source`: `copied`
 * ⚠ Keep in mind: race condition on clone / find‑or‑create (unique index on (`curriculum_module_id`, `term_id`))
 
 * Import rules and what is not migrated: [Migration](23-migration.md#module-descriptions)

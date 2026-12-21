@@ -14,10 +14,11 @@
 * Status chips show counts for the current filters; **Reset filters** link
 
 **L3. See what changed since cloning** (old Quelle filter, split in two)
-* Filter **Source** (set once, at creation): *new* (created by the Dean, no `cloned_from`) · *copied* (cloning or "Copy from earlier term")
+* Filter **Source** (stored `source`, set once at creation, [Module Editions](03-module-editions.md)):
+   * *new* (created by the Dean, empty) · *copied* (cloning or "Copy from earlier term")
+   * imported descriptions: their old Quelle as it was (01 Admin … 05 Test)
 * Filter **Changed since creation**: *yes* · *no*; from `updated_at` > `created_at` (column may show `updated_by_id`, e.g. the lecturer)
    * ⚑ a status‑only change also counts as "changed"; if not wanted, compare only printed fields (needs a stored "last content change" time)
-* Imported descriptions: also show and filter their old Quelle (`legacy_source`: 01 Admin … 05 Test), as it was
 * Typical: after Prepare a term, "WS 2026/27 · copied · changed: yes" = what needs review
 
 **L4. Choose columns** (old Extra Feld 1–4)

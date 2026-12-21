@@ -405,6 +405,13 @@ Changes to make later. One section per file; contradictions across files at the 
    * **Changed since creation**: *yes* · *no*; from `updated_at` > `created_at` (optionally show `updated_by_id`, e.g. the lecturer)
 * "Created by lecturer" no longer exists for new records (lecturers only edit; 00c)
 * **Migration preserves the old Quelle as it is** (decided 2026-12-21): each imported description keeps its old Course Source value (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test) in a stored field (e.g. `legacy_source`, nullable, never changed); shown and filterable for imported records. Not derived, not mapped. Update 23 (Module descriptions) and 18 (Course Source: remove the derivation table)
+* **Changed (2026-12-21): one stored column `source` for all descriptions**, replaces `legacy_source`
+   * Why: the column holds the Quelle value; it is not a leftover only for old data ("legacy" sounded like one)
+   * Values: new descriptions `new` / `copied` (set once at creation, by the system); imported ones the old value as it was (01 Admin … 05 Test)
+   * Hidden: never typed, not on the edit form; read‑only in Details, filter / column on the list (as the old Quelle)
+   * Never overwritten on edit; "Changed since creation" stays a separate filter from the timestamps
+   * Name: `source` = Quelle, matches the filter label; values fixed in code (`edition_source`)
+   * Updated: 00a R-DE-15 / R-MI-7, 03 (column + "Why a hidden `source` column" box), 15 L3, 18 Course Source, 21, 23; mockups + mock data
 * Update: 00a R-DE-11 (filter "source") and R-DE-15 (→ the two filters above), 15 L3, 18 "Course Source" table (replace the derivation rules), 21 descriptions-list filter / column rows
 * Resolves the cross-file issues "Copied unchanged" and "03/04 durch Dozent"
 * Open detail: does a status-only change count as "changed"? With the timestamps, yes. If not wanted, compare only printed fields (needs a stored "last content change" time) ⚑

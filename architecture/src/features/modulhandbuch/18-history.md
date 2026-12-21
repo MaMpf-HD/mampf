@@ -39,17 +39,18 @@
 * Old `History` zone: no counterpart; no history or audit panel
 * Detail / edit pages: one line "Created <date> · <name>, last changed <date> · <name>"
 * Lists: may show **Last changed** (date, name)
-   * descriptions: Source *new* / *copied*, Changed *yes* / *no*; imported records show their old Quelle ([Descriptions List](15-descriptions-list.md) L3)
+   * descriptions: Source (*new* / *copied*, imported: old Quelle), Changed *yes* / *no* ([Descriptions List](15-descriptions-list.md) L3)
 * "What changed this term?": filter Changed since creation; no stored history needed, each term has its own `ModuleEdition`
 
 ## Course Source
 
 * Old Quelle mixed two questions: where a Modul came from (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent) and whether it was changed since (04 geändert durch Dozent)
-* New: two filters, from `cloned_from` and the timestamps ([Descriptions List](15-descriptions-list.md) L3)
-   * **Source**: *new* · *copied*
-   * **Changed since creation**: *yes* · *no*
+* New: two filters ([Descriptions List](15-descriptions-list.md) L3)
+   * **Source**: the stored `source` column, set once at creation ([Module Editions](03-module-editions.md), box "Why a hidden `source` column")
+      * new descriptions: *new* · *copied*
+      * imported descriptions: the old Quelle as it was (01 Admin … 05 Test), not mapped
+   * **Changed since creation**: *yes* · *no*, from the timestamps
 * "Created by lecturer" no longer exists for new records (lecturers only edit; [Roles & Permissions](00c-roles-and-permissions.md))
-* Imported descriptions keep their old Quelle as it was (`legacy_source`, 01 Admin … 05 Test): shown and filterable, not derived, not mapped
 
 ## Migration
 

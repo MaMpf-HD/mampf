@@ -94,13 +94,13 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 | Page | Course (Liste), ModulListe, Dozent CourseListe | ✓ all | `own` (*My descriptions*) | – | – |
 | Filters search, term, subject area, teaching language | Semester, Fachgebiet, Sprache | ✓ | ✓ | – | – |
 | Filter program (= used in a handbook of that program) | Modulhandbuch selector | ✓ | ✓ | – | – |
-| Filters Source (*new* / *copied*), Changed since creation (*yes* / *no*); old Quelle for imported records | `Quelle` (StudDekanin) | ✓ | ✓ | – | – |
+| Filters Source (*new* / *copied*; imported: old Quelle), Changed since creation (*yes* / *no*) | `Quelle` (StudDekanin) | ✓ | ✓ | – | – |
 | Filter "in no handbook" | `[n]` column | ✓ | ✓ | – | – |
 | Status chips with counts | new | ✓ | ✓ | – | – |
 | Column chooser | `Ansicht`, `Extra Feld 1–4` | ✓ | ✓ | – | – |
 | Columns code, name, term, teaching language, status, last changed, ECTS, LV‑Nr., subject area, lecturers, cycle | Code, Name, Semester, Fachgebiet | ✓ | ✓ | – | – |
 | Column used in (handbook count, program names) | `[n]` | ✓ | ✓ | – | – |
-| Columns source, changed, old Quelle | `Quelle` | ✓ | ✓ | – | – |
+| Columns source, changed | `Quelle` | ✓ | ✓ | – | – |
 | Column responsible | `Dozent (intern)` | ✓ | ✓ | – | – |
 | Row: Open | `edit` | ✓ | `own` (read‑only if published) | – | – |
 | Row: PDF | `pdf` | ✓ | `own` | – | – |
