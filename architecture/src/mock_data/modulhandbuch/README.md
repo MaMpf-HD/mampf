@@ -8,10 +8,10 @@ Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* 
 
 | File | Model | Count |
 |---|---|---|
-| `enums.json` | `subject_area`, `language`, `edition_status`, `handbook_status`, `heading_level`; `edition_source` (derived, not stored) | – |
+| `enums.json` | `subject_area`, `language` (handbook), `teaching_language` (edition: de / en / de_or_en), `edition_status`, `heading_level`, `edition_source` (values of `ModuleEdition#source`: new / copied / the five old Quelle values), `section_title` (title suggestions, enum in code) | – |
 | `terms.json` | `Term` (reused) | 5: SoSe 2025 … SoSe 2027 (SoSe 2027 exists, no handbooks yet: target for "Prepare a term") |
 | `users.json` | `User` | 7: 2 with role `dean_of_studies`, 4 lecturers (no role, assigned to descriptions), 1 student (no role, no assignment) |
-| `handbook_series.json` | `ModuleHandbook::HandbookSeries` | 4, one expired |
+| `handbook_series.json` | `ModuleHandbook::HandbookSeries` (one program + one PO) | 5, two expired (Informatik BSc 100% alt 2026-01-01, Informatik BSc alt PO 3.7.2012 2024-01-01; the latter has no handbooks) |
 | `curriculum_modules.json` | `ModuleHandbook::CurriculumModule` | 57 |
 | `module_editions.json` | `ModuleHandbook::ModuleEdition` | 97 |
 | `handbooks.json` | `ModuleHandbook::Handbook` (old Modulhandbuch + Semester, Latex Elemente) | 11 |
@@ -21,7 +21,8 @@ Exception: the DaCS handbooks 8 and 9 mirror the real *MHB Informatik MSc DaCS* 
 
 | `permissions.json` | Rights per screen (not a model; mockups only) | 12 screens |
 
-Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course Source (→ `edition_source`, derived).
+Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course Source (→ `ModuleEdition#source`: `new` / `copied`; imported records keep the old value). "Changed since creation" is derived from the timestamps.
+No handbook status (⚑ R-HB-11): `handbooks.json` has no `status` / `published_at`; `issue_date` is set by hand and kept when cloned.
 
 ## Permissions
 
@@ -48,7 +49,7 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 | Value | Meaning |
 |---|---|
 | `scope: "own"` | descriptions with `responsible_user_id == current_user.id` |
-| `scope: "published"` | published handbooks / descriptions only (no drafts) |
+| `scope: "published"` | `published` descriptions only (public pages ⚑; there is no handbook status) |
 | `edit_when: "not_published"` | the description is not `published` (⚑ assumption) |
 
 ## Scenarios covered
@@ -57,10 +58,14 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 |---|---|
 | Clone chain over 4 terms, last one just cloned (status kept from the source, not edited) | IAD editions 1 → 2 → 3 → 4 |
 | Clone chain, `cycle` says winter but listed every term (as in the old system) | IACO 5 → 23 → 6, MA4 21 → 10 → 22 → 11 |
-| Just cloned, untouched (status as its source, source `cloned`) | IAD 4, IRL 24 |
+| Just cloned, untouched (status as its source, Source `copied`, Changed `no`) | IAD 4, IRL 24 |
 | Module leaves the handbook (`active: false`) | IAML, MD1, IFML |
 | New module in SoSe 2026 | IARCA, IRL |
-| Language change between terms (de → en) | MA4 10 → 11 |
+| Teaching language change between terms (de → en) | MA4 10 → 11 |
+| Teaching language `de_or_en` | IMS 25, 61 |
+| Internal `title` set (else the newest description's name is shown) | IAD, MA4, IMS, ILat, MLat |
+| Imported, `source` = old Quelle | terms SoSe 2025 – SoSe 2026: mostly `01 Admin` / `04 geändert durch Dozent`, `02 Semester-Copy`; MLC1 18 `03 erstellt durch Dozent`, MFIN 19 `05 Test` |
+| Created in MaMpf (`source` `new` / `copied`) | all WS 2026/27 editions |
 | Rename via new code, text copied | ILat 15 → MLat 16 |
 | No lecturer assigned yet | IITS3 17, SCMT 20 |
 | Module never used ("not used yet") | IPK, IFML, MA1, MB1, ME9, SCFA, MG10 |
@@ -70,19 +75,19 @@ Old lookups without a file: Course Cycle (dropped, `cycle` is free text), Course
 
 ## Handbooks
 
-| id | Program | Term | Status | Cloned from | Entries (edition ids) |
+| id | Program | Term | Issue date | Cloned from | Entries (edition ids) |
 |---|---|---|---|---|---|
-| 1 | Informatik BSc 100% | SoSe 2025 | published | – | IAD 1, MA4 21 |
-| 2 | Informatik BSc 100% | WS 2025/26 | published | 1 | IAD 2, MA4 10, MD1 9 |
-| 3 | Informatik BSc 100% | SoSe 2026 | published | 2 | IAD 3, MA4 22, ILat 15 |
-| 4 | Informatik BSc 100% | WS 2026/27 | draft | 3 | IAD 4, MA4 11, MLat 16 |
-| 5 | Informatik BSc 100% alt | WS 2025/26 | published | – | IAD 2, MA4 10, MD1 9 |
-| 6 | Informatik MSc DaCS | SoSe 2025 | published | – | IAML 7 |
-| 7 | Informatik MSc DaCS | WS 2025/26 | published | 6 | IAML 8, IACO 5 |
-| 8 | Informatik MSc DaCS | SoSe 2026 | published | 7 | 40 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 23, IARCA 12, IRL 14, ILat 15) |
-| 9 | Informatik MSc DaCS | WS 2026/27 | draft | 8 | 42 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 6, IARCA 13, IRL 24, IITS3 17, MLat 16) |
-| 10 | Mathematik BSc 100% | WS 2025/26 | published | – | MA4 10, MD1 9 |
-| 11 | Mathematik BSc 100% | WS 2026/27 | draft | 10 | MA4 11, MLat 16 |
+| 1 | Informatik BSc 100% | SoSe 2025 | 2025-04-01 | – | IAD 1, MA4 21 |
+| 2 | Informatik BSc 100% | WS 2025/26 | 2025-10-01 | 1 | IAD 2, MA4 10, MD1 9 |
+| 3 | Informatik BSc 100% | SoSe 2026 | 2026-04-01 | 2 | IAD 3, MA4 22, ILat 15 |
+| 4 | Informatik BSc 100% | WS 2026/27 | 2026-04-01 (kept from 3) | 3 | IAD 4, MA4 11, MLat 16 |
+| 5 | Informatik BSc 100% alt | WS 2025/26 | 2025-10-01 | – | IAD 2, MA4 10, MD1 9 |
+| 6 | Informatik MSc DaCS | SoSe 2025 | 2025-04-01 | – | IAML 7 |
+| 7 | Informatik MSc DaCS | WS 2025/26 | 2025-10-01 | 6 | IAML 8, IACO 5 |
+| 8 | Informatik MSc DaCS | SoSe 2026 | 2026-04-01 | 7 | 40 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 23, IARCA 12, IRL 14, ILat 15) |
+| 9 | Informatik MSc DaCS | WS 2026/27 | 2026-04-01 (kept from 8) | 8 | 42 entries, see [DaCS mirror](#dacs-mirror) (incl. IACO 6, IARCA 13, IRL 24, IITS3 17, MLat 16) |
+| 10 | Mathematik BSc 100% | WS 2025/26 | 2025-10-01 | – | MA4 10, MD1 9 |
+| 11 | Mathematik BSc 100% | WS 2026/27 | 2025-10-01 (kept from 10) | 10 | MA4 11, MLat 16 |
 
 Sections are the same per program (positions 1…n); a cloned handbook's sections point to the source sections via `cloned_from_id`.
 
@@ -96,10 +101,10 @@ Editions follow the clone flow: cloning a handbook find‑or‑creates an editio
 | Inactive module after cloning, handled by "Check the new term" (C8) | ILat swapped for MLat in 4; IAML removed from 9; MD1 removed from 3 / 11 |
 | Module added after cloning | MD1 9 in 2, ILat 15 in 3, IARCA 12 + IRL 14 in 8, IITS3 17 in 9, MLat 16 in 4 / 11 (copied from ILat) |
 | Handbook built without clone (first term in the mock data) | 1, 5, 6, 10 |
-| Draft after clone: `issue_date` empty, `published_at` empty | 4, 9, 11 |
+| Just cloned: `issue_date` still the source's (set by hand before issuing) | 4, 9, 11 |
 | One edition in several handbooks | IAD 2 (2, 5), MA4 10 (2, 5, 10), MD1 9 (2, 5, 10), MA4 11 (4, 11), MLat 16 (4, 11) |
-| Published handbook with an unreleased edition (missing from official PDF) | IRL 14 (`checked`) in 8 |
-| Edition language ≠ handbook language | MA4 11 (en) in Mathematik BSc 100% (de) |
+| Handbook with an unreleased edition (missing from the Official PDF) | IRL 14 (`checked`) in 8 |
+| Teaching language ≠ handbook language | MA4 11 (en) in Mathematik BSc 100% (de) |
 | Expired program: handbooks only up to its expiry, not cloned on | Informatik BSc 100% alt: only 5 |
 | Chapter heading without entries (old: chapter inside a Gruppierung intro) | Section "Wahlbereich" in Informatik BSc 100% |
 | Empty section with intro + outro | "Anwendungsgebiet", "Master's Thesis" |

@@ -377,7 +377,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
         <button class="btn btn-default" data-bs-toggle="dropdown" data-bs-auto-close="outside"><i class="bi bi-layout-three-columns"></i>Columns</button>
         <div class="dropdown-menu dropdown-menu-end p-3" style="width:300px" id="colMenu"></div>
       </div>
-      <button class="btn btn-default" onclick="toast('CSV with current filter and columns downloaded')"><i class="bi bi-download"></i>CSV</button>
+      <button class="btn btn-default" onclick="toast('CSV with current filter and columns downloaded (all rows)')"><i class="bi bi-download"></i>CSV</button>
       <button class="btn btn-primary admin-only" data-bs-toggle="modal" data-bs-target="#newDesc"><i class="bi bi-plus-lg"></i>New description</button>
     </div>
   </div>
@@ -387,8 +387,9 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <select id="fTerm" class="filter"></select>
     <select id="fProg" class="filter"></select>
     <select id="fSubj" class="filter"><option value="">All subject areas</option></select>
-    <select id="fLang" class="filter"><option value="">All languages</option><option value="de">German</option><option value="en">English</option></select>
+    <select id="fLang" class="filter"><option value="">All teaching languages</option></select>
     <select id="fSrc" class="filter"><option value="">Any source</option></select>
+    <select id="fChg" class="filter"><option value="">Changed: any</option><option value="yes">Changed: yes</option><option value="no">Changed: no</option></select>
     <select id="fUsed" class="filter"><option value="">In any handbook</option><option value="none">In no handbook</option></select>
     <button class="link-btn" id="reset">Reset filters</button>
   </div>
@@ -417,14 +418,14 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <label class="form-label">Start</label>
     <div class="form-check"><input class="form-check-input" type="radio" name="ndStart" id="ndCopy"><label class="form-check-label" for="ndCopy">Copy from <span id="ndSrc"></span></label></div>
     <div class="form-check"><input class="form-check-input" type="radio" name="ndStart" id="ndEmpty"><label class="form-check-label" for="ndEmpty">Start empty</label></div>
-    <div class="form-text mt-2">Status <b>created</b>. It is in no handbook until you add it in the handbook editor.</div>
+    <div class="form-text mt-2">Copy keeps the status of the source; Empty starts <b>created</b>. It is in no handbook until you add it in the handbook editor.</div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="ndGo">Create description</button></div>
 </div></div></div>
 
 <!-- Delete -->
 <div class="modal fade" id="del" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title">Delete descriptions?</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-header"><h2 class="modal-title" id="delTitle">Delete description?</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body" id="delBody"></div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger-o" id="delGo">Delete</button></div>
 </div></div></div>
@@ -439,7 +440,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -564,7 +565,11 @@ $('#fTerm').innerHTML = '<option value="">All terms</option>' + [...D.terms].rev
 $('#fProg').innerHTML = '<option value="">All programs</option>' + D.programs
   .map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
 $('#fSubj').insertAdjacentHTML('beforeend', D.subjectAreas.map(a => `<option value="${a.key}">${esc(a.label_en)}</option>`).join(''));
-$('#fSrc').insertAdjacentHTML('beforeend', D.editionSources.map(v => `<option value="${v.key}">${esc(v.label_en)}</option>`).join(''));
+/* Source = stored ModuleEdition#source (old Quelle): new / copied, imported ones keep the old value */
+const srcOpt = v => `<option value="${esc(v.key)}">Source: ${esc(v.label_en)}</option>`;
+$('#fSrc').insertAdjacentHTML('beforeend', D.editionSources.filter(v => /^[a-z]/.test(v.key)).map(srcOpt).join('')
+  + `<optgroup label="Imported (old Quelle)">${D.editionSources.filter(v => /^\d/.test(v.key)).map(srcOpt).join('')}</optgroup>`);
+$('#fLang').insertAdjacentHTML('beforeend', D.teachingLanguages.map(v => `<option value="${v.key}">${esc(v.label_en)}</option>`).join(''));
 
 let status = '';
 const base = d => {
@@ -574,8 +579,9 @@ const base = d => {
   if ($('#fTerm').value && d.term_id !== +$('#fTerm').value) return false;
   if ($('#fProg').value && !d.handbooks.some(h => h.handbook_series_id === +$('#fProg').value)) return false;
   if ($('#fSubj').value && d.module.subject_area !== $('#fSubj').value) return false;
-  if ($('#fLang').value && d.language !== $('#fLang').value) return false;
+  if ($('#fLang').value && d.teaching_language !== $('#fLang').value) return false;
   if ($('#fSrc').value && d.source !== $('#fSrc').value) return false;
+  if ($('#fChg').value && d.changed !== ($('#fChg').value === 'yes')) return false;
   if ($('#fUsed').value === 'none' && d.handbooks.length) return false;
   return true;
 };
@@ -585,13 +591,12 @@ const grid = Grid({
   bulk: `<div class="dropdown"><button class="btn btn-default btn-sm" data-bs-toggle="dropdown"><i class="bi bi-flag"></i>Set status</button><ul class="dropdown-menu">
            <li><a class="dropdown-item" href="#" data-bulk="created"><span class="st st-created">created</span></a></li>
            <li><a class="dropdown-item" href="#" data-bulk="checked"><span class="st st-checked">checked</span></a></li>
-           <li><a class="dropdown-item" href="#" data-bulk="published"><span class="st st-published">published</span></a></li></ul></div>
-         <button class="btn btn-danger-o btn-sm" data-bulk="delete"><i class="bi bi-trash"></i>Delete</button>`,
+           <li><a class="dropdown-item" href="#" data-bulk="published"><span class="st st-published">published</span></a></li></ul></div>`,
   columns: [
     { key: 'code', label: 'Code', sortVal: d => d.module.code, render: d => `<span class="code">${esc(d.module.code)}</span>` },
     { key: 'name', label: 'Name', cls: 'trunc' },
     { key: 'term', label: 'Term', sortVal: d => d.term.order, render: d => esc(d.term.short) },
-    { key: 'language', label: 'Lang', render: d => lang(d.language) },
+    { key: 'teaching_language', label: 'Lang', render: d => lang(d.teaching_language) },
     { key: 'ects', label: 'ECTS', cls: 'num', visible: false, sortVal: d => ectsValue(d) ?? -1, render: d => esc(d.ects ?? '') },
     { key: 'lv_number', label: 'Course no. (LV-Nr.)', visible: false },
     { key: 'subject', label: 'Subject area', visible: false, sortVal: d => d.module.subject_area, render: d => esc(D.subjectLabel[d.module.subject_area]) },
@@ -600,29 +605,29 @@ const grid = Grid({
     { key: 'responsible', label: 'Responsible', visible: false, sortVal: d => d.responsible ? d.responsible.name : '', render: d => d.responsible ? esc(d.responsible.name) : '<span class="sub">—</span>' },
     { key: 'status', label: 'Status', render: d => edPill(d.status) },
     { key: 'source', label: 'Source', render: d => `<span class="sub">${esc(SRC[d.source])}</span>` },
+    { key: 'changed_yn', label: 'Changed', sortVal: d => d.changed ? 1 : 0, render: d => `<span class="sub">${d.changed ? 'yes' : 'no'}</span>` },
     { key: 'used', label: 'Used in', cls: 'num', sortVal: d => d.handbooks.length, render: d => d.handbooks.length ? `<span data-bs-toggle="tooltip" title="${esc(progNames(d).join(', '))}"><i class="bi bi-link-45deg"></i>${d.handbooks.length}</span>` : '<span class="st st-draft">none</span>' },
     { key: 'changed', label: 'Last changed', sortVal: d => d.updated_at, render: d => `${fmtDate(d.updated_at.slice(0, 10))} <span class="sub">· ${esc(d.updatedBy ? d.updatedBy.name : '—')}</span>` },
     { key: 'act', label: '', cls: 'act', sortable: false, render: d => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
       <li><a class="dropdown-item" href="${editUrl(d)}"><i class="bi bi-pencil-square"></i>Open</a></li>
       <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); exportModulePage(MOCK_DATA.edition[${d.id}])"><i class="bi bi-file-earmark-pdf"></i>PDF</a></li>
-      ${d.status === 'published' || PERM.kind === 'dean' ? '<li><a class="dropdown-item" href="public-module.html"><i class="bi bi-globe2"></i>Public page</a></li>' : ''}
       <li class="admin-only"><hr class="dropdown-divider"></li>
-      <li class="admin-only"><a class="dropdown-item text-danger ${d.handbooks.length ? 'disabled' : ''}" href="#">${'<i class="bi bi-trash"></i>Delete'}${d.handbooks.length ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },
+      <li class="admin-only"><a class="dropdown-item text-danger ${d.handbooks.length ? 'disabled' : ''}" href="#" data-del="${d.id}">${'<i class="bi bi-trash"></i>Delete'}${d.handbooks.length ? '<span class="desc">in a handbook</span>' : ''}</a></li></ul></div>` },
   ],
   onRow: d => location.href = editUrl(d),
   onRender: () => {
     const rows = DESCRIPTIONS.filter(base), c = s => rows.filter(d => d.status === s).length;
     $('#chips').innerHTML = [['', 'All', rows.length], ['created', 'Created', c('created')], ['checked', 'Checked', c('checked')], ['published', 'Published', c('published')]]
       .map(([k, l, n]) => `<button class="chip ${status === k ? 'active' : ''}" data-s="${k}" title="${STATUS_HINT[k] || ''}">${l} <span class="n">${n}</span></button>`).join('');
-    ['#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value));
+    ['#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fChg', '#fUsed'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value));
     $$('#grid [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
   },
 });
 const setTitle = () => { $('#pageTitle').textContent = PERM.kind === 'lecturer' ? 'My descriptions' : 'Module descriptions'; };
 document.addEventListener('rolechange', setTitle); setTitle();
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { status = b.dataset.s; grid.refresh(); } });
-['#q', '#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).addEventListener('input', grid.refresh));
-$('#reset').onclick = () => { $('#q').value = ''; $('#fTerm').value = String(LATEST.id); ['#fProg', '#fSubj', '#fLang', '#fSrc', '#fUsed'].forEach(s => $(s).value = ''); status = ''; grid.refresh(); };
+['#q', '#fTerm', '#fProg', '#fSubj', '#fLang', '#fSrc', '#fChg', '#fUsed'].forEach(s => $(s).addEventListener('input', grid.refresh));
+$('#reset').onclick = () => { $('#q').value = ''; $('#fTerm').value = String(LATEST.id); ['#fProg', '#fSubj', '#fLang', '#fSrc', '#fChg', '#fUsed'].forEach(s => $(s).value = ''); status = ''; grid.refresh(); };
 
 /* Columns menu */
 $('#colMenu').innerHTML = '<div class="fw-semibold mb-2">Columns</div>' + grid.columns.filter(c => c.label).map(c =>
@@ -634,21 +639,15 @@ let pending = null;
 $('#grid').addEventListener('click', e => {
   const b = e.target.closest('[data-bulk]'); if (!b) return;
   const sel = grid.selected().map(id => DESCRIPTIONS.find(d => d.id === id));
-  if (b.dataset.bulk === 'delete') {
-    const ok = sel.filter(d => !d.handbooks.length), skip = sel.length - ok.length;
-    $('#delBody').innerHTML = `<div>${ok.map(d => `<div><b>${esc(d.module.code)}</b> · ${esc(d.term.short)}</div>`).join('') || 'None of the selected can be deleted.'}</div>${skip ? `<div class="muted mt-2">${skip} skipped: still in a handbook.</div>` : ''}<div class="mt-2">They are in no handbook. This cannot be undone.</div>`;
-    $('#delGo').disabled = !ok.length; pending = { to: 'delete', ok };
-    new bootstrap.Modal('#del').show(); return;
-  }
   const to = b.dataset.bulk, need = ['created', 'checked', 'published'].filter(s => s !== to);
   const ok = sel.filter(d => need.includes(d.status)), skip = sel.filter(d => !need.includes(d.status));
   const shared = ok.filter(d => d.handbooks.length > 1).length;
   const verb = { created: 'Set to created', checked: 'Mark checked', published: 'Publish' }[to];
   $('#bpTitle').textContent = `${verb}: ${ok.length} description${ok.length === 1 ? '' : 's'}?`;
-  $('#bpBody').innerHTML = (to === 'published' ? `<div class="mb-2">They appear in the official PDF and on public pages of published handbooks.</div>` : '') +
-    (to === 'checked' && ok.some(d => d.status === 'created') ? `<div class="mb-2">Created ones now appear in the draft PDF of their handbooks.</div>` : '') +
-    (to === 'created' ? `<div class="mb-2">They leave the draft PDF; it shows only a “not checked yet” line for them.</div>` : '') +
-    (to !== 'published' && ok.some(d => d.status === 'published') ? `<div class="mb-2">Published ones disappear from official PDFs until published again.</div>` : '') +
+  $('#bpBody').innerHTML = (to === 'published' ? `<div class="mb-2">They appear in the Official PDF of their handbooks.</div>` : '') +
+    (to === 'checked' && ok.some(d => d.status === 'created') ? `<div class="mb-2">Created ones now appear in the Checked PDF of their handbooks.</div>` : '') +
+    (to === 'created' ? `<div class="mb-2">They are then only in the All PDF.</div>` : '') +
+    (to !== 'published' && ok.some(d => d.status === 'published') ? `<div class="mb-2">Published ones leave the Official PDF until published again.</div>` : '') +
     (shared ? `<div class="mb-2"><i class="bi bi-link-45deg"></i> ${shared} are used in more than one handbook.</div>` : '') +
     (skip.length ? `<div class="muted">${skip.length} skipped (already in that status): ${skip.slice(0, 6).map(d => esc(d.module.code)).join(', ')}${skip.length > 6 ? ' …' : ''}</div>` : '');
   $('#bpGo').textContent = `${verb} ${ok.length}`; $('#bpGo').disabled = !ok.length;
@@ -678,7 +677,15 @@ $('#ndGo').onclick = () => {
   const id = $('#ndCopy').checked && src ? mockCopyEdition(src.id, t.id) : mockNewEdition(mid, t.id);
   mockReload($('#ndCopy').checked && src ? `Description created · copied from ${src.term.short}` : 'Description created · status created', `description-edit.html?id=${id}`);
 };
-$('#delGo').onclick = () => { pending.ok.forEach(d => { DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1); mockDelete('module_editions', d.id); }); bootstrap.Modal.getInstance('#del').hide(); grid.clearSelection(); toast(`${pending.ok.length} deleted`); };
+$('#grid').addEventListener('click', e => {
+  const a = e.target.closest('[data-del]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = DESCRIPTIONS.find(x => x.id === +a.dataset.del); if (d.handbooks.length) return;
+  $('#delTitle').textContent = `Delete ${d.module.code} · ${d.term.short}?`;
+  $('#delBody').innerHTML = '<div>It is in no handbook. This cannot be undone.</div>';
+  pending = { to: 'delete', d }; new bootstrap.Modal('#del').show();
+}, true);
+$('#delGo').onclick = () => { const d = pending.d; DESCRIPTIONS.splice(DESCRIPTIONS.indexOf(d), 1); mockDelete('module_editions', d.id); bootstrap.Modal.getInstance('#del').hide(); grid.refresh(); toast(`${d.module.code} · ${d.term.short} deleted`); };
 });
 </script>
 </body></html>

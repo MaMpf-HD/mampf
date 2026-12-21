@@ -370,9 +370,10 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="page-head">
     <div>
       <h1 class="page-title">Handbooks</h1>
-      <div class="page-sub">One handbook per study program and term.</div>
+      <div class="page-sub">One handbook per study program (under one PO) and term.</div>
     </div>
     <div class="page-actions admin-only">
+      <button class="btn btn-default" id="checkBtn"><i class="bi bi-list-check"></i><span id="checkLbl">Check the new term</span></button>
       <button class="btn btn-default" data-bs-toggle="modal" data-bs-target="#prepare"><i class="bi bi-copy"></i>Prepare a term…</button>
       <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newHb"><i class="bi bi-plus-lg"></i>New handbook</button>
     </div>
@@ -381,7 +382,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="toolbar">
     <select id="fTerm" class="filter"></select>
     <select id="fProg" class="filter"></select>
-    <select id="fStatus" class="filter"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option></select>
     <select id="fExp" class="filter"><option value="hide">Hide expired programs</option><option value="">Show expired programs</option></select>
     <button class="link-btn" id="reset">Reset filters</button>
   </div>
@@ -403,6 +403,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="muted">Copies intro, sections and module list. <select class="filter ms-1" id="nhSrc" style="min-width:140px;height:28px"></select></div></div></label>
     <label class="optcard"><input class="form-check-input" type="radio" name="start" id="nhEmpty"><div><div class="t">Start empty</div><div class="muted">First handbook of a new program.</div></div></label>
     <div class="form-text mt-2" id="nhLang"></div>
+    <div class="form-text">Expired programs (PO ended) are not offered. Clone only from the same program.</div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><a class="btn btn-primary" id="nhCreate" href="handbook-editor.html">Create handbook</a></div>
 </div></div></div>
@@ -413,7 +414,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-body">
     <div class="row g-3 mb-3">
       <div class="col-6"><label class="form-label">Target term</label><select class="form-select" id="ptTarget"></select>
-        <div class="form-text">Term not listed? <a href="#">Create it in term management</a>.</div></div>
+        <div class="form-text">Term not listed? Ask a MaMpf admin to create it.</div></div>
       <div class="col-6"><label class="form-label">Source term</label><select class="form-select" id="ptSource"></select>
         <div class="form-text">Latest earlier term with handbooks.</div></div>
     </div>
@@ -432,13 +433,22 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-header"><h2 class="modal-title" id="resTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
     <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Program</th><th class="num">Created</th><th class="num">Reused</th><th>Result</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div></div>
-    <div class="form-text mt-2">Inactive modules are copied too; <b>Check the new term</b> lists them. Update the date on each intro's title page.</div>
+    <div class="form-text mt-2">Inactive modules are copied too; <b>Check the new term</b> lists them. Update the date on each intro's title page and the issue date.</div>
   </div>
-  <div class="modal-footer"><a class="btn btn-default" href="descriptions-list.html">Review descriptions (created)</a><button class="btn btn-primary" data-bs-dismiss="modal" id="resGo"></button></div>
+  <div class="modal-footer"><a class="btn btn-default" href="descriptions-list.html">Review descriptions</a><button class="btn btn-default" id="resCheck"><i class="bi bi-list-check"></i>Check the new term</button><button class="btn btn-primary" data-bs-dismiss="modal" id="resGo"></button></div>
 </div></div></div>
 
 
 
+<!-- Check the new term (C8): read-only list -->
+<div class="modal fade" id="check" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="ckTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="banner banner-info mb-3"><i class="bi bi-info-circle"></i><div>Read‑only: lists entries to look at. Open one and fix it in the editor (remove, add, move). Nothing changes here.</div></div>
+    <div class="grid"><div class="grid-scroll"><table><thead><tr><th>Handbook</th><th>Module</th><th>Why</th><th></th></tr></thead><tbody id="ckRows"></tbody></table></div></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>/* ===== Modulhandbuch mockups — shared script ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -447,7 +457,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -582,32 +592,32 @@ const grid = Grid({
   filter: r => {
     if ($('#fTerm').value && r.term_id !== +$('#fTerm').value) return false;
     if ($('#fProg').value && r.handbook_series_id !== +$('#fProg').value) return false;
-    if ($('#fStatus').value && r.status !== $('#fStatus').value) return false;
     if ($('#fExp').value === 'hide' && D.program[r.handbook_series_id].expired) return false;
     return true;
   },
   columns: [
-    { key: 'program', label: 'Program', sortVal: r => r.program.name, render: r => `<span class="fw-semibold">${esc(r.program.name)}</span>` },
+    { key: 'program', label: 'Program (PO)', sortVal: r => r.program.name, render: r => { const p = D.program[r.handbook_series_id];
+      return `<span class="fw-semibold">${esc(r.program.name)}</span>${p.expired ? ` ${pill('expired')}` : ''}<div class="sub">${esc(p.po || '–')}${p.expires_on ? ` · expires ${fmtDate(p.expires_on)}` : ''}</div>`; } },
     { key: 'term', label: 'Term', sortVal: r => r.term.order, render: r => esc(r.term.short) },
     { key: 'language', label: 'Lang', render: r => lang(r.language) },
-    { key: 'status', label: 'Status', render: r => pill(r.status) },
+    { key: 'issue_date', label: 'Issue date', render: r => r.issue_date ? fmtDate(r.issue_date) : '<span class="sub">–</span>' },
     { key: 'modules', label: 'Modules', cls: 'num' },
     { key: 'review', label: 'Created / checked / published', sortable: false, render: bar },
     { key: 'updated_at', label: 'Last changed', render: r => fmtDate(r.updated_at.slice(0, 10)) },
     { key: 'act', label: '', cls: 'act', sortable: false, render: r => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
       <li><a class="dropdown-item" href="${editorUrl(r)}"><i class="bi bi-pencil-square"></i>Open</a></li>
-      <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); exportHandbookPdf(MOCK_DATA.handbook[${r.id}], handbookSections(MOCK_DATA.handbook[${r.id}]), 'draft')"><i class="bi bi-file-earmark-pdf"></i>Draft PDF <span class="desc">${PDF_MODES.draft.desc}</span></a></li>
-      <li><a class="dropdown-item ${r.status === 'published' || !isViewer() ? '' : 'disabled'}" href="#" onclick="event.preventDefault(); exportHandbookPdf(MOCK_DATA.handbook[${r.id}], handbookSections(MOCK_DATA.handbook[${r.id}]), 'official')"><i class="bi bi-file-earmark-check"></i>Official PDF <span class="desc">${PDF_MODES.official.desc}</span></a></li>
-      <li><a class="dropdown-item" href="public-handbook.html"><i class="bi bi-globe2"></i>Public page</a></li>
+      ${Object.entries(PDF_MODES).map(([m, M]) => `<li><a class="dropdown-item" href="#" onclick="event.preventDefault(); exportHandbookPdf(MOCK_DATA.handbook[${r.id}], handbookSections(MOCK_DATA.handbook[${r.id}]), '${m}')"><i class="bi bi-file-earmark-${m === 'official' ? 'check' : 'pdf'}"></i>${M.label} PDF <span class="desc">${M.desc}</span></a></li>`).join('')}
+      <li><a class="dropdown-item" href="public-handbook.html"><i class="bi bi-globe2"></i>Public page <span class="desc">⚑ not decided</span></a></li>
       <li class="admin-only"><hr class="dropdown-divider"></li>
       <li class="admin-only"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#prepare"><i class="bi bi-copy"></i>Clone to another term</a></li>
-      <li class="admin-only"><a class="dropdown-item text-danger ${r.status === 'published' ? 'disabled' : ''}" href="#" data-delhb="${r.id}"><i class="bi bi-trash"></i>Delete ${r.status === 'published' ? '<span class="desc">unpublish first</span>' : ''}</a></li></ul></div>` },
+      <li class="admin-only"><a class="dropdown-item text-danger" href="#" data-delhb="${r.id}"><i class="bi bi-trash"></i>Delete</a></li></ul></div>` },
   ],
   onRow: r => location.href = editorUrl(r),
-  onRender: () => ['#fTerm', '#fProg', '#fStatus'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value)),
+  onRender: () => { ['#fTerm', '#fProg'].forEach(s => $(s).classList.toggle('is-set', !!$(s).value)); checkLabel(); },
 });
-['#fTerm', '#fProg', '#fStatus', '#fExp'].forEach(s => $(s).addEventListener('input', grid.refresh));
+['#fTerm', '#fProg', '#fExp'].forEach(s => $(s).addEventListener('input', grid.refresh));
 if (paramId('term', 0) && D.term[paramId('term', 0)]) { $('#fTerm').value = String(paramId('term', 0)); grid.refresh(); }
+if (paramId('check', 0)) setTimeout(() => showCheck(checkTerm()));
 $('#grid').addEventListener('click', ev => {
   const a = ev.target.closest('[data-delhb]'); if (!a) return;
   ev.preventDefault();
@@ -615,7 +625,25 @@ $('#grid').addEventListener('click', ev => {
   if (!confirm(`Delete ${r.program.name} · ${r.term.short} with its sections and module list? Module descriptions stay.`)) return;
   mockDelete('handbooks', r.id); mockReload(`${r.program.name} · ${r.term.short} deleted`);
 });
-$('#reset').onclick = () => { $('#fTerm').value = ''; $('#fProg').value = ''; $('#fStatus').value = ''; $('#fExp').value = 'hide'; grid.refresh(); };
+$('#reset').onclick = () => { $('#fTerm').value = ''; $('#fProg').value = ''; $('#fExp').value = 'hide'; grid.refresh(); };
+/* Check the new term (C8): read-only list of inactive modules and empty descriptions, each linked to the editor */
+const TEXT_FIELDS = ['lecturers', 'workload', 'duration', 'cycle', 'format', 'learning_goals', 'topics', 'prerequisites',
+  'usability', 'exam_scheme', 'exam_modalities', 'credit_award', 'literature'];
+function checkTerm() { return D.term[+$('#fTerm').value] || LATEST; }
+function checkLabel() { $('#checkLbl').textContent = `Check ${checkTerm().short}`; }
+function showCheck(t) {
+  const rows = HB.filter(h => h.term === t).flatMap(h => editionsOf(h).flatMap(e => {
+    const why = [!e.module.active && 'module inactive', TEXT_FIELDS.every(f => !String(e[f] || '').trim()) && 'empty description'].filter(Boolean);
+    return why.length ? [{ h, e, why }] : [];
+  }));
+  $('#ckTitle').textContent = `Check ${t.short}: ${plural(rows.length, 'entry', 'entries')}`;
+  $('#ckRows').innerHTML = rows.length ? rows.map(({ h, e, why }) => `<tr><td>${esc(h.program.name)}</td>
+    <td><span class="fw-semibold">${esc(e.module.code)}</span> <span class="sub">${esc(e.name)}</span></td><td>${why.map(w => pill('created', w)).join(' ')}</td>
+    <td class="act"><a class="row-btn" title="Open in the editor" href="${editorUrl(h)}"><i class="bi bi-box-arrow-up-right"></i></a></td></tr>`).join('')
+    : '<tr><td colspan="4" class="sub">Nothing to check.</td></tr>';
+  new bootstrap.Modal('#check').show();
+}
+$('#checkBtn').onclick = () => showCheck(checkTerm());
 
 /* New handbook: exists check, clone sources of the chosen program */
 const find = (pid, tid) => HB.find(h => h.handbook_series_id === pid && h.term_id === tid);
@@ -692,7 +720,9 @@ $('#ptGo').onclick = () => {
   $('#resTitle').textContent = `${t.short} prepared`;
   $('#resGo').textContent = `Go to handbooks ${t.short}`;
   $('#resGo').onclick = () => mockReload(null, `handbooks-list.html?term=${t.id}`);
-  $('#result').addEventListener('hidden.bs.modal', () => mockReload(null, `handbooks-list.html?term=${t.id}`), { once: true });
+  let after = '';
+  $('#resCheck').onclick = () => { after = '&check=1'; bootstrap.Modal.getInstance('#result').hide(); };
+  $('#result').addEventListener('hidden.bs.modal', () => mockReload(null, `handbooks-list.html?term=${t.id}${after}`), { once: true });
   new bootstrap.Modal('#result').show();
 };
 });

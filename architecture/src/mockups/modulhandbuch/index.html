@@ -374,17 +374,17 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="grid"><div class="grid-scroll"><table>
     <thead><tr><th>Screen</th><th>Flow doc</th><th>Shows</th></tr></thead>
     <tbody>
-      <tr><td><a href="handbooks-list.html">Handbooks list</a></td><td>12, 16</td><td>Filters, status bars, New handbook, Prepare a term + result</td></tr>
-      <tr><td><a href="handbook-editor.html">Handbook editor</a></td><td>12, 14, 17</td><td>Intro block (LaTeX), sections + entries (drag), add module (find‑or‑create states), move, remove, section edit, side panel, check render, publish, export, public link</td></tr>
-      <tr><td><a href="descriptions-list.html">Descriptions list</a></td><td>14, 15</td><td>Filters incl. source and “in no handbook”, status chips, column chooser, bulk status, delete, CSV</td></tr>
-      <tr><td><a href="description-edit.html">Description edit</a></td><td>13, 14, 18</td><td>All fields, compare with previous term, preview as printed, status, reset dialog, used in, created / last changed</td></tr>
+      <tr><td><a href="handbooks-list.html">Handbooks list</a></td><td>12, 16</td><td>Filters, program (PO), issue date, three PDFs per row, New handbook, Prepare a term + result, Check the new term</td></tr>
+      <tr><td><a href="handbook-editor.html">Handbook editor</a></td><td>12, 14, 17</td><td>Intro block (LaTeX), sections + entries (drag), add module (find‑or‑create states), move, remove, section edit, side panel (teaching language), section title suggestions, check render, PDF ▾ All / Checked / Official + source .tex / .typ, issue date, public link ⚑</td></tr>
+      <tr><td><a href="descriptions-list.html">Descriptions list</a></td><td>14, 15</td><td>Filters incl. teaching language, source (new / copied / old Quelle), changed since creation and “in no handbook”, status chips, column chooser, bulk status, delete one at a time, CSV</td></tr>
+      <tr><td><a href="description-edit.html">Description edit</a></td><td>13, 14, 18</td><td>All fields, teaching language, preview as printed, status, used in, source (hidden, read-only) / changed, created / last changed; internal fields read-only for the lecturer</td></tr>
       <tr><td><a href="master-data-modules.html">Curriculum modules</a></td><td>11</td><td>List, search, create (incl. from empty search)</td></tr>
-      <tr><td><a href="curriculum-module-detail.html">Curriculum module detail</a></td><td>11</td><td>Locked code, deactivate / reactivate, descriptions per term</td></tr>
-      <tr><td><a href="master-data-programs.html">Study programs</a></td><td>11</td><td>List, expired filter, create</td></tr>
+      <tr><td><a href="curriculum-module-detail.html">Curriculum module detail</a></td><td>11</td><td>Locked code, internal title, deactivate / reactivate, descriptions per term</td></tr>
+      <tr><td><a href="master-data-programs.html">Study programs</a></td><td>11</td><td>List, PO, expired filter, create (one series = program + PO)</td></tr>
       <tr><td><a href="master-data-layouts.html">LaTeX layouts</a></td><td>11</td><td>List, edit source, duplicate, set default, delete if unused, used-by warning</td></tr>
-      <tr><td><a href="study-program-detail.html">Study program detail</a></td><td>11</td><td>Expire, short name warning, handbooks per term</td></tr>
-      <tr><td><a href="public-handbook.html">Public handbook page</a></td><td>19</td><td>No login, term selector, about, contents, official PDF</td></tr>
-      <tr><td><a href="public-module.html">Public module page</a></td><td>19</td><td>Module page as published</td></tr>
+      <tr><td><a href="study-program-detail.html">Study program detail</a></td><td>11</td><td>Expire, PO, short name warning, handbooks per term with issue date</td></tr>
+      <tr><td><a href="public-handbook.html">Public handbook page</a></td><td>19</td><td>⚑ Not decided. No login, term selector, about, contents, Official PDF</td></tr>
+      <tr><td><a href="public-module.html">Public module page</a></td><td>19</td><td>⚑ Not decided. Module page as published</td></tr>
       <tr><td><a href="import-report.html">Import report</a></td><td>—</td><td>Migration counts, flagged records by reason, resolve / repeat</td></tr>
     </tbody></table></div></div>
 </main>
@@ -397,7 +397,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');

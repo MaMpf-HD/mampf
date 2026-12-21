@@ -395,7 +395,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
 <div class="modal fade" id="newProgram" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title">New study program</h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
   <div class="modal-body">
-    <div class="mb-3"><label class="form-label">Name</label><input class="form-control" id="npName" placeholder="e.g. Informatik BSc 100%"></div>
+    <div class="mb-3"><label class="form-label">Name</label><input class="form-control" id="npName" placeholder="e.g. Informatik BSc 100%">
+      <div class="form-text">One series = one study program + one PO. A new PO gets its own series (name it, e.g. “… (alt PO 3.7.2012)”).</div></div>
     <div class="mb-3"><label class="form-label">Short name</label><input class="form-control" id="npShort" placeholder="e.g. Informatik BSc 100">
       <div class="form-text">Unique. Used in public URLs.</div></div>
     <div class="mb-3"><label class="form-label">Default language</label>
@@ -403,7 +404,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="form-check"><input class="form-check-input" type="radio" name="nl" id="nl2"><label class="form-check-label" for="nl2">English</label></div></div>
       <div class="form-text">New handbooks of this program start in this language.</div></div>
     <div class="mb-3"><label class="form-label">Expires on <span class="muted fw-normal">(optional)</span></label><input class="form-control" id="npExp" placeholder="dd.mm.yyyy" style="max-width:200px"></div>
-    <div><label class="form-label">Info</label><textarea class="form-control" id="npInfo" rows="2" placeholder="PO version and date"></textarea></div>
+    <div><label class="form-label">Info</label><textarea class="form-control" id="npInfo" rows="2" placeholder="PO version and date, e.g. nach der neuen PO vom 05.10.2022"></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="npGo">Create program</button></div>
 </div></div></div>
@@ -418,7 +419,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -547,6 +548,7 @@ const grid = Grid({
   columns: [
     { key: 'name', label: 'Name', render: p => `<span class="fw-semibold">${esc(p.name)}</span>` },
     { key: 'short_name', label: 'Short name' },
+    { key: 'po', label: 'PO', cls: 'trunc', render: p => p.po ? esc(p.po) : '<span class="sub">—</span>' },
     { key: 'default_language', label: 'Lang', render: p => lang(p.default_language) },
     { key: 'expires_on', label: 'Expires on', sortVal: p => p.expires_on || '9999', render: p => p.expires_on ? fmtDate(p.expires_on) : '<span class="sub">—</span>' },
     { key: 'handbookCount', label: 'Handbooks', cls: 'num' },

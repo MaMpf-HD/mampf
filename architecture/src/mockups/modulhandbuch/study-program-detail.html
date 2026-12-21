@@ -417,7 +417,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="side-block">
         <div class="side-title">Details</div>
         <dl class="kv" style="grid-template-columns:110px 1fr">
-          <dt>Public URL</dt><dd><a href="public-handbook.html" id="pUrl" style="word-break:break-all"></a><div class="form-text">newest published term</div></dd>
+          <dt>Public URL</dt><dd><a href="public-handbook.html" id="pUrl" style="word-break:break-all"></a><div class="form-text">⚑ public pages not decided</div></dd>
+          <dt>PO</dt><dd id="pPo"></dd>
         </dl>
       </div>
     </aside>
@@ -434,7 +435,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -560,6 +561,7 @@ $(p.default_language === 'en' ? '#dl2' : '#dl1').checked = true;
 $('#fExpires').value = p.expires_on ? fmtDate(p.expires_on) : '';
 $('#fInfo').value = p.info || '';
 $('#pUrl').textContent = `/modulhandbuch/${p.slug}`;
+$('#pPo').innerHTML = p.po ? esc(p.po) : '<span class="sub">not named in Info</span>';
 if (p.expired) { $('#expDate').textContent = fmtDate(p.expires_on); $('#expBanner').style.display = ''; }
 if (n) {
   $('#pDelete').disabled = true;
@@ -586,9 +588,8 @@ Grid({
   emptyText: 'No handbooks for this program yet.',
   columns: [
     { key: 'term', label: 'Term', sortVal: h => h.term.order, render: h => esc(h.term.short) },
-    { key: 'status', label: 'Status', render: h => pill(h.status) },
     { key: 'moduleCount', label: 'Modules', cls: 'num' },
-    { key: 'published_at', label: 'Published', render: h => h.published_at ? fmtDate(h.published_at.slice(0, 10)) : '<span class="sub">—</span>' },
+    { key: 'issue_date', label: 'Issue date', render: h => h.issue_date ? fmtDate(h.issue_date) : '<span class="sub">—</span>' },
     { key: 'cloned_from_id', label: 'Cloned from', sortable: false, render: h => {
         const src = D.handbooks.find(x => x.id === h.cloned_from_id);
         return src ? esc(src.term.short) : '<span class="sub">—</span>';

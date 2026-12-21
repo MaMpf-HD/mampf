@@ -357,6 +357,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="header-right"><label class="role-switch">Log in as <select id="roleSwitch" class="filter" style="min-width:220px"></select></label><a class="btn btn-ghost btn-sm public-only" href="handbooks-list.html">Staff login</a></div>
 </div></header>
 <main class="pub">
+  <div class="banner banner-muted mb-3"><i class="bi bi-flag"></i><div>⚑ Public pages are not decided (there is no handbook status; see Public Pages). This mockup is an assumption.</div></div>
   <div class="banner banner-warn draft-only mb-3" id="draftBanner" style="display:none"><i class="bi bi-eye"></i><div>Draft preview: unreleased version of this description. Only for the Dean of Studies (⚑ public pages not designed yet).</div></div>
   <div class="crumbs"><a href="public-handbook.html">Module handbooks</a><i class="bi bi-chevron-right"></i><a href="public-handbook.html">Informatik MSc DaCS</a><i class="bi bi-chevron-right"></i>IACO</div>
   <div class="page-head">
@@ -396,7 +397,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');

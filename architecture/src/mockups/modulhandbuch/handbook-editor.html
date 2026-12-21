@@ -389,11 +389,11 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="crumbs"><a href="handbooks-list.html">Handbooks</a><i class="bi bi-chevron-right"></i><span id="crTerm"></span><i class="bi bi-chevron-right"></i><span id="crProg"></span></div>
   <div class="page-head">
     <div>
-      <h1 class="page-title"><span id="hTitle"></span> <span class="st ms-2" id="hbStatus"></span></h1>
+      <h1 class="page-title"><span id="hTitle"></span></h1>
       <div class="page-sub" id="hSub"></div>
       <div class="d-flex flex-wrap gap-3 align-items-center mt-2 admin-only" id="hMeta">
         <label class="d-flex align-items-center gap-1 muted">Title <input class="form-control form-control-sm" id="hmTitle" style="width:300px"></label>
-        <label class="d-flex align-items-center gap-1 muted">Issue date <input type="date" class="form-control form-control-sm" id="hmDate" style="width:auto"></label>
+        <label class="d-flex align-items-center gap-1 muted" title="Set by hand; kept when the handbook is cloned">Issue date <input type="date" class="form-control form-control-sm" id="hmDate" style="width:auto"></label>
         <label class="d-flex align-items-center gap-1 muted">Language <select class="filter" id="hmLang"><option value="de">German</option><option value="en">English</option></select></label>
         <label class="d-flex align-items-center gap-1 muted">Layout <select class="filter" id="hmLayout"></select></label>
         <a href="master-data-layouts.html" id="hmLayoutLink" class="small">edit</a>
@@ -402,20 +402,13 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div class="page-actions">
       <button class="btn btn-default admin-only" data-bs-toggle="modal" data-bs-target="#check"><i class="bi bi-clipboard-check"></i>Check render</button>
       <div class="dropdown">
-        <button class="btn btn-default" data-bs-toggle="dropdown"><i class="bi bi-file-earmark-pdf"></i>Export<i class="bi bi-chevron-down"></i></button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="#" data-pdf="draft"><i class="bi bi-file-earmark-pdf"></i>Draft PDF <span class="desc" id="covDraft">checked + published, watermark</span></a></li>
-          <li><a class="dropdown-item" href="#" data-pdf="official"><i class="bi bi-file-earmark-check"></i>Official PDF <span class="desc" id="covOfficial">published only</span></a></li>
-          <li class="admin-only"><hr class="dropdown-divider"></li>
-          <li class="admin-only"><a class="dropdown-item" href="#"><i class="bi bi-filetype-tex"></i>LaTeX (draft)</a></li>
-          <li class="admin-only"><a class="dropdown-item" href="#"><i class="bi bi-filetype-tex"></i>LaTeX (official)</a></li>
-        </ul>
+        <button class="btn btn-default" data-bs-toggle="dropdown"><i class="bi bi-file-earmark-pdf"></i>PDF<i class="bi bi-chevron-down"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end" id="pdfMenu"></ul>
       </div>
-      <button class="btn btn-primary admin-only" id="publishBtn" data-bs-toggle="modal" data-bs-target="#publish"><i class="bi bi-send"></i>Publish</button>
       <div class="dropdown">
         <button class="btn btn-default btn-icon" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
         <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#publicLink"><i class="bi bi-link-45deg"></i>Public link</a></li>
+          <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#publicLink"><i class="bi bi-link-45deg"></i>Public link <span class="desc">⚑ not decided</span></a></li>
           <li class="admin-only"><hr class="dropdown-divider"></li>
           <li class="admin-only"><a class="dropdown-item" href="handbooks-list.html"><i class="bi bi-copy"></i>Clone to another term</a></li>
           <li class="admin-only"><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#delHb"><i class="bi bi-trash"></i>Delete handbook</a></li>
@@ -432,8 +425,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <button class="btn btn-ghost btn-sm" id="collapseAll"><i class="bi bi-arrows-collapse"></i>Collapse all</button>
     </div>
   </div>
-
-  <div class="banner banner-ok" id="pubBanner" style="display:none"><i class="bi bi-broadcast"></i><div>Published: changes are visible to viewers and on the public page immediately.</div></div>
 
   <div id="hbIntro"></div>
   <div id="sections"></div>
@@ -458,7 +449,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="offcanvas-body">
     <div class="banner banner-info"><i class="bi bi-link-45deg"></i><div id="pUsed"></div></div>
     <div class="fgrid" style="grid-template-columns:110px 1fr">
-      <label>Language</label><div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input ro-field" type="radio" name="pl" id="pde"><label class="form-check-label" for="pde">de</label></div><div class="form-check"><input class="form-check-input ro-field" type="radio" name="pl" id="pen"><label class="form-check-label" for="pen">en</label></div></div>
+      <label>Teaching language</label><select class="form-select ro-field" id="pLang" style="max-width:200px"></select>
       <label>Name</label><input class="form-control ro-field" id="pName">
       <label>Course no. <span class="muted fw-normal">(LV-Nr.)</span></label><textarea class="form-control ro-field" id="pLv" rows="2"></textarea>
       <label>ECTS</label><input class="form-control ro-field" id="pEcts" style="max-width:200px">
@@ -502,16 +493,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   <div class="modal-footer"><button class="btn btn-default" onclick="toast('Check started')"><i class="bi bi-arrow-repeat"></i>Run again</button><button class="btn btn-default" data-bs-dismiss="modal">Close</button></div>
 </div></div></div>
 
-<!-- Publish -->
-<div class="modal fade" id="publish" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title" id="pubTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
-  <div class="modal-body">
-    <div class="d-flex gap-2 align-items-start"><i class="bi bi-exclamation-triangle text-warning"></i><div><span id="pubMissN"></span> descriptions are not published; they will be missing from the official PDF:</div></div>
-    <div class="box mt-2" style="max-height:200px;overflow:auto"><div id="pubMiss"></div></div>
-  </div>
-  <div class="modal-footer"><a class="btn btn-default me-auto" href="descriptions-list.html">Go to descriptions</a><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="pubGo">Publish anyway</button></div>
-</div></div></div>
-
 <!-- Public link -->
 <div class="modal fade" id="publicLink" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
   <div class="modal-header"><h2 class="modal-title" id="plTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
@@ -543,7 +524,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -676,10 +657,9 @@ const code = id => E[id].module.code;
 /* Head */
 $('#crTerm').textContent = T.short; $('#crProg').textContent = P.name;
 $('#hTitle').textContent = `${P.name} · ${T.short}`;
-$('#hbStatus').className = `st ms-2 st-${H.status}`; $('#hbStatus').textContent = H.status;
 $('#hSub').textContent = SRC ? `cloned from ${SRC.term.short}` : '';
 /* Management fields (not printed) and the LaTeX layout */
-$('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; mockSave('handbooks', H.id, { language: H.language }); render(); toast('Language changes the module page labels of this handbook'); };
+$('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; $('#secTitles').innerHTML = sectionTitleOptions(H.language); mockSave('handbooks', H.id, { language: H.language }); render(); toast('Language changes the module page labels of this handbook'); };
 $('#hmTitle').value = H.title || ''; $('#hmDate').value = H.issue_date || '';
 $('#hmLayout').innerHTML = DATA.layouts.map(l => `<option value="${l.id}" ${l.id === H.latex_layout_id ? 'selected' : ''}>${esc(l.name)}${l.default ? ' ★' : ''}</option>`).join('');
 const layoutLink = () => { $('#hmLayoutLink').href = `master-data-layouts.html?id=${$('#hmLayout').value}`; };
@@ -687,14 +667,8 @@ layoutLink();
 $('#hmLayout').onchange = () => { H.latex_layout_id = +$('#hmLayout').value; layoutLink(); mockSave('handbooks', H.id, { latex_layout_id: H.latex_layout_id }); toast('Layout changed. Run Check render to see the result.'); };
 $('#hmTitle').onchange = () => { H.title = $('#hmTitle').value; mockSave('handbooks', H.id, { title: H.title }); toast('Title saved'); };
 $('#hmDate').onchange = () => { H.issue_date = $('#hmDate').value || null; mockSave('handbooks', H.id, { issue_date: H.issue_date }); toast('Issue date saved'); };
-if (H.status === 'published') {
-  $('#pubBanner').style.display = '';
-  $('#publishBtn').outerHTML = '<button class="btn btn-default admin-only" id="unpublishBtn"><i class="bi bi-eye-slash"></i>Unpublish</button>';
-  $('#unpublishBtn').onclick = () => {
-    if (!confirm(`Removes ${P.name} · ${T.short} from public pages.`)) return;
-    mockSave('handbooks', H.id, { status: 'draft', published_at: null }); mockReload('Unpublished');
-  };
-}
+$('#pLang').innerHTML = DATA.teachingLanguages.map(l => `<option value="${l.key}">${esc(l.label_en)}</option>`).join('');
+document.body.insertAdjacentHTML('beforeend', `<datalist id="secTitles">${sectionTitleOptions(H.language)}</datalist>`);
 $('#amHint').textContent = `State in ${T.short} is shown before anything is added.`;
 
 /**
@@ -742,10 +716,10 @@ $('#hbIntro').addEventListener('click', e => {
 });
 function numbers() { let ch = introChapterCount(H.intro), se = 0; return SECTIONS.map(s => s.level === 'chapter' ? (ch++, se = 0, String(ch)) : (se++, ch ? `${ch}.${se}` : String(se))); }
 
-/** Muted secondary text: language and use count. Always shown when the language differs from the handbook's. */
+/** Muted secondary text: teaching language and use count. Always shown when it differs from the handbook's language. */
 function entryMeta(e, id) {
-  const off = e.language !== H.language;
-  const langTxt = DATA.languageLabel[e.language] || e.language;
+  const off = e.teaching_language !== H.language && e.teaching_language !== 'de_or_en';
+  const langTxt = DATA.teachingLanguageLabel[e.teaching_language] || e.teaching_language;
   return `<span class="meta${off ? ' always' : ''}"><span class="${off ? 'lang-off' : ''}"${off ? ` title="Handbook is in ${esc(DATA.languageLabel[H.language])}"` : ''}>${esc(langTxt)}</span> · in ${plural(used(id), 'handbook')} this term</span>`;
 }
 function entryRow(id) {
@@ -771,7 +745,7 @@ function persist() {
   SECTIONS.forEach(s => { s.entries = s.entries.map(id => {
     if (!String(id).startsWith('new-')) return id;
     const e = E[id];
-    const nid = e._from ? mockCopyEdition(e._from, T.id) : mockNewEdition(e.curriculum_module_id, T.id, { language: e.language });
+    const nid = e._from ? mockCopyEdition(e._from, T.id) : mockNewEdition(e.curriculum_module_id, T.id, { teaching_language: e.teaching_language });
     E[nid] = { ...e, id: nid }; delete E[id]; return nid;
   }); });
   const rawSecs = MOCK_RAW.sections.filter(x => x.handbook_id === H.id);
@@ -816,7 +790,7 @@ function render() {
       ${s.intro ? texBrief(s.intro, 'Intro') : ''}
       <div class="sec-edit">
         <div class="fgrid" style="grid-template-columns:120px 1fr">
-          <label>Title</label><input class="form-control" value="${esc(s.title)}" data-f="title">
+          <label>Title <span class="hint">pick a suggestion or type</span></label><input class="form-control" value="${esc(s.title)}" data-f="title" list="secTitles">
           <label>Heading level</label><div class="d-flex gap-3 pt-1"><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="chapter" ${isCh ? 'checked' : ''}><label class="form-check-label">Chapter</label></div><div class="form-check"><input class="form-check-input" type="radio" name="lv${s.id}" value="section" ${isCh ? '' : 'checked'}><label class="form-check-label">Section</label></div></div>
           <label>Intro <span class="hint">LaTeX</span></label><textarea class="form-control mono-src" rows="3" data-f="intro">${esc(s.intro)}</textarea>
           <label>Outro <span class="hint">LaTeX</span></label><textarea class="form-control mono-src" rows="1" data-f="outro">${esc(s.outro)}</textarea>
@@ -846,13 +820,24 @@ function counts() {
   $('#cntBy').innerHTML = `${edPill('created', c.created + ' created')} ${edPill('checked', c.checked + ' checked')} ${edPill('published', c.published + ' published')}`;
   const w = x => all.length ? (100 * x / all.length).toFixed(1) + '%' : '0%';
   $('#bigBar').innerHTML = `<span style="width:${w(c.published)};background:#9fd7ae"></span><span style="width:${w(c.checked)};background:#a9c8ef"></span><span style="width:${w(c.created)};background:#f0d27a"></span>`;
-  ['draft', 'official'].forEach(m => { const v = pdfCoverage(pdfSections(), m);
-    $(m === 'draft' ? '#covDraft' : '#covOfficial').textContent = `${v.n} of ${v.total} · ${PDF_MODES[m].desc}`; });
+  Object.keys(PDF_MODES).forEach(m => { const v = pdfCoverage(pdfSections(), m);
+    $(`[data-cov=${m}]`).textContent = `${v.n} of ${v.total} · ${PDF_MODES[m].desc}`; });
 }
 /** The editor's sections (with unsaved order and new entries) in the shape exportHandbookPdf expects. */
 const pdfSections = () => SECTIONS.map(s => ({ title: s.title, editions: s.entries.map(id => E[id]) }));
-/* Export E1 / E2 from the editor: opens the printable preview of the PDF */
+/* Export E1 / E2 from the editor: opens the printable preview of the PDF. E5 / E7: source downloads (staff only) */
+const modeLinks = ext => Object.entries(PDF_MODES).map(([m, M]) => `<a href="#" data-srcdl="${ext}" data-mode="${m}">${M.label}</a>`).join(' · ');
+$('#pdfMenu').innerHTML = Object.entries(PDF_MODES).map(([m, M]) =>
+  `<li><a class="dropdown-item" href="#" data-pdf="${m}"><i class="bi bi-file-earmark-${m === 'official' ? 'check' : 'pdf'}"></i>${M.label} <span class="desc" data-cov="${m}"></span></a></li>`).join('')
+  + `<li class="admin-only"><hr class="dropdown-divider"></li>
+  <li class="admin-only"><span class="dropdown-item-text small"><i class="bi bi-filetype-tex"></i> Source (.tex): ${modeLinks('tex')}</span></li>
+  <li class="admin-only"><span class="dropdown-item-text small"><i class="bi bi-file-earmark-code"></i> Source (.typ): ${modeLinks('typ')}</span></li>`;
 $$('[data-pdf]').forEach(a => a.onclick = ev => { ev.preventDefault(); exportHandbookPdf(H, pdfSections(), a.dataset.pdf); });
+$$('[data-srcdl]').forEach(a => a.onclick = ev => {
+  ev.preventDefault();
+  const tex = a.dataset.srcdl === 'tex';
+  toast(`Download ${exportFileName(H, a.dataset.mode, tex ? 'zip' : 'typ')}${tex ? ' (.tex + class files)' : ''}`);
+});
 
 let curSec = null, curId = null;
 $('#sections').addEventListener('click', e => {
@@ -893,14 +878,14 @@ function addEdition(m, from) {
   if (!e) {
     const id = 'new-' + m.id;
     e = E[id] = { ...(from || {}), id, _from: from ? from.id : null, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
-      name: from ? from.name : (m.latestName || m.code), language: from ? from.language : H.language, ects: from ? from.ects : null };
+      name: from ? from.name : (m.latestName || m.code), teaching_language: from ? from.teaching_language : H.language, ects: from ? from.ects : null };
   }
   if (!e.handbooks.some(h => h.id === H.id)) e.handbooks = [...e.handbooks, H];
   curSec.entries.push(e.id);
 }
 function results() {
   const q = $('#amQ').value.trim().toLowerCase(), inHb = new Set(SECTIONS.flatMap(s => s.entries).map(id => E[id].curriculum_module_id));
-  let list = DATA.modules.filter(m => (!q || m.code.toLowerCase().includes(q) || (m.latestName || '').toLowerCase().includes(q) || (m.info || '').toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
+  let list = DATA.modules.filter(m => (!q || m.code.toLowerCase().includes(q) || (m.displayName || '').toLowerCase().includes(q) || (m.info || '').toLowerCase().includes(q)) && (m.active || $('#amInactive').checked));
   if (!q) list = list.slice(0, 8);
   let h = list.map(m => {
     let state, btns;
@@ -910,7 +895,7 @@ function results() {
     else if (ed) { state = `exists in ${esc(T.short)} · used in ${plural(ed.handbooks.length, 'handbook')}`; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add</button>`; }
     else if (prev) { state = `missing · last: ${esc(prev.term.short)}`; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}" data-from="${prev.id}">Copy from ${esc(prev.term.short)}</button><button class="btn btn-default btn-sm" data-pick="${m.id}">Empty</button>`; }
     else { state = 'new · no earlier description'; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add empty</button>`; }
-    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.latestName ? esc(m.latestName) : `<span class="muted">${esc(m.info || 'No description yet')}</span>`}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
+    return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.displayName ? esc(m.displayName) : `<span class="muted">${esc(m.info || 'No description yet')}</span>`}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
   }).join('');
   if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" data-newmod="${esc(q.toUpperCase())}"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
   $('#amRes').innerHTML = h;
@@ -919,8 +904,8 @@ $('#amQ').addEventListener('input', results); $('#amInactive').addEventListener(
 $('#amRes').addEventListener('click', e => {
   const nb = e.target.closest('[data-newmod]');
   if (nb) {
-    const mid = mockAdd('curriculum_modules', { code: nb.dataset.newmod, sort_key: nb.dataset.newmod, subject_area: null, info: '', active: true });
-    const m = { ...MOCK_RAW.curriculum_modules.find(x => x.id === mid), latestName: '' };
+    const mid = mockAdd('curriculum_modules', { code: nb.dataset.newmod, sort_key: nb.dataset.newmod, title: null, subject_area: null, info: '', active: true });
+    const m = { ...MOCK_RAW.curriculum_modules.find(x => x.id === mid), latestName: '', displayName: '' };
     DATA.modules.push(m); DATA.module[mid] = m;
     addEdition(m, null); render(); $('#amQ').value = ''; results(); toast(`${m.code} created and added to ${curSec.title}`); return;
   }
@@ -936,7 +921,7 @@ $('#pPdf').onclick = ev => { ev.preventDefault(); exportModulePage(E[panelId]); 
 $('#pSave').onclick = () => {
   const e = E[panelId];
   const f = { name: $('#pName').value, lv_number: $('#pLv').value, ects: $('#pEcts').value, lecturers: $('#pLect').value,
-    learning_goals: $('#pGoals').value, topics: $('#pTopics').value, language: $('#pen').checked ? 'en' : 'de' };
+    learning_goals: $('#pGoals').value, topics: $('#pTopics').value, teaching_language: $('#pLang').value };
   Object.assign(e, f);
   if (typeof e.id === 'number') mockSave('module_editions', e.id, f);
   bootstrap.Offcanvas.getInstance('#panel').hide(); render(); toast(`${e.module.code} saved`);
@@ -948,7 +933,7 @@ function openPanel(id) {
   $('#pUsed').textContent = `Used in ${plural(used(id), 'handbook')} this term.${used(id) > 1 ? ' Changes apply to all of them.' : ''}`;
   $('#pName').value = e.name || ''; $('#pLv').value = e.lv_number || ''; $('#pEcts').value = e.ects ?? ''; $('#pLect').value = e.lecturers || '';
   $('#pGoals').value = e.learning_goals || ''; $('#pTopics').value = e.topics || '';
-  $(e.language === 'de' ? '#pde' : '#pen').checked = true;
+  $('#pLang').value = e.teaching_language || 'de';
   $('#pFull').href = typeof e.id === 'number' ? `description-edit.html?id=${e.id}` : 'description-edit.html';
   new bootstrap.Offcanvas('#panel').show();
 }
@@ -961,36 +946,17 @@ $('#check').addEventListener('show.bs.modal', () => {
   $('#chkRows').innerHTML = bad ? `<tr><td class="code">${esc(code(bad))}</td><td>${esc(E[bad].name)}</td><td>Literature</td><td>Table not closed (line 4)</td><td class="act"><a class="btn btn-default btn-sm" href="description-edit.html?id=${bad}">Open</a></td></tr>` : '';
 });
 
-/* Publish */
-$('#pubTitle').textContent = `Publish ${P.name} · ${T.short}?`;
-$('#publish').addEventListener('show.bs.modal', () => {
-  const miss = SECTIONS.flatMap(s => s.entries).filter(c => st(c) !== 'published');
-  $('#pubMissN').textContent = miss.length;
-  $('#pubMiss').innerHTML = miss.map(c => `<div class="res"><span class="code" style="width:70px">${esc(code(c))}</span><div class="info text-truncate">${esc(E[c].name)}</div>${edPill(st(c))}</div>`).join('');
-  $('#pubGo').textContent = miss.length ? 'Publish anyway' : 'Publish';
-});
-$('#pubGo').onclick = () => {
-  if (!H.issue_date) { bootstrap.Modal.getInstance('#publish').hide(); $('#hmDate').focus(); toast('Set the issue date first'); return; }
-  mockSave('handbooks', H.id, { status: 'published', published_at: new Date().toISOString() }); mockReload(`${P.name} · ${T.short} published`);
-};
-
 /* Public link (placeholder domain) */
 const base = `https://mampf.example.org/modulhandbuch/${P.slug}`;
-const lastPub = DATA.handbooks.filter(h => h.handbook_series_id === P.id && h.status === 'published').sort((a, b) => b.term.order - a.term.order)[0];
 const termSlug = T.short.toLowerCase().replace(/\//g, '-').replace(/\s+/g, '-');
 $('#plTitle').textContent = `Public link · ${P.name}`;
 $('#plPage').value = base; $('#plEmbed').value = base + '?embed=1'; $('#plJson').value = base + '.json';
-$('#plNote').innerHTML = '<i class="bi bi-info-circle"></i><div>' + (lastPub && lastPub.id === H.id
-  ? 'The link shows this handbook (latest published term).'
-  : `${H.status === 'published' ? 'Not the latest published term' : 'Not published yet'}: the link shows ${lastPub ? esc(lastPub.term.short) : 'nothing yet'}. Add <code>/${esc(termSlug)}</code> for this term.`) + '</div>';
+$('#plNote').innerHTML = '<i class="bi bi-flag"></i><div>⚑ Public pages are not decided (there is no handbook status). If built: the link shows the latest term; add <code>/' + esc(termSlug) + '</code> for this term.</div>';
 
 /* Delete */
 const nEntries = SECTIONS.reduce((n, s) => n + s.entries.length, 0);
-$('#delText').innerHTML = H.status === 'published'
-  ? 'A published handbook cannot be deleted. Unpublish it first.'
-  : `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${plural(SECTIONS.length, 'section')}</b> and <b>${plural(nEntries, 'entry', 'entries')}</b>. Module descriptions stay.`;
-$('#delGo').classList.toggle('disabled', H.status === 'published');
-$('#delGo').onclick = ev => { ev.preventDefault(); if (H.status === 'published') return; mockDelete('handbooks', H.id); mockReload(`${P.name} · ${T.short} deleted`, 'handbooks-list.html'); };
+$('#delText').innerHTML = `Deletes ${esc(P.name)} · ${esc(T.short)} with its <b>${plural(SECTIONS.length, 'section')}</b> and <b>${plural(nEntries, 'entry', 'entries')}</b>. Module descriptions stay.`;
+$('#delGo').onclick = ev => { ev.preventDefault(); mockDelete('handbooks', H.id); mockReload(`${P.name} · ${T.short} deleted`, 'handbooks-list.html'); };
 /* Public link: copy buttons */
 $$('#publicLink .input-group').forEach(g => { $('button', g).onclick = () => { navigator.clipboard?.writeText($('input', g).value); toast('Copied'); }; });
 

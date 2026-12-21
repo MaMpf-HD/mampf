@@ -407,7 +407,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <label>Source <span class="hint">LaTeX</span></label><textarea class="form-control ro-field mono-src" rows="14" id="leSource" spellcheck="false"></textarea>
       <label>Used by</label><div id="leHandbooks" class="pt-1"></div>
     </div>
-    <div class="form-text mt-2">The source is used as typed, also for the language. To see the result, open a handbook that uses this layout → Check render / Draft PDF.</div>
+    <div class="form-text mt-2">The source is used as typed, also for the language. To see the result, open a handbook that uses this layout → Check render / PDF ▾ All.</div>
     <div class="sub mt-2" id="leChanged"></div>
   </div>
   <div class="modal-footer admin-only"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="leSave">Save</button></div>
@@ -423,7 +423,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -560,11 +560,10 @@ let cur = null;
 /** Opens the edit dialog for one layout (or an unsaved new / duplicated one). */
 function open(l) {
   cur = l;
-  const pub = l.handbooks.filter(h => h.status === 'published').length;
   $('#leTitle').innerHTML = `Layout: ${esc(l.name || 'New layout')} ${l.default ? '<i class="bi bi-star-fill text-warning"></i>' : ''}`;
   $('#leName').value = l.name || ''; $('#leNotes').value = l.notes || ''; $('#leSource').value = l.source || '';
   $('#leUsed').style.display = l.handbooks.length ? '' : 'none';
-  $('#leUsedText').textContent = `Used by ${plural(l.handbooks.length, 'handbook')}, ${pub} published: changes apply at their next export.`;
+  $('#leUsedText').textContent = `Used by ${plural(l.handbooks.length, 'handbook')}: changes apply at their next export.`;
   $('#leHandbooks').innerHTML = l.handbooks.length
     ? l.handbooks.map(h => `<a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)} · ${esc(h.term.short)}</a>`).join(', ')
     : '<span class="sub">no handbook</span>';

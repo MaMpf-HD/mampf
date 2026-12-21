@@ -380,7 +380,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 
   <div class="banner banner-warn admin-only" id="usedBanner"><i class="bi bi-exclamation-triangle"></i>
-    <div>Used in <span id="usedCount"></span>. <b>Sort key</b>, <b>subject area</b> and <b>info</b> change in every term. Printed names are not affected: they are set per term on the description.</div></div>
+    <div>Used in <span id="usedCount"></span>. <b>Sort key</b>, <b>title</b>, <b>subject area</b> and <b>info</b> change in every term. Printed names are not affected: they are set per term on the description.</div></div>
   <div class="banner banner-muted" id="inactiveBanner"><i class="bi bi-pause-circle"></i>
     <div>Inactive: hidden in <i>Add module</i>. Cloning still copies it; remove it in the new term (<i>Check the new term</i>). Existing handbooks keep it.</div></div>
 
@@ -394,6 +394,8 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
             <div><input class="form-control" id="fCode" style="max-width:200px"></div>
             <label>Sort key <span class="hint">List order</span></label>
             <div><input class="form-control ro-field" id="fSort" style="max-width:200px"></div>
+            <label>Title <span class="hint">Internal, never printed</span></label>
+            <div><input class="form-control ro-field" id="fTitle" placeholder=""></div>
             <label>Subject area</label>
             <div><select class="form-select ro-field" id="fSubject" style="max-width:260px"></select></div>
             <label>Info</label>
@@ -418,7 +420,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
           <dt>Status</dt><dd id="sideStatus"></dd>
           <dt>First term</dt><dd id="sideFirst"></dd>
           <dt>Last term</dt><dd id="sideLast"></dd>
-          <dt>Public URL</dt><dd><a href="public-module.html" id="mUrl" style="word-break:break-all"></a><div class="form-text">newest published term</div></dd>
+          <dt>Public URL</dt><dd><a href="public-module.html" id="mUrl" style="word-break:break-all"></a><div class="form-text">⚑ public pages not decided</div></dd>
         </dl>
       </div>
     </aside>
@@ -435,7 +437,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -741,7 +743,7 @@ document.title = `${m.code} · Curriculum module`;
 
 /* Head */
 $('#crCode').textContent = m.code;
-$('#hTitle').textContent = m.latestName ? `${m.code} · ${m.latestName}` : m.code;
+$('#hTitle').textContent = m.displayName ? `${m.code} · ${m.displayName}` : m.code;
 $('#hSub').textContent = m.first
   ? `${D.subjectLabel[m.subject_area]} · used in ${m.first.short}${m.last !== m.first ? ` – ${m.last.short}` : ''}`
   : `${D.subjectLabel[m.subject_area]} · no descriptions yet`;
@@ -759,12 +761,14 @@ $('#codeHint').textContent = m.editionCount ? 'Locked: has descriptions' : '';
 $('#fSubject').innerHTML = D.subjectAreas.map(a => `<option value="${a.key}" ${a.key === m.subject_area ? 'selected' : ''}>${esc(a.label_en)}</option>`).join('');
 $('#fInfo').value = m.info || '';
 $('#fSort').value = m.sort_key || m.code;
+$('#fTitle').value = m.title || '';
+$('#fTitle').placeholder = m.latestName ? `empty: shows “${m.latestName}” (newest description)` : 'e.g. Algorithmen und Datenstrukturen';
 $('#mUrl').textContent = `/modulhandbuch/module/${encodeURIComponent(m.code)}`;
 $('#mSave').onclick = () => {
   const code = $('#fCode').value.trim();
   if (!code) { toast('Code is required'); return; }
   if (code !== m.code && D.modules.some(x => x.code === code)) { toast(`Code ${code} exists already`); return; }
-  mockSave('curriculum_modules', m.id, { code, sort_key: $('#fSort').value.trim() || code, subject_area: $('#fSubject').value || null, info: $('#fInfo').value });
+  mockSave('curriculum_modules', m.id, { code, sort_key: $('#fSort').value.trim() || code, title: $('#fTitle').value.trim() || null, subject_area: $('#fSubject').value || null, info: $('#fInfo').value });
   mockReload('Saved');
 };
 
@@ -776,7 +780,7 @@ $('#sideLast').textContent = m.last ? m.last.short : '—';
 const url = e => `description-edit.html?id=${e.id}`;
 Grid({
   el: '#descGrid', pageSize: 10,
-  data: eds.map(e => ({ id: e.id, term: e.term.short, order: e.term.order, name: e.name, lang: e.language,
+  data: eds.map(e => ({ id: e.id, term: e.term.short, order: e.term.order, name: e.name, lang: e.teaching_language,
     ects: e.ects ?? '', status: e.status, hb: [...new Set(e.handbooks.map(h => h.program.name))] })),
   columns: [
     { key: 'term', label: 'Term', sortVal: r => r.order },

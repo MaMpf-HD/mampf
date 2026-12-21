@@ -3,7 +3,7 @@
     "id": 1,
     "curriculum_module_id": 1,
     "term_id": 1,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Algorithmen und Datenstrukturen",
     "lv_number": "9900001001",
     "ects": "8",
@@ -28,13 +28,14 @@
     "updated_by_id": 3,
     "created_at": "2025-03-01T09:00:00Z",
     "updated_at": "2025-03-20T14:30:00Z",
-    "abbreviation": "IAD"
+    "abbreviation": "IAD",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 2,
     "curriculum_module_id": 1,
     "term_id": 2,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Algorithmen und Datenstrukturen",
     "lv_number": "9900001001",
     "ects": "8",
@@ -59,13 +60,14 @@
     "updated_by_id": 1,
     "created_at": "2025-09-01T09:00:00Z",
     "updated_at": "2025-09-20T14:30:00Z",
-    "abbreviation": "IAD"
+    "abbreviation": "IAD",
+    "source": "01 Admin"
   },
   {
     "id": 3,
     "curriculum_module_id": 1,
     "term_id": 3,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Algorithmen und Datenstrukturen",
     "lv_number": "9900001001",
     "ects": "8",
@@ -90,13 +92,14 @@
     "updated_by_id": 1,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-01T09:00:00Z",
-    "abbreviation": "IAD"
+    "abbreviation": "IAD",
+    "source": "02 Semester-Copy"
   },
   {
     "id": 4,
     "curriculum_module_id": 1,
     "term_id": 4,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Algorithmen und Datenstrukturen",
     "lv_number": "9900001001",
     "ects": "8",
@@ -121,13 +124,14 @@
     "updated_by_id": 1,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-01T09:00:00Z",
-    "abbreviation": "IAD"
+    "abbreviation": "IAD",
+    "source": "copied"
   },
   {
     "id": 5,
     "curriculum_module_id": 3,
     "term_id": 2,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Applied Combinatorial Optimization",
     "lv_number": "9900001003",
     "ects": "8",
@@ -152,13 +156,14 @@
     "updated_by_id": 6,
     "created_at": "2025-09-01T09:00:00Z",
     "updated_at": "2025-09-20T14:30:00Z",
-    "abbreviation": "IACO"
+    "abbreviation": "IACO",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 6,
     "curriculum_module_id": 3,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Applied Combinatorial Optimization",
     "lv_number": "9900282205",
     "ects": "8",
@@ -183,13 +188,14 @@
     "updated_by_id": 6,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-20T14:30:00Z",
-    "abbreviation": "IACO"
+    "abbreviation": "IACO",
+    "source": "copied"
   },
   {
     "id": 7,
     "curriculum_module_id": 4,
     "term_id": 1,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Advanced Machine Learning",
     "lv_number": null,
     "ects": "8",
@@ -214,13 +220,14 @@
     "updated_by_id": 4,
     "created_at": "2025-03-01T09:00:00Z",
     "updated_at": "2025-03-20T14:30:00Z",
-    "abbreviation": "IAML"
+    "abbreviation": "IAML",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 8,
     "curriculum_module_id": 4,
     "term_id": 2,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Advanced Machine Learning",
     "lv_number": null,
     "ects": "8",
@@ -245,13 +252,14 @@
     "updated_by_id": 1,
     "created_at": "2025-09-01T09:00:00Z",
     "updated_at": "2025-09-01T09:00:00Z",
-    "abbreviation": "IAML"
+    "abbreviation": "IAML",
+    "source": "02 Semester-Copy"
   },
   {
     "id": 9,
     "curriculum_module_id": 14,
     "term_id": 2,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Numerik",
     "lv_number": null,
     "ects": "8",
@@ -276,13 +284,14 @@
     "updated_by_id": 1,
     "created_at": "2025-09-01T09:00:00Z",
     "updated_at": "2025-09-20T14:30:00Z",
-    "abbreviation": "MD1"
+    "abbreviation": "MD1",
+    "source": "01 Admin"
   },
   {
     "id": 10,
     "curriculum_module_id": 12,
     "term_id": 2,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Lineare Algebra I",
     "lv_number": "9900001012",
     "ects": "8",
@@ -307,13 +316,14 @@
     "updated_by_id": 5,
     "created_at": "2025-09-01T09:00:00Z",
     "updated_at": "2025-09-20T14:30:00Z",
-    "abbreviation": "MA4"
+    "abbreviation": "MA4",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 11,
     "curriculum_module_id": 12,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Linear Algebra I",
     "lv_number": "9900001012",
     "ects": "8",
@@ -338,13 +348,14 @@
     "updated_by_id": 5,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-20T14:30:00Z",
-    "abbreviation": "MA4"
+    "abbreviation": "MA4",
+    "source": "copied"
   },
   {
     "id": 12,
     "curriculum_module_id": 6,
     "term_id": 3,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Algorithmic Randomness and Computable Analysis",
     "lv_number": "L 9900222040",
     "ects": null,
@@ -369,13 +380,14 @@
     "updated_by_id": 3,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "IARCA"
+    "abbreviation": "IARCA",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 13,
     "curriculum_module_id": 6,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Algorithmic Randomness and Computable Analysis",
     "lv_number": "L 9900222040",
     "ects": null,
@@ -400,13 +412,14 @@
     "updated_by_id": 3,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-20T14:30:00Z",
-    "abbreviation": "IARCA"
+    "abbreviation": "IARCA",
+    "source": "copied"
   },
   {
     "id": 14,
     "curriculum_module_id": 7,
     "term_id": 3,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Reinforcement Learning",
     "lv_number": "L 9900222038\nE 9900222039",
     "ects": null,
@@ -431,13 +444,14 @@
     "updated_by_id": 4,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "IRL"
+    "abbreviation": "IRL",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 15,
     "curriculum_module_id": 9,
     "term_id": 3,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Einführung in das Textsatzsystem LaTeX",
     "lv_number": null,
     "ects": "2",
@@ -462,13 +476,14 @@
     "updated_by_id": 1,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "ILat"
+    "abbreviation": "ILat",
+    "source": "01 Admin"
   },
   {
     "id": 16,
     "curriculum_module_id": 10,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Introduction to LaTeX",
     "lv_number": "L 9900180005\nE 9900180006",
     "ects": "3 ÜK",
@@ -493,13 +508,14 @@
     "updated_by_id": 6,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-20T14:30:00Z",
-    "abbreviation": "MLat"
+    "abbreviation": "MLat",
+    "source": "copied"
   },
   {
     "id": 17,
     "curriculum_module_id": 8,
     "term_id": 4,
-    "language": "de",
+    "teaching_language": "de",
     "name": "IT-Sicherheit 3",
     "lv_number": "V 9900222044\nÜ 9900222045",
     "ects": "6",
@@ -524,13 +540,14 @@
     "updated_by_id": 1,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-01T09:00:00Z",
-    "abbreviation": "IITS3, ITSec3"
+    "abbreviation": "IITS3, ITSec3",
+    "source": "new"
   },
   {
     "id": 18,
     "curriculum_module_id": 16,
     "term_id": 3,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Geometric Methods for Machine Learning",
     "lv_number": null,
     "ects": "8",
@@ -555,13 +572,14 @@
     "updated_by_id": 5,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "MLC1"
+    "abbreviation": "MLC1",
+    "source": "03 erstellt durch Dozent"
   },
   {
     "id": 19,
     "curriculum_module_id": 17,
     "term_id": 3,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Finanz- und Versicherungsmathematik",
     "lv_number": null,
     "ects": "8",
@@ -586,13 +604,14 @@
     "updated_by_id": 1,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "MFIN"
+    "abbreviation": "MFIN",
+    "source": "05 Test"
   },
   {
     "id": 20,
     "curriculum_module_id": 19,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Master's Thesis",
     "lv_number": null,
     "ects": "30",
@@ -617,13 +636,14 @@
     "updated_by_id": 1,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-01T09:00:00Z",
-    "abbreviation": "SCMT"
+    "abbreviation": "SCMT",
+    "source": "new"
   },
   {
     "id": 21,
     "curriculum_module_id": 12,
     "term_id": 1,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Lineare Algebra I",
     "lv_number": "9900001012",
     "ects": "8",
@@ -648,13 +668,14 @@
     "updated_by_id": 5,
     "created_at": "2025-03-01T09:00:00Z",
     "updated_at": "2025-03-20T14:30:00Z",
-    "abbreviation": "MA4"
+    "abbreviation": "MA4",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 22,
     "curriculum_module_id": 12,
     "term_id": 3,
-    "language": "de",
+    "teaching_language": "de",
     "name": "Lineare Algebra I",
     "lv_number": "9900001012",
     "ects": "8",
@@ -679,13 +700,14 @@
     "updated_by_id": 1,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "MA4"
+    "abbreviation": "MA4",
+    "source": "01 Admin"
   },
   {
     "id": 23,
     "curriculum_module_id": 3,
     "term_id": 3,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Applied Combinatorial Optimization",
     "lv_number": "9900282205",
     "ects": "8",
@@ -710,13 +732,14 @@
     "updated_by_id": 6,
     "created_at": "2026-03-01T09:00:00Z",
     "updated_at": "2026-03-20T14:30:00Z",
-    "abbreviation": "IACO"
+    "abbreviation": "IACO",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 24,
     "curriculum_module_id": 7,
     "term_id": 4,
-    "language": "en",
+    "teaching_language": "en",
     "name": "Reinforcement Learning",
     "lv_number": "L 9900222038\nE 9900222039",
     "ects": null,
@@ -741,14 +764,15 @@
     "updated_by_id": 1,
     "created_at": "2026-09-01T09:00:00Z",
     "updated_at": "2026-09-01T09:00:00Z",
-    "abbreviation": "IRL"
+    "abbreviation": "IRL",
+    "source": "copied"
   },
   {
     "id": 25,
     "curriculum_module_id": 21,
     "term_id": 3,
     "name": "Master's Advanced Seminar",
-    "language": "en",
+    "teaching_language": "de_or_en",
     "ects": "4",
     "abbreviation": "IMS",
     "lv_number": "990024XXXX",
@@ -772,14 +796,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 26,
     "curriculum_module_id": 22,
     "term_id": 3,
     "name": "Master's Advanced Practical",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IMP",
     "lv_number": "9900253XXX",
@@ -803,14 +828,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 27,
     "curriculum_module_id": 23,
     "term_id": 3,
     "name": "Application Field",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "18",
     "abbreviation": "IAF",
     "lv_number": null,
@@ -834,14 +860,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 28,
     "curriculum_module_id": 24,
     "term_id": 3,
     "name": "Master's Thesis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "30",
     "abbreviation": "IMT",
     "lv_number": null,
@@ -865,14 +892,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 29,
     "curriculum_module_id": 25,
     "term_id": 3,
     "name": "Master's Colloquium",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4",
     "abbreviation": "IMC",
     "lv_number": null,
@@ -896,14 +924,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 30,
     "curriculum_module_id": 26,
     "term_id": 3,
     "name": "Advanced Software Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IASE",
     "lv_number": "L 9900222032\nE 9900222033",
@@ -927,14 +956,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 31,
     "curriculum_module_id": 27,
     "term_id": 3,
     "name": "Algorithm Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IAE",
     "lv_number": "L 9900222000\nE 9900222001",
@@ -958,14 +988,15 @@
     "created_by_id": 1,
     "updated_by_id": 3,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 32,
     "curriculum_module_id": 28,
     "term_id": 3,
     "name": "Artificial Intelligence for Programming",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "6",
     "abbreviation": "IAIP",
     "lv_number": null,
@@ -989,14 +1020,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 33,
     "curriculum_module_id": 29,
     "term_id": 3,
     "name": "Automated Planning",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IAuPl",
     "lv_number": "L 9900222034\nE 9900222035",
@@ -1020,14 +1052,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 34,
     "curriculum_module_id": 30,
     "term_id": 3,
     "name": "Complex Network Analysis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICNA",
     "lv_number": null,
@@ -1051,14 +1084,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 35,
     "curriculum_module_id": 31,
     "term_id": 3,
     "name": "Computational Geometry",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICGeo",
     "lv_number": null,
@@ -1082,14 +1116,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 36,
     "curriculum_module_id": 32,
     "term_id": 3,
     "name": "Computer Games (Game Engine Design)",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICS",
     "lv_number": "9900132220",
@@ -1113,14 +1148,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 37,
     "curriculum_module_id": 33,
     "term_id": 3,
     "name": "Computer Vision",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "ICV",
     "lv_number": "9900282207",
@@ -1144,14 +1180,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 38,
     "curriculum_module_id": 34,
     "term_id": 3,
     "name": "Discrete Structures 2",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IDS2",
     "lv_number": "L 9900222002\nE 9900222003",
@@ -1175,14 +1212,15 @@
     "created_by_id": 1,
     "updated_by_id": 5,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 39,
     "curriculum_module_id": 35,
     "term_id": 3,
     "name": "Distributed and Parallel Algorithms",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IDPA",
     "lv_number": "L 9900222018\nE 9900222019",
@@ -1206,14 +1244,15 @@
     "created_by_id": 1,
     "updated_by_id": 3,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 40,
     "curriculum_module_id": 36,
     "term_id": 3,
     "name": "Generative Neural Networks for the Sciences",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IGNNS",
     "lv_number": "L 9900222010\nE 9900222011",
@@ -1237,14 +1276,15 @@
     "created_by_id": 1,
     "updated_by_id": 4,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 41,
     "curriculum_module_id": 37,
     "term_id": 3,
     "name": "Geometric Modeling and Animation",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IGMA",
     "lv_number": "L 9900222022\nE 9900222023",
@@ -1268,14 +1308,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 42,
     "curriculum_module_id": 38,
     "term_id": 3,
     "name": "Hardware Aware Scientific Computing",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IHASC",
     "lv_number": "L 9900222030\nE 9900222031",
@@ -1299,14 +1340,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 43,
     "curriculum_module_id": 39,
     "term_id": 3,
     "name": "Inverse Problems",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IIP",
     "lv_number": "9900132219",
@@ -1330,14 +1372,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 44,
     "curriculum_module_id": 40,
     "term_id": 3,
     "name": "IT Project Management",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "IPM",
     "lv_number": "9900222024",
@@ -1361,14 +1404,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 45,
     "curriculum_module_id": 41,
     "term_id": 3,
     "name": "IT-Sicherheit 2",
-    "language": "de",
+    "teaching_language": "de",
     "ects": "6",
     "abbreviation": "IITS2, ITSec2",
     "lv_number": "V 9900222004\nÜ 9900222005",
@@ -1392,14 +1436,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 46,
     "curriculum_module_id": 42,
     "term_id": 3,
     "name": "Knowledge Management and Decision-Making in Software Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "ISWKM",
     "lv_number": "9900222016",
@@ -1423,14 +1468,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 47,
     "curriculum_module_id": 43,
     "term_id": 3,
     "name": "Machine Learning Essentials",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IMLE",
     "lv_number": "L 9900222006\nE 9900222007",
@@ -1454,14 +1500,15 @@
     "created_by_id": 1,
     "updated_by_id": 4,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 48,
     "curriculum_module_id": 44,
     "term_id": 3,
     "name": "Mining Massive Datasets",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "6",
     "abbreviation": "IMMD",
     "lv_number": "L 9900222012\nE 9900222013",
@@ -1485,14 +1532,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 49,
     "curriculum_module_id": 45,
     "term_id": 3,
     "name": "Model-Based Time Series Analysis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IMBTSA",
     "lv_number": "L 9900222028\nE 9900222029",
@@ -1516,14 +1564,15 @@
     "created_by_id": 1,
     "updated_by_id": 4,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "04 geändert durch Dozent"
   },
   {
     "id": 50,
     "curriculum_module_id": 46,
     "term_id": 3,
     "name": "Model Checking",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IMoCh",
     "lv_number": "L 9900222036\nE 9900222037",
@@ -1547,14 +1596,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 51,
     "curriculum_module_id": 47,
     "term_id": 3,
     "name": "Natural Language Processing with Transformers",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "INLPT",
     "lv_number": null,
@@ -1578,14 +1628,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 52,
     "curriculum_module_id": 48,
     "term_id": 3,
     "name": "Practical Geometry",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4",
     "abbreviation": "IPGeo",
     "lv_number": null,
@@ -1609,14 +1660,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 53,
     "curriculum_module_id": 49,
     "term_id": 3,
     "name": "Projektseminar Biomedizinische Bildanalyse",
-    "language": "de",
+    "teaching_language": "de",
     "ects": "6",
     "abbreviation": "IPBB",
     "lv_number": null,
@@ -1640,14 +1692,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 54,
     "curriculum_module_id": 51,
     "term_id": 3,
     "name": "Scientific Visualization",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ISV",
     "lv_number": "L 9900222020\nE 9900222021",
@@ -1671,14 +1724,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 55,
     "curriculum_module_id": 52,
     "term_id": 3,
     "name": "Software Economics",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "ISWEco",
     "lv_number": "9900222026",
@@ -1702,14 +1756,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 56,
     "curriculum_module_id": 53,
     "term_id": 3,
     "name": "Software Evolution",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "ISWEvol",
     "lv_number": "9900222014",
@@ -1733,14 +1788,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 57,
     "curriculum_module_id": 54,
     "term_id": 3,
     "name": "Volume Visualization",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IVV",
     "lv_number": "9900132218",
@@ -1764,14 +1820,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 58,
     "curriculum_module_id": 55,
     "term_id": 3,
     "name": "Industrial Internship",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "1 ÜK pro 30 h",
     "abbreviation": "IInd",
     "lv_number": null,
@@ -1795,14 +1852,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 59,
     "curriculum_module_id": 56,
     "term_id": 3,
     "name": "Education through Summer School, Holiday Course, or Conference",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "1 ÜK pro 30 h",
     "abbreviation": "IBil",
     "lv_number": null,
@@ -1826,14 +1884,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 60,
     "curriculum_module_id": 57,
     "term_id": 3,
     "name": "Study Abroad",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4 ÜK für 3 Zeitmonate",
     "abbreviation": "IAus",
     "lv_number": null,
@@ -1857,14 +1916,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-02-16T09:00:00Z",
-    "updated_at": "2026-03-10T11:00:00Z"
+    "updated_at": "2026-03-10T11:00:00Z",
+    "source": "01 Admin"
   },
   {
     "id": 61,
     "curriculum_module_id": 21,
     "term_id": 4,
     "name": "Master's Advanced Seminar",
-    "language": "en",
+    "teaching_language": "de_or_en",
     "ects": "4",
     "abbreviation": "IMS",
     "lv_number": "990024XXXX",
@@ -1888,14 +1948,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 62,
     "curriculum_module_id": 22,
     "term_id": 4,
     "name": "Master's Advanced Practical",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IMP",
     "lv_number": "9900253XXX",
@@ -1919,14 +1980,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 63,
     "curriculum_module_id": 23,
     "term_id": 4,
     "name": "Application Field",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "18",
     "abbreviation": "IAF",
     "lv_number": null,
@@ -1950,14 +2012,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 64,
     "curriculum_module_id": 24,
     "term_id": 4,
     "name": "Master's Thesis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "30",
     "abbreviation": "IMT",
     "lv_number": null,
@@ -1981,14 +2044,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 65,
     "curriculum_module_id": 25,
     "term_id": 4,
     "name": "Master's Colloquium",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4",
     "abbreviation": "IMC",
     "lv_number": null,
@@ -2012,14 +2076,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 66,
     "curriculum_module_id": 26,
     "term_id": 4,
     "name": "Advanced Software Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IASE",
     "lv_number": "L 9900222032\nE 9900222033",
@@ -2043,14 +2108,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 67,
     "curriculum_module_id": 27,
     "term_id": 4,
     "name": "Algorithm Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IAE",
     "lv_number": "L 9900222000\nE 9900222001",
@@ -2074,14 +2140,15 @@
     "created_by_id": 1,
     "updated_by_id": 3,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 68,
     "curriculum_module_id": 28,
     "term_id": 4,
     "name": "Artificial Intelligence for Programming",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "6",
     "abbreviation": "IAIP",
     "lv_number": null,
@@ -2105,14 +2172,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 69,
     "curriculum_module_id": 29,
     "term_id": 4,
     "name": "Automated Planning",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IAuPl",
     "lv_number": "L 9900222034\nE 9900222035",
@@ -2136,14 +2204,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 70,
     "curriculum_module_id": 30,
     "term_id": 4,
     "name": "Complex Network Analysis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICNA",
     "lv_number": null,
@@ -2167,14 +2236,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 71,
     "curriculum_module_id": 31,
     "term_id": 4,
     "name": "Computational Geometry",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICGeo",
     "lv_number": null,
@@ -2198,14 +2268,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 72,
     "curriculum_module_id": 32,
     "term_id": 4,
     "name": "Computer Games (Game Engine Design)",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ICS",
     "lv_number": "9900132220",
@@ -2229,14 +2300,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 73,
     "curriculum_module_id": 33,
     "term_id": 4,
     "name": "Computer Vision",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "ICV",
     "lv_number": "9900282207",
@@ -2260,14 +2332,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 74,
     "curriculum_module_id": 34,
     "term_id": 4,
     "name": "Discrete Structures 2",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IDS2",
     "lv_number": "L 9900222002\nE 9900222003",
@@ -2291,14 +2364,15 @@
     "created_by_id": 1,
     "updated_by_id": 5,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 75,
     "curriculum_module_id": 35,
     "term_id": 4,
     "name": "Distributed and Parallel Algorithms",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IDPA",
     "lv_number": "L 9900222018\nE 9900222019",
@@ -2322,14 +2396,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 76,
     "curriculum_module_id": 36,
     "term_id": 4,
     "name": "Generative Neural Networks for the Sciences",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IGNNS",
     "lv_number": "L 9900222010\nE 9900222011",
@@ -2353,14 +2428,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 77,
     "curriculum_module_id": 37,
     "term_id": 4,
     "name": "Geometric Modeling and Animation",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IGMA",
     "lv_number": "L 9900222022\nE 9900222023",
@@ -2384,14 +2460,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 78,
     "curriculum_module_id": 38,
     "term_id": 4,
     "name": "Hardware Aware Scientific Computing",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IHASC",
     "lv_number": "L 9900222030\nE 9900222031",
@@ -2415,14 +2492,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 79,
     "curriculum_module_id": 39,
     "term_id": 4,
     "name": "Inverse Problems",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IIP",
     "lv_number": "9900132219",
@@ -2446,14 +2524,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 80,
     "curriculum_module_id": 40,
     "term_id": 4,
     "name": "IT Project Management",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "IPM",
     "lv_number": "9900222024",
@@ -2477,14 +2556,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 81,
     "curriculum_module_id": 41,
     "term_id": 4,
     "name": "IT-Sicherheit 2",
-    "language": "de",
+    "teaching_language": "de",
     "ects": "6",
     "abbreviation": "IITS2, ITSec2",
     "lv_number": "V 9900222004\nÜ 9900222005",
@@ -2508,14 +2588,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 82,
     "curriculum_module_id": 42,
     "term_id": 4,
     "name": "Knowledge Management and Decision-Making in Software Engineering",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "ISWKM",
     "lv_number": "9900222016",
@@ -2539,14 +2620,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 83,
     "curriculum_module_id": 43,
     "term_id": 4,
     "name": "Machine Learning Essentials",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IMLE",
     "lv_number": "L 9900222006\nE 9900222007",
@@ -2570,14 +2652,15 @@
     "created_by_id": 1,
     "updated_by_id": 4,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-07-08T15:00:00Z"
+    "updated_at": "2026-07-08T15:00:00Z",
+    "source": "copied"
   },
   {
     "id": 84,
     "curriculum_module_id": 44,
     "term_id": 4,
     "name": "Mining Massive Datasets",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "6",
     "abbreviation": "IMMD",
     "lv_number": "L 9900222012\nE 9900222013",
@@ -2601,14 +2684,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 85,
     "curriculum_module_id": 45,
     "term_id": 4,
     "name": "Model-Based Time Series Analysis",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IMBTSA",
     "lv_number": "L 9900222028\nE 9900222029",
@@ -2632,14 +2716,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 86,
     "curriculum_module_id": 46,
     "term_id": 4,
     "name": "Model Checking",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "IMoCh",
     "lv_number": "L 9900222036\nE 9900222037",
@@ -2663,14 +2748,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 87,
     "curriculum_module_id": 47,
     "term_id": 4,
     "name": "Natural Language Processing with Transformers",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "INLPT",
     "lv_number": null,
@@ -2694,14 +2780,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 88,
     "curriculum_module_id": 48,
     "term_id": 4,
     "name": "Practical Geometry",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4",
     "abbreviation": "IPGeo",
     "lv_number": null,
@@ -2725,14 +2812,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 89,
     "curriculum_module_id": 49,
     "term_id": 4,
     "name": "Projektseminar Biomedizinische Bildanalyse",
-    "language": "de",
+    "teaching_language": "de",
     "ects": "6",
     "abbreviation": "IPBB",
     "lv_number": null,
@@ -2756,14 +2844,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 90,
     "curriculum_module_id": 50,
     "term_id": 4,
     "name": "Robotics and Machine Intelligence",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "6",
     "abbreviation": "IRMI",
     "lv_number": "L 9900222042\nE 9900222043",
@@ -2787,14 +2876,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-22T09:00:00Z",
-    "updated_at": "2026-07-01T10:00:00Z"
+    "updated_at": "2026-07-01T10:00:00Z",
+    "source": "new"
   },
   {
     "id": 91,
     "curriculum_module_id": 51,
     "term_id": 4,
     "name": "Scientific Visualization",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "ISV",
     "lv_number": "L 9900222020\nE 9900222021",
@@ -2818,14 +2908,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 92,
     "curriculum_module_id": 52,
     "term_id": 4,
     "name": "Software Economics",
-    "language": "en",
+    "teaching_language": "en",
     "ects": null,
     "abbreviation": "ISWEco",
     "lv_number": "9900222026",
@@ -2849,14 +2940,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 93,
     "curriculum_module_id": 53,
     "term_id": 4,
     "name": "Software Evolution",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "3",
     "abbreviation": "ISWEvol",
     "lv_number": "9900222014",
@@ -2880,14 +2972,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 94,
     "curriculum_module_id": 54,
     "term_id": 4,
     "name": "Volume Visualization",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "8",
     "abbreviation": "IVV",
     "lv_number": "9900132218",
@@ -2911,14 +3004,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 95,
     "curriculum_module_id": 55,
     "term_id": 4,
     "name": "Industrial Internship",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "1 ÜK pro 30 h",
     "abbreviation": "IInd",
     "lv_number": null,
@@ -2942,14 +3036,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 96,
     "curriculum_module_id": 56,
     "term_id": 4,
     "name": "Education through Summer School, Holiday Course, or Conference",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "1 ÜK pro 30 h",
     "abbreviation": "IBil",
     "lv_number": null,
@@ -2973,14 +3068,15 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   },
   {
     "id": 97,
     "curriculum_module_id": 57,
     "term_id": 4,
     "name": "Study Abroad",
-    "language": "en",
+    "teaching_language": "en",
     "ects": "4 ÜK für 3 Zeitmonate",
     "abbreviation": "IAus",
     "lv_number": null,
@@ -3004,6 +3100,7 @@
     "created_by_id": 1,
     "updated_by_id": 1,
     "created_at": "2026-06-20T08:00:00Z",
-    "updated_at": "2026-06-20T08:00:00Z"
+    "updated_at": "2026-06-20T08:00:00Z",
+    "source": "copied"
   }
 ]

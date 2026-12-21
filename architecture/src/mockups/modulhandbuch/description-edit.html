@@ -391,9 +391,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="utabs mb-3" style="margin-bottom:12px">
         <a href="#" class="active" data-tab="edit"><i class="bi bi-pencil"></i>Edit</a>
         <a href="#" data-tab="preview"><i class="bi bi-eye"></i>Preview</a>
-        <div class="ms-auto d-flex align-items-center gap-2 pb-1" id="cmpWrap">
-          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="cmp"><label class="form-check-label" for="cmp" id="cmpLabel"></label></div>
-        </div>
       </div>
 
       <div id="tabEdit">
@@ -406,7 +403,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
           <div class="box-body"><div class="fgrid" id="fContent"></div></div>
         </div>
         <div class="box admin-only">
-          <div class="box-head"><i class="bi bi-lock"></i>Internal <span class="muted fw-normal">· never exported</span></div>
+          <div class="box-head"><i class="bi bi-lock"></i>Internal <span class="muted fw-normal">· never exported · set by the Dean of Studies</span></div>
           <div class="box-body">
             <div class="fgrid">
               <label>Responsible <span class="hint">MaMpf user</span></label>
@@ -440,19 +437,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
   </div>
 </main>
 
-<!-- Save dialog (published description) -->
-<div class="modal fade" id="reset" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header"><h2 class="modal-title" id="saveTitle"></h2><button class="btn-close" data-bs-dismiss="modal"></button></div>
-  <div class="modal-body">
-    <div class="mb-1">It is <span class="st st-published">published</span>; the change is live at once in:</div>
-    <ul class="side-list mb-2" id="saveList"></ul>
-    <div class="muted">The status stays <span class="st st-published">published</span>. To take it out of the official PDFs, change the status separately.</div>
-  </div>
-  <div class="modal-footer"><button class="btn btn-default" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="resetGo">Save</button></div>
-</div></div></div>
-
-
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>/* ===== Modulhandbuch mockups — shared script ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -461,7 +445,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const STATUS_LABEL = { created: 'created', checked: 'checked', published: 'published', draft: 'draft', inactive: 'inactive', expired: 'expired', active: 'active', ok: 'ok', failed: 'failed' };
 function pill(st, label) { return `<span class="st st-${st}">${esc(label || STATUS_LABEL[st] || st)}</span>`; }
-function lang(l) { return `<span class="lang">${esc(l)}</span>`; }
+function lang(l) { return `<span class="lang">${esc(l === 'de_or_en' ? 'de/en' : l)}</span>`; }
 
 function toast(msg) {
   let t = $('#toast');
@@ -598,15 +582,13 @@ function setNav() {
 }
 
 /* Used in */
-const hbLine = (h, withTerm) => `<li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)}${withTerm ? ` · ${esc(h.term.short)}` : ''}</a><span class="r st st-${h.status}">${h.status}</span></li>`;
+const hbLine = (h, withTerm) => `<li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)}${withTerm ? ` · ${esc(h.term.short)}` : ''}</a></li>`;
 const n = e.handbooks.length;
 $('#usedBanner').className = 'banner ' + (n ? 'banner-info' : 'banner-muted');
 $('#usedBanner').innerHTML = n
   ? `<i class="bi bi-link-45deg"></i><div>Used in <b>${n} ${n === 1 ? 'handbook' : 'handbooks'}</b> in ${esc(e.term.short)}: ${e.handbooks.map(h => esc(h.program.name)).join(', ')}.${n > 1 ? ' Changes apply to all of them.' : ''}</div>`
   : `<i class="bi bi-link-45deg"></i><div>In no handbook of ${esc(e.term.short)}.<span id="canDelete"> It can be deleted.</span></div>`;
 $('#usedList').innerHTML = n ? e.handbooks.map(h => hbLine(h, false)).join('') : '<li class="sub">none</li>';
-$('#saveTitle').textContent = `Save changes to ${e.module.code} · ${e.term.short}?`;
-$('#saveList').innerHTML = e.handbooks.map(h => hbLine(h, true)).join('') || '<li class="sub">no handbook</li>';
 
 /* Form: one entry per ModuleEdition field */
 const FIELDS = [
@@ -628,32 +610,23 @@ const FIELDS = [
   ['fContent', 'credit_award', 'Credit award', 'Credits and final grade', 3],
   ['fContent', 'literature', 'Literature', '', 3],
 ];
-/** Line diff against the source edition: removed / added / unchanged lines. */
-function diff(oldV, newV) {
-  const o = String(oldV ?? '').split('\n'), nw = String(newV ?? '').split('\n');
-  if (o.join('\n') === nw.join('\n')) return '<div class="cmp muted" style="display:none"><i class="bi bi-check2"></i> unchanged</div>';
-  return '<div class="cmp diff" style="display:none">'
-    + o.filter(l => !nw.includes(l)).map(l => `<div class="del">${esc(l)}</div>`).join('')
-    + nw.map(l => `<div class="${o.includes(l) ? 'ctx' : 'add'}">${esc(l)}</div>`).join('') + '</div>';
-}
-$('#fGeneral').innerHTML = `<label>Language <span class="hint">Of teaching and of this text</span></label>
-  <div class="d-flex gap-3 pt-1">${['de', 'en'].map(l => `<div class="form-check"><input class="form-check-input ro-field dirty" type="radio" name="lng" id="l_${l}" ${e.language === l ? 'checked' : ''}><label class="form-check-label" for="l_${l}">${esc(D.languageLabel[l])}</label></div>`).join('')}
-  ${src && src.language !== e.language ? `<span class="cmp muted" style="display:none">was ${esc(D.languageLabel[src.language])}</span>` : ''}</div>`;
+$('#fGeneral').innerHTML = `<label>Teaching language <span class="hint">Printed as “Language”</span></label>
+  <div><select class="form-select ro-field dirty" id="fLang" style="max-width:240px">${D.teachingLanguages.map(l => `<option value="${l.key}" ${e.teaching_language === l.key ? 'selected' : ''}>${esc(l.label_en)}</option>`).join('')}</select>
+  <div class="form-text" id="langHint" style="display:none"><i class="bi bi-info-circle"></i> Only the printed Language changes; name and text fields are printed as entered.</div></div>`;
+$('#fLang').addEventListener('change', () => { $('#langHint').style.display = $('#fLang').value !== e.teaching_language ? 'block' : 'none'; });
 FIELDS.forEach(([box, key, label, hint, kind]) => {
   const v = e[key] ?? '';
   const ctl = typeof kind === 'number'
     ? `<textarea class="form-control ro-field dirty" data-key="${key}" rows="${Math.max(kind, String(v).split('\n').length)}">${esc(v)}</textarea>`
     : `<input class="form-control ro-field dirty" data-key="${key}" ${kind === 'number' ? 'type="number" style="max-width:100px"' : ''} value="${esc(v)}">`;
-  $('#' + box).insertAdjacentHTML('beforeend', `<label>${esc(label)}${hint ? ` <span class="hint">${esc(hint)}</span>` : ''}</label><div>${ctl}${src ? diff(src[key], v) : ''}</div>`);
+  $('#' + box).insertAdjacentHTML('beforeend', `<label>${esc(label)}${hint ? ` <span class="hint">${esc(hint)}</span>` : ''}</label><div>${ctl}</div>`);
 });
 $('#fResp').innerHTML = '<option value="">— none —</option>' + Object.values(D.users)
   .map(u => `<option value="${u.id}" ${u === e.responsible ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
 $('#fRemarks').value = e.internal_remarks || '';
 
-if (src) $('#cmpLabel').textContent = `Compare with ${src.term.short}${src.module !== e.module ? ` (${src.module.code})` : ''}`;
-else $('#cmpWrap').style.display = 'none';
 
-/* Preview as printed: labels in the handbook language, defaulting to the description's language */
+/* Preview as printed: labels in the handbook language, defaulting to the teaching language (de → German, en / de_or_en → English) */
 /** Renders the printed module page with labels in `lang` (de / en). */
 function renderPreview(lang) {
   const other = lang === 'de' ? 'en' : 'de';
@@ -661,14 +634,17 @@ function renderPreview(lang) {
   + `<div class="muted mt-2">Labels as in ${lang === 'de' ? 'a German' : 'an English'} handbook. <a href="#" id="pvLang">Show as in ${other === 'de' ? 'a German' : 'an English'} handbook</a></div>`;
   $('#pvLang').onclick = ev => { ev.preventDefault(); renderPreview(other); };
 }
-renderPreview(e.language === 'en' ? 'en' : 'de');
+renderPreview(labelLang(e));
 $('#pdfBtn').onclick = () => exportModulePage(e);
 
 /* Details: created / last changed (no change log, see History doc) */
+const SRC_LABEL = Object.fromEntries(D.editionSources.map(v => [v.key, v.label_en]));
 const others = D.editions.filter(x => x.curriculum_module_id === e.curriculum_module_id).sort((a, b) => b.term.order - a.term.order);
 $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.html?id=${e.module.id}">${esc(e.module.code)}</a> · ${e.module.active ? 'active' : 'inactive'}</dd>
   <dt>Subject</dt><dd>${esc(D.subjectLabel[e.module.subject_area])}</dd>
+  <dt>Source</dt><dd>${esc(SRC_LABEL[e.source] || e.source)}${/^\d/.test(e.source) ? ' <span class="sub">(imported)</span>' : ''}</dd>
   <dt>Copied from</dt><dd>${src ? `<a href="${url(src)}" id="srcLink">${esc(src.term.short)}${src.module !== e.module ? ` · ${esc(src.module.code)}` : ''}</a>` : '<span class="sub">—</span>'}</dd>
+  <dt>Changed since creation</dt><dd>${editionChanged(e) ? 'yes' : 'no'}</dd>
   <dt>Responsible</dt><dd>${e.responsible ? esc(e.responsible.name) : '<span class="sub">none assigned</span>'}</dd>
   <dt>Created</dt><dd>${day(e.created_at)} · ${who(e.createdBy)}</dd>
   <dt>Changed</dt><dd>${day(e.updated_at)} · ${who(e.updatedBy)}</dd>
@@ -681,8 +657,8 @@ function stBtns() {
   $('#stBtns').innerHTML = `<div class="btn-group btn-group-sm">` + ['created', 'checked', 'published'].map(s => `<button class="btn btn-default ${s === status ? 'is-on' : ''}" data-to="${s}" title="${STATUS_HINT[s]}" ${dirty || !can('set_status') ? 'disabled' : ''}>${s}</button>`).join('') + `</div>`
     + (can('set_status') ? '' : '<div class="form-text w-100">Set by the Dean of Studies.</div>');
   $('#stPill').className = 'st ms-2 st-' + status; $('#stPill').textContent = status;
-  $('#stWhere').innerHTML = { created: 'Not in any PDF yet; the draft PDF shows a “not checked yet” line.',
-    checked: 'In the draft PDF; not public yet.', published: 'In the draft and official PDF and on public pages.' }[status];
+  $('#stWhere').innerHTML = { created: 'Only in the All PDF.',
+    checked: 'In the All and Checked PDF; not in the Official PDF.', published: 'In all three PDFs (All, Checked, Official).' }[status];
   $('#stPill').title = STATUS_HINT[status];
   $('#dirtyHint').style.display = dirty ? 'block' : 'none';
 }
@@ -693,7 +669,7 @@ $('#stBtns').addEventListener('click', ev => {
 /** The form's values as ModuleEdition fields. */
 function formFields() {
   const f = Object.fromEntries($$('[data-key]').map(el => [el.dataset.key, el.value]));
-  f.language = $('#l_en').checked ? 'en' : 'de';
+  f.teaching_language = $('#fLang').value;
   f.responsible_user_id = $('#fResp').value ? +$('#fResp').value : null;
   f.internal_remarks = $('#fRemarks').value;
   return f;
@@ -701,9 +677,7 @@ function formFields() {
 function saveForm(msg) { mockSave('module_editions', e.id, formFields()); mockReload(msg); }
 $$('.dirty').forEach(el => el.addEventListener('input', () => { dirty = true; stBtns(); }));
 ['#fResp', '#fRemarks'].forEach(s => $(s).addEventListener('input', () => { dirty = true; stBtns(); }));
-$('#save').onclick = () => { if (dirty && status === 'published') new bootstrap.Modal('#reset').show(); else saveForm('Saved'); };
-$('#resetGo').onclick = () => saveForm('Saved · still published');
-$('#cmp').addEventListener('change', ev => $$('.cmp').forEach(c => c.style.display = ev.target.checked ? 'block' : 'none'));
+$('#save').onclick = () => saveForm('Saved');
 $$('[data-tab]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === a)); $('#tabEdit').style.display = a.dataset.tab === 'edit' ? '' : 'none'; $('#tabPreview').style.display = a.dataset.tab === 'preview' ? '' : 'none'; }));
 /** Rights of the logged-in user on this description (permissions.json: scope, edit_when, denied_actions). */
 function applyEditRights() {
@@ -713,7 +687,7 @@ function applyEditRights() {
   const edit = canEdit(e);
   document.body.classList.toggle('viewer', !edit && PERM.kind !== 'lecturer');
   $$('.ro-field').forEach(el => { el.disabled = !edit; });
-  $('#fRemarks').disabled = !edit;
+  $('#fRemarks').disabled = !edit || !can('edit_internal_remarks');
   $('#fResp').disabled = !edit || !can('change_responsible');
   $('#save').style.display = edit ? '' : 'none';
   if ($('#canDelete')) $('#canDelete').style.display = PERM.kind === 'dean' ? '' : 'none';
