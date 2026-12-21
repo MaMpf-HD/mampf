@@ -19,7 +19,7 @@
 
 * Each status level is a PDF filter ([Export](17-export.md))
 
-| Status | Means | All PDF | Checked PDF | Official PDF, public pages |
+| Status | Means | All PDF | Checked PDF | Official PDF, public pages ⚑ |
 |---|---|---|---|---|
 | ○ `created` | not verified yet | ✓ | – | – |
 | ◐ `checked` | verified, not public | ✓ | ✓ | – |

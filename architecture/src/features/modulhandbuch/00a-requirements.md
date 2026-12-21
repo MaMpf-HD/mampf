@@ -125,9 +125,9 @@
 
 | ID | Prio | Requirement | Source |
 |---|---|---|---|
-| R-PU-1 | MUST | Published handbooks and descriptions readable without login (page, embeddable fragment, JSON) | old |
+| R-PU-1 | MUST ⚑ | If public pages are built ([Public Pages](19-public-pages.md)): published handbooks and descriptions readable without login (page, embeddable fragment, JSON) | old |
 | R-PU-2 | MUST | Unreleased content is never visible without login (old `draft=1` hole closed) | new |
-| R-PU-3 | MUST | Stable URLs by `short_name` and `code`, not database ids | new |
+| R-PU-3 | MUST ⚑ | If public pages are built: stable URLs by `short_name` and `code`, not database ids | new |
 | R-PU-5 | MUST ⚑ | Old script links keep working (redirects); list of external sites still needed ([To Verify](pending-thing-need-to-verify.md) §7) | old |
 | R-PU-6 | WON'T | `l=` and `encoding=` parameters (one text per module, UTF‑8 only) | decision |
 | R-PU-7 | SHOULD ⚑ | Look of the public pages ([To Verify](pending-thing-need-to-verify.md) §9) | – |

@@ -85,7 +85,7 @@ Informatik BSc
 * Holds what is the same in every term: name, `short_name`, language, expiry; set once, not per handbook
 * Links one series' handbooks over the terms: "Prepare a term" copies the newest one ([Cloning](16-cloning.md))
 * One handbook per series and term: unique (`handbook_series_id`, `term_id`) ([Handbooks](04-handbooks.md))
-* Stable public URL: `/modulhandbuch/<short_name>`; the institute website links it once ([Public Pages](19-public-pages.md))
+* ⚑ If public pages are built: stable public URL `/modulhandbuch/<short_name>`; the institute website links it once ([Public Pages](19-public-pages.md))
 * Program page: all its handbooks, one per term ([Base Data flows](11-base-data.md) S4)
 
 ### Behavior
@@ -143,7 +143,7 @@ A verified module code, independent of any term.
 * "Add module" picks a code from a list: no typo modules; inactive ones hidden ([Handbook Building](12-handbook-building.md))
 * Module history: its description in every term ([Base Data flows](11-base-data.md) S2)
    * e.g. MA4 taught in English from WS 2026/27 (mockup default): WS 2026/27 edition `teaching_language: en`, name "Linear Algebra I"; SoSe 2026 edition keeps "Lineare Algebra I"
-* Stable public URL: `/modulhandbuch/module/<code>` ([Public Pages](19-public-pages.md))
+* ⚑ If public pages are built: stable public URL `/modulhandbuch/module/<code>` ([Public Pages](19-public-pages.md))
 
 ### Behavior
 

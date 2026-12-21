@@ -77,7 +77,7 @@
 | Single module PDF, preview | all tabs | ✓ | ✓ own |
 | See who changed a record last | edit forms | ✓ | ✓ own |
 | Import report | new | ✓ | – |
-| Public handbook / module pages (published only) | Output → Html | anyone | anyone |
+| Public handbook / module pages (published only), ⚑ if built ([Public Pages](19-public-pages.md)) | Output → Html | anyone | anyone |
 
 * Outside the handbook (MaMpf admins, technical only):
    * `Term`s: MaMpf's term management

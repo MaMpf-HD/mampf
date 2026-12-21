@@ -56,6 +56,9 @@
 
 ## How to read this chapter
 
+* Audience: developers
+* Old‑system examples and observations are kept on purpose: they are the evidence behind each decision
+
 | If you want to… | Read |
 |---|---|
 | know what must be built | [Requirements](00a-requirements.md) |

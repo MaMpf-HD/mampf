@@ -24,7 +24,7 @@
 
 | Model | Fields | Why |
 |---|---|---|
-| `ModuleEdition` | all four | Lecturer or staff can edit; Course Source depends on it |
+| `ModuleEdition` | all four | Lecturer or staff can edit; the Source / Changed since creation filters depend on it |
 | `Handbook` | all four | Created by cloning or by hand; title page and structure change here |
 | `CurriculumModule` | all four | Subject area, active and info apply to every term |
 | `HandbookSeries` | all four | Expiry and short name (public URLs) affect live handbooks |

@@ -42,7 +42,7 @@
 * New:
    * `subject_area`: enum (3 values, DE / EN labels from the old Fachgebiet table) → a new value needs a developer
    * `cycle`: free text
-   * source: derived
+   * source: Source / Changed filters derived for new records; imported records keep the old Quelle (`legacy_source`)
 * **To do: tell the staff** ([To Verify](pending-thing-need-to-verify.md) §3)
 ```
 

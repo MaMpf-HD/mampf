@@ -3,6 +3,7 @@
 ```admonish warning "⚑ Open: not decided"
 * This page assumes a handbook status ("published handbooks", "newest published term"); the handbook status is not decided and preferred not to have (R-HB-11 in [Requirements](00a-requirements.md#handbooks))
 * No evidence yet that public pages are used: faculty websites only link official PDFs ([To Verify](pending-thing-need-to-verify.md) §7)
+* Copies keep `published`: with a rule like "public with ≥ 1 published description", a freshly prepared term is public at once
 * Options: rule of the old scripts (public with ≥ 1 published description) · module pages only · no public pages in v1
 ```
 

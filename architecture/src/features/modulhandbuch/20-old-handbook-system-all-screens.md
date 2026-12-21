@@ -286,7 +286,7 @@ In the module [Dean of Studies]:
 * Actions: `pdf`, `edit`, `copy`, `delete`, `Neu`.
 * `Ansicht` select ("Ansicht Normal"); other views not visible.
 * `delete` on **every** row, even modules used in handbooks.
-* **Freigabe (release) happens here (?). No release button or field is visible in the PDFs** #TODO: clarify
+* **Freigabe (release) happens here (?). No release button or field is visible in the PDFs** ⚑ (see [Old Handbook System](00b-old-handbook-overview.md#yearly-flow) step 3)
   * Output_Html says: "Die Modul-Daten müssen nach der Erfassung **vom Studiendekan freigegeben** werden." → **Decided: release is the StudDekan's step.**
 
 #### StudDekanin → ModulListe → Edit

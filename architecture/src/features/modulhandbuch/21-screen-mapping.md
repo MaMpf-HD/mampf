@@ -205,7 +205,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 
 ### Import report (Dean only)
 
-Migration is not designed yet; Dean only until then.
+Design: [Migration](23-migration.md).
 
 | Item | Old |
 |---|---|
