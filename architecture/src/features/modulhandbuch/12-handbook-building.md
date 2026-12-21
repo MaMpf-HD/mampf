@@ -8,32 +8,31 @@
 
 **H1. Create a handbook (empty)**
 * Where: Handbooks list → **New handbook** → program (active only) + term → **Start empty**
-* Result: `draft`, language from the program, title "Modulhandbuch <program>"; the editor opens
+* Result: language from the program, title "Modulhandbuch <program>"; the editor opens
 * If a handbook for that pair exists: shown before submit, with a link
 
 **H2. Create a handbook by cloning**
-* New handbook → **Clone from** <earlier term>, or Prepare a term ([Cloning](16-cloning.md))
+* New handbook → **Clone from** <earlier term of the same program>, or Prepare a term ([Cloning](16-cloning.md))
 
 **H3. Delete a handbook**
 * Where: Handbooks list → ⋯ → **Delete**; asks "Deletes 5 sections and 39 entries. Module descriptions stay."
-* Only `draft`; `published` → disabled "Unpublish first."
-* A published handbook stays editable, with a banner "changes are visible immediately"
+* Always allowed, after this confirmation
 
 ### Intro
 
 **H4. Edit the intro**
 * Where: editor → **Intro** block above the first section → ✎ → Source / **Preview**
 * Content: `intro` LaTeX as in the old Latex Element Intro (title page with its date, `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters)
-* Not part of it: `title`, `issue_date` (management fields in the editor header)
-* Start value: cloned → from the source (`issue_date` empty); empty new → template's title page + `\tableofcontents`
+* Not part of it: `title`, `issue_date`, language (fields in the editor header, edited like any other field)
+* Start value: cloned → from the source (`issue_date` too); empty new → template's title page + `\tableofcontents`
 
 ### LaTeX layout
 
-**L2. Pick a layout**
+**LL3. Pick a layout**
 * Where: editor header → `Layout [Standard ▾]` (next to Language), with an **edit** link to master data
 * After a change: "Run Check render to see the result."
 
-**L3. New handbook / cloning**
+**LL4. New handbook / cloning**
 * New handbook: the default layout; clone: the source's layout
 
 ### Sections
@@ -41,6 +40,7 @@
 **H5. Add a section**
 * Where: editor → **+ Section** (at the end, or "insert below" on a section)
 * Fields: `title`, `heading_level` (chapter / section), optional `intro`, `outro`
+* `title`: the field offers suggested texts from an enum in code, in the handbook's language; picking one fills the title, typing is still possible; only the text is saved
 * Without modules: allowed (text only); a chapter is usually a heading for the sections below it ("Wahlbereich")
 
 **H6. Edit / reorder a section**
@@ -59,7 +59,7 @@
 | State in the handbook's term | Shown | Action |
 |------------------------------|-------|--------|
 | `ModuleEdition` exists | "exists · used in BSc 50%" | **Add** → entry links it |
-| Missing, earlier term has one | "last: SoSe 2026" | **Copy from SoSe 2026** / **Empty** → created (status `created`), then the entry |
+| Missing, earlier term has one | "last: SoSe 2026" | **Copy from SoSe 2026** (keeps the source's status) / **Empty** (starts `created`) → created, then the entry |
 | Missing, never had one | "new" | **Add empty** |
 | Already in this handbook | "in Wahlmodule Informatik" | disabled |
 | No such module | — | **Create module "XYZ"** ([Base Data](11-base-data.md) F1b) |
@@ -79,14 +79,14 @@
 ### Check
 
 **H12. Check before export**
-* Toolbar → **Check render**, **Draft PDF** ([Export](17-export.md))
+* Toolbar → **Check render**, **PDF ▾** (All / Checked / Official) ([Export](17-export.md))
 
 ## Screens
 
 * Layout: see the mockups; only notes are kept here
 
 * **S1. Handbooks list**: [mockup](../../mockups/modulhandbuch/handbooks-list.html)
-   * Row click → S2; ⋯ menu: Open, Clone to another term, Draft PDF, Official PDF, Delete
+   * Row click → S2; ⋯ menu: Open, Clone to another term, PDF (All / Checked / Official), Delete
    * Default term: newest term with handbooks
 * **S2. Handbook editor**: [mockup](../../mockups/modulhandbuch/handbook-editor.html)
    * Intro block: the chapters in `intro` as a one-line outline; section numbers continue from them ([LaTeX → Numbering](22-latex.md#numbering-in-the-editor))

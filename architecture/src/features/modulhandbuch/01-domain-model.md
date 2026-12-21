@@ -1,27 +1,19 @@
 # Domain Model
 
-* The big picture: all entities on one page
 * Fields and behavior: in the sub‑chapters
-* Old → new mapping: [Old Handbook System](00b-old-handbook-overview.md#how-a-handbook-is-stored) (entities), [Migration](23-migration.md) (fields)
 
 ## Stable vs. per term
-
-```mermaid
-flowchart LR
-    A1[Handbook Series] --> C[Handbooks];
-    A2[Curriculum Modules] --> B[Module Editions];
-    B --> C;
-    C --> D[Review & Publishing];
-    D --> E[Export / Public pages];
-    C --> F[Cloning];
-    F --> C;
-```
 
 | Stable (term‑independent) | Per term | Old system |
 |---|---|---|
 | `HandbookSeries`: one per program + PO | `Handbook`: one per series and term | Modulhandbuch → (Modulhandbuch, Semester) |
 | `CurriculumModule`: one per code | `ModuleEdition`: one per module and term | Code → Modul |
 
+* **`HandbookSeries` = one study program + one PO** (Prüfungsordnung, examination regulations), over all terms
+   * e.g. "Informatik BSc 100%" (new PO) and "Informatik BSc 100% alt" (old PO): two series
+   * a new PO → a new `HandbookSeries`, never a change to an existing one
+   * old and new PO can run in the same term: two handbooks for one program
+* **`Handbook` = one `HandbookSeries` + one `Term`**, e.g. "Informatik BSc 100% alt, SoSe 2023"
 * Never changes between terms (code, subject area, program name) → stable record
 * Everything else → per‑term record; earlier terms never change
 
@@ -50,26 +42,33 @@ erDiagram
 
 ## Entities
 
+**Data**
+
+| Model | Description | Details |
+|---|---|---|
+| `ModuleHandbook::HandbookSeries` | Stable parent of a series' handbooks, one per program + PO ("Informatik BSc 100%", "… alt"); default language, expire date | [Base Data](02-base-data.md) |
+| `ModuleHandbook::CurriculumModule` | Verified, term‑independent module identity: code, sort key, subject area, internal title, info, active | [Base Data](02-base-data.md) |
+| `Term` (MaMpf) | Semester (e.g., WS 2026/27), reused | [Base Data](02-base-data.md#term-mampf-reused) |
+| `ModuleHandbook::ModuleEdition` | One module in one term: printed name, teaching language, ECTS, text fields, status (created / checked / published) | [Module Editions](03-module-editions.md) |
+| `ModuleHandbook::Handbook` | One series in one term: language, LaTeX intro, management title / issue date | [Handbooks](04-handbooks.md) |
+| `ModuleHandbook::Section` | Ordered, titled group inside one handbook (chapter / section), optional intro / outro; title suggested from a fixed list in code | [Handbooks](04-handbooks.md) |
+| `ModuleHandbook::SectionEntry` | Ordered link (`Section`, `ModuleEdition`); an edition at most once per handbook | [Handbooks](04-handbooks.md) |
+| `ModuleHandbook::LatexLayout` | Reusable LaTeX style (`\documentclass` … `\begin{document}`); one default | [LaTeX](22-latex.md#modulehandbooklatexlayout) |
+
+* All main records carry created / changed (who, when): 4 DB columns, no model, no change log ([History](18-history.md))
+
+**Services & permissions**
+
 | Component | Type | Description | Details |
 |---|---|---|---|
-| `Handbook::HandbookSeries` | ActiveRecord | Stable parent of a program's handbooks, one per program + PO version ("Informatik BSc 100%", "… alt"); default language, expire date | [Base Data](02-base-data.md) |
-| `Handbook::CurriculumModule` | ActiveRecord | Verified, term‑independent module identity: code, sort key, subject area, info, active | [Base Data](02-base-data.md) |
-| `Term` | ActiveRecord (MaMpf) | Semester (e.g., WS 2026/27), reused | [Base Data](02-base-data.md#term-mampf-reused) |
-| `Handbook::ModuleEdition` | ActiveRecord | One module in one term: language, printed name, ECTS, text fields, status (created / checked / published) | [Module Editions](03-module-editions.md) |
-| `Handbook::Handbook` | ActiveRecord | One series in one term: language, LaTeX intro, management title / issue date, status (draft / published) | [Handbooks](04-handbooks.md) |
-| `Handbook::Section` | ActiveRecord | Ordered, titled group inside one handbook (chapter / section), optional intro / outro | [Handbooks](04-handbooks.md) |
-| `Handbook::SectionEntry` | ActiveRecord | Ordered link (`Section`, `ModuleEdition`); an edition at most once per handbook | [Handbooks](04-handbooks.md) |
-| `Handbook::LatexLayout` | ActiveRecord | Reusable LaTeX style (`\documentclass` … `\begin{document}`); one default | [LaTeX](22-latex.md#handbooklatexlayout) |
-| `Handbook::HeadingSuggestion` | ActiveRecord ⚑ | Suggested section headings (DE / EN); maybe not needed | [LaTeX](22-latex.md#headings) |
-| `Handbook::EditionCopier` | Service | Finds or builds the edition for a target term (copies everything incl. status, sets `cloned_from`) | [Module Editions](03-module-editions.md#handbookeditioncopier-service-object) |
-| `Handbook::CloneService` | Service | Copies a handbook into a target term, one transaction; "Prepare a term" runs it per program | [Cloning](16-cloning.md) |
-| `Handbook::Exporter` | Service | Renders a handbook (draft = `checked` + `published`, official = `published` only) or one edition through a template | [Export](17-export.md) |
-| `HandbookAbility` | Ability (CanCanCan) | Permissions per action | [Roles & Permissions](00c-roles-and-permissions.md) |
-| Created / changed | 4 DB columns, no model | `created_at/by`, `updated_at/by`; no change log | [History](18-history.md) |
+| `ModuleHandbook::EditionCopier` | Service | Finds or builds the edition for a target term (copies everything incl. status, sets `cloned_from`) | [Module Editions](03-module-editions.md#modulehandbookeditioncopier-service-object) |
+| `ModuleHandbook::CloneService` | Service | Copies a handbook into a target term, one transaction; "Prepare a term" runs it per program | [Cloning](16-cloning.md) |
+| `ModuleHandbook::Exporter` | Service | Renders a handbook (All, Checked, Official) or one edition through a template; `.tex` and `.typ` source | [Export](17-export.md) |
+| `HandbookAbility` | Ability (CanCanCan) | Permissions per action; no override for MaMpf admins | [Roles & Permissions](00c-roles-and-permissions.md) |
 
 ## Reused from MaMpf
 
-* Loosely coupled on purpose: `Term`, `User`, the role system; nothing else ([Base Data → Not reused](02-base-data.md#not-reused-from-mampf))
+* Loosely coupled on purpose: `Term`, `User`, the role system; nothing else
 
 | MaMpf model | Links to | Via | Purpose |
 |---|---|---|---|

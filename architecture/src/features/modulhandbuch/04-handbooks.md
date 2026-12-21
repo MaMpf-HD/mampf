@@ -10,9 +10,9 @@ A `Handbook` is the ordered list of modules a `HandbookSeries` offers in a `Term
 
 | Model | Old system |
 |-------|------------|
-| `Handbook::Handbook` | (Modulhandbuch, Semester): implicit, plus Latex Elemente (Header / Intro / Footer) |
-| `Handbook::Section` | Gruppierung (Modulhandbuch → GruppierungListe / Edit) |
-| `Handbook::SectionEntry` | Zusammenstellung (Modulhandbuch → ZusammenstellungListe) |
+| `ModuleHandbook::Handbook` | (Modulhandbuch, Semester): implicit, plus Latex Elemente (Header / Intro / Footer) |
+| `ModuleHandbook::Section` | Gruppierung (Modulhandbuch → GruppierungListe / Edit) |
+| `ModuleHandbook::SectionEntry` | Zusammenstellung (Modulhandbuch → ZusammenstellungListe) |
 
 ## Problem
 
@@ -28,7 +28,7 @@ A `Handbook` is the ordered list of modules a `HandbookSeries` offers in a `Term
    * one series per handbook; the old system never combines programs (BSc 100% and BSc 50% are separate)
 * **One language per handbook**, default from `HandbookSeries#default_language`
    * applies to: intro, section titles, field labels
-   * edition text: printed in the edition's language
+   * edition text: printed as typed
 * **Intro**: LaTeX on `Handbook`, taken over as is (old Latex Element Intro)
    * LaTeX style: a reusable `LatexLayout`, picked per handbook
    * module page layout: template
@@ -39,13 +39,7 @@ A `Handbook` is the ordered list of modules a `HandbookSeries` offers in a `Term
    * "in K for X but not for Y" = which entries exist
 * **Order**: `position` on sections and entries (replaces the old `Kurz` prefix "01 …", "02 …")
 
-```admonish tip "Glossary (Handbooks)"
-* **Handbook:** program + term + intro + ordered sections
-* **Section:** titled group inside a handbook, with optional intro / outro
-* **Entry:** one `ModuleEdition` placed in a section at a position
-```
-
-## Handbook::Handbook (ActiveRecord Model)
+## ModuleHandbook::Handbook (ActiveRecord Model)
 **_The Document_**
 
 ```admonish info "What it represents"
@@ -58,15 +52,13 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 
 | Name/Field | Type/Kind | Description |
 |------------|-----------|-------------|
-| `handbook_series_id` | DB column | Foreign key to `Handbook::HandbookSeries` |
+| `handbook_series_id` | DB column | Foreign key to `ModuleHandbook::HandbookSeries` |
 | `term_id` | DB column | Foreign key to MaMpf `Term` |
 | `language` | DB column (Enum) | `de`, `en`; default from the `HandbookSeries` |
 | `title` | DB column | Management only, not printed: lists, editor, public page header (default "Modulhandbuch <program name>") |
-| `issue_date` | DB column, nullable | Management only, not printed: "version as of"; set when publishing (default today) |
-| `latex_layout_id` | DB column | Foreign key to `Handbook::LatexLayout`; default layout for new handbooks, copied by cloning |
+| `issue_date` | DB column, nullable | Management only, not printed: the "Fassung vom" date; set by hand by the Dean, kept by cloning |
+| `latex_layout_id` | DB column | Foreign key to `ModuleHandbook::LatexLayout`; default layout for new handbooks, copied by cloning |
 | `intro` | DB column (LaTeX) | Everything before the first section, as typed: title page (with its own date), `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters (old Latex Element Intro) |
-| `status` | DB column (Enum) | `draft`, `published` |
-| `published_at` | DB column, nullable | Set on publish |
 | `cloned_from_id` | DB column, nullable | Source `Handbook` |
 | `created_by_id`, `updated_by_id` | DB column, nullable | MaMpf `User` who created / last saved it, incl. changes to its sections / entries ([History](18-history.md)) |
 | `sections` | Association | Ordered `Section`s |
@@ -78,20 +70,16 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 * Unique on (`handbook_series_id`, `term_id`)
 * Destroy:
    * destroys its sections and entries, **never** the editions
-   * blocked while `published` → unpublish first
 * Saving a section or entry touches the handbook (`updated_at`, `updated_by_id`); they have no `*_by` columns ([History](18-history.md))
-* Status: independent of edition status
-   * published handbook → visible on public pages
-   * which editions are printed: the export filter ([Export](17-export.md))
+* No handbook status for now (⚑ R-HB-11 in [Requirements](00a-requirements.md#handbooks)); which editions are printed: the export filter ([Export](17-export.md))
 * Cloning ([Cloning](16-cloning.md)):
-   * copies `language`, `title`, `latex_layout_id`, `intro`, all sections and entries as they are (inactive modules included)
-   * resets `issue_date`, `status: :draft`, `published_at`
+   * copies `language`, `title`, `issue_date`, `latex_layout_id`, `intro`, all sections and entries as they are (inactive modules included)
    * sets `cloned_from`
 * New empty handbook: default `intro` from the template (title page, `\tableofcontents`)
 * Studienverlaufspläne: part of `intro` (text + `tabular`)
 * `\label` / `\pageref`: work across `intro` and sections (one `.tex` file)
 
-## Handbook::Section (ActiveRecord Model)
+## ModuleHandbook::Section (ActiveRecord Model)
 **_A Chapter of the Handbook_**
 
 ```admonish info "What it represents"
@@ -105,7 +93,7 @@ A heading in the PDF with its intro text: "Pflichtmodule Informatik", "Wahlmodul
 | Name/Field | Type/Kind | Description |
 |------------|-----------|-------------|
 | `handbook_id` | DB column | Foreign key to the `Handbook` |
-| `title` | DB column, nullable | Heading text, in the `Handbook`'s language; empty = no heading. Picked from a suggestion or typed ([LaTeX → Headings](22-latex.md#headings)) |
+| `title` | DB column, nullable | Heading text, in the `Handbook`'s language; empty = no heading. Suggested from the enum in code, or typed ([LaTeX → Headings](22-latex.md#headings)) |
 | `heading_level` | DB column (Enum) | `chapter`, `section` (old "Überschrift in Tex als") |
 | `intro` | DB column (LaTeX), nullable | Text before the modules (old Latex Intro) |
 | `outro` | DB column (LaTeX), nullable | Text after the modules (old Latex Extro), e.g. `\newpage` |
@@ -132,7 +120,7 @@ A heading in the PDF with its intro text: "Pflichtmodule Informatik", "Wahlmodul
    * the Dean can turn one into its own section (chapter, no entries)
 * Delete with entries: asks first; removes the entries, never the editions (old system: blocked while non‑empty)
 
-## Handbook::SectionEntry (ActiveRecord Model)
+## ModuleHandbook::SectionEntry (ActiveRecord Model)
 **_A Module's Place in a Section_**
 
 ```admonish info "What it represents"
@@ -160,27 +148,15 @@ The placement of one `ModuleEdition` at a position in one `Section`.
 
 * **Add, edition exists**: *IAD* in *Informatik BSc 50%, WS 2026/27*
    * the WS 2026/27 edition exists (added by BSc 100%) → entry points at it
-* **Add, no edition yet**: UI offers "empty" or "copy from previous term" ([EditionCopier](03-module-editions.md#handbookeditioncopier-service-object)), then creates the entry
+* **Add, no edition yet**: UI offers "empty" or "copy from previous term" ([EditionCopier](03-module-editions.md#modulehandbookeditioncopier-service-object)), then creates the entry
 * **Move**: entry changes `section_id` and `position`; the edition is untouched
 
-## ERD
-
-```mermaid
-erDiagram
-  "Handbook::HandbookSeries" ||--o{ "Handbook::Handbook" : "one per term"
-  TERM ||--o{ "Handbook::Handbook" : scopes
-  "Handbook::Handbook" ||--o{ "Handbook::Section" : contains
-  "Handbook::Section" ||--o{ "Handbook::SectionEntry" : orders
-  "Handbook::ModuleEdition" ||--o{ "Handbook::SectionEntry" : "listed via"
-  "Handbook::Handbook" |o--o{ "Handbook::Handbook" : "cloned_from"
-  "Handbook::Section" |o--o{ "Handbook::Section" : "cloned_from"
-```
-
+* Relations of all records: [Domain Model → ERD](01-domain-model.md#erd)
 * Import rules and what is not migrated: [Migration](23-migration.md#handbooks-sections-entries)
 
 ## Database Tables
 
-* `handbook_handbooks` - One per (`HandbookSeries`, `Term`), with intro
-* `handbook_latex_layouts` - Reusable LaTeX styles, one is the default
-* `handbook_sections` - Ordered sections of a `Handbook`
-* `handbook_section_entries` - Ordered (`Section`, `ModuleEdition`) placements
+* `module_handbook_handbooks` - One per (`HandbookSeries`, `Term`), with intro
+* `module_handbook_latex_layouts` - Reusable LaTeX styles, one is the default
+* `module_handbook_sections` - Ordered sections of a `Handbook`
+* `module_handbook_section_entries` - Ordered (`Section`, `ModuleEdition`) placements

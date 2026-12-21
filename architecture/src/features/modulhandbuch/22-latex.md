@@ -13,7 +13,7 @@
 
 | Part | Lives in | Old |
 |---|---|---|
-| Everything before `\begin{document}` | `Handbook::LatexLayout`, picked per handbook | Latex Element Header |
+| Everything before `\begin{document}` | `ModuleHandbook::LatexLayout`, picked per handbook | Latex Element Header |
 | Title page, table of contents, opening chapters (Präambel, Studienverlaufspläne, …) | `Handbook#intro`, LaTeX as is | Latex Element Intro |
 | Chapters / sections with modules | `Section`s: heading generated from `title` + `heading_level`, `intro` / `outro` as is | Gruppierung |
 | Module pages | Template | Modul text fields in the old layout |
@@ -32,7 +32,7 @@
 
 | Old | New | Stored as |
 |---|---|---|
-| Header | `Handbook::LatexLayout`, reusable; each `Handbook` picks one (`latex_layout_id`) | LaTeX |
+| Header | `ModuleHandbook::LatexLayout`, reusable; each `Handbook` picks one (`latex_layout_id`) | LaTeX |
 | Intro (title page, TOC, Präambel, Studienverlaufspläne, opening chapters) | `Handbook#intro`, unchanged | LaTeX |
 | Footer | Template (`\end{document}`) | – |
 | Gruppierung Name DE / EN | `Section#title`, one text in the handbook's language | Plain text |
@@ -53,7 +53,7 @@
 | `latex_layout_id` | The `LatexLayout` printed before `\begin{document}` | Yes |
 | `intro` | Everything between `\begin{document}` and the first `Section`: title page, `\tableofcontents`, opening chapters | Yes, as typed |
 | `title` | Management: lists, editor header, public page header | No |
-| `issue_date` | Management: "version as of", shown in lists; set when publishing (default today), cleared by cloning | No |
+| `issue_date` | Management: the "Fassung vom" date, shown in lists; set by hand, kept by cloning | No |
 
 * **Title and date on the title page are content**: typed in `Handbook#intro`, as in the old system
    * `title` / `issue_date`: only for managing handbooks, not linked to the LaTeX
@@ -61,7 +61,7 @@
    * PO line and facts block: on the title page in `intro`
    * no text after the last module in the old system (DaCS ends with a module page)
 
-### `Handbook::LatexLayout`
+### `ModuleHandbook::LatexLayout`
 
 * A reusable style: everything before `\begin{document}`
 * Staff make one, reuse it; each handbook picks one
@@ -141,7 +141,7 @@
 **Module page** (fixed layout)
 * header box: LV‑Nr., Name, Abbreviation, CP, Duration, Offered, Format, Workload, Availability, Language, Lecturer(s), Examination scheme
 * labelled rows: Learning objectives, Learning content, Requirements for participation, Requirements for credits and final grade, Useful literature
-* labels in the handbook's language, text in the module's language (IT‑Sicherheit 2 / 3: German under English labels)
+* labels in the handbook's language, text as typed (IT‑Sicherheit 2 / 3: German under English labels)
 * empty fields still print their label
 * `- ` lines are lists; line breaks are kept
 
@@ -150,7 +150,6 @@
 * Chapters 1 and 2: pure text; only 3–5 hold modules
 * Sections without modules exist (4.1, 4.3–4.5)
 * Typed section numbers go stale: chapter 4 says "Section 2.3" twice for today's 4.2
-* Hand‑typed tables repeat module data and drift (Table 4.1: "Inverse Probleme" vs. "Inverse Problems"; MKTP6 listed without a module page)
 * No handbook‑level closing text
 
 ### Numbering in the editor
@@ -180,9 +179,7 @@
 * **References**: `\ref{…}` / `\pageref{…}` to a `\label{…}`, never a typed number
    * labels work across `intro` and sections (one `.tex` file; old: `\pageref{Studverlplanoption1}` in a Gruppierung points into the Intro)
    * Check render reports references without a label
-* **Web pages** (public handbook, preview): the same LaTeX converted to HTML (e.g. Pandoc, math with MathJax / KaTeX)
-   * title page and `\tableofcontents` in `intro` are skipped; the page header shows `title` and the program
-   * unknown commands are shown as text; Check render warns
+* **Web pages**: ⚑ not designed; depends on whether public pages are built ([Public Pages](19-public-pages.md))
 
 ### Headings
 
@@ -191,27 +188,27 @@
 | Title page, opening chapters | `Handbook#intro` | As typed |
 | Chapter / section with modules | `Section#title` + `Section#heading_level` | Template writes `\chapter{title}` / `\section{title}` |
 | Third level | `\subsection` in an `intro` | As typed |
-| Labels on a module page (LV‑Nr., Learning objectives, …) | Template, one set per language | Handbook language (single module PDF: module's language) |
+| Labels on a module page (LV‑Nr., Learning objectives, …) | Template, one set per language | Handbook language (single module PDF: from `teaching_language`) |
 
 * **Section titles**: plain text on the `Section`; numbers never stored
-* Frontend offers suggestions; the chosen or typed text is saved in `Section#title`
-   * source: `Handbook::HeadingSuggestion` (`name_de`, `name_en`, `heading_level`)
-   * picking one copies the name in the handbook's language and sets `heading_level`
-   * no link back: editing a suggestion never changes existing handbooks
-
-```admonish warning "⚑ Open: is HeadingSuggestion needed?"
-* Simpler: suggest the distinct `Section#title`s already used in handbooks of the same language
-* No new table, no admin screen; the list fills itself
-* Decide before building
-```
+* **Suggestions from an enum in code** (not a DB column), e.g. `compulsory`, `elective`, `interdisciplinary`, …
+   * each value has a German and an English title (MaMpf i18n `de` / `en`)
+   * the title field offers them in the handbook's language; picking one fills `Section#title`; the Dean can still edit or type any title
+   * `Section` stores **only the text**; no `kind` column (later maybe: [Future Extensions](09-future-extensions.md#section-grouping-by-kind))
+   * a new suggestion = a code change (like `subject_area`)
 
 ### Engine and Source Download
 
 * **Engine**: LaTeX, as before; stored fragments go into the template unchanged, nothing converted for the PDF
-* **Source download** (Handbook editor → Draft PDF ▾ → Source, draft or official filter)
-   * a zip: `MHB_<short_name>_<term>[_draft].tex` plus the template's class / style files; compiles on its own
+* **`.tex` source download** (Handbook editor → PDF ▾ → Source (.tex), filter All / Checked / Official)
+   * a zip: `MHB_<short_name>_<term>[_all|_checked].tex` plus the template's class / style files; compiles on its own
    * it is what the export compiles → a manual fix can be copied back into the right field
    * manual fixes in the file stay outside the system; the next export starts from the stored texts
+* **Typst `.typ` source download** (PDF ▾ → Source (.typ), same filter)
+   * converted from the stored LaTeX (module fields, `Handbook#intro`, `Section` intro / outro), e.g. via Pandoc LaTeX → Typst
+   * page layout: a fixed Typst template; `LatexLayout` has no Typst equivalent
+   * hand‑made title pages / own commands may not convert cleanly → the export lists what could not be converted, never fails silently
+   * staff compile / adjust it themselves; LaTeX stays the engine for the PDFs
 
 ## Template
 
@@ -219,9 +216,33 @@
 
 | Output | Uses |
 |---|---|
-| Handbook (draft / official) | `Handbook#latex_layout`, `Handbook#intro`, per `Section` heading + intro + modules + outro, `\end{document}` |
-| Single module | Default `LatexLayout`, one module page (labels in the module's language) |
+| Handbook (All / Checked / Official) | `Handbook#latex_layout`, `Handbook#intro`, per `Section` heading + intro + modules + outro, `\end{document}` |
+| Single module | Default `LatexLayout`, one module page (labels from `teaching_language`) |
 | New handbook | Default `intro` (title page, `\tableofcontents`) |
+
+**Printed module fields** (as in the DaCS handbook, version 15.07.2026; label EN / DE → field)
+
+| Part | Label | Field |
+|---|---|---|
+| Header box | LV‑Nr. | `lv_number` |
+| | Name | `name` |
+| | Abbreviation / Kürzel | `printed_abbreviation` |
+| | CP / LP | `ects` |
+| | Duration / Dauer | `duration` |
+| | Offered / Angebotsturnus | `cycle` |
+| | Format | `format` |
+| | Workload / Arbeitsaufwand | `workload` |
+| | Availability / Verwendbarkeit | `usability` |
+| | Language / Sprache | `teaching_language` ("Deutsch / German", "Englisch / English", "Deutsch oder Englisch / German or English") |
+| | Lecturer(s) / Lehrende | `lecturers` |
+| | Examination scheme / Prüfungsschema | `exam_scheme` |
+| Rows | Learning objectives / Lernziele | `learning_goals` |
+| | Learning content / Lerninhalte | `topics` |
+| | Requirements for participation / Teilnahmevoraussetzungen | `prerequisites` |
+| | Requirements for the assignment of credits and final grade / Vergabe der LP und Modulendnote | `credit_award` |
+| | Useful literature / Nützliche Literatur | `literature` |
+
+* Not printed: `exam_modalities` (⚑, [Module Editions](03-module-editions.md)), `responsible_user_id`, `internal_remarks`, `status`
 
 * Where to change what:
    * module page layout, label sets: template → a code change, all handbooks

@@ -13,13 +13,7 @@
 * Older terms are imported for reference; checks run on the newest term of each program.
 * Every report line is listed in the import report, so the Dean checks each handbook once.
 
-```admonish warning "Resolve before importing: same module, different text"
-* Legacy data may contain the same Code with **different** text in two programs of one term
-* The new model allows one `ModuleEdition` per (`CurriculumModule`, `Term`)
-* Resolve each case first:
-   * choose one text, or
-   * split into two curriculum modules if genuinely different (e.g. different ECTS for another faculty)
-```
+* **Same module, different text in two programs of one term**: the new model allows one `ModuleEdition` per (`CurriculumModule`, `Term`); the import checks this and reports it if it occurs (most likely it cannot: the old system already stored one text per Modul and Semester)
 
 ## Base data
 
@@ -33,9 +27,15 @@
 | Modulhandbuch `Expire Date` | `expires_on`; `2099-01-01` → empty |
 | Semester | MaMpf `Term`, matched by season + year (`2026/27 WiSe` → `WS 2026`); `Start` / `Ende` dropped |
 
+* **Each Modulhandbuch record → one `HandbookSeries`** (= one program + one PO; [Base Data](02-base-data.md#modulehandbookhandbookseries-activerecord-model))
+* ⚑ **Mathematik BSc 100%**: printed handbooks show two POs (Fassung 14.07.2021 → PO 25.06.2015; Fassung 08.02.2023 → PO 05.10.2022), but the old list has **one** record (#10, `Info` "neue PO vom 05.10.2022", 175 Gruppierungen) and no "alt" record
+   * that it holds both POs is an inference; an old‑PO record may also have been deleted
+   * to check in the old system: are its semesters before 2022 there?
+   * then decide: import as 1 series (as old, reported) or split into 2
+
 * **Every Code is imported**, incl. ~70 empty placeholders (MG*, MH*, …) and `TEST` ("bitte nicht löschen"). Without a description in the newest term they come in inactive.
 * `active` = has a Modul in the newest semester with modules; flagged when `Info` says otherwise ("nicht mehr im MHB").
-* Codes that differ only by case (`IIug_alt` / `IIuG_alt`), contain spaces (`MA6 IPR`) or umlauts (`ISWÖk`) are kept as they are (see [Base Data](02-base-data.md#handbookcurriculummodule-activerecord-model)).
+* **Codes are case‑sensitive and kept exactly as typed**: code `IIuG_alt` has sort key `IIug_alt`; `IBa_100` / `IBa_100_alt` / `IBA_100_neu` use inconsistent capitals; spaces (`MA6 IPR`) and umlauts (`ISWÖk`) stay (see [Base Data](02-base-data.md#modulehandbookcurriculummodule-activerecord-model)).
 
 ```admonish note "Decided: lookup values move from the UI into code"
 * Old: staff edited lookup tables in the UI
@@ -48,19 +48,23 @@
 
 ## Module descriptions
 
-* **One language per description**: take the language whose fields are filled. Both filled → take the one matching `Lehrsprache` (free text, only a tie‑breaker) and report it.
+* **`teaching_language`** from the old free‑text Lehrsprache: Deutsch → `de`; English / Englisch → `en`; German or English / Deutsch oder Englisch → `de_or_en`; anything else or empty → reported, the Dean picks
+* **Content as typed**: per field, copy whichever old box (DE or EN) is filled, unchanged; no translation, no cleaning
+   * both boxes of a field filled → take the box matching `teaching_language` (`de_or_en` → EN), list it in the report
+   * which box is taken is an import rule only, not a stored field
 * `name` from Modulbezeichnung, `lv_number` from LV‑Nr. (as text, line breaks kept), all text fields from the chosen language.
 * `ects` from Leistungspunkte, as typed; values without a leading number are reported (no fix needed).
 * `abbreviation` from `Kürzel`, as typed; the placeholder "info-kürzel" becomes empty.
 * `responsible_user_id` is **new**: match the email in `Dozent (intern)` ("Dr. X (x@iwr.uni-heidelberg.de)") against MaMpf users; no match → empty and reported, the Dean assigns it. The text itself goes to `internal_remarks` together with `Bemerkungen`.
-* `status` from the old status field, once found (see [To Verify](pending-thing-need-to-verify.md) §2).
-* Modul records with Course Source "05 Test" are imported like any other and reported ("old source 05 Test"), so the Dean can delete them.
+* `status` ⚑ from the old status field, once found (old storage unknown, R-MI-4; [To Verify](pending-thing-need-to-verify.md) §2).
+* **Course Source** (Quelle) kept as it is: `legacy_source` = the old value (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent, 04 geändert durch Dozent, 05 Test); not derived, not mapped ([History → Course Source](18-history.md#course-source))
+   * "05 Test" records are imported like any other and reported ("old source 05 Test"), so the Dean can delete them
 
 ## Handbooks, sections, entries
 
 | Old | New |
 |---|---|
-| (Modulhandbuch, Semester) | `Handbook`; `title` = Modulhandbuch `Name`; `issue_date` = Semester `Start` (the date on the old title page stays in `intro`, not read) |
+| (Modulhandbuch, Semester) | `Handbook`; `title` = Modulhandbuch `Name`; `issue_date` left empty, the Dean fills it in by hand (the "Fassung vom" date on the old title page stays in `intro`, not read) |
 | Gruppierung `Name DE` (or EN) | `Section#title` |
 | Gruppierung `Überschrift in Tex als` | `Section#heading_level` |
 | Gruppierung `Kurz DE` number prefix | order → `Section#position` (numbers not kept, not printed) |
@@ -132,11 +136,11 @@ run Check render once; report errors
 
 | Old | Why |
 |---|---|
-| Second language of every field (DE/EN pairs), LV‑Nr. (EN), Leistungspunkte (EN) | One language per `ModuleEdition` |
+| The unused box of each DE/EN pair, LV‑Nr. (EN), Leistungspunkte (EN) | One text per field |
 | Gruppierung `Name EN` / `Kurz EN` | One `title` in the handbook's language |
 | Fachgebiet, Kürzel / Code on Modul | Come from `CurriculumModule` |
 | Course Cycle table (other, SS, WS, WS/SS) | Not used by the Modul form; `cycle` comes from free‑text Turnus |
-| Course Source table (01 Admin … 05 Test) | Derived ([History → Course Source](18-history.md#course-source)) |
+| Course Source table (01 Admin … 05 Test) | Not editable; each description keeps its value in `legacy_source` ([History → Course Source](18-history.md#course-source)) |
 | `prerequisites`, `sugknowledge`, `objective` (JSON) | Obsolete since WS 2015/16 |
 | `sws_vorlesung`, `sws_uebung`, `leistungspunkte_lsf`, `typ_veranstaltung_lsf`, `lsfsort`, LSF‑Sortierung | **Do not implement** until answered whether still needed (LSF replaced by heiCO since SoSe 2024; [To Verify](pending-thing-need-to-verify.md) §3) |
 | Latex Layout list, Latex Element `Info`, Git Export | Same records / visible in the editor / database backups |

@@ -20,7 +20,7 @@
 ## Scope
 
 * master data (study programs, curriculum modules), per-term module descriptions
-* handbook assembly, review & publish, cloning to the next term
+* handbook assembly, review & release, cloning to the next term
 * PDF export, public pages
 * migration of the old data
 * what exactly must be built: [Requirements](00a-requirements.md)
@@ -30,8 +30,9 @@
 * Picture and all entities: [Domain Model](01-domain-model.md)
 
 1. **Base data**: `HandbookSeries`, `CurriculumModule`, MaMpf `Term` ([Base Data](02-base-data.md))
+   * `HandbookSeries` = one study program under one PO (Prüfungsordnung, examination regulations); a new PO → a new series
 2. **Module descriptions** per term: `ModuleEdition` ([Module Editions](03-module-editions.md))
-3. **Handbook** per program and term: `Handbook` → `Section` → `SectionEntry` ([Handbooks](04-handbooks.md))
+3. **Handbook** per series and term: `Handbook` → `Section` → `SectionEntry` ([Handbooks](04-handbooks.md))
 
 ## Design tenets
 
@@ -39,7 +40,6 @@
    * `Term`
    * `User`: login, assigned lecturer, created / changed by
    * role system: a new role `dean_of_studies` ([Roles & Permissions](00c-roles-and-permissions.md))
-   * nothing else: `Course` / `Lecture`, `Subject` / `Program` / `Division` are created freely and not verified ([Base Data → Not reused](02-base-data.md#not-reused-from-mampf))
    * future: link a `ModuleEdition` to a `Lecture` ([Future Extensions](09-future-extensions.md))
 * **Stable vs. per term**, the same pattern twice
    * `HandbookSeries` → `Handbook` per term
@@ -51,7 +51,7 @@
 * **Copies keep lineage**
    * `cloned_from` instead of overwriting history
    * cloning: one transaction, find‑or‑create descriptions
-   * a second clone into the same (program, term) is blocked ([Cloning](16-cloning.md) C6)
+   * a second clone into the same (series, term) is blocked ([Cloning](16-cloning.md) C6)
 * **Export format** is a template choice, not a data concern
 
 ## How to read this chapter

@@ -9,7 +9,7 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
 
 ## Problem
 
-* Name, content, language, lecturer, ECTS change between terms → a description must be per term
+* Name, content, teaching language, lecturer, ECTS change between terms → a description must be per term
 * The same description appears in several `Handbook`s of one term (BSc 100% and BSc 50% both list IAD) → write it once, not per handbook
 * Only released descriptions go into the official handbook; drafts must still be previewable
 
@@ -19,17 +19,20 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
    * programs that need different texts use **separate codes** (IBa_100 / IBa_50, IPK_alt / IPK_neu), as in the old system
    * no per‑program `ModuleEdition`s
 * Handbooks link editions through `SectionEntry`
-* **One language per edition**: name and text fields in that language, printed as is in every handbook
+* **One text per field**, printed as typed in every handbook: no DE + EN pairs, no translation
+* **Teaching language** (`teaching_language`): a separate value, printed as the "Language" row
 * **Printed name** (`name`) lives here, not on `CurriculumModule` ([Base Data](02-base-data.md))
 * **Status** on the edition, shared by every handbook that lists it
-* **`cloned_from_id`**: previous term's edition → "Compare with previous term" (word diff)
+* **`cloned_from_id`**: previous term's edition → Source filter *new* / *copied* ([Descriptions List](15-descriptions-list.md))
 
-````admonish note "Why one language"
+````admonish note "Why one text per field"
 * Old system: a DE and an EN box for every field, but almost always only one is filled (e.g., IMS: EN only)
-* The printed DaCS handbook has German modules inside an English handbook
+* Real handbooks have one language each
+* DaCS (an English program): its handbook still lists German modules with German text (IT‑Sicherheit 2 / 3: "Language: Deutsch" under English labels)
+* The printed language is not always one language: IMS is taught "German or English" → `teaching_language` has three values
 ````
 
-## Handbook::ModuleEdition (ActiveRecord Model)
+## ModuleHandbook::ModuleEdition (ActiveRecord Model)
 
 ````admonish info "What it represents"
 The description of one `CurriculumModule` in one `Term`, as it appears in every `Handbook` of that term that lists it.
@@ -41,18 +44,19 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 
 | Name/Field | Type/Kind | Description |
 |------------|-----------|-------------|
-| `curriculum_module_id` | DB column | Foreign key to `Handbook::CurriculumModule` |
+| `curriculum_module_id` | DB column | Foreign key to `ModuleHandbook::CurriculumModule` |
 | `term_id` | DB column | Foreign key to MaMpf `Term` |
-| `language` | DB column (Enum) | `de`, `en`; language of teaching and of the text |
+| `teaching_language` | DB column (Enum) | `de`, `en`, `de_or_en`; printed as "Language" in the handbook's language ("Deutsch / German", "Englisch / English", "Deutsch oder Englisch / German or English"); a new value = a code change |
 | `name` | DB column | Printed name (old Modulbezeichnung) |
 | `abbreviation` | DB column, nullable | Old `Kürzel` (free text); usually the code (`IMS`), sometimes more (`IITS2, ITSec2`) |
 | `lv_number` | DB column (text), nullable | LV-Nr., free text, one number per line (`L 1100222032` / `E 1100222033`, `V …` / `Ü …`); placeholders like `110024XXXX` allowed |
 | `ects` | DB column (string), nullable | Old `Leistungspunkte`, free text as typed: `4`, `3 ÜK`, `1 ÜK pro 30 h`, empty |
 | text fields | DB columns (LaTeX) | See below |
 | `responsible_user_id` | DB column, nullable | MaMpf `User`; owner of the description ([Roles & Permissions](00c-roles-and-permissions.md)). **Exactly one** (or none), as the old `Dozent (intern)`. The printed lecturers (`lecturers`) are free text and may name several |
-| `internal_remarks` | DB column | Old `Dozent (intern)` + `Bemerkungen`; never exported |
+| `internal_remarks` | DB column | Internal notes; never exported. Edited by the Dean only |
 | `status` | DB column (Enum) | `created`, `checked`, `published` |
 | `cloned_from_id` | DB column, nullable | Previous term's `ModuleEdition` this was copied from |
+| `legacy_source` | DB column, nullable | Imported descriptions only: the old Course Source (Quelle) as it was; never changed ([Migration](23-migration.md#module-descriptions)) |
 | `created_by_id` | DB column, nullable | MaMpf `User` who created it (also by cloning); old `Erstellt` |
 | `updated_by_id` | DB column, nullable | MaMpf `User` who saved last; not set by cloning ([History](18-history.md)) |
 | `section_entries` | Association | Where this `ModuleEdition` is listed |
@@ -75,13 +79,16 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 | `prerequisites` | Voraussetzungen |
 | `usability` | Verwendbarkeit |
 | `exam_scheme` | Prüfungsschema |
-| `exam_modalities` | Prüfungsmodalitäten |
+| `exam_modalities` | Prüfungsmodalitäten ⚑ stored, not printed (see below) |
 | `credit_award` | Vergabe der LP |
 | `literature` | Literatur |
 
 * Export order and labels: as the old single‑module PDF
    * LV‑Nr., Name, Kürzel (= `printed_abbreviation`), LP (= `ects` as typed), Dauer, Angebotsturnus, Format, Arbeitsaufwand, Verwendbarkeit, Sprache, Lehrende, Prüfungsschema, Lernziele, Lerninhalte, Teilnahmevoraussetzungen, Vergabe der LP und Modulendnote, Nützliche Literatur
-* Labels: in the handbook's language; values: in the edition's language
+* Labels: in the handbook's language; values: as typed
+* ⚑ `exam_modalities`: in the old Modul form (filled e.g. for IMS), but **not printed** in the old single‑module PDF (IACO) nor the printed handbook
+   * the exam form reaches the reader through `credit_award` ("a graded oral examination"); `exam_scheme` is only a count ("1+1")
+   * decided for now: keep the field, migrate its data as it is; whether it is printed is not considered now
 
 ```admonish example "Seen in the real handbook *Informatik MSc DaCS, version 15.07.2026*"
 * English handbook with German descriptions (IT-Sicherheit 2/3, Projektseminar): labels English, values German ("Language: Deutsch")
@@ -94,22 +101,11 @@ The page "IAD Algorithmen und Datenstrukturen" in the WS 2026/27 handbooks, shar
 
 ### Status Lifecycle
 
-````mermaid
-stateDiagram-v2
-    [*] --> created: new
-    created --> checked
-    created --> published
-    checked --> published
-    checked --> created
-    published --> checked
-    published --> created
-````
-
-* Start: new editions `created`; copies keep the source's status ([EditionCopier](#handbookeditioncopier-service-object))
+* Any value can be set directly
+* Start: new editions `created`; copies keep the source's status ([EditionCopier](#modulehandbookeditioncopier-service-object))
 * Manual flag: nothing changes it automatically; saving keeps it
-   * the save names every affected `Handbook`
 * Who: Dean of Studies only (all three values); the assigned lecturer only edits the text ([Roles & Permissions](00c-roles-and-permissions.md))
-* Export: draft = `checked` + `published`; official = `published` only ([What each status does](14-review-and-publish.md#what-each-status-does))
+* Export: each status level is a filter: All, Checked (`checked` + `published`), Official (`published` only) ([What each status does](14-review-and-publish.md#what-each-status-does))
 
 ### Behavior
 
@@ -121,7 +117,7 @@ stateDiagram-v2
 * Destroy: blocked while any `SectionEntry` references it
    * in no handbook → "Not in any handbook" in the list, deletable there
 
-## Handbook::EditionCopier (Service Object)
+## ModuleHandbook::EditionCopier (Service Object)
 
 ```admonish info "What it represents"
 Finds or builds the `ModuleEdition` for a **target term** from a **source `ModuleEdition`**.
@@ -135,19 +131,15 @@ Finds or builds the `ModuleEdition` for a **target term** from a **source `Modul
 ### Behavior
 
 * Existing edition for (`CurriculumModule`, `Term`): returned untouched, whatever its status; never a second one
-* New copy: everything as it is, only the term changes
-   * `language`, `name`, `abbreviation`, `lv_number`, `ects`, all text fields, `responsible_user_id`, `internal_remarks`, **`status`**
-   * sets `cloned_from: source`
-   * inactive curriculum modules are copied too ([Cloning](16-cloning.md))
-
-```admonish warning "Race condition"
-* Two admins clone into the same term at once → both see "missing", both insert
-* The unique index rejects the second insert
-* `EditionCopier` rescues `ActiveRecord::RecordNotUnique` and returns the existing edition as reused
-```
+* New copy: everything as it is (incl. `status`); only these differ from the source:
+   * `term`: the target term
+   * `cloned_from`: the source
+   * `created_by_id`: the user who ran it; `updated_by_id`: empty
+   * timestamps: new
+* ⚠ Keep in mind: race condition on clone / find‑or‑create (unique index on (`curriculum_module_id`, `term_id`))
 
 * Import rules and what is not migrated: [Migration](23-migration.md#module-descriptions)
 
 ## Database Tables
 
-* `handbook_module_editions` - Per‑term module descriptions with status and lineage
+* `module_handbook_module_editions` - Per‑term module descriptions with status and lineage

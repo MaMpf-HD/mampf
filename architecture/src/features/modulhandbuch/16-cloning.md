@@ -1,13 +1,13 @@
 # Flows & Screens: Cloning
 
-* Copy handbooks into another term
+* Copy handbooks into another term, always within the same series (program + PO); never across programs
 * Who may do it: [Roles & Permissions](00c-roles-and-permissions.md)
 
 ```admonish note "Decided: a clone copies everything as it is; only the term changes"
 * Copied unchanged: sections, entries, descriptions, **incl. inactive modules** and `internal_remarks`
 * Description `status`: **kept**; `cloned_from`: set
-* New handbook: `draft`, `issue_date` cleared
-* Clean-up (inactive modules, code swaps like ILat → MLat): a separate support function afterwards (C8), never part of the copy
+* `issue_date`: kept; the Dean updates it by hand
+* Clean-up (inactive modules, code swaps like ILat → MLat): done by staff afterwards, helped by a read‑only list (C8), never part of the copy
 ```
 
 ## Flows
@@ -25,31 +25,31 @@
 * Programs with a handbook in the target term: greyed, "exists" (link), not tickable
 * Source term selectable → bridges a skipped term (e.g. WS 2025/26 → WS 2026/27)
 
-**C3. Clone one handbook**
-* Handbooks list → row ⋯ → **Clone to another term** (S4) → target term → **Clone** → opens the new handbook
-
-**C4. New handbook by cloning**
-* New handbook → program + term → **Clone from** → any earlier handbook of that program, or of another program for a new PO ([Base Data](11-base-data.md) P4)
+**C3. Clone one handbook into another term**
+* Two entry points:
+   * Handbooks list → row ⋯ → **Clone to another term** (S4) → target term → **Clone**
+   * New handbook → program + term → **Clone from** → an earlier handbook of the same program
+* Result: opens the new handbook
 
 **C5. Target term missing**
-* The picker shows only existing MaMpf terms; hint "Term not listed? Create it in term management." (link)
+* The picker shows only existing MaMpf terms; hint "Term not listed? Ask a MaMpf admin to create it."
 
 **C6. Duplicate is blocked**
-* At most one handbook per (program, term); cloning into a taken pair is **blocked as an action**, not silently skipped
+* At most one handbook per (series, term); cloning into a taken pair is **blocked as an action**, not silently skipped
    * Prepare a term: taken programs greyed (C2); all taken → **Prepare** disabled: "All programs already have a handbook in WS 2026/27."
-   * C3 / C4: a taken target term is disabled in the picker, "exists" with a link
+   * C3: a taken target term is disabled in the picker, "exists" with a link
 * Last guard: unique index on (`handbook_series_id`, `term_id`); a parallel request fails with "exists"
 
 **C7. After cloning**
-* Intro: copied; update the date on its title page (`issue_date` is set when publishing)
+* Intro: copied; update the date on its title page and `issue_date` by hand
 * Update what changed this term (add / remove modules, edit descriptions)
 
-**C8. Check the new term** (support function)
+**C8. Check the new term** (read‑only list)
 * Where: Handbooks list → **Check WS 2026/27** (also on the clone result)
 * Lists per new handbook: entries whose module is **inactive** (e.g. ILat, IAML), entries with an empty description
-* Per row: **Remove from handbook** or **Swap for…** another module
-   * swap ILat → MLat: removes the ILat entry, adds MLat at the same position, find‑or‑create its description
-* Nothing changes without a click; read‑only, can run any time
+* Each row links to the entry in the handbook editor; the Dean fixes it with the normal flows ([Handbook Building](12-handbook-building.md) H8 Add, H9 Move, H10 Remove)
+   * code changes like ILat → MLat: done by staff
+* Changes nothing; can run any time
 
 ## Screens
 

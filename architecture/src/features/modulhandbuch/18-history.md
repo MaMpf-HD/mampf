@@ -25,12 +25,11 @@
 | Model | Fields | Why |
 |---|---|---|
 | `ModuleEdition` | all four | Lecturer or staff can edit; Course Source depends on it |
-| `Handbook` | all four | Created by cloning or by hand; title page, publish and structure change here |
-| `CurriculumModule` | all four | A rename changes every term that uses it |
+| `Handbook` | all four | Created by cloning or by hand; title page and structure change here |
+| `CurriculumModule` | all four | Subject area, active and info apply to every term |
 | `HandbookSeries` | all four | Expiry and short name (public URLs) affect live handbooks |
 | `LatexLayout` | all four | One edit changes the PDF of every handbook using it |
 | `Section`, `SectionEntry` | `created_at`, `updated_at`; a save also sets `updated_at` / `updated_by_id` of the `Handbook` | Edited only inside the handbook editor: "last changed" belongs to the handbook |
-| `HeadingSuggestion` | `created_at`, `updated_at` | Only offers titles; never changes an existing handbook |
 
 * Set by: the app, from the logged‑in user on save
 * Cloning and import: `created_by_id` = the user who ran them; `updated_by_id` empty
@@ -40,23 +39,17 @@
 * Old `History` zone: no counterpart; no history or audit panel
 * Detail / edit pages: one line "Created <date> · <name>, last changed <date> · <name>"
 * Lists: may show **Last changed** (date, name)
-   * descriptions: "copied" if unchanged since cloning, "imported" after migration
-* "What changed this term?": **Compare with <previous term>** ([D4](13-description-editing.md))
-   * word diff against `cloned_from`
-   * no stored history needed: each term has its own `ModuleEdition`
+   * descriptions: Source *new* / *copied*, Changed *yes* / *no*; imported records show their old Quelle ([Descriptions List](15-descriptions-list.md) L3)
+* "What changed this term?": filter Changed since creation; no stored history needed, each term has its own `ModuleEdition`
 
 ## Course Source
 
-* Old Quelle: derived from the four fields and `cloned_from`
-
-| Old Quelle | Derived |
-|---|---|
-| 02 Semester‑Copy | `cloned_from` set and `updated_at == created_at` (not edited since cloning) |
-| 03 / 04 durch Dozent | `updated_by_id == responsible_user_id` |
-| 01 Admin | otherwise |
-| 05 Test | Not derived. Such Module are migrated like any other and listed in the import report ("old source 05 Test"), so the Dean can delete them |
-
-* Descriptions list: filter by Course Source (e.g., "changed by lecturer")
+* Old Quelle mixed two questions: where a Modul came from (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent) and whether it was changed since (04 geändert durch Dozent)
+* New: two filters, from `cloned_from` and the timestamps ([Descriptions List](15-descriptions-list.md) L3)
+   * **Source**: *new* · *copied*
+   * **Changed since creation**: *yes* · *no*
+* "Created by lecturer" no longer exists for new records (lecturers only edit; [Roles & Permissions](00c-roles-and-permissions.md))
+* Imported descriptions keep their old Quelle as it was (`legacy_source`, 01 Admin … 05 Test): shown and filterable, not derived, not mapped
 
 ## Migration
 

@@ -115,8 +115,9 @@ Same data as `StudDekanin` → `ModulListe`, over all semesters.
 * List of all module codes (369). 
 * Columns: Kurz, Name, Fachgebiet, Info, tst_change.
   * Info is free text: what the module is, from which semester it is in / out of the MHB, renames, sometimes the lecturer ("Ivan Titov, ab SoSe 2026 im MHB").
+  * Info is also where code changes were recorded: IOPWR → IOPSC = a new code + a note in both `Info`s, no link between the records.
   * **Name is the code, not a title.** Kurz and Name are almost always equal; where they differ, Kurz is the sortable form and Name the printed code (`MB01` / `MB1`, `ME09` / `ME9`, `MG01` / `MG1`). The module title only appears in Info.
-  * Data quality seen in the list: codes without Fachgebiet (`select ...`: ITA, SCAP, SCASP, SCMa, SCS, TEST), codes differing only by case (`IIug_alt` / `IIuG_alt`, `IBa_100_neu` / `IBA_100_neu`), an umlaut (`ISWÖk`), many placeholder codes without Info (MG01–MG39, MH01–MH31, MC1–4, …), a `TEST` code ("bitte nicht löschen"), codes with spaces (`MA6 IPR`, `MScTI INTROHPC`).
+  * Data quality seen in the list: codes without Fachgebiet (`select ...`: ITA, SCAP, SCASP, SCMa, SCS, TEST), inconsistent capitals (one record #86 with Kurz `IIug_alt`, Name `IIuG_alt`; three codes `IBa_100` #24, `IBa_100_alt` #25, `IBA_100_neu` #26), an umlaut (`ISWÖk`), many placeholder codes without Info (MG01–MG39, MH01–MH31, MC1–4, …), a `TEST` code ("bitte nicht löschen"), codes with spaces (`MA6 IPR`, `MScTI INTROHPC`), copy‑paste errors in Info (`IBa_50`: "im 100% Informatik Bachelor").
 * `edit` opens Code_Edit. `copy` creates a new Code from this one. `delete` only for unused Codes.
 
 #### Course → Code → Edit
@@ -182,6 +183,31 @@ The per-semester screens (Gruppierung, Zusammenstellung, Latex) have a header se
 * **Not tied to a semester**.
 * `Expire` = `2099-01-01` means "no end"; old POs have real dates (2024-01-01 … 2026-01-01).
 * Info holds the PO date ("nach der neuen PO vom 05.10.2022, gültig ab WiSe 2021/22").
+* All 16 records (PO from `Info`):
+
+| # | Name | L | PO (from `Info`) | Expire | [n] |
+|---|---|---|---|---|---|
+| 1 | Informatik BSc 100% | DE | new PO (last change 05.10.2022), from WiSe 2021/22 | 2099‑01‑01 | 64 |
+| 2 | Informatik BSc 100% alt | DE | old PO 26.03.2015 | 2026‑01‑01 | 152 |
+| 3 | Informatik BSc 50% | DE | new PO (last change 05.10.2022), from WiSe 2021/22 | 2099‑01‑01 | 48 |
+| 4 | Informatik BSc 50% alt | DE | old PO 26.03.2015 | 2026‑01‑01 | 92 |
+| 5 | Informatik BSc (alt PO 3.7.2012) | DE | old PO 3.7.2012 | 2024‑01‑01 | 83 |
+| 6 | Informatik Lehramt | DE | – (Info empty) | 2025‑01‑01 | 57 |
+| 7 | Informatik MSc AI alt | DE | old PO 22.07.2010 (last change 07.02.2013) | 2026‑01‑01 | 144 |
+| 8 | Informatik MSc Data and Computer Science | EN | from WiSe 2021/22, PO change 29.09.2021, last change 05.10.2022 | 2099‑01‑01 | 66 |
+| 9 | Mathematik MSc (alt) | DE | – (Info empty) | 2024‑01‑01 | 1 |
+| 10 | Mathematik BSc 100% | DE | new PO 05.10.2022 | 2099‑01‑01 | 175 |
+| 11 | Mathematik BSc 50% | DE | new PO 05.10.2022 | 2099‑01‑01 | 96 |
+| 12 | Mathematik Lehramt | DE | – (Info empty) | 2024‑01‑01 | 39 |
+| 13 | Mathematik MSc | DE | new PO 05.10.2022 | 2099‑01‑01 | 145 |
+| 14 | Mathematik MSc Machine Learning and Data Science | EN | from WiSe 2024/25 | 2099‑01‑01 | 22 |
+| 15 | SciComp MSc | EN | PO 05.10.2022 | 2099‑01‑01 | 40 |
+| 16 | SciComp MSc old | EN | old PO 22.04.2013 | 2026‑01‑01 | 105 |
+
+* Observations
+  * one record per program + PO: Informatik BSc 100% has three (PO 2012, PO 2015 "alt", new PO)
+  * Mathematik BSc 100%: **one** record, no "alt" record, although printed handbooks show two POs (2015 → 2022) ⚑
+  * Lehramt records and Mathematik MSc (alt): expired without a successor record
 
 #### Modulhandbuch → ModulhandbuchListe → Edit
 * Form: `Name`*, `Kurz`*, `Expire Date`, `Default Sprache`, `Info`, `History`.
@@ -201,6 +227,12 @@ The per-semester screens (Gruppierung, Zusammenstellung, Latex) have a header se
   * `Vorsemester Gruppierung`* (the same Gruppierung in the previous semester),
   * `Überschrift in Tex als` (e.g. Section), `Latex Intro`, `Latex Extro`, `Info`, `History`.
 * Latex Intro / Extro = LaTeX printed before / after the modules of this Gruppierung (e.g. intro text, `\newpage`).
+* Example [1537], *01 Pflichtmodule Informatik*:
+  * `Latex Intro`: "Nachfolgend sind die Pflichtmodule … auf Seite \pageref{Studverlplanoption1}." (label is in the Intro Latex Element)
+  * `Latex Extro`: `\newpage`
+  * `Info`: explains what the hidden LaTeX does
+  * Order: number prefix in `Kurz DE`, with gaps (01, 02, 03, 06, 07)
+  * `Name EN` / `Kurz EN`: mostly empty
 
 #### Modulhandbuch → ModulhandbuchZusammenstellungListe
 * Path: main → Modulhandbuch → ModulhandbuchZusammenstellungListe
@@ -224,7 +256,7 @@ The per-semester screens (Gruppierung, Zusammenstellung, Latex) have a header se
 
 #### Modulhandbuch → LatexLayoutListe (→ Edit)
 * Path: main → Modulhandbuch → LatexLayoutListe
-* In the PDFs: identical to LatexElementeListe (same records, same Edit form). (?) separate menu entry for the same data, or a different element type that is empty here.
+* In the PDFs: identical to LatexElementeListe (same records, same Edit form): a second menu entry for the same data.
 
 #### PDF generation of the whole handbook (?)
 * See [How the PDF is built](00b-old-handbook-overview.md#how-the-pdf-is-built).
@@ -266,6 +298,7 @@ In the module [Dean of Studies]:
   - **No status / Freigabe field and no `History` field** in this form.
   - `Kürzel / Code` (select of Codes) and `Kürzel` (free text) are two separate fields; `Dauer` has no "(DE)" label.
   - Example IMS SoSe 2026: almost only the EN fields are filled; created by one person, changed by another.
+  - `Prüfungsmodalitäten` is filled (IMS) but **not printed**: the single‑module PDF (IACO) has no such row.
 
 #### StudDekanin → LSF-SortierungListe (→ Edit)
 * Path: main → StudDekanin → LSF-SortierungListe
@@ -306,6 +339,7 @@ In the PDFs the list shows descriptions that already exist in the semester (crea
 * PDF of one module. 
 * Layout: title, table with LV-Nr., Name, Kürzel, LP, Dauer, Angebotsturnus, Format, Arbeitsaufwand, Verwendbarkeit, Sprache, Lehrende, Prüfungsschema, then Lernziele, Lerninhalte, Teilnahmevoraussetzungen, Vergabe der LP und Modulendnote, Nützliche Literatur.
 * Same layout as one module page in the handbook.
+* No `Prüfungsmodalitäten` row (the form has the field).
 
 ---
 
@@ -373,3 +407,4 @@ Abfragen is a feature of the generic Portfolio framework, not of the handbook, a
 #### Abfragen → Liste
 * List of stored queries: id, Go, Kurz, Name, Modul, Login, `new`. 
 * Empty.
+* Its Excel export was the only export of the old system; the lists themselves have none (background for the new CSV export, R-DE-13).

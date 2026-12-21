@@ -13,17 +13,19 @@
 | **Role** `dean_of_studies` | new boolean flag on MaMpf `User`, like `admin` / `deans_office`; set by a MaMpf admin in Support → Users | StudDekanin, Course, Modulhandbuch, Output | Studiendekan/in (Dean of Studies) and the staff working for them |
 | **Assignment** (no role) | `module_edition.responsible_user_id == current_user.id` | Dozent | Any logged‑in user assigned to a description, usually its lecturer |
 | Public (no check) | no login | Output → Html (scripts) | Anyone; published content only |
+| MaMpf admin (no handbook right) | existing `admin` flag | – | Technical only: sets the `dean_of_studies` flag, manages `Term`s |
 
 * **`dean_of_studies`**: the only role
    * runs everything: base data, descriptions, handbooks, release, term preparation, export
+   * **release right** (set / remove `published`, old Freigabe): part of this role; named separately because other docs refer to it
+   * assigns the lecturer of a description: any MaMpf user, the Dean included
 * **"Lecturer" is not a role**
    * nobody grants it, nothing stores it: the user assigned to one description
    * per description: the same user can be assigned to IAD and not to IPK
    * may: edit the text of that description, only while not `published`
-   * may not: create, delete, set status
-* **MaMpf's role system**
-   * roles = boolean flags on `users`, checked by a CanCanCan ability
-   * the handbook adds one flag and `HandbookAbility`; MaMpf admins keep their usual override
+   * may not: create, delete, set status, edit internal remarks (read‑only)
+* **MaMpf's role system**: suggested implementation with a `HandbookAbility`
+* **MaMpf admins**: no handbook rights, no override of the Dean; content is the Dean's alone
    * existing `deans_office` flag (Dekanat: read‑only overview of all lectures of a term): a different group, not reused (⚑ [To Verify](pending-thing-need-to-verify.md#1-roles))
 * **Scope**: faculty‑wide
    * limiting to a subject area or program later needs a scope table; nothing blocks that
@@ -65,20 +67,21 @@
 | Create a `ModuleEdition` (old Modul `Neu`, incl. find‑or‑create) | Course, StudDekanin, Dozent | ✓ | – |
 | Assign a lecturer (`responsible_user_id`) | none (new) | ✓ | – |
 | Edit `ModuleEdition` text | Course, StudDekanin, Dozent | ✓ all | ✓ if not `published` |
+| Edit internal remarks (old `Dozent (intern)`, `Bemerkungen`) | Course, StudDekanin, Dozent | ✓ | – (read‑only) |
 | Set status `created` / `checked` | none visible | ✓ | – |
-| Set / remove `published` (Freigabe, "release right") | StudDekanin | ✓ | – |
-| Delete a `ModuleEdition` (only when in no handbook) | Course, StudDekanin, Dozent | ✓ | – |
+| Set / remove `published` (Freigabe, release right) | StudDekanin | ✓ | – |
+| Delete a `ModuleEdition` (only when in no handbook, one at a time) | Course, StudDekanin, Dozent | ✓ | – |
 | Descriptions list | Course, StudDekanin, Dozent | ✓ all | "My descriptions" only |
-| Draft PDF, official PDF, check render of a handbook | Modulhandbuch | ✓ | – |
-| Publish / unpublish a `Handbook` | none (new) | ✓ | – |
+| CSV of the descriptions list | Abfragen (Excel export) | ✓ | ✓ own rows |
+| Handbook PDFs (All, Checked, Official), source download (`.tex`, `.typ`), check render | Modulhandbuch, Output | ✓ | – |
 | Single module PDF, preview | all tabs | ✓ | ✓ own |
 | See who changed a record last | edit forms | ✓ | ✓ own |
 | Import report | new | ✓ | – |
 | Public handbook / module pages (published only) | Output → Html | anyone | anyone |
 
-* Outside the handbook:
-   * `Term`s: MaMpf's term management, by MaMpf admins (the Dean is one)
-   * role flag: set by a MaMpf admin in Support → Users
+* Outside the handbook (MaMpf admins, technical only):
+   * `Term`s: MaMpf's term management
+   * role flag: Support → Users
 
 ## Changes against the old system
 
@@ -86,9 +89,9 @@
 |---|---|---|
 | Lecturer: listed descriptions | Dozent list showed **all** Module of the semester, `pdf` on every row | only their own; others via the public page if published |
 | Lecturer: editable rows | `edit` only on some rows, which look like **not released yet** (SoSe 2026: IAML, IFML, MD1, MLC*, MLS*, MM*, SC* …) | assigned **and** not `published` |
-| Lecturer: fields | all fields of the Modul form | all fields incl. remarks; responsible and status read‑only |
-| Lecturer: sees handbooks | no | names + status of the handbooks using their description; cannot open a handbook or its draft PDF |
-| Lecturer: `Neu`, `copy`, `delete` | yes (Course Source "03 erstellt durch Dozent" exists) | no; the Dean creates every description (or cloning does) and assigns it. Creating may come later ([Future Extensions](09-future-extensions.md)) |
+| Lecturer: fields | all fields of the Modul form | all fields except internal remarks; responsible, status and internal remarks read‑only |
+| Lecturer: sees handbooks | no | names of the handbooks using their description; cannot open a handbook or its PDFs |
+| Lecturer: `Neu`, `copy`, `delete` | yes (Course Source "03 erstellt durch Dozent" exists) | no; the Dean creates every description (or cloning does) and assigns it |
 | Responsible per description | free text `Dozent (intern)` | exactly one user (`responsible_user_id`), set by the Dean, copied by cloning |
 | Dean: delete a used description | StudDekanin: `delete` on every row | only when in no handbook |
 | Dean: set status / Freigabe | StudDekanin (per Info text), no button visible | status control, bulk *Set status* |
