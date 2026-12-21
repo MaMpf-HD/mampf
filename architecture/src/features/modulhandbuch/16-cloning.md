@@ -3,7 +3,7 @@
 * Copy handbooks into another term, always within the same series (program + PO); never across programs
 * Who may do it: [Roles & Permissions](00c-roles-and-permissions.md)
 
-```admonish note "Decided: a clone copies everything as it is; only the term changes"
+```admonish decision "A clone copies everything as it is; only the term changes"
 * Copied unchanged: sections, entries, descriptions, **incl. inactive modules** and `internal_remarks`
 * Description `status`: **kept**; `cloned_from`: set
 * `issue_date`: kept; the Dean updates it by hand

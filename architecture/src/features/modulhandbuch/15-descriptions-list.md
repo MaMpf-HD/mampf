@@ -33,14 +33,18 @@
 
 **L7. Clean up**
 * Filter **In handbooks: none** → descriptions no handbook lists anymore (e.g. ILat WS 2026/27)
-* Row ⋯ → **Delete**, one at a time; asks first
+* Row ⋯ → **Delete**; asks first
 * Rows in a handbook: no Delete
+
+```admonish decision "One at a time"
+No bulk delete: the bulk bar only sets the status ([Requirements](00a-requirements.md#module-descriptions) R-DE-14)
+```
 
 **L8. Open and step**
 * Row click → edit page with ‹ n of N › over the current list
 
 **L9. New description**
-* Where: list → **New description** → module + term → **Empty** / **Copy from <earlier term>**
+* Where: list → **New description** → module + term → **Empty** / **Copy from \<earlier term>**
    * Copy keeps the source's status; Empty starts `created`
 * Result: the edit page opens; in no handbook until added ([Handbook Building](12-handbook-building.md) H8)
 

@@ -1,0 +1,60 @@
+:root {
+  --md-admonition-icon--admonish-old: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 8v4l2 2'/><path d='M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'/></svg>");
+}
+
+:is(.admonition):is(.admonish-old) {
+  border-color: #e24b4a;
+}
+
+:is(.admonish-old) > :is(.admonition-title, summary.admonition-title) {
+  background-color: rgba(226, 75, 74, 0.1);
+}
+:is(.admonish-old) > :is(.admonition-title, summary.admonition-title)::before {
+  background-color: #e24b4a;
+  mask-image: var(--md-admonition-icon--admonish-old);
+  -webkit-mask-image: var(--md-admonition-icon--admonish-old);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+:root {
+  --md-admonition-icon--admonish-decision: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M9 12l2 2l4-4'/></svg>");
+}
+
+:is(.admonition):is(.admonish-decision) {
+  border-color: #378add;
+}
+
+:is(.admonish-decision) > :is(.admonition-title, summary.admonition-title) {
+  background-color: rgba(55, 138, 221, 0.1);
+}
+:is(.admonish-decision) > :is(.admonition-title, summary.admonition-title)::before {
+  background-color: #378add;
+  mask-image: var(--md-admonition-icon--admonish-decision);
+  -webkit-mask-image: var(--md-admonition-icon--admonish-decision);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+:root {
+  --md-admonition-icon--admonish-new: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M9 12h6M12 9v6'/></svg>");
+}
+
+:is(.admonition):is(.admonish-new) {
+  border-color: #1d9e75;
+}
+
+:is(.admonish-new) > :is(.admonition-title, summary.admonition-title) {
+  background-color: rgba(29, 158, 117, 0.1);
+}
+:is(.admonish-new) > :is(.admonition-title, summary.admonition-title)::before {
+  background-color: #1d9e75;
+  mask-image: var(--md-admonition-icon--admonish-new);
+  -webkit-mask-image: var(--md-admonition-icon--admonish-new);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}

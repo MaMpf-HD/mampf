@@ -7,9 +7,11 @@
 
 ## Principle
 
+```admonish decision "Texts stay LaTeX; the export compiles"
 * **Stored texts stay LaTeX fragments**, taken over as they are
 * **The export puts them together and compiles**, as in the old system
 * Staff keep full control over the title page and opening chapters
+```
 
 | Part | Lives in | Old |
 |---|---|---|
@@ -55,11 +57,13 @@
 | `title` | Management: lists, editor header, public page header | No |
 | `issue_date` | Management: the "Fassung vom" date, shown in lists; set by hand, kept by cloning | No |
 
+```admonish decision "Title page is content"
 * **Title and date on the title page are content**: typed in `Handbook#intro`, as in the old system
    * `title` / `issue_date`: only for managing handbooks, not linked to the LaTeX
 * Dropped: `subtitle`, `title_page_notes`, `Handbook#outro`
    * PO line and facts block: on the title page in `intro`
    * no text after the last module in the old system (DaCS ends with a module page)
+```
 
 ### `ModuleHandbook::LatexLayout`
 

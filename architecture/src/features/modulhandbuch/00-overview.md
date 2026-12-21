@@ -7,15 +7,18 @@
 
 ## Why a rebuild
 
-* Today: a separate legacy system
-   * the same screens duplicated per role tab (Course, StudDekanin, Modulhandbuch, Dozent)
-   * every module field twice (DE + EN), usually only one filled
-   * the semester copy duplicates everything, with no record of where it came from
-   * LaTeX layout mixed with the data
-* New: inside MaMpf
-   * one screen per thing; roles decide what is shown
-   * reuses MaMpf's `Term`, `User` and role system
-   * export templates separate from the data
+```admonish old "Today: a separate legacy system"
+* the same screens duplicated per role tab (Course, StudDekanin, Modulhandbuch, Dozent)
+* every module field twice (DE + EN), usually only one filled
+* the semester copy duplicates everything, with no record of where it came from
+* LaTeX layout mixed with the data
+```
+
+```admonish new "New: inside MaMpf"
+* one screen per thing; roles decide what is shown
+* reuses MaMpf's `Term`, `User` and role system
+* export templates separate from the data
+```
 
 ## Scope
 
@@ -58,6 +61,12 @@
 
 * Audience: developers
 * Old‑system examples and observations are kept on purpose: they are the evidence behind each decision
+
+```admonish tip "Boxes used in this chapter"
+* `old`: how the old system does it (the evidence)
+* `new`: what the new system does instead
+* `decision`: a settled choice; ⚑ marks one still open
+```
 
 | If you want to… | Read |
 |---|---|

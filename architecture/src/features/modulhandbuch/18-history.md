@@ -1,11 +1,14 @@
 # Flows & Screens: History
 
 * What the new system keeps about who created and changed a record
-* Old system: a `History` text log per record, `tst_create` / `tst_change`, a Git export of the LaTeX records ([Old Handbook System](00b-old-handbook-overview.md#how-a-handbook-is-stored))
+
+```admonish old "Old system"
+A `History` text log per record, `tst_create` / `tst_change`, a Git export of the LaTeX records ([Old Handbook System](00b-old-handbook-overview.md#how-a-handbook-is-stored))
+```
 
 ## Decision
 
-```admonish success "Decided: four fields, no history"
+```admonish decision "Four fields, no history"
 * Staff only need the **final version of each `ModuleEdition` per term**
    * changes during a term do not matter
    * a correction replaces the old text; a PDF issued before it is simply outdated
@@ -37,16 +40,19 @@
 ## Screens
 
 * Old `History` zone: no counterpart; no history or audit panel
-* Detail / edit pages: one line "Created <date> · <name>, last changed <date> · <name>"
+* Detail / edit pages: one line "Created \<date> · \<name>, last changed \<date> · \<name>"
 * Lists: may show **Last changed** (date, name)
    * descriptions: Source (*new* / *copied*, imported: old Quelle), Changed *yes* / *no* ([Descriptions List](15-descriptions-list.md) L3)
 * "What changed this term?": filter Changed since creation; no stored history needed, each term has its own `ModuleEdition`
 
 ## Course Source
 
-* Old Quelle mixed two questions: where a Modul came from (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent) and whether it was changed since (04 geändert durch Dozent)
+```admonish old "Old Quelle"
+Mixed two questions: where a Modul came from (01 Admin, 02 Semester‑Copy, 03 erstellt durch Dozent) and whether it was changed since (04 geändert durch Dozent)
+```
+
 * New: two filters ([Descriptions List](15-descriptions-list.md) L3)
-   * **Source**: the stored `source` column, set once at creation ([Module Editions](03-module-editions.md), box "Why a hidden `source` column")
+   * **Source**: the stored `source` column, set once at creation ([Module Editions](03-module-editions.md), box "Why a hidden source column")
       * new descriptions: *new* · *copied*
       * imported descriptions: the old Quelle as it was (01 Admin … 05 Test), not mapped
    * **Changed since creation**: *yes* · *no*, from the timestamps

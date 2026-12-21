@@ -4,9 +4,10 @@
 * Old structure: [Old Handbook System](00b-old-handbook-overview.md)
 * Result for the Dean: the [Import report](../../mockups/modulhandbuch/import-report.html)
 
-* **Principle: take the data over as it is**
-   * nothing cut, parsed or translated
-   * the import only reports what the Dean should look at
+```admonish decision "Principle: take the data over as it is"
+* Nothing cut, parsed or translated
+* The import only reports what the Dean should look at
+```
 
 * The import keeps a mapping old id → new id (Code → `CurriculumModule`, Modulhandbuch → `HandbookSeries`, Modulhandbuch + Semester → `Handbook`, Gruppierung → `Section`, Modul → `ModuleEdition`). The mapping is part of the import, not of the models.
 * Running it again gives the same result (records are found by their old id or exact content before one is created). One transaction per handbook.
@@ -37,7 +38,7 @@
 * `active` = has a Modul in the newest semester with modules; flagged when `Info` says otherwise ("nicht mehr im MHB").
 * **Codes are case‑sensitive and kept exactly as typed**: code `IIuG_alt` has sort key `IIug_alt`; `IBa_100` / `IBa_100_alt` / `IBA_100_neu` use inconsistent capitals; spaces (`MA6 IPR`) and umlauts (`ISWÖk`) stay (see [Base Data](02-base-data.md#modulehandbookcurriculummodule-activerecord-model)).
 
-```admonish note "Decided: lookup values move from the UI into code"
+```admonish decision "Lookup values move from the UI into code"
 * Old: staff edited lookup tables in the UI
 * New:
    * `subject_area`: enum (3 values, DE / EN labels from the old Fachgebiet table) → a new value needs a developer

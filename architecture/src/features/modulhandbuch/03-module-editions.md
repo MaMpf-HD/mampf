@@ -26,7 +26,7 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
 * **`cloned_from_id`**: previous term's edition (shown as "Copied from")
 * **`source`** (old Quelle): where the description came from; set once by the system, never typed ([Descriptions List](15-descriptions-list.md) L3)
 
-````admonish note "Why a hidden `source` column"
+````admonish decision "Why a hidden source column"
 * Old system: each Modul had a **Quelle** (Course Source) that nobody typed; the system set it (e.g. "copy to next Semester" → `02 Semester-Copy`), staff only filtered by it (StudDekanin → ModulListe, [Old System](20-old-handbook-system-all-screens.md))
 * Hidden: not on the edit form; shown read‑only (Details) and as filter / column on the descriptions list
 * Stored, not worked out from `cloned_from_id`:
@@ -35,7 +35,7 @@ A `ModuleEdition` is the **description** of one `CurriculumModule` in one `Term`
 * Difference to the old Quelle: set once at creation, **never overwritten** on edit; "changed since creation" is its own filter from the timestamps (the old `04` mixed both questions)
 ````
 
-````admonish note "Why one text per field"
+````admonish decision "Why one text per field"
 * Old system: a DE and an EN box for every field, but almost always only one is filled (e.g., IMS: EN only)
 * Real handbooks have one language each
 * DaCS (an English program): its handbook still lists German modules with German text (IT‑Sicherheit 2 / 3: "Language: Deutsch" under English labels)

@@ -34,7 +34,7 @@ erDiagram
     MODULE_EDITION |o--o{ MODULE_EDITION : "cloned_from"
 ```
 
-```admonish note "One ModuleEdition, many Handbooks"
+```admonish decision "One ModuleEdition, many Handbooks"
 * Shared by every `Handbook` of its term that lists it (BSc 100% and BSc 50% both list *IAD, WS 2026/27*)
 * Editing it changes all of them: intended
 * → the reason cloning uses find‑or‑create ([Cloning](16-cloning.md))

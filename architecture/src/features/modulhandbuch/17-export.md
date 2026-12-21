@@ -3,7 +3,7 @@
 * PDFs of handbooks and single modules; public web pages: [Public Pages](19-public-pages.md)
 * Who may run which export: [Roles & Permissions](00c-roles-and-permissions.md)
 
-```admonish info "Confirmed: the output is PDF"
+```admonish decision "Confirmed: the output is PDF"
 * Old system: PDF buttons (Draft PDF, PDF, single module PDF)
 * Deliverable: the **PDF**, made with LaTeX; staff can also download the `.tex` source and a Typst `.typ` source
 * Old → new LaTeX design: [LaTeX](22-latex.md)
@@ -59,9 +59,10 @@
 
 ## Rendering engine
 
-* **Decided: LaTeX**, as in the old system
-   * stored texts: LaTeX fragments ([Handbooks](04-handbooks.md), [Module Editions](03-module-editions.md))
-   * one template per output (handbook, single module) puts them together
+```admonish decision "LaTeX, as in the old system"
+* Stored texts: LaTeX fragments ([Handbooks](04-handbooks.md), [Module Editions](03-module-editions.md))
+* One template per output (handbook, single module) puts them together
 * Why: the old data is LaTeX; staff want the `.tex` source (E5); module texts carry a little math
 * Rejected: Markdown storage (old texts would need converting; source download would not be LaTeX)
 * Typst: only as an extra source download (E7), not as the engine
+```

@@ -2,21 +2,35 @@
 
 * Create a `Handbook`, edit its intro, sections and module list
 
+```admonish old "Old system"
+* A handbook = (Modulhandbuch, Semester), built in the Modulhandbuch tab
+* Sections = **Gruppierung** (`Name DE/EN`, `Überschrift in Tex als`, `Latex Intro` / `Latex Extro`); entries = **Zusammenstellung**
+* Intro = Latex Element **Intro**; layout = Latex Element **Header**
+* Details: [Old Handbook System](00b-old-handbook-overview.md), [Migration](23-migration.md#handbooks-sections-entries)
+```
+
 ## Flows
 
 ### Handbook
 
 **H1. Create a handbook (empty)**
 * Where: Handbooks list → **New handbook** → program (active only) + term → **Start empty**
-* Result: language from the program, title "Modulhandbuch <program>"; the editor opens
+* Result: language from the program, title "Modulhandbuch \<program>"; the editor opens
 * If a handbook for that pair exists: shown before submit, with a link
 
 **H2. Create a handbook by cloning**
-* New handbook → **Clone from** <earlier term of the same program>, or Prepare a term ([Cloning](16-cloning.md))
+* New handbook → **Clone from** \<earlier term of the same program>, or Prepare a term ([Cloning](16-cloning.md))
+
+```admonish decision "Same series only"
+Cloning stays within one series (program + PO); never across programs ([Cloning](16-cloning.md))
+```
 
 **H3. Delete a handbook**
 * Where: Handbooks list → ⋯ → **Delete**; asks "Deletes 5 sections and 39 entries. Module descriptions stay."
-* Always allowed, after this confirmation
+
+```admonish decision "Always allowed, after this confirmation"
+There is no handbook status, so nothing blocks a delete ([Future Extensions → Handbook status](09-future-extensions.md#handbook-status-draft--published))
+```
 
 ### Intro
 
@@ -40,8 +54,12 @@
 **H5. Add a section**
 * Where: editor → **+ Section** (at the end, or "insert below" on a section)
 * Fields: `title`, `heading_level` (chapter / section), optional `intro`, `outro`
-* `title`: the field offers suggested texts from an enum in code, in the handbook's language; picking one fills the title, typing is still possible; only the text is saved
 * Without modules: allowed (text only); a chapter is usually a heading for the sections below it ("Wahlbereich")
+
+```admonish decision "Section title: suggestions, free text saved"
+* The field offers suggested texts from an enum in code, in the handbook's language; picking one fills the title, typing is still possible
+* Only the text is saved: no `kind` column ([Future Extensions → Section grouping by kind](09-future-extensions.md#section-grouping-by-kind))
+```
 
 **H6. Edit / reorder a section**
 * Click the title → edit inline (S4); drag the handle to reorder
@@ -65,6 +83,10 @@
 | No such module | — | **Create module "XYZ"** ([Base Data](11-base-data.md) F1b) |
 
 * Result: entry at the end of the section, highlighted
+
+```admonish decision "Copy keeps the status"
+**Copy from \<earlier term>** keeps the source's status (as cloning does); **Empty** starts `created`
+```
 
 **H9. Reorder / move a module**
 * Drag within or across sections, or row ⋯ → **Move to…** (for long handbooks)

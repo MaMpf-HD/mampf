@@ -122,7 +122,7 @@ A verified module code, independent of any term.
 | `latest_name` | Method | `name` of the newest `ModuleEdition`, `nil` if none; not stored. Shown when `title` is empty |
 | `edition_for(term)` | Method | The `ModuleEdition` in a given term, or `nil` |
 
-```admonish note "Printed name on `ModuleEdition`, working title here"
+```admonish decision "Printed name on ModuleEdition, working title here"
 * `name` lives on `ModuleEdition`, as typed; copied to the next term on clone
 * Renaming changes that term and later clones only; earlier terms keep their name
 * Same as the old system: Code has no name, Modulbezeichnung is per semester

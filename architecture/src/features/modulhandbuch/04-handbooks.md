@@ -55,7 +55,7 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 | `handbook_series_id` | DB column | Foreign key to `ModuleHandbook::HandbookSeries` |
 | `term_id` | DB column | Foreign key to MaMpf `Term` |
 | `language` | DB column (Enum) | `de`, `en`; default from the `HandbookSeries` |
-| `title` | DB column | Management only, not printed: lists, editor, public page header (default "Modulhandbuch <program name>") |
+| `title` | DB column | Management only, not printed: lists, editor, public page header (default "Modulhandbuch \<program name>") |
 | `issue_date` | DB column, nullable | Management only, not printed: the "Fassung vom" date; set by hand by the Dean, kept by cloning |
 | `latex_layout_id` | DB column | Foreign key to `ModuleHandbook::LatexLayout`; default layout for new handbooks, copied by cloning |
 | `intro` | DB column (LaTeX) | Everything before the first section, as typed: title page (with its own date), `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters (old Latex Element Intro) |

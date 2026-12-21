@@ -7,7 +7,7 @@
 |---|---|---|---|
 | Description status | `ModuleEdition.status` | `created` / `checked` / `published` | How far the text is; decides which PDF it is in ([below](#what-each-status-does)) |
 
-```admonish info "Release is a separate right"
+```admonish decision "Release is a separate right"
 * Description status: a manual flag; nothing changes it automatically, saving keeps it
 * `created` / `checked`: Dean of Studies; the assigned lecturer only edits the text
 * `published` (Freigabe), set or remove: only with the **release right**
@@ -27,8 +27,11 @@
 
 * All, Checked: watermark "Entwurf / Draft", status mark per module, empty sections shown
 * Official: no watermark, no status marks, empty sections left out; the PDF that is issued
-* Old system: Draft PDF had all descriptions, `checked` changed nothing
 * Copies keep the source's status: after Prepare a term, copied `published` descriptions are released in the new term at once; what needs review = the "Changed since creation" filter ([Descriptions List](15-descriptions-list.md) L3), not the status
+
+```admonish old "Old system"
+Draft PDF had all descriptions, `checked` changed nothing
+```
 
 ## Flows
 

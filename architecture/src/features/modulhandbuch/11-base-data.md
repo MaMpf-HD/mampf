@@ -19,7 +19,10 @@
 **F2. Edit a module**
 * Fields: `sort_key`, `title`, `subject_area`, `info`
 * If used: banner "Used in 14 terms. Subject area changes everywhere; printed names are not affected."
-* `code`: locked once a `ModuleEdition` exists (public URLs, old handbooks)
+
+```admonish decision "Code locked once used"
+`code`: locked once a `ModuleEdition` exists (public URLs, old handbooks)
+```
 
 **F3. Deactivate / reactivate**
 * Changes only `active`, nothing else
@@ -52,7 +55,10 @@
 * Optionally rename the old one and set its expiry (P2, P3), named as staff like
 * Its first handbook: New handbook → new program + term → **Start empty** ([Handbook Building](12-handbook-building.md) H1), then add sections and modules
    * the module descriptions of that term already exist and are linked, not retyped (H8)
-   * no cloning from another program: cloning stays within one series ([Cloning](16-cloning.md))
+
+```admonish decision "No cloning from another program"
+Cloning stays within one series ([Cloning](16-cloning.md)); a new PO's first handbook starts empty
+```
 
 **P5. Delete**
 * Only without any `Handbook`; otherwise "Has 12 handbooks. Set an expire date instead."

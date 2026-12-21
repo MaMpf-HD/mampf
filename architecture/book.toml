@@ -11,8 +11,26 @@ disable_html_escape = true
 command = "mdbook-admonish"
 assets_version = "3.1.0" # do not edit: managed by `mdbook-admonish install`
 
+# Custom boxes: ```admonish old / new / decision. After a change here, regenerate the CSS:
+# mdbook-admonish generate-custom src/css/mdbook-admonish-custom.css
+[[preprocessor.admonish.custom]]
+directive = "old"
+icon = "./theme/icons/old.svg"
+color = "#E24B4A"
+
+[[preprocessor.admonish.custom]]
+directive = "new"
+icon = "./theme/icons/new.svg"
+color = "#1D9E75"
+
+[[preprocessor.admonish.custom]]
+directive = "decision"
+icon = "./theme/icons/decision.svg"
+color = "#378ADD"
+aliases = ["decided"]
+
 [preprocessor.pagetoc]
 
 [output.html]
 additional-js = ["src/js/mermaid.min.js", "src/js/mermaid-init.js", "theme/pagetoc.js"]
-additional-css = ["src/css/custom.css", "src/css/mdbook-admonish.css", "theme/pagetoc.css"]
+additional-css = ["src/css/custom.css", "src/css/mdbook-admonish.css", "src/css/mdbook-admonish-custom.css", "theme/pagetoc.css"]

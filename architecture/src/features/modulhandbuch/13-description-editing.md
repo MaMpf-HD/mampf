@@ -12,9 +12,13 @@
 **D2. Save**
 * Fields: `name`, `teaching_language`, `lv_number`, `ects`, text fields, `responsible_user_id`, `internal_remarks`
    * `responsible_user_id`, `internal_remarks`: the Dean only ([Roles & Permissions](00c-roles-and-permissions.md))
-* Result: saved; the status never changes; nothing else happens (no dialog)
+* Result: saved
 * Which handbooks the change reaches: the "Used in" panel on the page
+
+```admonish decision "Save never touches the status"
+* The status never changes on save; nothing else happens (no dialog)
 * Status itself: separate control ([Review & Release](14-review-and-publish.md) S4)
+```
 
 **D5. Step through a list**
 * Opened from a filtered list (e.g. "WS 2026/27 · created") → header **‹ 3 of 12 ›**; ‹ › keeps the filter
@@ -29,7 +33,7 @@
 * Nothing is translated automatically
 
 **D8. See who changed it**
-* "Last changed <date> · <name>" at the bottom ([History](18-history.md))
+* "Last changed \<date> · \<name>" at the bottom ([History](18-history.md))
 
 ## Screens
 
