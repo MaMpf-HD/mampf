@@ -83,6 +83,7 @@ There is no handbook status, so nothing blocks a delete ([Future Extensions → 
 | Missing, never had one | "new" | **Add empty** |
 | Already in this handbook | "in Wahlmodule Informatik" | disabled |
 | No such module | — | **Create module "XYZ"** ([Base Data](11-base-data.md) F1b) |
+| Code exists, module inactive (not shown) | "MD1 exists but is inactive" | none; tick "show inactive" or reactivate it ([Base Data](11-base-data.md) F3); codes stay unique |
 
 * Result: entry at the end of the section, highlighted
 

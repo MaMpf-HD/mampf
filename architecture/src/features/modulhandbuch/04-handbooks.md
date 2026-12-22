@@ -75,7 +75,7 @@ The printed PDF without the module pages: cover, Präambel, table of contents, S
 * Cloning ([Cloning](16-cloning.md)):
    * copies `language`, `title`, `issue_date`, `latex_layout_id`, `intro`, all sections and entries as they are (inactive modules included)
    * sets `cloned_from`
-* New empty handbook: default `intro` from the template (title page, `\tableofcontents`)
+* New empty handbook: default `intro` from the template (title page, `\tableofcontents`) and one section from the first title suggestion ([Handbook Building](12-handbook-building.md) H1)
 * Studienverlaufspläne: part of `intro` (text + `tabular`)
 * `\label` / `\pageref`: work across `intro` and sections (one `.tex` file)
 

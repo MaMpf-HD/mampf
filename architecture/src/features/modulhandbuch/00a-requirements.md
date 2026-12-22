@@ -6,13 +6,13 @@
    * **SHOULD**: planned for v1, can slip
    * **LATER**: not in v1; may come once it is confirmed as needed
    * **WON'T**: decided against (kept here so it is not asked again)
-   * **⚑** alone: not decided yet
+   * **⚑** alone: not decided yet; next to a priority: not confirmed yet
 * Source:
    * *old*: the old system does it ([Old Handbook System](00b-old-handbook-overview.md))
    * *staff*: asked for by the Studiendekanat
    * *decision*: decided while designing
    * *new*: improvement over the old system
-* ⚑ = not confirmed yet, see [To Verify](pending-thing-need-to-verify.md)
+* Open points: [To Verify](pending-thing-need-to-verify.md)
 
 ## General
 

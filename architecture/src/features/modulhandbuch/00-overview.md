@@ -3,7 +3,7 @@
 * **Modulhandbuch** (module handbook): the official catalog of a study program for one term
    * which modules are offered, grouped into sections
    * one description per module (content, ECTS, cycle, prerequisites, …)
-   * published as a **PDF** and as public web pages
+   * published as a **PDF**; public web pages ⚑ not decided ([Public Pages](19-public-pages.md))
 
 ## Why a rebuild
 
@@ -24,7 +24,7 @@
 
 * master data (study programs, curriculum modules), per-term module descriptions
 * handbook assembly, review & release, cloning to the next term
-* PDF export, public pages
+* PDF export; public pages ⚑
 * migration of the old data
 * what exactly must be built: [Requirements](00a-requirements.md)
 

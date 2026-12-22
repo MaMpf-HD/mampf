@@ -42,7 +42,7 @@
 **Pu4. Program consumes JSON** (old `json_code.php`, `json_course.php`)
 * Handbook JSON: program, term, sections with module code + name + link
 * Module JSON: all printed fields of the edition
-* Module list JSON: all active curriculum modules (code, title, subject area)
+* Module list JSON: all active curriculum modules (code, name of the newest published description, subject area; the internal `title` stays internal)
 * No `l=` / `encoding=` parameters: one language per module, UTF‑8 only
 
 **Pu5. Preview a draft**

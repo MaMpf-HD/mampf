@@ -13,13 +13,12 @@
 * If `code` exists: error on the field, link to the existing module
 
 **F1b. Create a module from the handbook editor** (the common case)
-* Where: Add module → search "IARCA" → no result → **Create module "IARCA"**
+* Where: Add module → search "XYZ" → no result → **Create module "XYZ"**
 * Result: same small form inline, code prefilled; on save the module is created and added ("Add empty")
 
 **F2. Edit a module**
 * Fields: `code`, `sort_key`, `title`, `subject_area`, `info`
 * If used: banner "Used in 14 terms. Subject area changes everywhere; printed names are not affected."
-
 * Change `code` of a used module: on save a warning "Used in 14 terms; public links and old handbooks show the new code" → **Change code** / Cancel
    * the new code must still be unique (F1 rule)
 
@@ -99,7 +98,7 @@ Cloning stays within one series ([Cloning](16-cloning.md)); a new PO's first han
    * Row click → S2; empty search → "No module 'XYZ'. [+ Create module XYZ]"
 * **S2. Curriculum module detail**: [mockup](../../mockups/modulhandbuch/curriculum-module-detail.html)
    * "Descriptions per term": each edition with name, teaching language, status, handbooks (old: Course list over all semesters)
-   * Create: same form, empty, `code` editable; page or modal from S1 / handbook editor
+   * Create: same form, empty; page or modal from S1 / handbook editor
 * **S3. Study programs**: [mockup](../../mockups/modulhandbuch/master-data-programs.html)
    * Columns: name with its PO (from `name` / `info`), short name, language, expires, handbooks (count + latest term)
    * Expired: badge; two series of one program active in the same term are visible side by side

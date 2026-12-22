@@ -87,7 +87,7 @@
 
 | Item | Old | New |
 |---|---|---|
-| Lecturer: listed descriptions | Dozent list showed **all** Module of the semester, `pdf` on every row | only their own; others via the public page if published |
+| Lecturer: listed descriptions | Dozent list showed **all** Module of the semester, `pdf` on every row | only their own; others via the public page if published (⚑ if built) |
 | Lecturer: editable rows | `edit` only on some rows, which look like **not released yet** (SoSe 2026: IAML, IFML, MD1, MLC*, MLS*, MM*, SC* …); no explicit rule seen ⚑ | assigned **and** not `published` (kept: a lecturer cannot edit a `published` description) |
 | Lecturer: fields | all fields of the Modul form | all fields except internal remarks; responsible, status and internal remarks read‑only |
 | Lecturer: sees handbooks | no | names of the handbooks using their description; cannot open a handbook or its PDFs |
