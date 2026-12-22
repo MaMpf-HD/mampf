@@ -662,7 +662,7 @@ $('#hSub').textContent = SRC ? `cloned from ${SRC.term.short}` : '';
 $('#hmLang').value = H.language; $('#hmLang').onchange = () => { H.language = $('#hmLang').value; $('#secTitles').innerHTML = sectionTitleOptions(H.language); mockSave('handbooks', H.id, { language: H.language }); render(); toast('Language changes the module page labels of this handbook'); };
 $('#hmTitle').value = H.title || ''; $('#hmDate').value = H.issue_date || '';
 $('#hmLayout').innerHTML = DATA.layouts.map(l => `<option value="${l.id}" ${l.id === H.latex_layout_id ? 'selected' : ''}>${esc(l.name)}${l.default ? ' ★' : ''}</option>`).join('');
-const layoutLink = () => { $('#hmLayoutLink').href = `master-data-layouts.html?id=${$('#hmLayout').value}`; };
+const layoutLink = () => { $('#hmLayoutLink').href = `master-data-layouts.html?id=${encodeURIComponent($('#hmLayout').value)}`; };
 layoutLink();
 $('#hmLayout').onchange = () => { H.latex_layout_id = +$('#hmLayout').value; layoutLink(); mockSave('handbooks', H.id, { latex_layout_id: H.latex_layout_id }); toast('Layout changed. Run Check render to see the result.'); };
 $('#hmTitle').onchange = () => { H.title = $('#hmTitle').value; mockSave('handbooks', H.id, { title: H.title }); toast('Title saved'); };

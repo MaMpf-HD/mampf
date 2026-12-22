@@ -635,7 +635,7 @@ $('#details').innerHTML = `<dt>Module</dt><dd><a href="curriculum-module-detail.
   <dt>Created</dt><dd>${day(e.created_at)} · ${who(e.createdBy)}</dd>
   <dt>Changed</dt><dd>${day(e.updated_at)} · ${who(e.updatedBy)}</dd>
   <dt>Other terms</dt><dd><select class="filter" id="otherTerms" style="min-width:0;height:28px">${others.map(x => `<option value="${x.id}" data-ed="${x.id}" ${x === e ? 'selected' : ''}>${esc(x.term.short)}</option>`).join('')}</select></dd>`;
-$('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${ev.target.value}`;
+$('#otherTerms').onchange = ev => location.href = `description-edit.html?id=${encodeURIComponent(ev.target.value)}`;
 
 /* Status + save */
 let status = e.status, dirty = false;
