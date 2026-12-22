@@ -566,7 +566,7 @@ const grid = Grid({
     { key: 'displayName', label: 'Title', cls: 'trunc', sortVal: m => m.displayName || '', render: m => m.title ? esc(m.title) : m.latestName ? `${esc(m.latestName)} <span class="sub" title="No title: name of the newest description">· newest name</span>` : '<span class="sub">—</span>' },
     { key: 'subject_area', label: 'Subject area', render: m => esc(D.subjectLabel[m.subject_area]) },
     { key: 'used', label: 'Used in', sortVal: m => m.first ? m.first.order : 0, render: usedIn },
-    { key: 'info', label: 'Info', cls: 'trunc', render: m => `<span class="sub">${esc(m.info)}</span>` },
+    { key: 'info', label: 'Info', cls: 'trunc', render: m => `<span class="sub" title="${esc(m.info || '')}">${esc(m.info)}</span>` },
     { key: 'active', label: 'Status', sortVal: m => m.active ? 0 : 1, render: m => pill(m.active ? 'published' : 'inactive', m.active ? 'active' : 'inactive') },
     { key: 'act', label: '', cls: 'act', sortable: false, render: m => `<div class="dropdown"><button class="row-btn" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end">
         <li><a class="dropdown-item" href="${detailUrl(m)}"><i class="bi bi-box-arrow-up-right"></i>Open</a></li>

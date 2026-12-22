@@ -148,6 +148,7 @@ A verified module code, independent of any term.
 ### Behavior
 
 * `code`: required, unique, case‑sensitive, kept exactly as typed
+   * editable also after descriptions exist; the form warns first ("Used in N terms; public links and old handbooks show the new code"), see [Base Data flows](11-base-data.md) F2
    * old codes mix capitals (code `IIuG_alt` has sort key `IIug_alt`; `IBa_100` / `IBa_100_alt` / `IBA_100_neu`), contain spaces (`MA6 IPR`) or umlauts (`ISWÖk`)
    * URLs must escape the code
 * Destroy: blocked while a `ModuleEdition` exists → use `active: false`
@@ -169,7 +170,7 @@ A semester, e.g., "WS 2026/27". Existing MaMpf model, no changes.
 
 | Alternative | Why not |
 |---|---|
-| No `CurriculumModule`, only a `code` column on `ModuleEdition` | `subject_area`, `sort_key`, `info` repeated per term and can drift; no place for `active` or a locked code; a typo in a code silently makes a "new module"; the old Code screen has no counterpart. A foreign key is safer than a string |
+| No `CurriculumModule`, only a `code` column on `ModuleEdition` | `subject_area`, `sort_key`, `info` repeated per term and can drift; no place for `active` or one place to change a code; a typo in a code silently makes a "new module"; the old Code screen has no counterpart. A foreign key is safer than a string |
 | No `ModuleEdition`, one description per module overwritten each term | Editing for the next term would change published handbooks of the current one; no per‑term status while two terms are live |
 | No `HandbookSeries`, only `Handbook` with a program name | Name, short name (URLs), language, expiry repeated per term; no stable public URL for "newest handbook of this program" |
 | Reuse MaMpf `Program` instead of `HandbookSeries` | Not verified (it classifies courses), no PO versions, no terms |

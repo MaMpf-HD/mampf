@@ -122,9 +122,14 @@ function mockCloneHandbook(srcId, termId) {
 function mockNewHandbook(seriesId, termId) {
   const p = MOCK_RAW.handbook_series.find(x => x.id === seriesId);
   const layout = MOCK_RAW.latex_layouts.find(l => l.default) || MOCK_RAW.latex_layouts[0];
+  const first = MOCK_RAW.enums.section_title[0];
   const id = mockAdd('handbooks', { handbook_series_id: seriesId, term_id: termId, language: p.default_language,
-    latex_layout_id: layout ? layout.id : null, title: '', issue_date: null, intro: '', cloned_from_id: null });
-  mockAdd('sections', { handbook_id: id, title: 'Pflichtmodule', heading_level: 'section', intro: '', outro: '',
+    latex_layout_id: layout ? layout.id : null, title: `Modulhandbuch ${p.name}`, issue_date: null,
+    intro: `\\begin{titlepage}\n\\centering\n{\\Huge Modulhandbuch ${p.name.replace(/%/g, '\\%')}}\\\\[1em]\n`
+      + `${p.default_language === 'en' ? 'As of DD.MM.YYYY' : 'Stand: TT.MM.JJJJ'}\n\\end{titlepage}\n\n\\tableofcontents`,
+    cloned_from_id: null });
+  mockAdd('sections', { handbook_id: id, title: p.default_language === 'en' ? first.label_en : first.label_de,
+    heading_level: 'section', intro: '', outro: '',
     position: 1, cloned_from_id: null, info: '' });
   return id;
 }

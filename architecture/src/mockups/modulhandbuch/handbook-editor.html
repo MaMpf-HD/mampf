@@ -897,13 +897,16 @@ function results() {
     else { state = 'new · no earlier description'; btns = `<button class="btn btn-default btn-sm" data-pick="${m.id}">Add empty</button>`; }
     return `<div class="res"><span class="code" style="width:70px">${esc(m.code)}</span><div class="info"><div class="text-truncate">${m.displayName ? esc(m.displayName) : `<span class="muted">${esc(m.info || 'No description yet')}</span>`}</div><div class="state">${state}</div></div><div class="btns">${btns}</div></div>`;
   }).join('');
-  if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" data-newmod="${esc(q.toUpperCase())}"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
+  const taken = q && DATA.modules.find(m => m.code.toLowerCase() === q);
+  if (q && !list.length && taken) h = `<div class="res"><span class="code" style="width:70px">${esc(taken.code)}</span><div class="info"><div>${esc(taken.code)} exists but is inactive.</div><div class="state">Codes are unique, also for inactive modules. Tick <b>Show inactive</b> or reactivate it in master data.</div></div></div>`;
+  else if (q && !list.length) h = `<div class="res"><div class="info"><div>No module “${esc(q.toUpperCase())}”.</div><div class="state">Create it in master data and add it here.</div></div><div class="btns"><button class="btn btn-default btn-sm" data-newmod="${esc(q.toUpperCase())}"><i class="bi bi-plus-lg"></i>Create module ${esc(q.toUpperCase())}</button></div></div>`;
   $('#amRes').innerHTML = h;
 }
 $('#amQ').addEventListener('input', results); $('#amInactive').addEventListener('change', results);
 $('#amRes').addEventListener('click', e => {
   const nb = e.target.closest('[data-newmod]');
   if (nb) {
+    if (DATA.modules.some(m => m.code === nb.dataset.newmod)) return toast(`${nb.dataset.newmod} already exists`);
     const mid = mockAdd('curriculum_modules', { code: nb.dataset.newmod, sort_key: nb.dataset.newmod, title: null, subject_area: null, info: '', active: true });
     const m = { ...MOCK_RAW.curriculum_modules.find(x => x.id === mid), latestName: '', displayName: '' };
     DATA.modules.push(m); DATA.module[mid] = m;

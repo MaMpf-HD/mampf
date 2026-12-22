@@ -43,7 +43,7 @@
 | Gruppierung `Info` | `Section#info`: internal note, not printed | Plain text |
 | Latex Element `Info` | Dropped: the LaTeX is visible in the editor | – |
 | Module text fields | Same fields | LaTeX (mostly plain text, line breaks kept) |
-| `Source: anzeigen` | Editor shows the LaTeX source plus a preview | – |
+| `Source: anzeigen` | Editor shows the LaTeX source; description edit has a **Preview** ([Description Editing](13-description-editing.md) D6), the handbook intro only Check render / PDF | – |
 | LatexLayoutListe | Nothing (same data) | – |
 | Output → Latex | Source download, see [Engine and source download](#engine-and-source-download) | – |
 

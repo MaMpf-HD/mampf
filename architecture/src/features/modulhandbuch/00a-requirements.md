@@ -32,7 +32,7 @@
 | R-BD-2 | MUST | An expired program is not offered for new terms; its handbooks stay readable | old |
 | R-BD-3 | MUST | Manage curriculum modules (code, sort key, subject area, info, internal title), term‑independent | old |
 | R-BD-4 | MUST | Deactivate / reactivate a module; inactive = hidden in "Add module", existing handbooks keep it | new |
-| R-BD-5 | MUST | A code is locked once the module has descriptions | decision |
+| R-BD-5 | MUST | A code stays editable after descriptions exist; changing it warns first (used in N terms, public links and old handbooks show the new code) | decision |
 | R-BD-6 | MUST | No delete of a program / module that is still used; expire / deactivate instead | old |
 | R-BD-7 | SHOULD | Create a module inline from the handbook editor | new |
 | R-BD-8 | MUST | Reusable LaTeX layouts; each handbook picks one; one default | new |
@@ -48,7 +48,7 @@
 | R-DE-1 | MUST | One description per module and term, shared by every handbook of that term | old |
 | R-DE-2 | MUST | Editing a description for one term never changes another term | old |
 | R-DE-3 | MUST | All old fields (LV‑Nr., ECTS as free text, 13 text fields, Kürzel, Lehrsprache), every one optional | old |
-| R-DE-4 | MUST ⚑ | One text per field, printed as typed (no DE + EN pairs, no translation); the printed teaching language is a separate value: German / English / German or English. Seen in real handbooks: one language each; DaCS (English) prints German modules with German text under English labels; IMS is taught "German or English" | decision |
+| R-DE-4 | MUST | One text per field, printed as typed (no DE + EN pairs, no translation); the printed teaching language is a separate value: German / English / German or English. Seen in real handbooks: one language each; DaCS (English) prints German modules with German text under English labels; IMS is taught "German or English" | decision |
 | R-DE-5 | MUST | The edit page shows every handbook that uses the description ("Used in") | new |
 | R-DE-6 | WON'T | Compare a description with the previous term (word diff) | decision |
 | R-DE-7 | SHOULD | Preview as printed; single module PDF | old |
@@ -56,7 +56,7 @@
 | R-DE-9 | MUST | Internal fields (responsible, internal remarks) are never exported | old |
 | R-DE-10 | MUST | Create a description without a handbook (*New description*), empty or copied from an earlier term | old |
 | R-DE-11 | MUST | Descriptions list over all terms with filters (term, program, subject area, teaching language, status, source, changed since creation, in no handbook) | old |
-| R-DE-12 | SHOULD | Choose extra columns; filters and columns kept in the URL | old |
+| R-DE-12 | SHOULD | Choose extra columns | old |
 | R-DE-13 | SHOULD | CSV export of the current list | new |
 | R-DE-14 | MUST | Delete a description only when it is in no handbook, one at a time | decision |
 | R-DE-15 | SHOULD | Find what changed: filter Source (stored `source`: *new* / *copied*, imported: the old Quelle value) and Changed since creation (*yes* / *no*) | old |
@@ -137,7 +137,7 @@
 | ID | Prio | Requirement | Source |
 |---|---|---|---|
 | R-RO-1 | MUST | One role `dean_of_studies` runs everything | decision |
-| R-RO-2 | MUST | The assigned lecturer edits the text of their own descriptions while not `published` | old |
+| R-RO-2 | MUST | The assigned lecturer edits the text of their own descriptions while not `published` (evidence ⚑: [Roles → Changes against the old system](00c-roles-and-permissions.md#changes-against-the-old-system)) | old |
 | R-RO-3 | MUST | Lecturers see only their own descriptions and which handbooks use them; no handbook screens | decision |
 | R-RO-4 | WON'T | Lecturers create or delete descriptions | decision |
 | R-RO-5 | WON'T | Read‑only viewer role (Prüfungsamt etc.); public pages cover it | decision |

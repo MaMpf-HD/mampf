@@ -71,6 +71,7 @@
   - [Review & Release](features/modulhandbuch/14-review-and-publish.md)
   - [Export](features/modulhandbuch/17-export.md)
   - [Public Pages](features/modulhandbuch/19-public-pages.md)
+  - [Mockup Walkthrough](features/modulhandbuch/24-mockup-walkthrough.md)
 - [Migration](features/modulhandbuch/23-migration.md)
 - [To Verify](features/modulhandbuch/pending-thing-need-to-verify.md)
 - [Future Extensions](features/modulhandbuch/09-future-extensions.md)

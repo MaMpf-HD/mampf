@@ -36,7 +36,7 @@
 | [Descriptions list](../../mockups/modulhandbuch/descriptions-list.html) | All descriptions of a term (or all terms): filters, status chips, columns, bulk status, delete (one at a time), CSV, *New description* | Course (Liste); StudDekanin → ModulListe; Dozent → CourseListe | Dean, Lecturer |
 | [Description edit](../../mockups/modulhandbuch/description-edit.html) | One description: all fields, preview, status, "Used in", last changed | StudDekanin → ModulListe → Edit; Dozent edit | Dean, Lecturer |
 | [Curriculum modules](../../mockups/modulhandbuch/master-data-modules.html) | Term‑independent modules (code + internal title): search, filters, create (also from an empty search) | Course → Code; StudDekanin → CodeList | Dean |
-| [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | Locked code, deactivate / reactivate, descriptions per term | Code → Edit | Dean |
+| [Curriculum module detail](../../mockups/modulhandbuch/curriculum-module-detail.html) | Edit code (warns when used), deactivate / reactivate, descriptions per term | Code → Edit | Dean |
 | [Study programs](../../mockups/modulhandbuch/master-data-programs.html) | Series (program + PO), PO and expiry visible, expired filter, create | ModulhandbuchListe | Dean |
 | [Study program detail](../../mockups/modulhandbuch/study-program-detail.html) | Expire date, short name warning, handbooks per term | ModulhandbuchListe → Edit | Dean |
 | [Public handbook](../../mockups/modulhandbuch/public-handbook.html) ⚑ | Handbook without login: term selector, about, contents, official PDF (open: [Public Pages](19-public-pages.md)) | Output_Html: `web_(page_)display_toc.php`; PDF | all |
@@ -70,7 +70,7 @@
 | Entries: reorder (drag), move to section, remove from handbook | position field, `Delete` |
 | Add module (find‑or‑create): add existing description, copy from earlier term, add empty, create curriculum module, show inactive | Zusammenstellung `ADD`; Modul `Neu` / `copy`; Code `Neu` |
 | Side panel: quick edit of the description, save, open full page, module PDF | Modul edit; PDF per module |
-| Intro block (edit, preview); title / issue date in the header | LatexElementeListe → Intro |
+| Intro block (edit); title / issue date in the header | LatexElementeListe → Intro |
 | Check render | `Check PDF generation of all modules` |
 | Export: PDF All / Checked / Official; source `.tex` / `.typ` (same three filters) | Draft PDF, PDF, Output (Latex) |
 | Public link (page / embed / JSON) ⚑ | Output_Html docs |
@@ -83,7 +83,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 
 | Item | Old |
 |---|---|
-| Intro LaTeX (title page, TOC, Präambel, Studienverlaufspläne, opening chapters), preview | Latex Element Intro |
+| Intro LaTeX (title page, TOC, Präambel, Studienverlaufspläne, opening chapters) | Latex Element Intro |
 | Title, issue date (management; set by hand, kept by cloning), language | Modulhandbuch `Name`, `Default Sprache` |
 | LaTeX layout: picked in the editor header; managed in master data | Latex Element Header |
 
@@ -116,7 +116,6 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 |---|---|---|---|---|---|
 | Page | ModulListe → Edit, Dozent edit | ✓ | `own` | – | – |
 | Header: code · name, status, term, subject area, "copied from" | form head | ✓ | ✓ | – | – |
-| Previous / next | new | ✓ all of the term | ✓ within `own` | – | – |
 | PDF | `pdf` | ✓ | ✓ | – | – |
 | General fields (name, teaching language, LV‑Nr., ECTS, lecturers, duration, cycle, format, workload, usability, exam scheme) | head + DE/EN pairs | ✓ | `own·draft`, else R | – | – |
 | Content fields (learning goals, topics, prerequisites, exam modalities, credit award, literature) | DE/EN pairs | ✓ | `own·draft`, else R | – | – |
@@ -135,7 +134,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 
 | Item | Old |
 |---|---|
-| List: code, internal title (else name of the newest description), subject area, active, counts; search; filters subject area, active / inactive | Code list (Kurz, Name, Fachgebiet, Info, `tst_change`) |
+| List: code, internal title (else name of the newest description), subject area, info, active, counts; search; filters subject area, active / inactive | Code list (Kurz, Name, Fachgebiet, Info, `tst_change`) |
 | Row: Open | `edit` |
 | Row: Delete (only if no descriptions) | `delete` / `[n]` |
 | CSV | Abfragen |
@@ -147,7 +146,7 @@ Part of the handbook editor (old separate screen: LatexElementeListe).
 | Item | Old |
 |---|---|
 | Edit sort key, internal title, subject area, info; save | Code → Edit: `Kurz`, `Fachgebiet`, `Info` (title was typed into `Info`) |
-| Code (locked once it has descriptions) | `Kurz` / `Name` |
+| Code: editable; when it has descriptions, a warning first (used in N terms, public links and old handbooks show the new code) | `Kurz` / `Name` |
 | Deactivate / reactivate | new (old: note in `Info`, e.g. "nicht mehr im MHB") |
 | Delete (only if no descriptions) | `delete` / `[n]` |
 | Descriptions per term (links to description edit) | Course (Liste) filtered by Code |

@@ -15,7 +15,8 @@
 
 **H1. Create a handbook (empty)**
 * Where: Handbooks list → **New handbook** → program (active only) + term → **Start empty**
-* Result: language from the program, title "Modulhandbuch \<program>"; the editor opens
+* Result: language from the program, title "Modulhandbuch \<program>", intro from the template (H4), one section from the first title suggestion ("Pflichtmodule" / "Compulsory modules", in the handbook's language); the editor opens
+   * Why that section: real handbooks open with the compulsory modules after the intro chapters (e.g. Informatik MSc DaCS: 1–2 intro, 3 Compulsory, 4 Elective, 5 Interdisciplinary)
 * If a handbook for that pair exists: shown before submit, with a link
 
 **H2. Create a handbook by cloning**
@@ -35,7 +36,8 @@ There is no handbook status, so nothing blocks a delete ([Future Extensions → 
 ### Intro
 
 **H4. Edit the intro**
-* Where: editor → **Intro** block above the first section → ✎ → Source / **Preview**
+* Where: editor → **Intro** block above the first section → ✎ → LaTeX source
+* See it rendered: **Check render** / **PDF ▾ All** (H12); no separate preview
 * Content: `intro` LaTeX as in the old Latex Element Intro (title page with its date, `\tableofcontents`, Präambel, Studienverlaufspläne, opening chapters)
 * Not part of it: `title`, `issue_date`, language (fields in the editor header, edited like any other field)
 * Start value: cloned → from the source (`issue_date` too); empty new → template's title page + `\tableofcontents`

@@ -20,9 +20,9 @@
 * Status itself: separate control ([Review & Release](14-review-and-publish.md) S4)
 ```
 
-**D5. Step through a list**
-* Opened from a filtered list (e.g. "WS 2026/27 · created") → header **‹ 3 of 12 ›**; ‹ › keeps the filter
-* If unsaved changes: "Save / Discard / Stay"
+```admonish decision "No previous / next"
+Each description is opened from the list (or a handbook); the edit page has no ‹ › to step to the next one. The old edit form had none either
+```
 
 **D6. Preview and PDF**
 * **Preview**: the module page as printed; labels in the language of the handbook it was opened from, else from `teaching_language` (`de` → German, `en` / `de_or_en` → English)

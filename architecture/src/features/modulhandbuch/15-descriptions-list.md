@@ -18,12 +18,11 @@
    * *new* (created by the Dean, empty) · *copied* (cloning or "Copy from earlier term")
    * imported descriptions: their old Quelle as it was (01 Admin … 05 Test)
 * Filter **Changed since creation**: *yes* · *no*; from `updated_at` > `created_at` (column may show `updated_by_id`, e.g. the lecturer)
-   * ⚑ a status‑only change also counts as "changed"; if not wanted, compare only printed fields (needs a stored "last content change" time)
+   * a status‑only change also counts as "changed" (decided: the timestamp rule stays; no stored "last content change" time)
 * Typical: after Prepare a term, "WS 2026/27 · copied · changed: yes" = what needs review
 
 **L4. Choose columns** (old Extra Feld 1–4)
 * **Columns ▾** → tick extra fields (lecturers, ECTS, LV‑Nr., cycle, responsible, last changed …)
-* Filters and columns live in the URL: a shared link shows the same list; ‹ › on the edit page uses it
 
 **L5. Export CSV**
 * **CSV** → current filter and columns, all rows (not only the page); Dean and assigned lecturer (own rows)
@@ -40,8 +39,9 @@
 No bulk delete: the bulk bar only sets the status ([Requirements](00a-requirements.md#module-descriptions) R-DE-14)
 ```
 
-**L8. Open and step**
-* Row click → edit page with ‹ n of N › over the current list
+**L8. Open**
+* Row click → edit page; back to the list with the browser
+* No ‹ › on the edit page, filters not kept in the URL (no shared links for this list)
 
 **L9. New description**
 * Where: list → **New description** → module + term → **Empty** / **Copy from \<earlier term>**

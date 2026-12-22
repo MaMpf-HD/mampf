@@ -374,11 +374,6 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
       <div class="page-sub" id="hSub"></div>
     </div>
     <div class="page-actions">
-      <div class="btn-group">
-        <a class="btn btn-default btn-icon" id="prev" href="#" title="Previous" style="width:36px"><i class="bi bi-chevron-left"></i></a>
-        <span class="btn btn-default" style="pointer-events:none" id="pos"></span>
-        <a class="btn btn-default btn-icon" id="next" href="#" title="Next" style="width:36px"><i class="bi bi-chevron-right"></i></a>
-      </div>
       <button class="btn btn-default" id="pdfBtn" title="Quick export: this module page, print or save as PDF"><i class="bi bi-file-earmark-pdf"></i>PDF</button>
       <button class="btn btn-primary admin-only" id="save"><i class="bi bi-check2"></i>Save</button>
     </div>
@@ -571,15 +566,6 @@ $('#crTerm').textContent = e.term.short;
 $('#crCode').textContent = e.module.code;
 $('#hTitle').innerHTML = `${esc(e.module.code)} · ${esc(e.name)} <span class="muted fw-normal">${esc(e.term.short)}</span>`;
 $('#hSub').textContent = src ? `copied from ${src.term.short}` : '';
-/** Previous / next within the term, limited to the permission scope (lecturer: own). */
-function setNav() {
-  const sameTerm = D.editions.filter(x => x.term_id === e.term_id && inScope(x)).sort((a, b) => a.module.code.localeCompare(b.module.code));
-  const i = sameTerm.indexOf(e);
-  $('#pos').textContent = `${i + 1} of ${sameTerm.length}`;
-  [['#prev', sameTerm[i - 1]], ['#next', sameTerm[i + 1]]].forEach(([sel, x]) => {
-    $(sel).classList.toggle('disabled', !x); $(sel).href = x ? url(x) : '#';
-  });
-}
 
 /* Used in */
 const hbLine = (h, withTerm) => `<li><i class="bi bi-journal-bookmark muted"></i><a href="handbook-editor.html?id=${h.id}">${esc(h.program.name)}${withTerm ? ` · ${esc(h.term.short)}` : ''}</a></li>`;
@@ -697,7 +683,6 @@ function applyEditRights() {
     if (inScope(src)) sl.setAttribute('href', url(src));
     sl.classList.toggle('perm-nolink', !inScope(src));
   }
-  setNav();
   stBtns();
 }
 document.addEventListener('rolechange', applyEditRights);

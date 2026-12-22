@@ -17,11 +17,16 @@
 * Result: same small form inline, code prefilled; on save the module is created and added ("Add empty")
 
 **F2. Edit a module**
-* Fields: `sort_key`, `title`, `subject_area`, `info`
+* Fields: `code`, `sort_key`, `title`, `subject_area`, `info`
 * If used: banner "Used in 14 terms. Subject area changes everywhere; printed names are not affected."
 
-```admonish decision "Code locked once used"
-`code`: locked once a `ModuleEdition` exists (public URLs, old handbooks)
+* Change `code` of a used module: on save a warning "Used in 14 terms; public links and old handbooks show the new code" → **Change code** / Cancel
+   * the new code must still be unique (F1 rule)
+
+```admonish decision "Code stays editable, with a warning"
+* Typos and renamed codes can be fixed without a new module
+* Every term shows the new code, also old handbooks when exported again; ⚑ public links by code change too ([Public Pages](19-public-pages.md))
+* A new *version* of a module still gets a new code ([Base Data](02-base-data.md) Behavior)
 ```
 
 **F3. Deactivate / reactivate**
@@ -88,7 +93,8 @@ Cloning stays within one series ([Cloning](16-cloning.md)); a new PO's first han
 * Layout: see the mockups; only notes are kept here
 
 * **S1. Curriculum modules**: [mockup](../../mockups/modulhandbuch/master-data-modules.html)
-   * Columns: code, `title` (else the name of the newest description), subject area, used in (first – last term), status
+   * Columns: code, `title` (else the name of the newest description), subject area, info, used in (first – last term), status
+      * `info` as in the old Code list (Kurz, Name, Fachgebiet, Info, `tst_change`); shortened, full text on hover
    * Filters: search, subject area, active only (on by default)
    * Row click → S2; empty search → "No module 'XYZ'. [+ Create module XYZ]"
 * **S2. Curriculum module detail**: [mockup](../../mockups/modulhandbuch/curriculum-module-detail.html)
