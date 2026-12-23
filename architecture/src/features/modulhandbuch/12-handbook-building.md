@@ -93,6 +93,8 @@ There is no handbook status, so nothing blocks a delete ([Future Extensions → 
 
 **H9. Reorder / move a module**
 * Drag within or across sections, or row ⋯ → **Move to…** (for long handbooks)
+* With a status filter on: drag is off (hint next to the filter), **Move to…** still works
+   * why: the filter hides entries, so a drop position among the hidden ones is unclear; reorder on the full list
 
 **H10. Remove a module**
 * Row ⋯ → **Remove** → "Removes IAD from BSc 100% only. BSc 50% keeps it."

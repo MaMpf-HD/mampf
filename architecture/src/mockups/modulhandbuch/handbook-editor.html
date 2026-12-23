@@ -422,6 +422,7 @@ body.viewer .entry .drag.admin-only { display: inline-grid !important; visibilit
     <div class="statbar" id="bigBar" style="width:240px"></div>
     <div class="ms-auto d-flex gap-2 align-items-center">
       <select id="fEntry" class="filter"><option value="">All statuses</option><option value="created">Created</option><option value="checked">Checked</option><option value="published">Published</option></select>
+      <span class="muted small admin-only" id="fEntryHint" style="display:none"><i class="bi bi-info-circle"></i> Drag is off while filtered; use ⋯ → Move to…</span>
       <button class="btn btn-ghost btn-sm" id="collapseAll"><i class="bi bi-arrows-collapse"></i>Collapse all</button>
     </div>
   </div>
@@ -809,7 +810,7 @@ function render() {
     new Sortable($('#sections'), { handle: '.sec-drag', animation: 120, onEnd: e => { const [s] = SECTIONS.splice(e.oldIndex, 1); SECTIONS.splice(e.newIndex, 0, s); render(); } });
     /* No drag while a status filter hides entries: the sync would drop the hidden ones */
     $$('.entries').forEach(el => new Sortable(el, { group: 'entries', handle: '.drag', animation: 120, disabled: !!f, onEnd: syncEntries }));
-    if (f) $$('#sections .entries .drag').forEach(d => { d.title = 'Clear the status filter to reorder'; d.style.opacity = '.3'; });
+    if (f) $$('#sections .entries .drag').forEach(d => { d.title = 'Drag is off while filtered: clear the filter, or use ⋯ → Move to…'; d.style.opacity = '.3'; });
   }
   $$('#sections [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 }
@@ -869,7 +870,11 @@ $('#mvList').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#rmGo').onclick = () => { curSec.entries = curSec.entries.filter(c => c !== curId); E[curId].handbooks = E[curId].handbooks.filter(h => h.id !== H.id); bootstrap.Modal.getInstance('#remove').hide(); render(); toast(code(curId) + ' removed'); };
 $('#dsGo').onclick = () => { SECTIONS = SECTIONS.filter(x => x !== curSec); bootstrap.Modal.getInstance('#delSec').hide(); render(); toast('Section deleted'); };
 $('#addSection').onclick = () => { SECTIONS.push({ id: 'n' + Date.now(), title: 'New section', level: 'section', intro: '', outro: '', entries: [] }); render(); $$('.sec-edit').pop().classList.add('show'); };
-$('#fEntry').addEventListener('change', () => { $('#fEntry').classList.toggle('is-set', !!$('#fEntry').value); render(); });
+$('#fEntry').addEventListener('change', () => {
+  $('#fEntry').classList.toggle('is-set', !!$('#fEntry').value);
+  $('#fEntryHint').style.display = $('#fEntry').value ? '' : 'none';
+  render();
+});
 $('#collapseAll').onclick = () => { const hide = $$('.sec-body').some(b => b.style.display !== 'none'); $$('.sec-body').forEach(b => b.style.display = hide ? 'none' : ''); $('#collapseAll').innerHTML = hide ? '<i class="bi bi-arrows-expand"></i>Expand all' : '<i class="bi bi-arrows-collapse"></i>Collapse all'; };
 
 /* Add module: find-or-create the edition of this term (EditionCopier) */
