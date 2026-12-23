@@ -40,6 +40,21 @@
   }
 }
 
+/* The last panel fills the height of the card next to the column. */
+.standing-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  > .standing-panel {
+    height: auto;
+  }
+
+  > .standing-panel:last-child {
+    flex-grow: 1;
+  }
+}
+
 /* The one bordered element on the page, and the only one carrying colour: what
    can still be handed in is where reading starts. */
 .next-action {

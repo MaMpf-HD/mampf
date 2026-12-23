@@ -90,7 +90,7 @@ module Dashboard
       def tutored_scope
         Lecture.where(id: user.given_tutorials.select(:lecture_id))
                .or(Lecture.where(id: user.given_cohorts.where(context_type: "Lecture")
-                                                   .select(:context_id))
+                                         .select(:context_id))
                           .where.not(id: seated_lectures.select(:id)))
                .or(Lecture.where(id: user.tutor_appointments.select(:lecture_id)))
                .or(Lecture.where(id: Voucher.for_tutors

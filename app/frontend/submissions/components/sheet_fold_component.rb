@@ -126,6 +126,13 @@ class SheetFoldComponent < ViewComponent::Base
     l(at, format: :file_time)
   end
 
+  def uploaded_by_line
+    tutor = submission&.uploaded_by
+    return unless tutor
+
+    t("submission.hub.fold.uploaded_by", tutor: tutor.tutorial_name)
+  end
+
   # Two links, often the same filename: what tells them apart is the word in
   # front, and that word has to be in the link's own name as well.
   def manuscript_reader_label
@@ -150,23 +157,22 @@ class SheetFoldComponent < ViewComponent::Base
     end
   end
 
+  # The grader, or the tutorial's tutors if no grader is recorded.
   def correctors
-    @correctors ||= begin
-      tutors = submission && sheet.correction_visible? ? submission.tutorial.tutors.to_a : []
-      tutors.any? && (tutors - own_tutors).any? ? tutors : []
-    end
+    return [] unless sheet.correction_visible?
+    return [sheet.grader] if sheet.grader
+
+    submission ? submission.tutorial.tutors.to_a : []
   end
 
+  # Nil for the grader, who may not belong to the submission's tutorial.
   def corrector_tutorial
+    return if sheet.grader || !submission
+
     t("submission.hub.fold.corrector_tutorial", tutorial: submission.tutorial.title)
   end
 
   private
-
-    def own_tutors
-      tutorial = helpers.rostered_tutorial_for(sheet.assignment.lecture)
-      tutorial ? tutorial.tutors.to_a : []
-    end
 
     def marked_reader_label(task)
       if task_scale?(task)

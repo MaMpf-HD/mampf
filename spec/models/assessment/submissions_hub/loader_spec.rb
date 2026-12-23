@@ -466,6 +466,23 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
     end
   end
 
+  describe "who marked a sheet" do
+    let(:assignment) { create_assignment(deadline: 1.week.ago) }
+
+    it "is the grader the participation names" do
+      mark(assignment, [1.5, 2])
+
+      expect(sheet_for(assignment).grader).to eq(tutor)
+    end
+
+    it "is nil where nobody is on record" do
+      participation = mark(assignment, [1.5, 2], grader: nil)
+      participation.update!(grader: nil)
+
+      expect(sheet_for(assignment).grader).to be_nil
+    end
+  end
+
   describe "whether the student can see the marking" do
     let(:assignment) { create_assignment(deadline: 1.week.ago) }
 
@@ -755,9 +772,8 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       # The order it happens in: marking is refused before the deadline, so the
       # deadline moves afterwards - which is what the lecturer does when they
       # give the group another week.
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       sheet.update_column(:deadline, 1.week.from_now)
-      # rubocop:enable Rails/SkipsModelValidations
 
       expect(result.standing.points_marked_so_far).to eq(10)
     end
@@ -862,12 +878,13 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       expect(result.standing.past_tests_without_threshold).to eq(1)
     end
 
-    it "counts an absence as failed and an excused test as passed" do
+    it "counts an absence as failed and an excused test as excused" do
       participate(create_test(passing_points: 5), status: :absent)
       participate(create_test(passing_points: 5, title: "Test 2"), status: :exempt)
 
       expect(result.standing.tests_failed).to eq(1)
-      expect(result.standing.tests_passed).to eq(1)
+      expect(result.standing.tests_excused).to eq(1)
+      expect(result.standing.tests_passed).to eq(0)
     end
 
     it "counts no result the reader cannot see yet" do
@@ -1083,6 +1100,34 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       expect(result.standing.required_achievements).to eq([achievement])
     end
 
+    it "carries every achievement of the lecture as other while there is no rule" do
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      create(:achievement, title: "Elsewhere")
+
+      expect(result.standing.other_achievements).to eq([attendance, talk])
+    end
+
+    it "leaves the required achievements out of the other ones" do
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      rule = create(:student_performance_rule, :active, lecture: lecture)
+      rule.required_achievements << talk
+
+      expect(result.standing.other_achievements).to eq([attendance])
+    end
+
+    it "keeps the required achievements among the other ones while the lecture " \
+       "does not use exam eligibility" do
+      lecture.update!(uses_exam_eligibility: false)
+      talk = create(:achievement, lecture: lecture, title: "Talk")
+      attendance = create(:achievement, lecture: lecture, title: "Attendance")
+      rule = create(:student_performance_rule, :active, lecture: lecture)
+      rule.required_achievements << talk
+
+      expect(result.standing.other_achievements).to eq([attendance, talk])
+    end
+
     describe "the standing of one achievement" do
       let(:achievement) { create(:achievement, lecture: lecture) }
 
@@ -1182,10 +1227,11 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       loaded.due
       loaded.latest_marked
       standing = loaded.standing
-      standing.required_achievements.each do |achievement|
-        standing.achievement_status(achievement)
-        standing.achievement_value(achievement)
-      end
+      (standing.required_achievements + standing.other_achievements)
+        .each do |achievement|
+          standing.achievement_status(achievement)
+          standing.achievement_value(achievement)
+        end
     end
 
     # A lecture of its own per measurement, so the second does not read the
@@ -1204,6 +1250,7 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
       achievement = create(:achievement, lecture: built)
       rule = create(:student_performance_rule, :active, lecture: built)
       rule.required_achievements << achievement
+      create(:achievement, lecture: built, title: "Blackboard Talk")
       create(:assessment_participation, assessment: achievement.assessment,
                                         user: user, grade_text: "pass")
       create(:student_performance_record, lecture: built, user: user,
@@ -1222,7 +1269,7 @@ RSpec.describe(Assessment::SubmissionsHub::Loader) do
     end
 
     it "stays in the low teens" do
-      expect(queries_for(12)).to be <= 16
+      expect(queries_for(12)).to be <= 18
     end
   end
 end

@@ -194,7 +194,7 @@ class Assignment < ApplicationRecord
     return if passing_points.nil?
 
     case status.to_s
-    when "exempt" then :passed
+    when "exempt" then :excused
     when "absent" then :failed
     when "reviewed"
       return if points_total.nil?
@@ -271,7 +271,7 @@ class Assignment < ApplicationRecord
   def documents?
     return false unless medium
 
-    medium.video || medium.manuscript || medium.geogebra ||
+    medium.video || medium.manuscript ||
       medium.external_reference_link.present? ||
       (medium.sort == "Quiz" && medium.quiz_graph)
   end
@@ -511,8 +511,7 @@ class Assignment < ApplicationRecord
     def reopen_lecture_assignment_list
       return unless lecture&.assignments_complete?
 
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       lecture.update_column(:assignments_complete_at, nil)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 end

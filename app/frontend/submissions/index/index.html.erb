@@ -55,8 +55,9 @@
         <% end %>
       </div>
 
-      <div class="col-12 col-lg-5 mb-3">
+      <div class="col-12 col-lg-5 mb-3 standing-column">
         <%= render(StandingComponent.new(standing: @hub.standing)) %>
+        <%= render(OtherAchievementsComponent.new(standing: @hub.standing)) %>
       </div>
 
       <% later.each do |sheet| %>

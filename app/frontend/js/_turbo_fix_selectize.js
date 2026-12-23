@@ -1,5 +1,7 @@
 // transfer knowledge about selected items from selectize to html options
 function resetSelectized(index, select) {
+  if (!select.tomselect) return;
+
   const selectedValue = select.tomselect.getValue();
   select.tomselect.destroy();
   $(select).find("option").attr("selected", null);
@@ -24,6 +26,8 @@ function resetSelectized(index, select) {
 window.fillOptionsByAjax = function ($selectizedSelection) {
   // TODO: this function definitely needs some refactoring
   $selectizedSelection.each(function () {
+    if (this.tomselect) return;
+
     let plugins = [];
     let send_data = false;
     let fill_path = "";
@@ -75,7 +79,7 @@ window.fillOptionsByAjax = function ($selectizedSelection) {
             super.refreshOptions(triggerDropdown);
           }
         }
-        new MinimumLengthSelect("#" + model_select.id, {
+        new MinimumLengthSelect(model_select, {
           plugins: plugins,
           valueField: "value",
           labelField: "name",
@@ -129,7 +133,7 @@ window.fillOptionsByAjax = function ($selectizedSelection) {
         };
       }
 
-      return new TomSelect("#" + this.id, {
+      return new TomSelect(this, {
         plugins: plugins,
         maxOptions: null,
         render: renderOptions,
@@ -139,14 +143,16 @@ window.fillOptionsByAjax = function ($selectizedSelection) {
 };
 
 $(document).on("turbo:before-cache", function () {
-  $(".tomselected").each(resetSelectized);
+  $("select.tomselected, input.tomselected").each(resetSelectized);
 });
 
 /**
  * Initializes every selectize below root that TomSelect has not claimed yet.
+ * Only form fields count: TomSelect copies the field's classes, `selectize`
+ * included, onto the wrapper it builds around it.
  */
 function initSelectizeIn(root) {
-  fillOptionsByAjax($(root).find(".selectize").filter(function () {
+  fillOptionsByAjax($(root).find("select.selectize, input.selectize").filter(function () {
     return !this.tomselect;
   }));
 }

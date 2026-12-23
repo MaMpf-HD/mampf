@@ -807,9 +807,11 @@ RSpec.describe("Assessment::Assessments", type: :request) do
         get assessment_assessments_path(lecture_id: lecture.id)
 
         body = response.body
-        third_pos = body.index("Third")
-        second_pos = body.index("Second")
-        first_pos = body.index("First")
+        # Match the link text, since bare words like "First" also occur in
+        # unrelated markup (e.g. the `focusFirstUser` action in the navbar).
+        third_pos = body.index(">Third</a>")
+        second_pos = body.index(">Second</a>")
+        first_pos = body.index(">First</a>")
 
         expect(third_pos).to be < second_pos
         expect(second_pos).to be < first_pos

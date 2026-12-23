@@ -34,7 +34,7 @@ en:
       verdict:
         passed: 'passed'
         failed: 'not passed'
-        excused: 'counts as passed'
+        excused: 'excused'
       passing_points: 'Passing threshold'
       passing_points_hint: 'Optional. The number of points needed to pass the test; without it the test is neither passed nor failed.'
       passing_points_out_of_reach: 'The passing threshold is higher than the points of the test.'
@@ -366,6 +366,9 @@ en:
       roster_heading: 'Grading'
       proposed_tooltip: 'Proposal from the current grade scheme (not yet applied).'
     grading_tutorial:
+      exempt_modal_title:
+        sheet: 'Excuse from the sheet'
+        test: 'Excuse from the test'
       save_all: 'Save all changes'
       task: 'Task'
       total_points: 'Total Points'
@@ -378,7 +381,16 @@ en:
       paper_hand_in: 'Record a hand-in on paper or by other means'
       paper_hand_in_remove: 'Take the hand-in record back'
       paper_hand_in_kept: 'Handed in on paper or by other means; with points entered the record stays'
+      sort_by_name: 'Sort by last name across all tutorials'
+      sort_by_group: 'Sort by tutorial again'
+      upload_hand_in: 'Upload a hand-in received another way'
+      hand_in_uploaded: 'Hand-in of %{name} uploaded.'
+      hand_in_upload_refused: 'No hand-in can be uploaded for this row.'
+      hand_in_exists: 'There already is a hand-in for this sheet.'
+      hand_in_team_elsewhere: "The student's team, without a file, belongs to another tutorial; the hand-in goes up there."
+      uploaded_by_tutor: 'Uploaded by %{tutor} on %{time}, received another way.'
       held_by: 'Hand-in held by %{tutorial}'
+      sheet_not_yet_closed: 'The hand-in for this sheet is still open.'
       test_not_yet_open: 'The test week has not begun yet.'
       record_first: 'Record the hand-in first'
       download_hand_in: 'Download hand-in'

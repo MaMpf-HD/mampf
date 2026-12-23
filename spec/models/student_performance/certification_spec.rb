@@ -182,9 +182,8 @@ RSpec.describe(StudentPerformance::Certification, type: :model) do
     end
 
     def touch_rule(time)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       rule.update_columns(updated_at: time)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 
     # `stale` inner-joins the records; a student who never got one drops out of

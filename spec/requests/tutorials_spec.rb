@@ -385,8 +385,6 @@ RSpec.describe("Tutorials", type: :request) do
       sign_in tutor
     end
 
-    after { travel_back }
-
     it "sends no bundle, and says until when" do
       get bulk_download_submissions_path(id: tutorial.id, ass_id: assignment.id)
 

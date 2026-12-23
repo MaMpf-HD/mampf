@@ -58,12 +58,11 @@ module Demo
       # modification time a hand-in would otherwise be dated by.
       handed_in_at = submission.last_modification_by_users_at ||
                      submission.created_at
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       participations.where(user_id: team.map(&:id), submitted_at: nil)
                     .where.not(status: [:absent, :exempt])
                     .update_all(submitted_at: handed_in_at,
                                 updated_at: Time.current)
-      # rubocop:enable Rails/SkipsModelValidations
     end
 
     # A file the seed already ships, so the dump grows by nothing that is not

@@ -3,6 +3,20 @@
     <%= tag.th class: column.css_class, title: column.title, data: column.data do %>
       <% if column.label_hidden %>
         <span class="visually-hidden"><%= column.label %></span>
+      <% elsif column.sort_toggle %>
+        <button
+          type="button"
+          class="btn btn-link p-0 text-reset fw-bold text-decoration-none"
+          data-action="marking-sort#toggle"
+          data-marking-sort-target="toggle"
+          data-label-groups="<%= t("assessment.grading_tutorial.sort_by_name") %>"
+          data-label-names="<%= t("assessment.grading_tutorial.sort_by_group") %>"
+          title="<%= t("assessment.grading_tutorial.sort_by_name") %>"
+          aria-pressed="false"
+        >
+          <%= column.label %>
+          <i class="bi bi-sort-alpha-down ms-1" aria-hidden="true"></i>
+        </button>
       <% else %>
         <%= column.label %>
       <% end %>

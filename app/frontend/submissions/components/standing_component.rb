@@ -7,6 +7,7 @@
 # read from the same sheets the card is, and the two must not drift apart.
 class StandingComponent < ViewComponent::Base
   include ActiveSupport::NumberHelper
+  include AchievementWording
 
   # Named here rather than spelled out at each end: a stream target that stops
   # matching updates nothing and reports nothing.
@@ -20,7 +21,8 @@ class StandingComponent < ViewComponent::Base
            :required_points_at_end, :reachable_points, :points_out_of_reach?,
            :required_achievements, :tests_apart, :test_points_total,
            :test_points_marked_so_far, :tests_passed, :tests_settled,
-           :tests_to_come, :tests_needed, :tests_out_of_reach?, to: :standing
+           :tests_to_come, :tests_needed, :tests_out_of_reach?, :tests_up_to_lecturer?,
+           :tests_excused, :conditions?, to: :standing
 
   def initialize(standing:, compact: false)
     super()
@@ -60,7 +62,7 @@ class StandingComponent < ViewComponent::Base
   def tests_line
     return if compact
 
-    parts = [tests_passed_part, test_points_part].compact
+    parts = [tests_passed_part, tests_excused_part, test_points_part].compact
     return if parts.empty?
 
     (parts + [tests_to_come_part].compact).join(" · ")
@@ -145,10 +147,6 @@ class StandingComponent < ViewComponent::Base
       count: sheets_awaiting_marks, points: number(points_awaiting_marks))
   end
 
-  def conditions?
-    standing.uses_exam_eligibility && rule.present?
-  end
-
   # What the lecture asks, in its own words. The absolute one names its number
   # alone: putting it over the term's total would bring back the very figure
   # this block stopped measuring by.
@@ -185,17 +183,11 @@ class StandingComponent < ViewComponent::Base
   end
 
   def tests_standing
-    t("submission.hub.standing.you_have_tests",
-      passed: tests_passed.to_i, settled: tests_settled)
-  end
+    have = t("submission.hub.standing.you_have_tests",
+             passed: tests_passed.to_i, settled: tests_settled)
+    return have unless tests_up_to_lecturer?
 
-  def achievement_label(achievement)
-    return achievement.title if achievement.boolean?
-
-    t("submission.hub.standing.achievement_threshold",
-      title: achievement.title, threshold: number(achievement.threshold),
-      unit: achievement.percentage? ? "%" : "")
-      .squish
+    "#{have} · #{t("submission.hub.standing.tests_lecturer_decides")}"
   end
 
   # `:unknown` is "there is no record for this reader at all" - a different thing
@@ -284,6 +276,12 @@ class StandingComponent < ViewComponent::Base
       t("#{key}_no_max", points: number(test_points_total)) if test_points_total.to_f.positive?
     end
 
+    def tests_excused_part
+      return unless tests_excused.to_i.positive?
+
+      t("submission.hub.standing.tests_excused", count: tests_excused.to_i)
+    end
+
     def tests_to_come_part
       return unless standing.assignments_complete && tests_to_come.positive?
 
@@ -307,9 +305,7 @@ class StandingComponent < ViewComponent::Base
       return t("submission.hub.standing.not_passed") if achievement.boolean? ||
                                                         value.blank?
 
-      t("submission.hub.standing.you_have_value", value: value,
-                                                  unit: achievement.percentage? ? "%" : "")
-        .squish
+      recorded_value(achievement, value)
     end
 
     def number(value)

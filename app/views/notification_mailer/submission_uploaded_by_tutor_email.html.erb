@@ -1,0 +1,6 @@
+<%= t("mailer.submission_uploaded_by_tutor_html",
+      tutor: @user.tutorial_name,
+      filename: @filename,
+      assignment: @assignment.title,
+      lecture: @assignment.lecture.short_title,
+      link: link_to(t("basics.link"), show_submission_manuscript_url(@submission))) %>
