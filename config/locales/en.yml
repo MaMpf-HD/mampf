@@ -667,6 +667,9 @@ en:
       delete_blocked_lessons:
         one: '1 lesson'
         other: '%{count} lessons'
+      delete_blocked_talks:
+        one: '1 talk'
+        other: '%{count} talks'
       delete_blocked_media:
         one: '1 medium'
         other: '%{count} media'

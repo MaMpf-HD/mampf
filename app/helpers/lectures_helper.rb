@@ -51,9 +51,8 @@ module LecturesHelper
   # Localized descriptions of the content that prevents the lecture from
   # being deleted, e.g. ["2 lessons", "1 medium"]. Empty if nothing blocks.
   def lecture_deletion_blockers(lecture)
-    { lessons: lecture.lessons.count, media: lecture.media.count }
-      .select { |_kind, count| count.positive? }
-      .map { |kind, count| t("admin.lecture.delete_blocked_#{kind}", count: count) }
+    lecture.deletion_blockers
+           .map { |kind, count| t("admin.lecture.delete_blocked_#{kind}", count: count) }
   end
 
   # create text for notification about new lecture in notification dropdown menu

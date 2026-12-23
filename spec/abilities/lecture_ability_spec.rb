@@ -89,6 +89,8 @@ RSpec.describe(LectureAbility) do
   end
 
   describe "deleting a lecture" do
+    let(:lecture) { create(:lecture_with_sparse_toc) }
+
     before { lecture.editors << user }
 
     it "is allowed for an editor of a lecture without lessons and media" do
@@ -105,6 +107,14 @@ RSpec.describe(LectureAbility) do
       create(:lecture_medium, teachable: lecture)
 
       expect(ability.can?(:destroy, lecture.reload)).to be(false)
+    end
+
+    it "is denied for a seminar that still has talks" do
+      seminar = create(:seminar)
+      seminar.editors << user
+      create(:talk, lecture: seminar)
+
+      expect(ability.can?(:destroy, seminar.reload)).to be(false)
     end
 
     it "is denied for a user who cannot edit the lecture" do

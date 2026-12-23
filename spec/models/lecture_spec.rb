@@ -261,12 +261,13 @@ RSpec.describe(Lecture, type: :model) do
 
   describe "#roster_managed?" do
     let(:lecture) { create(:lecture) }
+    let(:user) { create(:confirmed_user) }
 
     it "returns true if any tutorial has memberships" do
       tutorial = create(:tutorial, lecture: lecture, skip_campaigns: true,
                                    self_materialization_mode: "add_and_remove")
       create(:tutorial, lecture: lecture, skip_campaigns: false)
-      create(:tutorial_membership, tutorial: tutorial)
+      create(:tutorial_membership, tutorial: tutorial, user: user)
       expect(lecture.roster_managed?).to eq(true)
     end
 
@@ -897,6 +898,31 @@ RSpec.describe(Lecture, type: :model) do
              registration_item: campaign.registration_items.first)
 
       expect(lecture.open_exam_registration_for(student)).to be_nil
+    end
+  end
+
+  describe "#deletion_blockers" do
+    let(:lecture) { create(:lecture_with_sparse_toc) }
+
+    it "is empty and the lecture deletable without lessons and media" do
+      expect(lecture.deletion_blockers).to be_empty
+      expect(lecture).to be_deletable
+    end
+
+    it "counts the lessons and media that block the deletion" do
+      create_list(:valid_lesson, 2, lecture: lecture)
+      create(:lecture_medium, teachable: lecture)
+
+      expect(lecture.deletion_blockers).to eq(lessons: 2, media: 1)
+      expect(lecture).not_to be_deletable
+    end
+
+    it "counts the talks of a seminar" do
+      seminar = create(:seminar)
+      create(:talk, lecture: seminar)
+
+      expect(seminar.deletion_blockers).to eq(talks: 1)
+      expect(seminar).not_to be_deletable
     end
   end
 end

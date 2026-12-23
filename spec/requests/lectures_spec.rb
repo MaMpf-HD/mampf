@@ -1037,13 +1037,13 @@ RSpec.describe("Lectures", type: :request) do
   end
 
   describe "DELETE /lectures/:id" do
-    let(:lecture) { create(:lecture) }
+    let(:lecture) { create(:lecture_with_sparse_toc) }
 
     it "deletes a lecture without lessons and media" do
       delete lecture_path(lecture)
 
       expect(Lecture.exists?(lecture.id)).to be(false)
-      expect(response).to redirect_to(staff_home_path)
+      expect(response).to redirect_to(administration_path)
     end
 
     it "keeps a lecture that still has lessons" do
@@ -1052,6 +1052,15 @@ RSpec.describe("Lectures", type: :request) do
       delete lecture_path(lecture)
 
       expect(Lecture.exists?(lecture.id)).to be(true)
+    end
+
+    it "keeps a seminar that still has talks" do
+      seminar = create(:seminar)
+      create(:talk, lecture: seminar)
+
+      delete lecture_path(seminar)
+
+      expect(Lecture.exists?(seminar.id)).to be(true)
     end
 
     it "keeps a lecture that still has media" do

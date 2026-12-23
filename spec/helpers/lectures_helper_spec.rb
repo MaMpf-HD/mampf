@@ -42,7 +42,7 @@ RSpec.describe(LecturesHelper, type: :helper) do
   describe "#lecture_deletion_blockers" do
     around { |example| I18n.with_locale(:en) { example.run } }
 
-    let(:lecture) { create(:lecture) }
+    let(:lecture) { create(:lecture_with_sparse_toc) }
 
     it "is empty for a lecture without lessons and media" do
       expect(helper.lecture_deletion_blockers(lecture)).to be_empty

@@ -189,7 +189,8 @@
 
 <% if lecture_deletion_permitted?(lecture) %>
   <% blockers = lecture_deletion_blockers(lecture) %>
-  <% lecture_name = lecture.title %> <%# use whatever string is shown as the lecture's name %>
+  <%# The same name as in the lecture's title bar, so it is easy to type. %>
+  <% lecture_name = lecture.title_term_info_no_type %>
 
   <section class="mt-5 py-3">
     <h3 class="d-flex align-items-center fs-5 text-danger mb-3">

@@ -630,9 +630,17 @@ class Lecture < ApplicationRecord
   end
 
   # A lecture can only be deleted as long as it has no content of its own,
-  # so that lessons and media are never lost by accident.
+  # so that lessons, talks and media are never lost by accident.
   def deletable?
-    lessons.empty? && media.empty?
+    deletion_blockers.empty?
+  end
+
+  # The content that prevents the lecture from being deleted, as counts per
+  # kind, e.g. { lessons: 2, media: 1 }. Empty if nothing blocks. Talks are
+  # the seminar counterpart of lessons and carry media, speakers and grades.
+  def deletion_blockers
+    { lessons: lessons.count, talks: talks.count, media: media.count }
+      .select { |_kind, count| count.positive? }
   end
 
   # the next methods provide infos on editors and teacher
