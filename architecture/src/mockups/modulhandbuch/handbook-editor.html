@@ -807,7 +807,9 @@ function render() {
   counts();
   if (!isViewer()) {
     new Sortable($('#sections'), { handle: '.sec-drag', animation: 120, onEnd: e => { const [s] = SECTIONS.splice(e.oldIndex, 1); SECTIONS.splice(e.newIndex, 0, s); render(); } });
-    $$('.entries').forEach(el => new Sortable(el, { group: 'entries', handle: '.drag', animation: 120, onEnd: syncEntries }));
+    /* No drag while a status filter hides entries: the sync would drop the hidden ones */
+    $$('.entries').forEach(el => new Sortable(el, { group: 'entries', handle: '.drag', animation: 120, disabled: !!f, onEnd: syncEntries }));
+    if (f) $$('#sections .entries .drag').forEach(d => { d.title = 'Clear the status filter to reorder'; d.style.opacity = '.3'; });
   }
   $$('#sections [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 }
@@ -877,7 +879,7 @@ function addEdition(m, from) {
   let e = inTerm(m);
   if (!e) {
     const id = 'new-' + m.id;
-    e = E[id] = { ...(from || {}), id, _from: from ? from.id : null, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: 'created', handbooks: [],
+    e = E[id] = { ...(from || {}), id, _from: from ? from.id : null, module: m, curriculum_module_id: m.id, term: T, term_id: T.id, status: from ? from.status : 'created', handbooks: [],
       name: from ? from.name : (m.latestName || m.code), teaching_language: from ? from.teaching_language : H.language, ects: from ? from.ects : null };
   }
   if (!e.handbooks.some(h => h.id === H.id)) e.handbooks = [...e.handbooks, H];

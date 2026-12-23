@@ -381,7 +381,8 @@ function pdfCoverage(sections, mode) {
 /**
  * Quick export: a handbook PDF as a printable page. Stands in for Export E1 / E2; the real one is
  * rendered by the LaTeX template. All / Checked: the descriptions of that status level with a status
- * mark, empty sections kept, watermark. Official: `published` only, no marks, empty sections left out.
+ * mark, empty sections kept, watermark. Official: `published` only, no marks; a section whose modules
+ * are all left out is dropped, sections without modules (text only, chapter headings) are kept.
  */
 function exportHandbookPdf(h, sections, mode) {
   const w = window.open('', '_blank');
@@ -390,8 +391,8 @@ function exportHandbookPdf(h, sections, mode) {
   const inPdf = e => M.includes.includes(e.status);
   const missing = sections.flatMap(s => s.editions).filter(e => !inPdf(e));
   const { n, total } = pdfCoverage(sections, mode);
-  const body = sections.filter(s => draft || s.editions.some(inPdf)).map(s => `<h2>${esc(s.title)}</h2>` +
-    (s.editions.length ? '' : '<p class="ph">No modules in this section.</p>') +
+  const body = sections.filter(s => draft || !s.editions.length || s.editions.some(inPdf)).map(s => `<h2>${esc(s.title)}</h2>` +
+    (s.editions.length || !draft ? '' : '<p class="ph">No modules in this section.</p>') +
     s.editions.filter(inPdf).map(e =>
       `<div class="mod">${draft ? `<span class="mark mark-${e.status}">${e.status}</span>` : ''}${modulePageHtml(e, lang)}</div>`).join('')).join('');
   const note = missing.length

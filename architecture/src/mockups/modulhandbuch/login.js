@@ -108,12 +108,31 @@ new MutationObserver(() => {
   requestAnimationFrame(() => { stripQueued = false; stripLinks(); });
 }).observe(document.documentElement, { childList: true, subtree: true });
 
+/**
+ * Replays the saved mock changes (sessionStorage, see mock-data.js) on the tables login needs,
+ * so a newly assigned lecturer gets access. login.js also runs on pages without mock-data.js.
+ */
+function replayLoginChanges(tables) {
+  let changes = [];
+  try { changes = JSON.parse(sessionStorage.getItem('mhb-mock-changes')) || []; } catch (e) {}
+  changes.forEach(c => {
+    const rows = tables[c.table];
+    if (!rows) return;
+    if (c.op === 'add') rows.push({ ...c.fields, id: c.id });
+    const i = rows.findIndex(r => r.id === c.id);
+    if (i < 0) return;
+    if (c.op === 'set') Object.assign(rows[i], c.fields);
+    if (c.op === 'del') rows.splice(i, 1);
+  });
+}
+
 async function initLogin() {
   let users = [], editions = [], perms = [];
   try {
     [users, editions, perms] = await Promise.all(['users', 'module_editions', 'permissions'].map(f =>
       fetch(`${MOCK_LOGIN_DIR}${f}.json`).then(r => r.json())));
   } catch (e) { /* no mock data: keep the full view */ }
+  replayLoginChanges({ users, module_editions: editions });
   if (!users.length) { applyRole('admin'); return; }
   let key = '1';
   try { key = localStorage.getItem('mhb-user') || '1'; } catch (e) {}

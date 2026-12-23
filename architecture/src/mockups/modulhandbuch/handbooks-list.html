@@ -572,7 +572,7 @@ function fmtDate(iso) { const [y, m, d] = String(iso).split('-'); return d ? `${
 <script>
 loadMockData().then(D => {
 const editorUrl = h => `handbook-editor.html?id=${h.id}`;
-const editionsOf = h => D.editions.filter(e => e.handbooks.includes(h));
+const editionsOf = h => D.editions.filter(e => e.handbooks.some(x => x.id === h.id));
 const HB = D.handbooks.map(h => {
   const eds = editionsOf(h), c = s => eds.filter(e => e.status === s).length;
   return { ...h, modules: eds.length, created: c('created'), checked: c('checked'), published: c('published') };

@@ -18,12 +18,14 @@
 * Content:
    * All: every description (`created` + `checked` + `published`)
    * Checked: `checked` + `published`
-   * both: watermark "Entwurf / Draft", status mark per module, empty sections shown
+   * both: watermark "Entwurf / Draft", status mark per module, every section shown
 * Old Draft PDF = All; Checked gives `checked` a meaning
 
 **E2. Official PDF**
 * Where: handbook editor (or Handbooks list ⋯) → **PDF ▾ → Official**
-* Content: only `published` descriptions; others and empty sections left out; no watermark, no status marks
+* Content: only `published` descriptions; no watermark, no status marks
+   * a section whose modules are all left out is dropped (no heading without content)
+   * sections without modules always print: text‑only sections and chapter headings (DaCS: 4 *Elective modules*, 4.1 table)
 * The PDF that is issued; the Dean can always download it (whether it is public: [Public Pages](19-public-pages.md))
 
 **E3. Single module PDF**

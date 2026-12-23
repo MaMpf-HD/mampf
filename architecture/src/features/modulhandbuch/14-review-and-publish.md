@@ -25,8 +25,8 @@
 | ◐ `checked` | verified, not public | ✓ | ✓ | – |
 | ● `published` | verified and public | ✓ | ✓ | ✓ |
 
-* All, Checked: watermark "Entwurf / Draft", status mark per module, empty sections shown
-* Official: no watermark, no status marks, empty sections left out; the PDF that is issued
+* All, Checked: watermark "Entwurf / Draft", status mark per module, every section shown
+* Official: no watermark, no status marks; a section whose modules are all left out is dropped, sections without modules (text only, chapter headings, e.g. DaCS 4 and 4.1) always print; the PDF that is issued
 * Copies keep the source's status: after Prepare a term, copied `published` descriptions are released in the new term at once; what needs review = the "Changed since creation" filter ([Descriptions List](15-descriptions-list.md) L3), not the status
 
 ```admonish old "Old system"
