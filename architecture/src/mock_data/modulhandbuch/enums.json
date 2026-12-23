@@ -1,0 +1,159 @@
+{
+  "subject_area": [
+    {
+      "key": "math",
+      "position": 1,
+      "label_de": "Mathematik",
+      "label_en": "Mathematics",
+      "old_kurz": "01 Mathematik"
+    },
+    {
+      "key": "cs",
+      "position": 2,
+      "label_de": "Informatik",
+      "label_en": "Computer Science",
+      "old_kurz": "02 Informatik"
+    },
+    {
+      "key": "general",
+      "position": 3,
+      "label_de": "Allgemeine Module",
+      "label_en": "General Modules",
+      "old_kurz": "03 Allgemeine Module"
+    }
+  ],
+  "language": [
+    {
+      "key": "de",
+      "label_de": "Deutsch",
+      "label_en": "German"
+    },
+    {
+      "key": "en",
+      "label_de": "Englisch",
+      "label_en": "English"
+    }
+  ],
+  "teaching_language": [
+    {
+      "key": "de",
+      "label_de": "Deutsch",
+      "label_en": "German"
+    },
+    {
+      "key": "en",
+      "label_de": "Englisch",
+      "label_en": "English"
+    },
+    {
+      "key": "de_or_en",
+      "label_de": "Deutsch oder Englisch",
+      "label_en": "German or English"
+    }
+  ],
+  "edition_status": [
+    {
+      "key": "created",
+      "label_de": "Erstellt",
+      "label_en": "Created"
+    },
+    {
+      "key": "checked",
+      "label_de": "Geprüft",
+      "label_en": "Checked"
+    },
+    {
+      "key": "published",
+      "label_de": "Freigegeben",
+      "label_en": "Published"
+    }
+  ],
+  "heading_level": [
+    {
+      "key": "chapter",
+      "label_de": "Kapitel",
+      "label_en": "Chapter",
+      "old": "Überschrift in Tex als: chapter"
+    },
+    {
+      "key": "section",
+      "label_de": "Abschnitt",
+      "label_en": "Section",
+      "old": "Überschrift in Tex als: section"
+    }
+  ],
+  "edition_source": {
+    "note": "Stored in ModuleEdition#source (old Quelle). Set once at creation by the system, never changed, never typed. new / copied for descriptions created in MaMpf; imported ones keep the old value as it was.",
+    "values": [
+      {
+        "key": "new",
+        "label_de": "Neu",
+        "label_en": "New",
+        "rule": "created empty (by the Dean)"
+      },
+      {
+        "key": "copied",
+        "label_de": "Kopiert",
+        "label_en": "Copied",
+        "rule": "cloning or Copy from earlier term"
+      },
+      {
+        "key": "01 Admin",
+        "label_de": "01 Admin",
+        "label_en": "01 Admin",
+        "rule": "imported (old Course Source)"
+      },
+      {
+        "key": "02 Semester-Copy",
+        "label_de": "02 Semester-Copy",
+        "label_en": "02 Semester-Copy",
+        "rule": "imported (old Course Source)"
+      },
+      {
+        "key": "03 erstellt durch Dozent",
+        "label_de": "03 erstellt durch Dozent",
+        "label_en": "03 erstellt durch Dozent",
+        "rule": "imported (old Course Source)"
+      },
+      {
+        "key": "04 geändert durch Dozent",
+        "label_de": "04 geändert durch Dozent",
+        "label_en": "04 geändert durch Dozent",
+        "rule": "imported (old Course Source)"
+      },
+      {
+        "key": "05 Test",
+        "label_de": "05 Test",
+        "label_en": "05 Test",
+        "rule": "imported (old Course Source)"
+      }
+    ]
+  },
+  "section_title": [
+    {
+      "key": "compulsory",
+      "label_de": "Pflichtmodule",
+      "label_en": "Compulsory modules"
+    },
+    {
+      "key": "elective",
+      "label_de": "Wahlmodule",
+      "label_en": "Elective modules"
+    },
+    {
+      "key": "interdisciplinary",
+      "label_de": "Übergreifende Kompetenzen",
+      "label_en": "Interdisciplinary competencies"
+    },
+    {
+      "key": "application_area",
+      "label_de": "Anwendungsgebiet",
+      "label_en": "Application area"
+    },
+    {
+      "key": "thesis",
+      "label_de": "Abschlussarbeit",
+      "label_en": "Master's / Bachelor's thesis"
+    }
+  ]
+}

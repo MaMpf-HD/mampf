@@ -16,3 +16,31 @@
 .pagetoc .pagetoc-H6 {
     display: none;
 }
+/* Custom admonish boxes (old / new / decision): compact, so pages stay easy to scan */
+.admonition:is(.admonish-old, .admonish-new, .admonish-decision) {
+    margin: 0.8em 0;
+    padding: 0 1rem;
+    box-shadow: none;
+}
+:is(.admonish-old, .admonish-new, .admonish-decision) > .admonition-title {
+    min-height: 0;
+    padding-block: 0.35rem;
+    padding-inline: 3.2rem 1rem;
+    margin-inline: -1.4rem -1rem;
+}
+:is(.admonish-old, .admonish-new, .admonish-decision) > .admonition-title::before {
+    top: 0.45rem;
+    inset-inline-start: 1.2rem;
+    width: 1.6rem;
+    height: 1.6rem;
+}
+:is(.admonish-old, .admonish-new, .admonish-decision) > div:not(.admonition-title) > :first-child { margin-top: 0.5em; }
+:is(.admonish-old, .admonish-new, .admonish-decision) > div:not(.admonition-title) > :last-child { margin-bottom: 0.5em; }
+html :is(.admonish-old, .admonish-new, .admonish-decision) > :last-child { margin-bottom: 0; }
+:is(.admonish-old, .admonish-new, .admonish-decision) ul { margin-block: 0.3em; }
+
+/* A decision box right after a bullet list (e.g. inside a flow) lines up with the bullet text */
+ul + .admonition.admonish-decision { margin-left: 40px; }
+
+/* Requirements table: keep IDs like R-BD-1 on one line */
+main:has(h1#requirements) td:first-child { white-space: nowrap; }

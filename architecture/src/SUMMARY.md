@@ -46,4 +46,33 @@
 - [Implementation PR Roadmap](features/implementation-prs.md)
 - [Parallelization Strategy](features/parallelization.md)
 - [Integration Strategy](features/integration-strategy.md)
+
+---
+
+## Modulhandbuch
+- [Overview](features/modulhandbuch/00-overview.md)
+- [Requirements](features/modulhandbuch/00a-requirements.md)
+- [Old System](features/modulhandbuch/00b-old-handbook-overview.md)
+  - [All Screens](features/modulhandbuch/20-old-handbook-system-all-screens.md)
+- [Domain Model](features/modulhandbuch/01-domain-model.md)
+  - [Base Data](features/modulhandbuch/02-base-data.md)
+  - [Module Editions](features/modulhandbuch/03-module-editions.md)
+  - [Handbooks](features/modulhandbuch/04-handbooks.md)
+  - [History](features/modulhandbuch/18-history.md)
+  - [LaTeX](features/modulhandbuch/22-latex.md)
+- [Roles & Permissions](features/modulhandbuch/00c-roles-and-permissions.md)
+  - [Screen Mapping & Mockups](features/modulhandbuch/21-screen-mapping.md)
+- [Workflows](features/modulhandbuch/10-end-to-end-workflow.md)
+  - [Base Data](features/modulhandbuch/11-base-data.md)
+  - [Cloning](features/modulhandbuch/16-cloning.md)
+  - [Handbook Building](features/modulhandbuch/12-handbook-building.md)
+  - [Description Editing](features/modulhandbuch/13-description-editing.md)
+  - [Descriptions List](features/modulhandbuch/15-descriptions-list.md)
+  - [Review & Release](features/modulhandbuch/14-review-and-publish.md)
+  - [Export](features/modulhandbuch/17-export.md)
+  - [Public Pages](features/modulhandbuch/19-public-pages.md)
+  - [Mockup Walkthrough](features/modulhandbuch/24-mockup-walkthrough.md)
+- [Migration](features/modulhandbuch/23-migration.md)
+- [To Verify](features/modulhandbuch/pending-thing-need-to-verify.md)
+- [Future Extensions](features/modulhandbuch/09-future-extensions.md)
 ```
