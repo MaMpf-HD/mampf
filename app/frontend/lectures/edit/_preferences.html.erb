@@ -249,7 +249,8 @@
           <p><%= lecture_destruction_confirmation(lecture) %></p>
           <p class="mb-2">
             <%= t('admin.lecture.delete_modal_prompt') %>
-            <strong class="user-select-all"><%= lecture_name %></strong>
+            <strong class="user-select-all"
+                    style="white-space: pre-wrap"><%= lecture_name %></strong>
           </p>
           <input type="text"
                  class="form-control"
