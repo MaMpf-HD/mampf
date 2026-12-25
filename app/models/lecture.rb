@@ -629,8 +629,8 @@ class Lecture < ApplicationRecord
            .map { |l| [l.title_for_viewers, "Lecture-#{l.id}"] }
   end
 
-  # A lecture can only be deleted as long as it has no content of its own,
-  # so that lessons and media are never lost by accident.
+  # Whether the lecture can be deleted on its own: only without content.
+  # Deleting its course (admins only) removes it regardless.
   def deletable?
     deletion_blockers.empty?
   end
