@@ -262,6 +262,9 @@ window.Stimulus.register("bookmark-removal", BookmarkRemovalController);
 import RegistrationNoticeRemovalController from "~/dashboard/registration_notice_removal.controller.js";
 window.Stimulus.register("registration-notice-removal", RegistrationNoticeRemovalController);
 
+import KatexSymbolController from "~/dashboard/katex_symbol.controller.js";
+window.Stimulus.register("katex-symbol", KatexSymbolController);
+
 import BookmarkController from "~/lectures/search/bookmark.controller.js";
 window.Stimulus.register("bookmark", BookmarkController);
 
