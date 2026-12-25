@@ -38,4 +38,22 @@ RSpec.describe(LecturesHelper, type: :helper) do
         .to eq([lectures[2], lectures[0], lectures[1]])
     end
   end
+
+  describe "#lecture_deletion_blockers" do
+    around { |example| I18n.with_locale(:en) { example.run } }
+
+    let(:lecture) { create(:lecture_with_sparse_toc) }
+
+    it "is empty for a lecture without lessons and media" do
+      expect(helper.lecture_deletion_blockers(lecture)).to be_empty
+    end
+
+    it "lists the lessons and media that block the deletion" do
+      create_list(:valid_lesson, 2, lecture: lecture)
+      create(:lecture_medium, teachable: lecture)
+
+      expect(helper.lecture_deletion_blockers(lecture))
+        .to eq(["2 lessons", "1 medium"])
+    end
+  end
 end

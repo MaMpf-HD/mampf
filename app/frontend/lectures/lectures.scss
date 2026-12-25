@@ -195,3 +195,9 @@ h4.lecture-pane-subheader {
 .btn-outline-lecture-edit {
   @include button-outline-variant($mampf-red);
 }
+
+.pref-section .helpdesk {
+  font-size: 1rem;
+  line-height: 1;
+  vertical-align: middle;
+}

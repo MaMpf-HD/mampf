@@ -629,6 +629,23 @@ class Lecture < ApplicationRecord
            .map { |l| [l.title_for_viewers, "Lecture-#{l.id}"] }
   end
 
+  # Whether the lecture can be deleted on its own: only without content.
+  # Deleting its course (admins only) removes it regardless.
+  def deletable?
+    deletion_blockers.empty?
+  end
+
+  # The content that prevents the lecture from being deleted, as counts per
+  # kind, e.g. { lessons: 2, media: 1 }. Empty if nothing blocks. Talks alone
+  # do not block: a seminar sets them up early for its registration, and it
+  # has to stay deletable as long as nobody attached media to them.
+  def deletion_blockers
+    { lessons: lessons.count,
+      talk_media: Medium.where(teachable: talks).count,
+      media: media.count }
+      .select { |_kind, count| count.positive? }
+  end
+
   # the next methods provide infos on editors and teacher
 
   def editors_with_inheritance
