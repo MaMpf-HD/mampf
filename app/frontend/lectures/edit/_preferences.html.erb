@@ -236,7 +236,8 @@
        data-delete-lecture-confirm-expected-value="<%= lecture_name %>"
        data-action="hidden.bs.modal->delete-lecture-confirm#reset">
     <div class="modal-dialog modal-dialog-centered">
-      <%= form_with url: lecture_path(lecture), method: :delete, class: "modal-content" do %>
+      <%= form_with url: lecture_path(lecture), method: :delete, local: true,
+                    data: { turbo: false }, class: "modal-content" do %>
         <div class="modal-header">
           <h5 class="modal-title text-danger" id="deleteLectureModalLabel">
             <%= t('admin.lecture.delete_modal_title') %>
