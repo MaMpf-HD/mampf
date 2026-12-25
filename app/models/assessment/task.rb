@@ -29,6 +29,12 @@ module Assessment
       task_points.where.not(points: nil).exists?
     end
 
+    # The name the lecturer gave the task, or its number when it has none.
+    def label
+      description.to_s.squish.presence ||
+        I18n.t("assessment.task.default_name", number: position)
+    end
+
     private
 
       def assessment_requires_points
@@ -45,11 +51,10 @@ module Assessment
       # One statement rather than one per participation, inside the create
       # transaction — the task and the reopening stand or fall together.
       def reopen_reviewed_participations
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         assessment.assessment_participations
                   .where(status: :reviewed)
                   .update_all(status: :pending, updated_at: Time.current)
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       def recompute_all_performance_records

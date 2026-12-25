@@ -28,6 +28,9 @@ window.Stimulus.register("turbo-modal", TurboModalController);
 import FlashMessagesController from "~/flash/_messages.controller.js";
 window.Stimulus.register("flash-messages", FlashMessagesController);
 
+import SiteAnnouncementFormController from "~/site_announcements/form.controller.js";
+window.Stimulus.register("site-announcement-form", SiteAnnouncementFormController);
+
 import SupportWidgetController from "~/support_requests/widget.controller.js";
 window.Stimulus.register("support-widget", SupportWidgetController);
 
@@ -97,6 +100,12 @@ window.Stimulus.register("bs-popover", BsPopoverController);
 import RowClickController from "~/controllers/row_click.controller.js";
 window.Stimulus.register("row-click", RowClickController);
 
+import HoverImageController from "~/controllers/hover_image.controller.js";
+window.Stimulus.register("hover-image", HoverImageController);
+
+import ImpersonateDropdownController from "~/dev/impersonate_dropdown.controller.js";
+window.Stimulus.register("impersonate-dropdown", ImpersonateDropdownController);
+
 import DatetimepickerController from "~/controllers/datetimepicker.controller.js";
 window.Stimulus.register("datetimepicker", DatetimepickerController);
 
@@ -156,6 +165,8 @@ import LectureIntroController from "~/lectures/home/lecture_intro.controller.js"
 window.Stimulus.register("lecture-intro", LectureIntroController);
 import ParticipationFocusController from "~/lectures/home/participation_focus.controller.js";
 window.Stimulus.register("participation-focus", ParticipationFocusController);
+import LeaveConfirmationController from "~/lectures/home/leave_confirmation.controller.js";
+window.Stimulus.register("leave-confirmation", LeaveConfirmationController);
 
 import CapacityEditorController from "~/registration/allocations/capacity_editor.controller.js";
 window.Stimulus.register("capacity-editor", CapacityEditorController);
@@ -181,8 +192,8 @@ window.Stimulus.register("assessments--points-precision", PointsPrecisionControl
 import SchemeFormController from "~/assessment/assessments/scheme_form.controller.js";
 window.Stimulus.register("assessments--scheme-form", SchemeFormController);
 
-import AssignmentsCompleteController from "~/assessment/assessments/assignments_complete.controller.js";
-window.Stimulus.register("assessments--assignments-complete", AssignmentsCompleteController);
+import ConfirmedCheckboxController from "~/assessment/assessments/confirmed_checkbox.controller.js";
+window.Stimulus.register("assessments--confirmed-checkbox", ConfirmedCheckboxController);
 
 import AchievementFormController from "~/student_performance/achievements/achievement_form.controller.js";
 window.Stimulus.register("achievement-form", AchievementFormController);
@@ -192,6 +203,9 @@ window.Stimulus.register("certification-inline", CertificationInlineController);
 
 import ThresholdModeController from "~/student_performance/rules/threshold-mode.controller.js";
 window.Stimulus.register("threshold-mode", ThresholdModeController);
+
+import TestsCriterionController from "~/student_performance/rules/tests_criterion.controller.js";
+window.Stimulus.register("tests-criterion", TestsCriterionController);
 
 import SortableController from "~/assessment/sortable.controller.js";
 window.Stimulus.register("sortable", SortableController);
@@ -210,8 +224,12 @@ window.Stimulus.register("exempt-modal", ExemptModalController);
 
 import StatusFilterController from "~/tutorials/status_filter.controller.js";
 window.Stimulus.register("status-filter", StatusFilterController);
+import MarkingSortController from "~/tutorials/marking_sort.controller.js";
+window.Stimulus.register("marking-sort", MarkingSortController);
 import SelectNavigationController from "~/tutorials/select_navigation.controller.js";
 window.Stimulus.register("select-navigation", SelectNavigationController);
+import AddMemberMenuController from "~/tutorials/add_member_menu.controller.js";
+window.Stimulus.register("add-member-menu", AddMemberMenuController);
 import ExamFormController from "~/exams/form.controller.js";
 window.Stimulus.register("exams--form", ExamFormController);
 
@@ -249,6 +267,9 @@ window.Stimulus.register("katex-symbol", KatexSymbolController);
 
 import BookmarkController from "~/lectures/search/bookmark.controller.js";
 window.Stimulus.register("bookmark", BookmarkController);
+
+import ImpersonateListController from "~/dev/impersonate_list.controller.js";
+window.Stimulus.register("impersonate-list", ImpersonateListController);
 
 // Hotwire: Turbo
 import "@hotwired/turbo-rails";

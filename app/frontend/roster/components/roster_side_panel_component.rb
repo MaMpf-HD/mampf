@@ -4,7 +4,7 @@ class RosterSidePanelComponent < ViewComponent::Base
   attr_reader :registerable, :students, :campaign, :item, :members
 
   # members: who is in the group already while a registration for it runs.
-  # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
   def initialize(registerable: nil, students: [], read_only: false,
                  panel_kind: nil, campaign: nil, item: nil,
                  allocated: false, preference_ranks: {}, members: [])
@@ -21,7 +21,6 @@ class RosterSidePanelComponent < ViewComponent::Base
     @allocated = allocated
     @preference_ranks = preference_ranks
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def read_only?
     @read_only
@@ -117,7 +116,7 @@ class RosterSidePanelComponent < ViewComponent::Base
   # Such a group's members are not enrolled in the lecture, so they are
   # missing from its Participants tab.
   def without_enrollment?
-    registerable.is_a?(Cohort) && !registerable.propagate_to_lecture?
+    !registerable.enrolls_in_lecture?
   end
 
   def preference_based_campaign?
@@ -169,12 +168,10 @@ class RosterSidePanelComponent < ViewComponent::Base
     helpers.roster_move_member_path_template(registerable)
   end
 
-  def remove_member_path(student)
+  def confirm_remove_member_path(student)
     return unless registerable
 
-    helpers.roster_remove_member_path(
-      registerable, student, source: :panel
-    )
+    helpers.roster_confirm_remove_member_path(registerable, student)
   end
 
   def drag_controller?

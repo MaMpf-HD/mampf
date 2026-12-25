@@ -58,7 +58,6 @@ en:
       singular: 'Miscellaneous'
       short: 'Misc'
     course: 'Course'
-    mampf_news: 'MaMpf-News'
     submissions: 'Submissions'
     tutorials: 'Tutorials'
     cohorts: 'Flexible Groups'
@@ -121,16 +120,19 @@ en:
     search: 'Search'
     profile: 'Profile'
     administration: 'Administration'
-    news: 'News'
     comments: 'Comments'
-    blog: 'Blog'
     logout: 'Logout'
-    watchlist: 'Watchlist'
     login: 'Login'
     favorite_lectures: 'Fast access to favorite lectures'
     no_favorite_lectures_yet: >
-      You have not yet added any lectures as favorites.
+      You haven't pinned any lectures yet.
+      Open a lecture to pin it here.
     quick_access: 'Quick Access'
+    pin_lecture: 'Pin %{title}'
+    unpin_lecture: 'Unpin %{title}'
+    account_menu: 'Account menu'
+    my_annotations: 'My annotations'
+    my_watchlists: 'My watchlists'
   info: 'Info'
   admin:
     navbar:
@@ -144,7 +146,7 @@ en:
       tag_search: 'Tag search'
       terms: 'Terms'
       classification: 'Classification'
-      news: 'News'
+      announcements: 'MaMpf announcements'
       boards: 'Messageboards'
       stats: 'Access statistics'
       export_stats: 'Export statistics'
@@ -274,120 +276,17 @@ en:
       title: 'Title'
       teacher: 'Teacher'
       editors: 'Editors'
-    annotation:
-      your_annotations: 'Your annotations'
-      students_annotations: 'Students annotations'
-      none_yet_html: >
-        You have not created any annotations yet. Learn how to do so in our
-        <a href="https://mampf.blog/2024/04/02/annotation-tool/">blog post</a>.
-      none_yet_students: >
-        None of your students has created an annotation yet and shared it
-        with you.
-      annotations: 'Annotations'
-      overview_description: >
-        This list comprises all annotations you have created across various
-        lectures. Click on an annotation to view it.
-        Annotations are colored according to the color you have chosen.
-      overview_description_students_annotations: >
-        Here you find all annotations from students that they have shared with you
-        in lectures that you manage (as an editor/teacher).
-        Click on an annotation to jump to it in the feedback player.
-        Annotations are colored according to their category.
-      annotation_modal_head_create_annotation: 'Create annotation'
-      annotation_modal_head_edit_annotation: 'Edit annotation'
-      inherit_from_lecture: 'inherit from lecture'
-      time: 'Time:'
-      comment: 'Comment'
-      color: 'Color'
-      category: 'Category'
-      category_tooltip: >
-        Use "note" for personal notes, "content" if you don't understand the
-        content of the video at this position, "mistake" if you've spot a mistake,
-        and "presentation" if you have problems with the presentation,
-        e.g. you cannot read the handwriting or cannot understand the audio.
-      note: 'note'
-      note_tooltip: >
-        Select this category if you want to create your annotation
-        as a personal note.
-      content: 'content'
-      content_tooltip: >
-        Select this category if you don't understand the content
-        of the video at this position.
-      mistake: 'mistake'
-      mistake_tooltip: >
-        Select this category if you think there has been made a mistake
-        in the content of the video at this position.
-      presentation: 'presentation'
-      presentation_tooltip: >
-        Select this category if you have problems with the presentation
-        in the video at this position, e.g. if you cannot read the
-        handwriting or if you cannot understand the audio.
-      whats_the_problem: >
-        What's the problem?
-      definition: 'definition'
-      definition_tooltip: >
-        Select this subcategory if you have problems with a definition.
-      argument: 'argument'
-      argument_tooltip: >
-        Select this subcategory if you have problems with an argument
-        (e.g. in a proof).
-      strategy: 'proof strategy'
-      strategy_tooltip: >
-        Select this subcategory if you have problems with the general
-        (proof) strategy.
-      previous_annotation: 'previous annotation'
-      annotation_position: 'go to annotation'
-      edit_annotation: 'edit annotation'
-      close_annotation_area: 'close area'
-      next_annotation: 'next annotation'
-      further_help: 'You need further help? Then click on:'
-      warning_message:
-        publishing: >
-          Everyone who subscribed this lecture will be able to read
-          your comment once you click "Save".
-          If this is not what you intended to do,
-          please unselect "Post as comment?".
-        mistake: >
-          Before submitting, please also check, if someone already posted
-          a comment concerning this mistake.
-        one_close_annotation: >
-          Note there is already a mistake annotation around this timestamp.
-        multiple_close_annotations_1: "Note there are already "
-        multiple_close_annotations_2: " mistake annotations close to yours."
-        permission: "You don't have the permission to edit this annotation."
-        double_posted: >
-          An annotation with the same content has already been published.
-        sure_to_delete: >
-          Really delete this annotation?
-      visible_for_teacher: 'Visible for teacher?'
-      visible_for_teacher_helpdesk: >
-        If this checkbox is selected your teacher can see this annotation
-        (without your name!) in their own thyme player.
-      post_as_comment: 'Post as comment?'
-      post_as_comment_helpdesk: >
-        If this checkbox is selected, this annotation will be published as
-        comment for this video.
-      toggle:
-        note: "toggle note annotations"
-        content: "toggle content annotations"
-        mistake: "toggle mistake annotations"
-        presentation: "toggle presentation annotations"
     announcement:
+      title: 'MaMpf announcements'
       help: >
         Here you can enter a text. You may use LaTeX (by putting the
         corresponding expression inside $...$). A preview of your
         text is shown below.
-      on_main_page: >
-        Display on home page
-      main_page: >
-        On Home Page
-      propagate: set on home page
-      expel: remove from home page
-      info:
-        on_main_page: >
-          If you check this box, the announcement will be displayed on the MaMpf
-          homepage. This can be useful if it is an announcement of a server
-          downtime.
+      active: 'Active'
+      inactive: 'Inactive'
+      active_hint: >
+        Active announcements are shown as a yellow banner above the navigation
+        bar on almost every page. Use the switch to put one up or take it down.
     lecture:
       editors_by_email:
         label: "Add an editor by email address"
@@ -1294,10 +1193,6 @@ en:
           used on 16:9 monitors.
         manuscript: >
           The manuscript should be in pdf format.
-        geogebra: >
-          The geogebra applet should be in ggb format. The resolution should
-          ideally be 500x700 pixels, for an explanatory text (including LaTeX)
-          you can use the content description of the medium.
         manuscript_structure: >
           This is the structure of the manuscript that was extracted from the
           pdf. You can import chapters, sections and tags to MaMpf if no
@@ -1779,8 +1674,6 @@ en:
       video_info: 'Explanation Video in THymEPlayer'
       manuscript: 'Manuscript'
       manuscript_info: 'Manuskript as pdf'
-      geogebra: 'Geogebra Applet'
-      geogebra_info: 'Geogebra Applet in new tab'
       medium_for_remark_html: >
         There is a %{medium} for this remark.
       media_for_remark_html: >
@@ -1944,8 +1837,8 @@ en:
       new media in event series or courses I have subscribed to
     email_for_teachable:
       new event series or courses
-    email_for_news:
-      news about MaMpf
+    email_for_tutorial_change:
+      participants switching into or out of my tutorials
     update: 'Update profile'
     success: 'Profil was updated successfully.'
     please_update: >
@@ -2013,9 +1906,9 @@ en:
     email_notifications_header: E-Mail Notifications
     lectures_and_courses: Lectures and courses
     submissions: Submission of homework assignments
-    miscellaneous: Miscellaneous
-    star_lecture: Add Lecture to Fast Access
-    unstar_lecture: Remove Lecture from Fast Access
+    tutorials: Tutorials
+    pin_lecture: Pin to Quick Access
+    unpin_lecture: Unpin from Quick Access
     media_search: Media Search
     my_data: What data is stored about me?
     data_explanation: >
@@ -2063,10 +1956,6 @@ en:
       The former teacher will be demoted to editor.
     already_teacher_html: >
       You are already the teacher for <strong>%{lecture}</strong>.
-  mampf_news:
-    title: 'MaMpf News'
-    check_notifications: 'Clear all'
-    no_news: 'There are no MaMpf news available.'
   notifications:
     title: 'New notifications'
     check_notifications: 'Clear all'
@@ -2080,7 +1969,6 @@ en:
     subscribe_course: 'You can find its event series in the lecture search on your dashboard.'
     subscribe_course_html: 'You can find its event series in %{dashboard}.'
     profile: 'profile'
-    mampf_announcement: 'New announcement about MaMpf'
     lecture_announcement: 'New announcement in %{title}'
     new_lecture: 'New event series %{title}'
     edit_lecture: 'Edit event'
@@ -2257,6 +2145,7 @@ en:
     no_video: 'There is no video.'
     play: 'THymE Player'
     download: 'download video'
+    transcribe: 'Transcribe'
     length: 'Length'
     resolution: 'Resolution'
     size: 'Size'
@@ -2274,6 +2163,7 @@ en:
     length: 'Length'
     size: 'Size'
     updated: 'Updated'
+    as_of: 'As of'
     pages: 'p'
     destinations: 'destinations'
     structure: 'Structure of the manuscript'
@@ -2343,17 +2233,6 @@ en:
         These are items that belong to this manuscript and are
         referenced from other places, but are not present in the current
         pdf file.
-  geogebra:
-    geogebra: Geogebra-Applet
-    download: Download Applet
-    app_name: Applet Type
-    view: View Geogebra Applet in Browser
-    size: Size
-    invalid_archive: Invalid GeoGebra archive.
-    attribution_html: >
-      This applet as been created using %{geogebra_link}, the above animation
-      uses the GeoGebra JavaScript API.
-      Copyright © International GeoGebra Institute, 2013
   quiz:
     quiz: 'Quiz'
     start: 'start quiz'
@@ -2663,9 +2542,13 @@ en:
       student_registration: '%B %-d, %Y, %H:%M'
       publication_time: '%A, %B %d, %Y at %I:%M %p'
     last_updated: 'Last updated %{time_ago} ago'
+  search:
+    mampfsearch_unavailable: 'MampfSearch is currently unavailable.'
   thyme:
     back: 'back'
     back_to: 'back to '
+    toggle_subtitles: 'Toggle subtitles'
+    transcript: 'Transcript'
   thyme_editor:
     add_item: 'Add Item to Table of Contents'
     add_referral: 'Add Reference'
@@ -2792,13 +2675,52 @@ en:
   submission:
     hub:
       page_title: "Submissions - %{lecture}"
+      tutorial_line_html:
+        zero: "You are in the tutorial %{tutorial}."
+        one: "You are in the tutorial %{tutorial} with %{tutor}, reachable by email at %{email}."
+        other: "You are in the tutorial %{tutorial} with %{tutors}."
       heading: Earlier sheets
       heading_with_tests: Earlier sheets and tests
+      achievements:
+        heading: Achievements
+        heading_other: Other achievements
+        done: done
+        not_done: not done
       standing:
         mark_percentage: "%{percentage} %"
         heading: Exam admission
         of_marked: "of %{max} points possible so far"
+        of_marked_sheets: "of %{max} points possible so far from the homework sheets"
+        tests_apart: "Tests: %{points} of %{max} points possible so far"
+        tests_apart_no_max: "Tests: %{points} points"
+        test_points_no_max: "%{points} points"
+        test_points: "%{points} of %{max} points possible so far"
+        tests_passed_so_far:
+          one: "%{passed} of 1 test passed so far"
+          other: "%{passed} of %{count} tests passed so far"
+        tests_with_threshold_passed_so_far:
+          one: "%{passed} of 1 test with a passing threshold passed so far"
+          other: "%{passed} of %{count} tests with a passing threshold passed so far"
+        tests_to_come:
+          one: "1 more test to come"
+          other: "%{count} more tests to come"
+        condition_tests:
+          one: "At least 1 test passed"
+          other: "At least %{count} tests passed"
+        tests_excused:
+          one: "1 test excused"
+          other: "%{count} tests excused"
+        tests_lecturer_decides: your lecturer decides, as tests were excused
+        you_have_tests: "you have %{passed} of %{settled} so far"
+        tests_out_of_reach:
+          one: >
+            Even passing every test still open would leave you at %{best}
+            passed instead of the one needed.
+          other: >
+            Even passing every test still open would leave you at %{best}
+            passed instead of the %{count} needed.
         of_needed: "of %{max} points needed"
+        of_needed_sheets: "of %{max} points needed from the homework sheets"
         no_max: "points, nothing marked yet"
         nothing_marked: Nothing has been marked yet.
         awaiting_marks:
@@ -2922,6 +2844,12 @@ en:
         join_late: >
           Handed in with a team after all? Its code still gets you on it, until
           the team has been marked; after that your tutor can still add you.
+        marked_by: "Marked by"
+        corrector_tutorial: "Tutorial %{tutorial}"
+        uploaded_by: "uploaded by %{tutor}"
+        team_code: >
+          Somebody missing from your team? With this code they still get on it,
+          until the team has been marked:
         no_points:
           nothing_yet: Nothing has been entered yet.
           on_the_correction: >
@@ -2958,6 +2886,13 @@ en:
         awaiting_record: Not yet recorded
         correction_uploaded: Correction uploaded
         exempt: Excused
+      passing:
+        threshold:
+          one: 1 point needed to pass
+          other: "%{points} points needed to pass"
+        passed: passed
+        failed: not passed
+        excused: excused
       notes:
         grace_period: the deadline has passed, you have %{time}
         tutor_decides: handed in after the deadline
@@ -3011,6 +2946,7 @@ en:
     optimization_failed: >
       Optimization failed: File is still to big.
     upload_failure: "Error while uploading! Please try again."
+    no_correction_file: Please choose a file first.
     upload_failure_empty_file: >
       The uploaded file is empty.
       Please make sure that the file is not corrupted.
@@ -3079,12 +3015,14 @@ en:
       %{accepted_mime_types}.
     correction_size_too_big: >
       The uploaded file is too big. Maximum file size is 15 MB.
+    invalid_transcript: The uploaded file is not a valid WebVTT transcript.
+    transcript_too_many_cues: >
+      The transcript contains too many cues (maximum is %{max_cues}).
     already_corrected: >
       For this assignment a correction was already uploaded. Therefore you
       cannot join anymore.
     already_rejected: >
       This submission was rejected, so it can no longer be joined.
-    late: late submission
     rejected: rejected
     bulk_download_submissions: Bulk download of submissions
     bulk_download_corrections: Bulk download of corrections
@@ -3129,9 +3067,11 @@ en:
       You are a tutor in this lecture, but not on a tutorial yet. Once you are
       given one, it shows here.
     tutors_missing_html: "Somebody missing? On the %{link} tab you make people tutors: with a voucher, or by the email address of their MaMpf account."
+    tabs:
+      label: "Views of the group"
+      marking: "Marking"
     participants:
       button: "Participants"
-      pick: "Choose …"
       title: "Participants"
       none: "Nobody is in this group yet."
       registered_title: "Registered, not final yet"
@@ -3165,11 +3105,16 @@ en:
       Own Tutorials
     other_tutorials: 'Other Tutorials'
     deadline_warning: >
-      The deadline for submission is still %{deadline}. Only after the deadline, the grading process can take place and the corrections can be uploaded by the tutors.
+      The deadline for submission is still %{deadline}. Bulk download,
+      corrections and points open once the hand-ins are final, from
+      %{friendly_deadline}.
     grace_period_warning: >
       The grace period lasts until %{friendly_deadline}. Within the grace
-      period, submisions and retrospective changes by the students are possible
-      (the corresponding submissions will be marked as late.)
+      period, submissions and retrospective changes by the students are possible
+      (the corresponding submissions will be marked as late.) Bulk download,
+      corrections and points open after it.
+    hand_ins_not_final: >
+      The grace period runs until %{time}. Only then are the hand-ins final.
     certificate_check: >
       Validate Quiz Certificate
     certificate_check_info: >
@@ -3195,7 +3140,8 @@ en:
       successfully_saved: Number of successfully saved corrections
       invalid_filenames: invalid filenames
       invalid_files: invalid files
-      invalid_submission_id: invalid submision id
+      invalid_submission_id: invalid submission id
+      elsewhere: with another tutorial
       no_decision: no decision abou acceptance yet
       rejected: correction already rejected
       files_in_cache: file(s) successfully uploaded to temporary storage
@@ -3216,6 +3162,10 @@ en:
           This is the list of all uploaded files that fit into
           the naming schem provided by MaMpf, but whose submission ids do not
           match any submissions.
+        elsewhere: >
+          These are the teams whose hand-in another tutorial corrects now, for
+          example after a hand-over. Their corrections were not saved. Send
+          them to the tutorial named.
         no_decision: >
           This is the list of submission teams for which you uploaded a
           correction but have not yet made a decision on whether to accept the
@@ -3273,7 +3223,6 @@ en:
     student_message_role:
       staff: "lecture staff"
       tutor: "tutor"
-    mampf_news: 'about MaMpf'
     new_announcement: 'There is a new announcement'
     author: 'Author'
     text: 'Text'
@@ -3335,6 +3284,18 @@ en:
       %{tutor} has put you on the team of %{team} for %{assignment} in
       %{lecture}. Their hand-in counts for you now, and so do the points it
       gets.
+    submission_uploaded_by_tutor_subject: >
+      Your hand-in for %{assignment} in %{lecture} is on MaMpf now
+    submission_uploaded_by_tutor_html: >
+      %{tutor} has uploaded the file "%{filename}", which you handed in another
+      way, as your hand-in for %{assignment} in %{lecture}. It counts as handed
+      in. You can view it via this %{link}.
+    submission_removed_subject: >
+      You are no longer on the team for %{assignment} in %{lecture}
+    submission_removed: >
+      %{tutor} has taken you off the team of %{team} for %{assignment} in
+      %{lecture}. Their hand-in no longer counts for you, and neither do the
+      points it gets.
     submission_leave_subject: >
       %{user} has left the submission for %{assignment} in %{lecture}
     submission_leave: >
@@ -3398,6 +3359,11 @@ en:
       First, there is data directly linked to you:<br>
 
       Your email address: %{email}<br>
+      First name: %{first_name}<br>
+      Last name: %{last_name}<br>
+      Matriculation number: %{matriculation_number}<br>
+      Uni ID: %{uni_id}<br>
+      Study program: %{program}<br>
       Account creation: %{created_at}<br>
       Last account change: %{updated_at}<br>
       Admin: %{admin}<br>
@@ -3409,7 +3375,6 @@ en:
       Emails for media: %{email_for_medium}<br>
       Emails for announcements: %{email_for_announcement}<br>
       Emails for lectures: %{email_for_teachable}<br>
-      Emails for news: %{email_for_news}<br>
       Unread comments: %{unread_comments}<br>
       Emails for submission Upload: %{email_for_submission_upload}<br>
       Emails for submission deletion: %{email_for_submission_removal}<br>
@@ -3417,6 +3382,7 @@ en:
       Emails for submission leave: %{email_for_submission_leave}<br>
       Emails for correction upload: %{email_for_correction_upload}<br>
       Emails for submission decision: %{email_for_submission_decision}<br>
+      Emails for tutorial change: %{email_for_tutorial_change}<br>
       Name in tutorials: %{name_in_tutorials}<br>
       Archived: %{archived}<br>
       Image data: %{image_data}<br>
@@ -3439,6 +3405,10 @@ en:
       -quizzes certificates<br>
       -forum posts<br>
       -comments<br>
+      -video annotations<br>
+      -memberships in lectures, tutorials and groups<br>
+      -registrations for tutorials, exams and other campaigns<br>
+      -points, grades and exam admissions<br>
 
       Note that not all of these data may apply to you.<br>
 
@@ -3573,7 +3543,6 @@ en:
     number: 'Number'
     hide: 'Hide'
     link: 'Link'
-    news: 'News'
     time: 'Time'
     author: 'Author'
     mark_as_read: 'Mark as read'
@@ -3898,7 +3867,7 @@ en:
       moderation_pending: "Pending Moderation"
   controllers:
     no_answer: 'There is no answer with this id.'
-    session_expired: 'Your session has expired. Please login again.'
+    session_expired: 'This page was out of date, so your change was not saved. Please try again.'
     no_chapter: 'There is no chapter with this id.'
     no_talk: There is no talk with this id.
     no_course: 'There is no course with this id.'
@@ -3910,7 +3879,6 @@ en:
       MaMpf's homepage.
     no_video: 'There is no video for this medium.'
     no_manuscript: 'There is no manuscript for this medium.'
-    no_geogebra: 'There is no Geogebra applet for this medium.'
     invalid_download: 'The requested download is invalid.'
     no_medium: 'There is no medium with this id.'
     contradiction: 'Contradictory request.'
@@ -3979,6 +3947,9 @@ en:
       created: 'Group successfully created.'
       updated: 'Group successfully updated.'
       destroyed: 'Group successfully deleted.'
+      destroyed_and_notified:
+        one: 'Group deleted; 1 member is notified by email.'
+        other: 'Group deleted; %{count} members are notified by email.'
       destruction_failed: 'Group could not be deleted.'
     talks:
       created: 'Talk successfully created.'
@@ -3989,10 +3960,12 @@ en:
       destruction_failed: >
         The assignment could not be deleted. That may be because there are
         already submissions for it that include uploaded files.
+    media:
+      transcription_started: 'Transcription started.'
+      cannot_transcribe: 'Medium cannot be transcribed.'
     no_certificate: 'There is no quiz certificate with this id.'
     certificate_already_claimed: >
       The certificate has already been claimed by another user.
-    no_announcement: There is no announcement with this id.
     no_watchlist: 'Watchlist does not exist or is private.'
     created_lecture_success: >
       The lecture %{lecture} has been successfully created.
@@ -4041,6 +4014,10 @@ en:
             deadline:
               blank: You need to give a due date.
               in_past: Due date can't be in the past.
+            test_week:
+              before_last_week: The test week can't be earlier than last week.
+            test_week_count:
+              ends_before_last_week: The test can't end before last week.
             deletion_date:
               blank: You need to give a deletion date.
               in_past: Deletion date can't lie in the past.
@@ -4239,6 +4216,12 @@ en:
               does_not_match_tutorial: does not match the tutorial's lecture.
         user:
           admin_rights_lost: 'You are no longer an admin, so nothing was saved.'
+          already_banned: 'The account is banned already.'
+          admin_not_banned: >-
+            An admin's account cannot be banned. Take away the admin rights
+            first.
+          banned_gets_no_admin_rights: >-
+            A banned account cannot get admin rights. Lift the ban first.
           attributes:
             consents:
               accepted: 'You need to accept the privacy policy to create an account.'

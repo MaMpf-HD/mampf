@@ -63,12 +63,11 @@ RSpec.describe(Exam, type: :model) do
           allow(Flipper).to receive(:enabled?).and_call_original
           allow(Flipper).to receive(:enabled?)
             .with(:registration_campaigns).and_return(true)
-          # rubocop:disable Rails/SkipsModelValidations
+          # rubocop:disable-next Rails/SkipsModelValidations
           exam.registration_campaign&.update_column(
             :status,
             Registration::Campaign.statuses[:completed]
           )
-          # rubocop:enable Rails/SkipsModelValidations
         end
 
         it "allows a past deadline (campaign already finished)" do
@@ -278,10 +277,9 @@ RSpec.describe(Exam, type: :model) do
         allow(Flipper).to receive(:enabled?).and_call_original
         allow(Flipper).to receive(:enabled?)
           .with(:registration_campaigns).and_return(true)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.registration_campaign
             .update_column(:status, Registration::Campaign.statuses[:closed])
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       it "returns :registration_closed" do
@@ -296,10 +294,9 @@ RSpec.describe(Exam, type: :model) do
         allow(Flipper).to receive(:enabled?).and_call_original
         allow(Flipper).to receive(:enabled?)
           .with(:registration_campaigns).and_return(true)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.registration_campaign
             .update_column(:status, Registration::Campaign.statuses[:completed])
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       it "returns :finalized" do
@@ -314,10 +311,9 @@ RSpec.describe(Exam, type: :model) do
         allow(Flipper).to receive(:enabled?).and_call_original
         allow(Flipper).to receive(:enabled?)
           .with(:registration_campaigns).and_return(true)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.registration_campaign
             .update_column(:status, Registration::Campaign.statuses[:completed])
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       it "returns :conducted" do
@@ -334,10 +330,9 @@ RSpec.describe(Exam, type: :model) do
           .with(:assessment_grading).and_return(true)
         allow(Flipper).to receive(:enabled?)
           .with(:registration_campaigns).and_return(true)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.registration_campaign
             .update_column(:status, Registration::Campaign.statuses[:completed])
-        # rubocop:enable Rails/SkipsModelValidations
         user = create(:confirmed_user)
         exam.assessment.assessment_participations.create!(user: user, status: :reviewed)
       end
@@ -356,10 +351,9 @@ RSpec.describe(Exam, type: :model) do
           .with(:assessment_grading).and_return(true)
         allow(Flipper).to receive(:enabled?)
           .with(:registration_campaigns).and_return(true)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.registration_campaign
             .update_column(:status, Registration::Campaign.statuses[:completed])
-        # rubocop:enable Rails/SkipsModelValidations
         exam.assessment.update!(results_published_at: Time.current)
       end
 
@@ -381,9 +375,8 @@ RSpec.describe(Exam, type: :model) do
       end
 
       it "returns :conducted when date is in the past" do
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         exam.update_column(:date, 1.week.ago)
-        # rubocop:enable Rails/SkipsModelValidations
         expect(exam.status_phase).to eq(:conducted)
       end
     end
@@ -396,13 +389,10 @@ RSpec.describe(Exam, type: :model) do
     let(:user1) { create(:confirmed_user) }
     let(:user2) { create(:confirmed_user) }
 
-    it "propagates users to the lecture roster" do
-      expect(lecture.lecture_memberships.where(user: [user1, user2])).to be_empty
-
+    it "enrolls the allocated students in the lecture" do
       exam.materialize_allocation!(user_ids: [user1.id, user2.id], campaign: campaign)
 
-      expect(lecture.lecture_memberships.where(user: user1)).to exist
-      expect(lecture.lecture_memberships.where(user: user2)).to exist
+      expect(lecture.members).to include(user1, user2)
     end
 
     it "adds new users to the exam roster" do
@@ -579,9 +569,8 @@ RSpec.describe(Exam, type: :model) do
         create(:registration_item,
                registerable: exam,
                registration_campaign: campaign)
-        # rubocop:disable Rails/SkipsModelValidations
+        # rubocop:disable-next Rails/SkipsModelValidations
         campaign.update_column(:status, Registration::Campaign.statuses[:completed])
-        # rubocop:enable Rails/SkipsModelValidations
       end
 
       it "is destructible: a finalized process no longer decides the roster" do

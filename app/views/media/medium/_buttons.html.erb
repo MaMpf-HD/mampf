@@ -6,6 +6,23 @@
       <i class="bi bi-play-fill fs-6"></i>
     </a>
   </div>
+
+  <% if Rails.env.development? && can?(:transcribe, medium) && medium.transcribable? %>
+    <div class="m-1">
+      <% if MampfsearchHealth.ingest_available? %>
+        <%= link_to t("video.transcribe"), transcribe_medium_path(medium),
+                    class: "btn btn-outline-secondary", role: "button",
+                    data: { turbo_method: :post, turbo_submits_with: "Queuing..." } %>
+      <% else %>
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip"
+              title="<%= t('search.mampfsearch_unavailable') %>">
+          <button type="button" class="btn btn-outline-secondary" disabled>
+            <%= t("video.transcribe") %>
+          </button>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>
 
 <% if medium.manuscript.present? %>
@@ -14,16 +31,6 @@
        class="btn btn-outline-secondary" role="button"
        target="_blank" title="<%= t('manuscript.view') %>">
       <i class="bi bi-file-earmark-text-fill fs-6"></i>
-    </a>
-  </div>
-<% end %>
-
-<% if medium.geogebra.present? %>
-  <div class="m-1">
-    <a href="<%= geogebra_medium_path(medium) %>"
-       class="btn btn-outline-secondary" role="button"
-       target="_blank" title="<%= t('geogebra.view') %>">
-      <i class="bi bi-bullseye fs-6"></i>
     </a>
   </div>
 <% end %>

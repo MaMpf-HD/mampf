@@ -60,18 +60,6 @@ const CONFIG = {
       return true;
     },
   },
-  "geogebra": {
-    autoProceed: true,
-    allowedFileTypes: [".ggb", "application/zip"],
-    onSuccess(controller, response) {
-      controller.setText("#geogebra-file", response.metadata.filename);
-      controller.setText("#geogebra-size", formatBytes(response.metadata.size));
-      controller.show("#geogebra-meta");
-      controller.setValue("#medium_detach_geogebra", "false");
-      controller.show(controller.warningSelectorValue || "#medium-basics-warning");
-      return true;
-    },
-  },
   "image": {
     autoProceed: true,
     allowedFileTypes: IMAGE_TYPES,
@@ -99,6 +87,25 @@ const CONFIG = {
   "correction": {
     autoProceed: true,
     allowedFileTypes: CORRECTION_TYPES,
+    onFileAdded(controller) {
+      controller.disableSubmitButton();
+    },
+    onSuccess(controller, response) {
+      if (Number(response.metadata.size) === 0) {
+        controller.showError(controller.emptyFileMessageValue);
+        return false;
+      }
+
+      controller.metadataTarget.textContent
+        = `${response.metadata.filename} (${formatBytes(response.metadata.size)})`;
+      controller.show(controller.metadataTarget, "inline");
+      controller.enableSubmitButton();
+      return true;
+    },
+  },
+  // The form sets the allowed file types, because they depend on the assignment.
+  "hand-in": {
+    autoProceed: true,
     onFileAdded(controller) {
       controller.disableSubmitButton();
     },
@@ -159,6 +166,7 @@ export default class extends Controller {
     pagesLabel: String,
     maxFileSize: Number,
     intent: String,
+    fileTypes: Array,
   };
 
   connect() {
@@ -179,7 +187,9 @@ export default class extends Controller {
       autoProceed: false,
       hideUploadButton: this.autoUpload,
       allowMultipleFiles: this.config.allowMultipleFiles,
-      allowedFileTypes: this.config.allowedFileTypes,
+      allowedFileTypes: this.fileTypesValue.length
+        ? this.fileTypesValue
+        : this.config.allowedFileTypes,
       maxFileSize: this.maxFileSizeValue,
       intent: this.intentValue,
       note: this.noteValue || null,

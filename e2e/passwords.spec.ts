@@ -25,7 +25,8 @@ test("can reset the password via the mailed reset link", async ({ page, request 
   // the reset signs the user in, and this is their first sign-in
   await expect(page).toHaveURL(/\/profile\/edit/);
 
-  await page.getByTitle("Logout").click();
+  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByRole("button", { name: "Logout" }).click();
   await expect(page.getByRole("alert")).toContainText("Signed out successfully.");
 
   const loginPage = new LoginPage(page);
@@ -36,7 +37,7 @@ test("can reset the password via the mailed reset link", async ({ page, request 
 
   await loginPage.goto();
   await loginPage.login(user.email, newPassword);
-  await expect(page).toHaveURL(/:3145\/$/);
+  await expect(page).toHaveURL("/");
 });
 
 test("clears stale validation errors after correcting a rejected password", async ({ page, request }) => {
@@ -100,7 +101,7 @@ test("keeps helpdesk popovers working after a rejected account password change",
   await page.getByLabel("Confirm new password", { exact: true }).fill("super-secure-horse-battery-staple");
   await page.getByRole("button", { name: "Save" }).click();
 
-  await expect(page).toHaveURL(/\/users/);
+  await expect(page.locator("#user_current_password")).toHaveClass(/is-invalid/);
 
   await currentPasswordHelpdesk.click();
   await expect(page.locator(".popover")).toContainText("current password");

@@ -582,8 +582,9 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
 
     # Points go where the sheet is: somebody who moved into this group after
     # handing in elsewhere is marked there, not here.
-    it "locks a row whose sheet another group holds" do
-      elsewhere = create(:tutorial, lecture: lecture)
+    it "locks a row whose sheet another group holds, naming that group's tutors" do
+      elsewhere = create(:tutorial, lecture: lecture, title: "Friday")
+      elsewhere.add_tutor(create(:confirmed_user, first_name: "Ada", last_name: "Lovelace"))
       participation.update!(tutorial: elsewhere)
       component = described_class.new(participation: participation, assessment: assessment,
                                       grading_scope: tutorial)
@@ -593,7 +594,7 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
       expect(component.points_enterable?).to be(false)
       expect(rendered_content).not_to include(I18n.t("assessment.grading_tutorial.paper_hand_in"))
       expect(rendered_content).to include(
-        I18n.t("assessment.grading_tutorial.held_by", tutorial: elsewhere.title)
+        I18n.t("assessment.grading_tutorial.held_by", tutorial: "Friday (Ada Lovelace)")
       )
     end
 
@@ -636,6 +637,105 @@ RSpec.describe(ParticipationRowComponent, type: :component) do
       expect(component.points_enterable?).to be(false)
       expect(rendered_content).not_to include(I18n.t("assessment.grading_tutorial.paper_hand_in"))
       expect(rendered_content).to include(I18n.t("student_performance.records.columns.exempt"))
+    end
+  end
+
+  describe "the upload on a student's behalf" do
+    let(:offer) { I18n.t("assessment.grading_tutorial.upload_hand_in") }
+
+    before do
+      participation.update!(submitted_at: nil)
+      allow(vc_test_controller).to receive(:current_user).and_return(tutor)
+    end
+
+    it "is offered to the group's tutor once the grace period is over" do
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).to include(offer)
+    end
+
+    it "is not offered while the students can still upload" do
+      render_inline(component_tutor)
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered on a test" do
+      test = create(:assignment, :expired, lecture: lecture, kind: :test)
+      row = create(:assessment_participation, assessment: test.assessment, user: student,
+                                              tutorial: tutorial)
+      render_inline(described_class.new(participation: row, assessment: test.assessment,
+                                        grading_scope: tutorial))
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered for somebody who has left the lecture" do
+      create(:lecture_membership, user: student, lecture: lecture).exclude!(by: student)
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+  end
+
+  describe "the exemption button" do
+    let(:offer) { I18n.t("assessment.grading_exam.mark_exempt") }
+    let(:take_back) { I18n.t("assessment.grading_exam.remove_exempt") }
+
+    before do
+      participation.update!(submitted_at: nil)
+      allow(vc_test_controller).to receive(:current_user).and_return(teacher)
+    end
+
+    it "is offered on a due sheet nothing came in for" do
+      Timecop.travel(3.hours.from_now) { render_inline(component_teacher) }
+
+      expect(rendered_content).to include(offer)
+    end
+
+    it "is not offered before the sheet is due" do
+      render_inline(component_teacher)
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered once the sheet was handed in" do
+      participation.update!(submitted_at: 1.day.ago)
+      Timecop.travel(3.hours.from_now) { render_inline(component_teacher) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "is not offered to a tutor" do
+      allow(vc_test_controller).to receive(:current_user).and_return(tutor)
+      Timecop.travel(3.hours.from_now) { render_inline(component_tutor) }
+
+      expect(rendered_content).not_to include(offer)
+    end
+
+    it "offers to take an exemption back" do
+      participation.update!(status: :exempt)
+      render_inline(component_teacher)
+
+      expect(rendered_content).to include(take_back)
+    end
+
+    it "offers nothing once the student has left the lecture" do
+      participation.update!(status: :exempt)
+      create(:lecture_membership, user: student, lecture: lecture).exclude!(by: student)
+      render_inline(component_teacher)
+
+      expect(rendered_content).not_to include(take_back)
+    end
+
+    it "is offered on a test somebody missed" do
+      test = create(:assignment, :expired, lecture: lecture, kind: :test)
+      row = create(:assessment_participation, assessment: test.assessment, user: student,
+                                              tutorial: tutorial, status: :absent)
+      render_inline(described_class.new(participation: row, assessment: test.assessment,
+                                        grading_scope: lecture))
+
+      expect(rendered_content).to include(offer)
     end
   end
 

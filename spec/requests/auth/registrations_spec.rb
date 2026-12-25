@@ -108,6 +108,13 @@ RSpec.describe("Auth registrations", type: :request) do
         [response.status, response.location, flash[:notice]]
       end
 
+      # The body of the last answer without what differs between any two of
+      # them: the address typed in and the nonce for scripts.
+      def body_without(address)
+        nonce = response.headers["content-security-policy"][/'nonce-([^']+)'/, 1]
+        response.body.gsub(address, "ADDRESS").gsub(nonce, "NONCE")
+      end
+
       it "answers exactly as for a new address" do
         new_answer = sign_up_with(email)
 
@@ -157,9 +164,9 @@ RSpec.describe("Auth registrations", type: :request) do
         create(:user, created_at: 1.minute.ago)
 
         sign_up_with(email)
-        new_answer = [response.status, response.body.gsub(email, "ADDRESS")]
+        new_answer = [response.status, body_without(email)]
         sign_up_with("owner@example.com")
-        taken_answer = [response.status, response.body.gsub("owner@example.com", "ADDRESS")]
+        taken_answer = [response.status, body_without("owner@example.com")]
 
         expect(taken_answer).to eq(new_answer)
         expect(ActionMailer::Base.deliveries.flat_map(&:to)).not_to include("owner@example.com")
@@ -288,21 +295,19 @@ RSpec.describe("Auth registrations", type: :request) do
 
     it "redirects stale users away from authenticated pages until their password changes" do
       user = create(:confirmed_user_en)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
-      get news_path
+      get comments_path
 
       expect(response).to redirect_to(edit_user_registration_path)
     end
 
     it "offers a way out while the change is due" do
       user = create(:confirmed_user_en)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       get edit_user_registration_path
@@ -317,9 +322,8 @@ RSpec.describe("Auth registrations", type: :request) do
     it "says so when the required password is left blank" do
       password = "zitrone-diskette-vorhang-42"
       user = create(:confirmed_user_en, password: password)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       put user_registration_path,
@@ -334,9 +338,8 @@ RSpec.describe("Auth registrations", type: :request) do
     it "refuses the old password as the new one while a change is due" do
       password = "zitrone-diskette-vorhang-42"
       user = create(:confirmed_user_en, password: password)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       put user_registration_path,
@@ -350,10 +353,9 @@ RSpec.describe("Auth registrations", type: :request) do
 
     it "sends a first-time user to their profile once the new password is set" do
       user = create(:confirmed_user_en, password: "zitrone-diskette-vorhang-42")
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil,
                           sign_in_count: 0)
-      # rubocop:enable Rails/SkipsModelValidations
 
       post user_session_path, params: { user: { email: user.email,
                                                 password: "zitrone-diskette-vorhang-42" } }
@@ -367,12 +369,11 @@ RSpec.describe("Auth registrations", type: :request) do
 
     it "lets a frame request leave its frame instead of swapping in the prompt" do
       user = create(:confirmed_user_en)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
-      get news_path, headers: { "Turbo-Frame" => "some-frame" }
+      get comments_path, headers: { "Turbo-Frame" => "some-frame" }
 
       expect(response.body)
         .to include('<meta name="turbo-visit-control" content="reload">')
@@ -380,9 +381,8 @@ RSpec.describe("Auth registrations", type: :request) do
 
     it "shows the forced password change prompt for stale users" do
       user = create(:confirmed_user_en)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       get edit_user_registration_path
@@ -394,9 +394,8 @@ RSpec.describe("Auth registrations", type: :request) do
 
     it "does not allow password_policy_version to be changed through update params" do
       user = create(:confirmed_user_en)
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       user.update_columns(password_policy_version: 0, password_changed_at: nil)
-      # rubocop:enable Rails/SkipsModelValidations
       sign_in user
 
       put user_registration_path, params: {

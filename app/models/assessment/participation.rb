@@ -31,8 +31,24 @@ module Assessment
       where.not(status: :pending)
            .or(where.not(points_total: nil))
            .or(where.not(grade_numeric: nil))
-           .or(where.not(grade_text: nil))
+           .or(where.not(grade_text: [nil, ""]))
            .or(where(id: TaskPoint.select(:assessment_participation_id)))
+    }
+    # Rows with a result, a hand-in, points or a grade text (the opposite of
+    # ParticipationIndex.blank?). Task points set back to nil don't count.
+    scope :with_recorded_work, lambda {
+      where.not(status: :pending)
+           .or(where.not(submitted_at: nil))
+           .or(where(id: TaskPoint.where.not(points: nil).select(:assessment_participation_id)))
+           .or(where.not(grade_text: [nil, ""]))
+    }
+
+    # The rows Assessment#marked? calls marked, as one query.
+    scope :marked, lambda {
+      where.not(status: :pending)
+           .or(where.not(grade_numeric: nil))
+           .or(where.not(grade_text: [nil, ""]))
+           .or(where(id: TaskPoint.where.not(points: nil).select(:assessment_participation_id)))
     }
 
     after_commit :recompute_performance_record,
@@ -186,9 +202,10 @@ module Assessment
         errors.add(:status, :handed_in)
       end
 
+      # A team without a file has not handed anything in.
       def handed_in?
         submitted_at_was.present? ||
-          Submission.joins(:user_submission_joins)
+          Submission.with_uploads.joins(:user_submission_joins)
                     .where(assignment_id: assessment.assessable_id,
                            user_submission_joins: { user_id: user_id })
                     .exists?(accepted: [nil, true])

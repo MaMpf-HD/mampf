@@ -11,16 +11,18 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                                       max_points: max_points)
   end
 
-  def handed_in_file(manuscript: nil, correction: nil, at: nil)
+  def handed_in_file(manuscript: nil, correction: nil, at: nil, uploaded_by: nil)
     instance_double(Submission, manuscript_filename: manuscript,
                                 correction_filename: correction,
                                 last_modification_by_users_at: at,
-                                created_at: at, to_param: "a-submission")
+                                created_at: at, to_param: "a-submission",
+                                uploaded_by: uploaded_by)
   end
 
   def sheet_defaults
     { points_by_task: {}, submission: nil, points: nil, max_points: 16,
-      partners: [], marked_at: nil, marked_by: nil, test: false }
+      partners: [], marked_at: nil, test: false,
+      late_join_code: nil, correction_visible: false, grader: nil }
   end
 
   # A sheet has its problems set up as soon as there are any, and where the
@@ -40,8 +42,10 @@ RSpec.describe(SheetFoldComponent, type: :component) do
                                             attrs[:max_points].to_f.positive?,
                              partners: attrs[:partners],
                              marked_at: attrs[:marked_at],
-                             marked_by: attrs[:marked_by],
+                             correction_visible?: attrs[:correction_visible],
+                             grader: attrs[:grader],
                              joinable_late?: attrs.fetch(:joinable_late, false),
+                             late_join_code: attrs[:late_join_code],
                              assignment: instance_double(Assignment, id: 7,
                                                                      kind_test?: attrs[:test],
                                                                      lecture: lecture))
@@ -77,6 +81,22 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     content = render_fold(:missed, max_points: 16, joinable_late: true)
 
     expect(content).not_to include(I18n.t("buttons.join"))
+  end
+
+  # The other end of the late join: a closed sheet has no card, so the row is
+  # where the team reads the code it passes on.
+  it "shows the team its code to pass on" do
+    content = render_fold(:awaiting_marks, late_join_code: "QX7K2P")
+
+    expect(content).to include("QX7K2P")
+    expect(content).to include(I18n.t("submission.hub.fold.team_code").strip)
+    expect(content).to include(I18n.t("submission.hub.card.copy_code"))
+  end
+
+  it "shows no code where nobody can join with one any more" do
+    content = render_fold(:marked, points_by_task: { task => 2 })
+
+    expect(content).not_to include(I18n.t("submission.hub.fold.team_code").strip)
   end
 
   describe "points per problem" do
@@ -347,16 +367,108 @@ RSpec.describe(SheetFoldComponent, type: :component) do
     # says nothing about when, rather than something wrong.
     it "keeps the marking time away from the correction" do
       typed = Time.zone.local(2026, 8, 16, 9, 0)
-      tutor = instance_double(User, tutorial_name: "Dr. Tutor")
 
       content = render_fold(:marked, points_by_task: { task => 2 },
-                                     marked_at: typed, marked_by: tutor,
+                                     marked_at: typed,
                                      submission: handed_in_file(correction: "c.pdf",
                                                                 at: nil))
 
       expect(content).to include("c.pdf")
       expect(content).not_to include(I18n.l(typed, format: :file_time))
-      expect(content).not_to include("Dr. Tutor")
+    end
+  end
+
+  it "names the tutor who put the file up for the student" do
+    tutor = instance_double(User, tutorial_name: "Alan Turing")
+    content = render_fold(:awaiting_marks,
+                          submission: handed_in_file(manuscript: "h.pdf", uploaded_by: tutor))
+
+    expect(content).to include(I18n.t("submission.hub.fold.uploaded_by", tutor: "Alan Turing"))
+  end
+
+  it "names nobody where the student uploaded it" do
+    content = render_fold(:awaiting_marks, submission: handed_in_file(manuscript: "h.pdf"))
+
+    expect(content).not_to include("uploaded by")
+  end
+
+  describe "who marked it" do
+    let(:ada) { instance_double(User, tutorial_name: "Ada", email: "ada@example.com") }
+    let(:bob) { instance_double(User, tutorial_name: "Bob", email: "bob@example.com") }
+
+    def group(title, tutors)
+      instance_double(Tutorial, title: title, tutors: tutors)
+    end
+
+    def marked_in(tutorial)
+      instance_double(Submission, manuscript_filename: "h.pdf",
+                                  correction_filename: "c.pdf",
+                                  last_modification_by_users_at: nil,
+                                  created_at: nil, to_param: "a-submission",
+                                  tutorial: tutorial, uploaded_by: nil)
+    end
+
+    def render_marked(submission:, grader: nil, visible: true)
+      render_fold(:marked, points_by_task: { task => 2 }, submission: submission,
+                           grader: grader, correction_visible: visible)
+    end
+
+    def marked_by
+      I18n.t("submission.hub.fold.marked_by")
+    end
+
+    it "names the student's own tutor as well, with the address" do
+      reader_rostered(group("Group 1", [ada]))
+
+      content = render_marked(submission: marked_in(group("Group 1", [ada])),
+                              grader: ada)
+
+      expect(content).to include(marked_by)
+      expect(content).to include("Ada")
+      expect(content).to include("ada@example.com")
+      expect(content).not_to include("mailto:")
+    end
+
+    it "names no group for the one who marked it" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])),
+                              grader: bob)
+
+      expect(content).not_to include('title="Tutorial Group 2"')
+    end
+
+    it "names the one who marked it rather than every tutor of the group" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])),
+                              grader: bob)
+
+      expect(content).to include("Bob")
+      expect(content).not_to include("Ada")
+    end
+
+    it "names the tutors of the group, and the group, where nobody is on record" do
+      content = render_marked(submission: marked_in(group("Group 2", [ada, bob])))
+
+      expect(content).to include('title="Tutorial Group 2"')
+      expect(content).to include(marked_by)
+      expect(content).to include("Ada")
+      expect(content).to include("Bob")
+    end
+
+    it "names who marked a test, which has no hand-in and so no group" do
+      content = render_marked(submission: nil, grader: ada)
+
+      expect(content).to include("Ada")
+      expect(content).not_to include("title=\"Tutorial")
+    end
+
+    it "says nothing where neither a person nor a hand-in is on record" do
+      expect(render_marked(submission: nil)).not_to include(marked_by)
+    end
+
+    it "waits until the student can see the marking" do
+      content = render_marked(submission: marked_in(group("Group 3", [bob])),
+                              grader: bob, visible: false)
+
+      expect(content).not_to include(marked_by)
     end
   end
 

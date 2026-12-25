@@ -1,0 +1,50 @@
+<div id="<%= dom_id %>" class="d-inline-flex">
+  <% if editing? %>
+    <%= form_with url: create_path,
+                  scope: "submission",
+                  local: true,
+                  html: { data: { controller: "uppy-upload",
+                                  uppy_upload_kind_value: "hand-in",
+                                  uppy_upload_file_types_value: accepted_file_types,
+                                  uppy_upload_max_file_size_value: SubmissionUploader::MAX_SIZE,
+                                  uppy_upload_intent_value: intent,
+                                  uppy_upload_endpoint_value: "/submissions/upload",
+                                  uppy_upload_failure_message_value: t("submission.upload_failure"),
+                                  uppy_upload_empty_file_message_value:
+                                    t("submission.upload_failure_empty_file") } } do |f| %>
+      <%= f.hidden_field :manuscript,
+                         value: "",
+                         id: "upload-hand-in-hidden-#{participation.id}",
+                         data: { uppy_upload_target: "hiddenInput" } %>
+
+      <div data-uppy-upload-target="dashboard"></div>
+
+      <div class="small" data-uppy-upload-target="metadata"></div>
+
+      <% if errors.any? %>
+        <div class="alert alert-warning py-2 mt-2">
+          <%= errors.to_sentence %>
+        </div>
+      <% end %>
+
+      <div class="mt-2">
+        <%= f.submit t("buttons.save"),
+                     class: "btn btn-sm btn-primary",
+                     data: { uppy_upload_target: "submitButton" } %>
+
+        <%= link_to t("buttons.cancel"),
+                    cancel_path,
+                    class: "btn btn-sm btn-secondary",
+                    data: { turbo_stream: true } %>
+      </div>
+    <% end %>
+  <% else %>
+    <%= link_to new_path,
+                class: ParticipationRowComponent::ROW_ACTION_CLASSES,
+                data: { turbo_stream: true },
+                title: label,
+                aria: { label: label } do %>
+      <i class="bi bi-file-earmark-arrow-up"></i>
+    <% end %>
+  <% end %>
+</div>

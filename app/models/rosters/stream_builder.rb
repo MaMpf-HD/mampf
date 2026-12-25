@@ -6,7 +6,7 @@ module Rosters
   class StreamBuilder
     GROUP_TYPE_KEYS = [:tutorials, :talks, :cohorts].freeze
 
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def initialize(view_context:, turbo_stream:, lecture:, rosterable:, mparams:,
                    participants_state: {}, target: nil, roster_tab: nil,
                    refresh_campaigns_stream: nil)
@@ -20,7 +20,6 @@ module Rosters
       @roster_tab = roster_tab
       @refresh_campaigns_stream = refresh_campaigns_stream
     end
-    # rubocop:enable Metrics/ParameterLists
 
     def streams(variant: nil, update_rows: true)
       return move_panel_streams if variant == :move_panel
@@ -51,7 +50,8 @@ module Rosters
             group_type: @mparams.group_type,
             participants: participants,
             pagy: pagy,
-            filter_mode: filter_mode,
+            view: @participants_state[:view],
+            campaign: @participants_state[:campaign],
             search_string: search_string,
             counts: component_counts
           )
@@ -231,10 +231,6 @@ module Rosters
         @participants_state[:pagy]
       end
 
-      def filter_mode
-        @participants_state[:filter_mode]
-      end
-
       def search_string
         @participants_state[:search_string]
       end
@@ -242,7 +238,8 @@ module Rosters
       def component_counts
         {
           total: @participants_state[:total_count],
-          unassigned: @participants_state[:unassigned_count]
+          registered: @participants_state[:registered_count],
+          left: @participants_state[:left_count]
         }
       end
   end

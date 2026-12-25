@@ -18,7 +18,7 @@ class Probe < InteractionsRecord
 
   def self.global_success_details(quiz)
     Probe.where(quiz_id: quiz, progress: -1).pluck(:success)
-         .compact.group_by(&:itself).transform_values(&:count)
+         .compact.tally
   end
 
   def self.local_success_in_quiz(quiz)

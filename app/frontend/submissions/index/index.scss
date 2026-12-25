@@ -24,6 +24,37 @@
   box-shadow: none;
 }
 
+/* Who to write to about a hand-in or a correction: on the standing panel's grey,
+   so it is found without competing with the card that is due. */
+.tutorial-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  background: #f5f7f9;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+
+  .bi {
+    color: var(--bs-secondary-color);
+  }
+}
+
+/* The last panel fills the height of the card next to the column. */
+.standing-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  > .standing-panel {
+    height: auto;
+  }
+
+  > .standing-panel:last-child {
+    flex-grow: 1;
+  }
+}
+
 /* The one bordered element on the page, and the only one carrying colour: what
    can still be handed in is where reading starts. */
 .next-action {

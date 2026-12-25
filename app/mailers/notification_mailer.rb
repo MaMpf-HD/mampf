@@ -13,16 +13,21 @@ class NotificationMailer < ApplicationMailer
                        :submission_upload_removal_email,
                        :submission_join_email,
                        :submission_added_email,
+                       :submission_removed_email,
+                       :submission_uploaded_by_tutor_email,
                        :submission_leave_email,
                        :correction_upload_email,
                        :submission_acceptance_email,
                        :submission_rejection_email]
   before_action :set_filename,
                 only: [:submission_upload_email,
-                       :submission_upload_removal_email]
+                       :submission_upload_removal_email,
+                       :submission_uploaded_by_tutor_email]
   before_action :set_user,
                 only: [:submission_join_email,
                        :submission_added_email,
+                       :submission_uploaded_by_tutor_email,
+                       :submission_removed_email,
                        :submission_leave_email]
 
   def medium_email
@@ -36,11 +41,7 @@ class NotificationMailer < ApplicationMailer
 
   def announcement_email
     @announcement = params[:announcement]
-    @announcement_details = if @announcement.lecture.present?
-      "#{t("in")} #{@announcement.lecture.title_for_viewers}"
-    else
-      t("mailer.mampf_news")
-    end
+    @announcement_details = "#{t("in")} #{@announcement.lecture.title_for_viewers}"
     mail(from: @sender,
          bcc: @recipients.pluck(:email),
          subject: "#{t("mailer.announcement_subject")} #{@announcement_details}")
@@ -98,6 +99,24 @@ class NotificationMailer < ApplicationMailer
     mail(from: @sender,
          to: @recipient.email,
          subject: t("mailer.submission_added_subject",
+                    assignment: @assignment.title,
+                    lecture: @assignment.lecture.short_title))
+  end
+
+  # To the students a tutor uploaded a hand-in for; `@user` is the tutor.
+  def submission_uploaded_by_tutor_email
+    mail(from: @sender,
+         to: @recipient.email,
+         subject: t("mailer.submission_uploaded_by_tutor_subject",
+                    assignment: @assignment.title,
+                    lecture: @assignment.lecture.short_title))
+  end
+
+  # To the person a tutor took off the team again; `@user` is the tutor.
+  def submission_removed_email
+    mail(from: @sender,
+         to: @recipient.email,
+         subject: t("mailer.submission_removed_subject",
                     assignment: @assignment.title,
                     lecture: @assignment.lecture.short_title))
   end

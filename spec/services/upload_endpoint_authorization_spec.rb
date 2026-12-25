@@ -16,6 +16,17 @@ RSpec.describe(UploadEndpointAuthorization) do
                                          user: user)).to be(false)
     end
 
+    it "lets a speaker send a manuscript past the edge" do
+      speaker = create(:valid_talk_with_speaker).speakers.first
+
+      expect(described_class.authorized?(uploader_class: PdfUploader,
+                                         user: speaker)).to be(true)
+      [ScreenshotUploader, ProfileimageUploader].each do |uploader|
+        expect(described_class.authorized?(uploader_class: uploader,
+                                           user: speaker)).to be(false)
+      end
+    end
+
     it "allows content editors to upload profile images" do
       admin = create(:confirmed_user, admin: true)
 
@@ -91,6 +102,26 @@ RSpec.describe(UploadEndpointAuthorization) do
                                                 user: user)).to be(false)
     end
 
+    it "lets a speaker upload a manuscript to their own talk's medium only" do
+      talk = create(:valid_talk_with_speaker)
+      speaker = talk.speakers.first
+      talk_medium = lambda do |t|
+        create(:medium, :with_description, sort: "Talk", teachable: t,
+                                           editors: [t.lecture.teacher])
+      end
+      own = talk_medium.call(talk)
+      foreign = talk_medium.call(create(:valid_talk_with_speaker))
+
+      [[own, true], [foreign, false]].each do |target, allowed|
+        upload = intent(minted_for: speaker, uploader_class: PdfUploader,
+                        target: target)
+
+        expect(described_class.intent_authorized?(intent: upload,
+                                                  uploader_class: PdfUploader,
+                                                  user: speaker)).to be(allowed)
+      end
+    end
+
     it "asks about the record a form is about to create" do
       assignment = create(:assignment, :with_lecture)
       submitting = intent(uploader_class: SubmissionUploader,
@@ -112,6 +143,27 @@ RSpec.describe(UploadEndpointAuthorization) do
       expect(described_class.intent_authorized?(intent: submitting,
                                                 uploader_class: SubmissionUploader,
                                                 user: user)).to be(true)
+    end
+
+    it "lets a tutor upload for a student of their group after the grace period" do
+      tutorial = create(:tutorial, :with_tutor_by_id, tutor_id: user.id)
+      sheet = create(:assignment, lecture: tutorial.lecture, deadline: 1.day.from_now)
+      upload = lambda do |action|
+        intent(uploader_class: SubmissionUploader, action: action,
+               target: Submission.new(assignment: sheet, tutorial: tutorial))
+      end
+      allowed = lambda do |action|
+        described_class.intent_authorized?(intent: upload.call(action),
+                                           uploader_class: SubmissionUploader,
+                                           user: user.reload)
+      end
+
+      expect(allowed.call(:upload_for_student)).to be(false)
+
+      sheet.update_columns(deadline: 3.days.ago) # rubocop:disable Rails/SkipsModelValidations
+
+      expect(allowed.call(:upload_for_student)).to be(true)
+      expect(allowed.call(nil)).to be(false)
     end
 
     it "asks the target whether the user may still do what the form offered" do

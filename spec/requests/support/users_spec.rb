@@ -1,9 +1,9 @@
 require "rails_helper"
 
 RSpec.describe("Support users", type: :request) do
-  let(:support) { create(:confirmed_user_en, support: true) }
+  let(:support) { create(:confirmed_user_en, name: "Olga Taussky", support: true) }
   let!(:student) do
-    create(:confirmed_user, first_name: "Emmy", last_name: "Noether",
+    create(:confirmed_user, first_name: "Emmy", last_name: "Noether", name: "Emmy Noether",
                             matriculation_number: "1234567", email: "emmy@example.org")
   end
 
@@ -214,9 +214,12 @@ RSpec.describe("Support users", type: :request) do
     end
 
     it "lists equally close matches by last name, then first name" do
-      create(:confirmed_user, first_name: "Zoe", last_name: "Keller", email: "zoe@example.org")
-      create(:confirmed_user, first_name: "Anna", last_name: "Keller", email: "anna@example.org")
-      create(:confirmed_user, first_name: "Bert", last_name: "Abel", email: "bert@example.org")
+      create(:confirmed_user, first_name: "Zoe", last_name: "Keller", name: "Zoe Keller",
+                              email: "zoe@example.org")
+      create(:confirmed_user, first_name: "Anna", last_name: "Keller", name: "Anna Keller",
+                              email: "anna@example.org")
+      create(:confirmed_user, first_name: "Bert", last_name: "Abel", name: "Bert Abel",
+                              email: "bert@example.org")
 
       ["Keller", "Heller"].each do |query|
         search(fulltext: query)
@@ -457,6 +460,106 @@ RSpec.describe("Support users", type: :request) do
       get edit_support_user_path(student)
 
       expect(response.body).not_to include("Send the confirmation mail again")
+    end
+  end
+
+  describe "a ban" do
+    let(:admin) { create(:confirmed_user_en, admin: true) }
+
+    def account_status
+      Nokogiri::HTML(response.body).at_css("[data-testid='support-account-status']").text
+    end
+
+    it "is set by an admin with a reason and lifted again" do
+      sign_in(admin)
+
+      patch ban_support_user_path(student),
+            params: { user: { ban_reason: "Misuse of exam data" } }
+      follow_redirect!
+
+      expect(response.body).to include("The account is banned.")
+      expect(student.reload).to have_attributes(banned_by: admin,
+                                                ban_reason: "Misuse of exam data")
+      expect(account_status).to include("by #{admin.email}", "Misuse of exam data")
+
+      patch unban_support_user_path(student)
+      follow_redirect!
+
+      expect(response.body).to include("The ban is lifted.")
+      expect(student.reload.banned?).to be(false)
+    end
+
+    it "needs a reason" do
+      sign_in(admin)
+
+      patch ban_support_user_path(student), params: { user: { ban_reason: " " } }
+
+      expect(flash[:alert]).to eq("Reason for the ban can't be blank")
+      expect(student.reload.banned?).to be(false)
+    end
+
+    it "keeps who banned first and why when a second admin bans again" do
+      student.ban(by: admin, reason: "Misuse of exam data")
+      sign_in(create(:confirmed_user_en, admin: true))
+
+      patch ban_support_user_path(student), params: { user: { ban_reason: "Spam" } }
+
+      expect(flash[:alert]).to eq("The account is banned already.")
+      expect(student.reload).to have_attributes(banned_by: admin,
+                                                ban_reason: "Misuse of exam data")
+    end
+
+    it "keeps the accounts of admins out of reach" do
+      other_admin = create(:confirmed_user, admin: true)
+      sign_in(admin)
+
+      get edit_support_user_path(other_admin)
+      expect(response.body).not_to include(ban_support_user_path(other_admin))
+
+      patch ban_support_user_path(other_admin), params: { user: { ban_reason: "Spam" } }
+      expect(other_admin.reload.banned?).to be(false)
+    end
+
+    it "shows the support the ban but lets them neither set nor lift one" do
+      student.ban(by: admin, reason: "Misuse of exam data")
+      other = create(:confirmed_user)
+      sign_in(support)
+
+      get edit_support_user_path(student)
+      expect(account_status).to include("by #{admin.email}", "Misuse of exam data")
+      expect(response.body).not_to include(unban_support_user_path(student))
+
+      get edit_support_user_path(other)
+      expect(response.body).not_to include(ban_support_user_path(other))
+
+      patch unban_support_user_path(student)
+      patch ban_support_user_path(other), params: { user: { ban_reason: "Spam" } }
+
+      expect(student.reload.banned?).to be(true)
+      expect(other.reload.banned?).to be(false)
+    end
+
+    # BannedRecipientsInterceptor would drop the mail.
+    it "offers no mails to a banned account" do
+      unconfirmed = create(:user)
+      unconfirmed.ban(by: admin, reason: "Misuse of exam data")
+      sign_in(support)
+
+      get edit_support_user_path(unconfirmed)
+
+      expect(response.body).not_to include(password_reset_support_user_path(unconfirmed),
+                                           confirmation_support_user_path(unconfirmed))
+    end
+
+    it "marks a banned account in the search" do
+      sign_in(support)
+      search(fulltext: "Noether")
+      expect(response.body).not_to include("Banned")
+
+      student.ban(by: admin, reason: "Misuse of exam data")
+      search(fulltext: "Noether")
+
+      expect(response.body).to include("Banned")
     end
   end
 

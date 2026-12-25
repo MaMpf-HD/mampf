@@ -1,9 +1,43 @@
 <%= helpers.turbo_frame_tag "marking-table" do %>
   <% if rows? %>
-    <div data-controller="marking-table status-filter">
+    <div
+      data-controller="marking-table status-filter marking-sort"
+      data-marking-sort-key-value="<%= sort_key %>"
+      data-marking-sort-ranks-value="<%= name_ranks.to_json %>"
+      data-status-filter-page-size-value="20"
+      data-action="
+        status-filter:page-size@window->status-filter#adoptPageSize
+        marking-sort:sorted->status-filter#apply
+      "
+    >
       <div class="my-3">
         <%= render toolbar %>
       </div>
+
+      <% if tasks.any? %>
+        <p class="text-muted small mb-0">
+          <%= t("assessment.grading_tutorial.blank_points_hint") %>
+        </p>
+      <% end %>
+
+      <% if @assignment.kind_test? %>
+        <p
+          class="small text-warning-emphasis mt-2 mb-0"
+          hidden
+          data-marking-table-target="outdated"
+        >
+          <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>
+          <%= t("assessment.grading_tutorial.passing_points_changed") %>
+
+          <button
+            type="button"
+            class="btn btn-link btn-sm p-0 align-baseline"
+            data-action="marking-table#reload"
+          >
+            <%= t("assessment.grading_tutorial.reload_table") %>
+          </button>
+        </p>
+      <% end %>
 
       <div
         class="table-wrapper"
@@ -15,11 +49,12 @@
             <thead>
               <%= render(MarkingTableHeaderComponent.new(
                 assessable: @assignment,
-                layout: layout
+                layout: layout,
+                sortable_names: true
               )) %>
             </thead>
 
-            <tbody>
+            <tbody data-marking-sort-target="body">
               <% if @mode == "tutor" %>
                 <% @stack.each do |submission| %>
                   <%= render(SubmissionRowComponent.new(
@@ -27,7 +62,7 @@
                       assignment: @assignment,
                       grading_scope: @tutorial,
                       participations: team_participations(submission),
-                      addable_members: @non_submitters,
+                      addable_members: @addable_members,
                       member_tutorials: membership_tutorials)) %>
                 <% end %>
                 <% @elsewhere.each do |submission| %>
@@ -54,7 +89,7 @@
                         assignment: @assignment,
                         grading_scope: @lecture,
                         participations: team_participations(submission),
-                        addable_members: @non_submitters_by_tutorial[tutorial] || [],
+                        addable_members: @addable_by_tutorial[tutorial] || [],
                         member_tutorials: membership_tutorials)) %>
                   <% end %>
 
@@ -84,6 +119,16 @@
       <p class="text-muted my-3" hidden data-status-filter-target="empty">
         <%= t("assessment.grading_tutorial.filter_no_match") %>
       </p>
+
+      <div class="d-flex justify-content-end my-3">
+        <%= render partial: "assessment/participations/pager",
+                   locals: { id: "marking-#{@assignment.id}", with_size: false } %>
+      </div>
+
+      <% if grading_enabled? %>
+        <%= render partial: "assessment/participations/exempt_modal",
+                   locals: { title: exempt_modal_title } %>
+      <% end %>
     </div>
   <% else %>
     <div class="jumbotron mt-3">

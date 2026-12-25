@@ -73,6 +73,13 @@ RSpec.describe(Assessment::TaskPoint, type: :model) do
       expect(task_point).to be_valid
     end
 
+    it "refuses points from the limit on" do
+      task_point = FactoryBot.build(:assessment_task_point,
+                                    points: Assessment::TaskPoint::POINTS_LIMIT)
+      expect(task_point).not_to be_valid
+      expect(task_point.errors[:points]).to be_present
+    end
+
     it "allows nil points" do
       task_point = FactoryBot.build(:assessment_task_point, points: nil)
       expect(task_point).to be_valid
@@ -106,10 +113,16 @@ RSpec.describe(Assessment::TaskPoint, type: :model) do
         .to(task_point.points)
     end
 
+    it "leaves no total once the last task point is gone" do
+      task_point.destroy!
+
+      expect(participation.reload.points_total).to be_nil
+      expect(Assessment::Participation.with_grading_data).not_to include(participation)
+    end
+
     it "refreshes points_total even when participation validations are closed" do
-      # rubocop:disable Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       participation.update_column(:points_total, nil)
-      # rubocop:enable Rails/SkipsModelValidations
       allow_any_instance_of(Assessment::Assessment)
         .to receive(:grading_open?).and_return(false)
 
@@ -142,6 +155,17 @@ RSpec.describe(Assessment::TaskPoint, type: :model) do
                                      requires_points: true)
 
       expect(task_point_for(assessment)).to be_valid
+    end
+  end
+
+  describe "when its submission is deleted" do
+    it "keeps the points and drops the link to the submission" do
+      task_point = FactoryBot.create(:assessment_task_point, :with_submission)
+
+      task_point.submission.destroy!
+
+      expect(task_point.reload.submission_id).to be_nil
+      expect(task_point.points).to be_present
     end
   end
 end

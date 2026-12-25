@@ -3,13 +3,40 @@ module Assessment
     # What the exam-admission block reads. The record carries achievements as two
     # id lists, met and not graded yet, and never the value behind one - so
     # "you have 67.3 %" comes alongside rather than out of it.
-    Standing = Struct.new(:record, :rule, :achievement_values,
+    #
+    # With `tests_apart` the points are the homework's alone and the two
+    # `test_points_*` figures hold the tests'.
+    #
+    # `pass_fail_tests` counts the tests with a passing threshold, `tests_passed`
+    # and `tests_failed` those of them the student can see a result for, and
+    # `tests_excused` those the student was excused from.
+    # `past_tests_without_threshold` counts the tests whose week is over and
+    # that can be neither passed nor failed.
+    #
+    # `achievements` includes the required ones.
+    Standing = Struct.new(:record, :rule, :achievements, :achievement_values,
                           :points_still_open, :points_marked_so_far,
                           :points_awaiting_marks, :sheets_awaiting_marks,
                           :assignments_complete, :uses_exam_eligibility,
+                          :tests_apart, :test_points_total,
+                          :test_points_marked_so_far,
+                          :pass_fail_tests, :tests_passed, :tests_failed,
+                          :tests_excused, :past_tests_without_threshold,
                           keyword_init: true) do
+      def conditions?
+        uses_exam_eligibility && rule.present?
+      end
+
       def required_achievements
         rule ? rule.required_achievements.to_a : []
+      end
+
+      # All achievements that StandingComponent does not list as conditions.
+      def other_achievements
+        return achievements.to_a unless conditions?
+
+        required_ids = required_achievements.map(&:id)
+        achievements.to_a.reject { |achievement| achievement.id.in?(required_ids) }
       end
 
       # Not in either list means the lecture graded it and the value fell short.
@@ -27,6 +54,37 @@ module Assessment
 
       def points_total
         record&.points_total_materialized
+      end
+
+      def tests_settled
+        tests_passed.to_i + tests_failed.to_i
+      end
+
+      def tests_to_come
+        pass_fail_tests.to_i - tests_settled - tests_excused.to_i
+      end
+
+      def tests_needed
+        rule&.min_tests_passed
+      end
+
+      def tests_out_of_reach?
+        tests_short? && !excused_tests_decide?
+      end
+
+      # Too few tests are passed, but only because of the excused ones.
+      def tests_up_to_lecturer?
+        tests_short? && excused_tests_decide?
+      end
+
+      def tests_short?
+        return false unless assignments_complete && tests_needed
+
+        tests_passed.to_i + tests_to_come < tests_needed
+      end
+
+      def excused_tests_decide?
+        tests_passed.to_i + tests_to_come + tests_excused.to_i >= tests_needed
       end
 
       # Two maxima live here, and they answer different questions.
