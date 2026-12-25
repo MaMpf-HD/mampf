@@ -766,9 +766,9 @@ de:
       delete_blocked_lessons:
         one: '1 Sitzung'
         other: '%{count} Sitzungen'
-      delete_blocked_talks:
-        one: '1 Vortrag'
-        other: '%{count} Vorträge'
+      delete_blocked_talk_media:
+        one: '1 Medium in ihren Vorträgen'
+        other: '%{count} Medien in ihren Vorträgen'
       delete_blocked_media:
         one: '1 Medium'
         other: '%{count} Medien'

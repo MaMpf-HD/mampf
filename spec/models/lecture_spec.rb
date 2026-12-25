@@ -917,11 +917,18 @@ RSpec.describe(Lecture, type: :model) do
       expect(lecture).not_to be_deletable
     end
 
-    it "counts the talks of a seminar" do
+    it "lets a seminar with talks but without media be deleted" do
       seminar = create(:seminar)
       create(:talk, lecture: seminar)
 
-      expect(seminar.deletion_blockers).to eq(talks: 1)
+      expect(seminar).to be_deletable
+    end
+
+    it "counts the media of a seminar's talks" do
+      seminar = create(:seminar)
+      create(:talk_medium, teachable: create(:talk, lecture: seminar))
+
+      expect(seminar.deletion_blockers).to eq(talk_media: 1)
       expect(seminar).not_to be_deletable
     end
   end

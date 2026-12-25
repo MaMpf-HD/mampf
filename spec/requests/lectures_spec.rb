@@ -1054,9 +1054,9 @@ RSpec.describe("Lectures", type: :request) do
       expect(Lecture.exists?(lecture.id)).to be(true)
     end
 
-    it "keeps a seminar that still has talks" do
+    it "keeps a seminar whose talks still have media" do
       seminar = create(:seminar)
-      create(:talk, lecture: seminar)
+      create(:talk_medium, teachable: create(:talk, lecture: seminar))
 
       delete lecture_path(seminar)
 

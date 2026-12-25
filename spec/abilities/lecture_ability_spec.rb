@@ -109,10 +109,10 @@ RSpec.describe(LectureAbility) do
       expect(ability.can?(:destroy, lecture.reload)).to be(false)
     end
 
-    it "is denied for a seminar that still has talks" do
+    it "is denied for a seminar whose talks still have media" do
       seminar = create(:seminar)
       seminar.editors << user
-      create(:talk, lecture: seminar)
+      create(:talk_medium, teachable: create(:talk, lecture: seminar))
 
       expect(ability.can?(:destroy, seminar.reload)).to be(false)
     end

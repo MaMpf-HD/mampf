@@ -57,6 +57,22 @@ test.describe("getting out of a registration process", () => {
     return page.getByTestId("registration-no-campaign-section");
   }
 
+  /**
+   * Opens the delete modal in the lecture's preferences and types the
+   * lecture's name. Returns the modal, so callers can check its warning
+   * before submitting it.
+   */
+  async function openDeleteLectureModal(page: Page, lecture: FactoryBotObject) {
+    const name = await lecture.__call("title_term_info_no_type") as string;
+    await page.goto(`/lectures/${lecture.id}/edit?tab=settings`);
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+
+    const modal = page.getByRole("dialog", { name: "Delete this lecture?" });
+    await expect(modal).toBeVisible();
+    await modal.getByRole("textbox", { name: "Name of the lecture" }).fill(name);
+    return modal;
+  }
+
   test("spells out what opening a registration process freezes",
     async ({ factory, teacher: { page, user } }) => {
       const { lecture, campaign } = await setUpCampaign(factory, user.id, ["Monday Tutorial"]);
@@ -270,10 +286,8 @@ test.describe("getting out of a registration process", () => {
         config: { prerequisite_campaign_id: campaign.id },
       });
 
-      page.on("dialog", dialog => dialog.accept());
-
-      await page.goto(`/lectures/${lecture.id}/edit?tab=groups`);
-      await page.getByRole("link", { name: "Delete", exact: true }).first().click();
+      const modal = await openDeleteLectureModal(page, lecture);
+      await modal.getByRole("button", { name: "Delete lecture" }).click();
       await expect(page.getByText("could not be deleted")).toBeVisible();
 
       await page.getByTestId("content-tab-btn").click();
@@ -341,18 +355,13 @@ test.describe("getting out of a registration process", () => {
       });
       await campaign.__call("completed!");
 
-      let confirmation = "";
-      page.once("dialog", async (dialog) => {
-        confirmation = dialog.message();
-        await dialog.accept();
-      });
-
-      await page.goto(`/lectures/${lecture.id}/edit?tab=groups`);
-      await page.getByRole("link", { name: "Delete", exact: true }).first().click();
+      const modal = await openDeleteLectureModal(page, lecture);
+      await expect(modal.getByText("1 registration process with 1 registration"))
+        .toBeVisible();
+      await modal.getByRole("button", { name: "Delete lecture" }).click();
 
       // a teacher is no admin, so they are sent to the start page
       await expect(page).toHaveURL("/");
-      expect(confirmation).toContain("1 registration process with 1 registration");
     });
 
   // The complaint from production: after finalizing, the talks nobody took are
